@@ -63,6 +63,22 @@ def test_a_planned_topic_is_used_until_uploaded_or_tried_three_times():
     assert runner._planned_used(DB(rows), None) == {"B", "C"}
 
 
+def test_a_fixed_planned_topic_can_allow_more_tries(monkeypatch):
+    """Nov 28: the trampoline video failed QA three times before its kit was fixed; "max_attempts" retries it."""
+
+    class DB:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def execute(self, _query):
+            return SimpleNamespace(all=lambda: self.rows)
+
+    monkeypatch.setattr(runner, "planned_topics", lambda: [{"premise": "C", "max_attempts": 5}])
+    rows = [("C", None)] * 3 + [("D", None)] * 3
+    assert runner._planned_used(DB(rows), None) == {"D"}
+    assert runner._planned_used(DB(rows + [("C", None)] * 2), None) == {"C", "D"}
+
+
 def test_a_judge_with_no_verdict_does_not_count_as_a_failed_scene():
     from app.services.scenes.check import check_scene
 

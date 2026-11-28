@@ -127,7 +127,9 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     def at(fr: float) -> int:
         return f0 + int((f1 - f0) * fr)
 
-    level = {"plane": "high", "clouds": "mid", "fall": "mid"}
+    # Nov 28: the pale "mid" sky behind a small figure failed the video QA (washed-out middle of the frame) three
+    # times: the sky shots use the deeper blue and frame you much closer.
+    level = {"plane": "high", "clouds": "high", "fall": "high"}
     B._sky(scene, level.get(stage, "low"))
     B._ground(random.Random(B.SEED))
     B._house()
@@ -222,15 +224,16 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         hero = _hero((0, 1.2, 285), math.pi / 2, f0)
         _rise(hero.root, f0, f1, 285, 352)
         _flight(hero, f0, f1)
-        _camera(scene, (7, -11, -1.5), (0, 0, 1.0), 22, f0, f1, follow=hero.root)
+        P.clouds("near", (8, 1.2), 45, 14, 262, 300, seed=SEED + 7, size=(6, 12))  # the ones you just went through
+        _camera(scene, (1.6, -2.6, 3.2), (0, 0.6, -7), 22, f0, f1, follow=hero.root)  # down past you: the town
 
     elif stage == "plane":
         hero = _hero((0, 1.2, 896), math.pi / 2, f0)
         _arc(hero.root, f0, f1 + int(fps * 0.5), YOU.xy, 896, 903, 897)
         hero.raise_arm(f0, f0 + 4, "L", hold=f1 - f0)
         hero.wave(at(0.35), f1, "R")
-        B._plane(at(0.05), f1 + int(fps * 0.4), 0, YOU.y + 22, 890)  # right under your feet
-        _camera(scene, (-4, -9, 1.0), (1, 6, -3), 20, f0, f1, follow=hero.root)
+        B._plane(at(0.05), f1 + int(fps * 0.4), 0, YOU.y + 6, 884)  # right under your feet
+        _camera(scene, (1.2, -2.4, 3.4), (0, 1.2, -8), 22, f0, f1, follow=hero.root)  # the plane between you and town
 
     elif stage == "fall":
         hero = _hero((0, 1.2, 380), math.pi / 2, f0)
@@ -239,7 +242,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         for k, f in enumerate(range(f0, f1 + 1, 6)):  # tumbling
             key(hero.root, "rotation_euler", f, (0.9 * k, 0.3 * k, math.pi / 2))
         _flight(hero, f0, f1, arms_up=False)
-        cam = _camera(scene, (3, -4.5, -2), (0, 0, 0.8), 20, f0, f1, follow=hero.root)
+        cam = _camera(scene, (1.2, -2.0, 3.0), (0, 0.4, -8), 22, f0, f1, follow=hero.root)  # the town rushing up
         P.shake(cam, f0 + 2, fps, strength=0.12, seconds=float(f1 - f0) / fps)
 
     if params.get("outlines") is False:

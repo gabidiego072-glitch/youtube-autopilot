@@ -43,6 +43,9 @@ class SceneDraft(BaseModel):
     speaker: str = ""  # "" or "narrator" = the narrator (you); otherwise the companion's name: their own voice
     phone: str = ""  # a text message from the companion shown on your phone during this line
     shot: dict = Field(default_factory=dict)  # the 3D scene of this line, chosen by the writer (recipe, event...)
+    # the video opens on this line's shot (a hand script picks its most striking one; Nov 28: the flag was dropped
+    # here, so the trampoline and bouncy-ball videos opened on their climax instead of the plane / the ball pit)
+    cold_open: bool = False
 
 
 class VisualBible(BaseModel):
