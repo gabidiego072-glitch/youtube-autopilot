@@ -223,7 +223,8 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             key(rig, "rotation_euler", f, (0.12 * math.sin(k), 0.1 * math.cos(k * 1.3), 0.2 * k))
         for side in ("L", "R"):
             lift["you"].raise_arm(snap, snap + 4, side, hold=f1 - snap)
-        cam = _camera(scene, (6, 9, -4), (0, 0, 1.0), 22, f0, f1, follow=rig)
+        # looking down past the lift at the city rushing up (a pale sky behind it failed the video QA, Nov 28)
+        cam = _camera(scene, (3.5, 5.5, 6.0), (0, 0, -10), 22, f0, f1, follow=rig)
         P.shake(cam, snap, fps, strength=0.15, seconds=float(f1 - snap) / fps)
 
     elif stage == "ground":  # straight back into the shaft, down to the ground floor: ding

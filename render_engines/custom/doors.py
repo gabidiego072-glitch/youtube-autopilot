@@ -134,14 +134,14 @@ def _discs(name: str, items, material, segments: int = 24):
 
 
 def _beach(o, rng) -> None:
-    _flat_sky(bpy.context.scene, "#8fd3ff")
+    _flat_sky(bpy.context.scene, "#4f9fe0")  # a deep blue: pale sky over pale sand fails the video QA
     _sun(4.0, (55, 0, 140))
-    _ground("sand", o, "#f2d79b")
-    P._mesh_object("sea", [(P.mat("sea", "#1e9bd7", rough=0.1), [((o.x, o.y - 520, -0.08), (2000, 1000, 0.1))])])
-    P._mesh_object("foam", [(P.mat("foam", "#ffffff", 0.6), [((o.x, o.y - 19.6, -0.07), (2000, 1.2, 0.1))])])
+    _ground("sand", o, "#e8c47a")
+    P._mesh_object("sea", [(P.mat("sea", "#0f6fa8", rough=0.1), [((o.x, o.y - 509, -0.08), (2000, 1000, 0.1))])])
+    P._mesh_object("foam", [(P.mat("foam", "#ffffff", 0.6), [((o.x, o.y - 8.6, -0.07), (2000, 1.2, 0.1))])])
     trunks, leaves = [], []
     for _ in range(9):
-        x, y = o.x + rng.uniform(-24, 24), o.y - rng.uniform(2, 16)
+        x, y = o.x + rng.uniform(-24, 24), o.y - rng.uniform(1.5, 7)
         if abs(x - o.x) < 4:
             continue
         h = rng.uniform(5, 8)
@@ -224,7 +224,7 @@ def _jungle(o, rng) -> None:
 
 
 def _desert(o, rng) -> None:
-    _flat_sky(bpy.context.scene, "#ffd9a0")
+    _flat_sky(bpy.context.scene, "#5b9bd5")
     _sun(4.6, (30, 0, 200))
     _ground("dunesand", o, "#e9b86b")
     dunes = P.ball_mesh("dune", 1.0, 1.0)
@@ -325,6 +325,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             "moon": ((o.x + 3.5, o.y + 9.5, 1.4), (o.x - 0.5, o.y + 1.5, 1.8)),
             "snow": ((o.x + 2.8, o.y + 7.5, 1.6), (o.x, o.y + 1.0, 1.3)),
         }
+        cams["beach"] = ((o.x + 2.6, o.y + 7.0, 3.2), (o.x, o.y - 1.0, 0.9))  # higher: the sea beyond the door
         cam = cams.get(place, ((o.x + 2.6, o.y + 7.0, 1.6), (o.x, o.y + 1.0, 1.3)))
         _camera(scene, cam[0], cam[1], 20, f0, f1, 0.04)
         return _end(scene, params)

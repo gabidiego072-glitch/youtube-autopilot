@@ -303,7 +303,8 @@
           }
         }
       ]
-    }
+    },
+    "max_attempts": 5
   },
   {
     "premise": "What if you filled your house with BOUNCY BALLS? 😱",

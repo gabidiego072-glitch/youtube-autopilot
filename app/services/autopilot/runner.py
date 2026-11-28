@@ -74,6 +74,7 @@ from app.services.styles import (
     next_city,
     next_planned_topic,
     planned_script,
+    planned_topics,
     pov_script_note,
 )
 from app.services.thumbnails.generator import best_moment, generate_thumbnails
@@ -225,7 +226,10 @@ def _planned_used(db, channel_id) -> set[str]:
         tries[title] = tries.get(title, 0) + 1
         if video_id:
             done.add(title)
-    return done | {title for title, n in tries.items() if n >= PLANNED_ATTEMPTS}
+    # a planned topic may allow more tries ("max_attempts"), e.g. after a fix to its kit (Nov 28: three runs of the
+    # trampoline video failed QA on the same pale sky shots before the fix)
+    limits = {t["premise"]: int(t.get("max_attempts", PLANNED_ATTEMPTS)) for t in planned_topics() if t.get("premise")}
+    return done | {title for title, n in tries.items() if n >= limits.get(title, PLANNED_ATTEMPTS)}
 
 
 # --- steps ---------------------------------------------------------------------------
