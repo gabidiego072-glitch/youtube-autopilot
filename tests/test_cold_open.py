@@ -162,3 +162,10 @@ def test_an_overlapping_opening_keeps_the_length_and_the_voice_from_the_first_se
     srt = (tmp_path / "edit" / "subtitles.srt").read_text(encoding="utf-8")
     first = srt.split("\n\n")[0].splitlines()[1]
     assert first.startswith("00:00:01,6")  # only the title is on screen during the opening
+
+
+def test_a_hand_script_keeps_its_opening_scene_through_the_script_model():
+    from app.services.scripts.generator import SceneDraft
+
+    scene = SceneDraft(beat="escalation", narration="x", visual="custom", duration_seconds=2.5, cold_open=True)
+    assert scene.model_dump()["cold_open"] is True
