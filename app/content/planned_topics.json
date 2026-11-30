@@ -1806,6 +1806,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si llenaras tu casa de PELOTAS SALTARINAS? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa por llenar tu casa de PELOTAS SALTARINAS.",
+    "angle": "One room, one house, one street: the balls go where the last scene left them, room -> street -> neighbourhood -> lake, then one ball comes home (loop ending); flash-forward hook.",
+    "science_basis": "Loose balls flow like a liquid (granular flow); bouncy balls return most of their drop height.",
+    "notes": "Hand-made world (render_engines/custom/bouncyballs.py, parts.py) and script by Claude (Nov 28). Loop ending: the last line leads back into the first. Reused for the other channel (Nov 30).",
+    "script": {
+      "title_question": "¿Qué pasaría si llenaras tu casa de PELOTAS SALTARINAS? 😱",
+      "hook": "Esto pasa por llenar tu casa de PELOTAS SALTARINAS.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Una pelota vuelve botando hasta casa. Y aún te queda una bolsa.",
+      "visual_bible": {
+        "look": "toon 3D, a bedroom, then your street and the whole neighbourhood full of coloured balls",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "inside the room, street level, then aerial",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa por llenar tu casa de PELOTAS SALTARINAS.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Esto pasa por llenar tu casa de PELOTAS SALTARINAS.",
+          "claims": [
+            {
+              "text": "Una pelota saltarina puede volver a casi toda la altura desde la que cae.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Una bolsa de pelotas saltarinas. Botan por todas partes.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Una bolsa de pelotas saltarinas. Botan por todas partes.",
+          "claims": [
+            {
+              "text": "Una bolsa de pelotas pequeñas trae unas cien.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "bag",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Unos miles de bolsas después, te llegan a las rodillas.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Unos miles de bolsas después, te llegan a las rodillas.",
+          "claims": [
+            {
+              "text": "Llenar un cuarto hasta las rodillas pide cientos de miles de pelotas pequeñas.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "knees",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Unas cuantas más, y tu cuarto se llena hasta el techo.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Unas cuantas más, y tu cuarto se llena hasta el techo.",
+          "claims": [
+            {
+              "text": "Un dormitorio pequeño tiene unos treinta metros cúbicos.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "ceiling",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Entonces revientan las ventanas.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Entonces revientan las ventanas.",
+          "claims": [
+            {
+              "text": "Si empuja suficiente peso, un cristal acaba rompiéndose.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "burst",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Millones de pelotas inundan la calle. Los coches desaparecen.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Millones de pelotas inundan la calle. Los coches desaparecen.",
+          "claims": [
+            {
+              "text": "Cuando hay muchísimas, las pelotas sueltas fluyen como un líquido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Bajan por la carretera como un río.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Bajan por la carretera como un río.",
+          "claims": [
+            {
+              "text": "Los montones de granos o bolas pueden fluir cuesta abajo como el agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "A la hora de comer, todo tu barrio es una piscina de bolas.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "A la hora de comer, todo tu barrio es una piscina de bolas.",
+          "claims": [
+            {
+              "text": "Una piscina de bolas necesita miles de bolas para pocos metros cuadrados.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "town",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Y entonces llegan al lago.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Y entonces llegan al lago.",
+          "claims": [
+            {
+              "text": "Una ola de pelotas contra el agua las lanzaría por todas partes.",
+              "type": "speculation",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "lake",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Una pelota vuelve botando hasta casa. Y aún te queda una bolsa.",
+          "visual": "custom bouncyballs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "tú",
+          "consequence": "Una pelota vuelve botando hasta casa. Y aún te queda una bolsa.",
+          "claims": [
+            {
+              "text": "Las pelotas muy saltarinas pueden botar muchas veces antes de pararse.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bouncyballs",
+            "params": {
+              "stage": "home",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your bed was a TRAMPOLINE? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens when your bed is a TRAMPOLINE.",
+    "angle": "One kid, one bed, one house: every bounce higher than the last, from the bedroom to a plane, then straight back into bed (loop ending); flash-forward hook.",
+    "science_basis": "A trampoline returns most of the energy of a jump, never more; falling from hundreds of metres you reach terminal speed.",
+    "notes": "Hand-made world (render_engines/custom/trampoline.py, parts.py) and script by Claude (Nov 28). Loop ending: the last line leads back into the first. Reused for the other channel (Nov 30).",
+    "script": {
+      "title_question": "What if your bed was a TRAMPOLINE? 😱",
+      "hook": "This is what happens when your bed is a TRAMPOLINE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "You land on your bed... which is still a trampoline.",
+      "visual_bible": {
+        "look": "toon 3D, a bedroom, your house and the sky above the town",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "inside the bedroom, then chase shots in the sky",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens when your bed is a TRAMPOLINE.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens when your bed is a TRAMPOLINE.",
+          "claims": [
+            {
+              "text": "A trampoline gives back almost all the energy of each jump.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "First bounce: half a metre. Fun.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "First bounce: half a metre. Fun.",
+          "claims": [
+            {
+              "text": "On a normal trampoline you go up one or two metres.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "bed",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "But this one throws you higher every time. Third bounce: the ceiling.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "But this one throws you higher every time. Third bounce: the ceiling.",
+          "claims": [
+            {
+              "text": "A real trampoline never gives back more energy than you put in.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "ceiling",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Fifth bounce: straight through the roof.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Fifth bounce: straight through the roof.",
+          "claims": [
+            {
+              "text": "Breaking through a roof takes far more force than a jump.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "roof",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Sixth: your neighbours watch you fly forty metres up.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Sixth: your neighbours watch you fly forty metres up.",
+          "claims": [
+            {
+              "text": "Forty metres is about as tall as a thirteen-storey building.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Seventh: your whole neighbourhood from a hundred metres.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Seventh: your whole neighbourhood from a hundred metres.",
+          "claims": [
+            {
+              "text": "From a hundred metres up, streets look like a map.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "town",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Eighth: you go right through the clouds.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Eighth: you go right through the clouds.",
+          "claims": [
+            {
+              "text": "The lowest clouds can be just a few hundred metres up.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "clouds",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ninth: a plane passes right under your feet.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ninth: a plane passes right under your feet.",
+          "claims": [
+            {
+              "text": "Near airports, planes fly below a thousand metres.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "plane",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "And then you start to fall. Straight at your house.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And then you start to fall. Straight at your house.",
+          "claims": [
+            {
+              "text": "From that height you would fall at almost two hundred kilometres per hour.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "fall",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "You land on your bed... which is still a trampoline.",
+          "visual": "custom trampoline",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You land on your bed... which is still a trampoline.",
+          "claims": [
+            {
+              "text": "No bed could survive a landing like that.",
+              "type": "speculation",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "trampoline",
+            "params": {
+              "stage": "land",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si llenaras tu casa de GLOBOS? 🎈😱",
     "language": "es",
     "style": "pov",

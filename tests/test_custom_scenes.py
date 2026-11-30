@@ -61,7 +61,11 @@ def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, 
 
     topics = json.loads(Path("app/content/planned_topics.json").read_text(encoding="utf-8"))
     mine = [t for t in topics if f'"module": "{module}"' in json.dumps(t.get("script", {}))]
-    assert [t["language"] for t in mine] == [language]  # a different idea for each channel
+    # first made for one channel; a kit may later be reused for the other one (Nov 30), never twice in one language
+    assert mine[0]["language"] == language and len({t["language"] for t in mine}) == len(mine)
+    for topic in mine:
+        draft = ScriptDraft(**topic["script"], provider="claude", model="hand-written")
+        assert structure_problems(draft, VideoFormat.SHORT, topic["language"]) == []
     topic = mine[0]
     draft = ScriptDraft(**topic["script"], provider="claude", model="hand-written")
     assert structure_problems(draft, VideoFormat.SHORT, topic["language"]) == []
