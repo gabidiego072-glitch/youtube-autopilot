@@ -1,0 +1,96 @@
+# Satisfy3D (Nov 30): one oddly satisfying physics Short a day, no voice, fully on GitHub (free for public repos).
+#   bake (simulate once) -> render x 12 shards (frames) -> finish (sound from the collisions, video, private upload)
+# Uploads stay PRIVATE; the owner publishes them. Token: secret YOUTUBE_REFRESH_TOKEN_SATISFY.
+name: Satisfy3D
+
+on:
+  schedule:
+    - cron: "37 14 * * *"
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: "Subir a YouTube (privado)"
+        type: boolean
+        default: true
+      seed:
+        description: "Semilla (vacío = la del día)"
+        default: ""
+
+concurrency:
+  group: satisfy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+  YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+  YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN_SATISFY }}
+  YOUTUBE_PUBLISHING_ENABLED: "true"
+  YOUTUBE_ALLOW_PUBLIC: "false"
+  YOUTUBE_DEFAULT_PRIVACY: private
+
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Simulate and bake
+        run: python scripts/satisfy.py bake --work work ${{ github.event.inputs.seed && format('--seed {0}', github.event.inputs.seed) || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: satisfy-work
+          path: work/
+          retention-days: 2
+
+  render:
+    needs: bake
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: satisfy-work
+          path: work
+      - name: Render this shard's frames
+        run: python scripts/satisfy.py render --work work --shard ${{ matrix.shard }} --shards 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: satisfy-frames-${{ matrix.shard }}
+          path: work/frames/
+          retention-days: 1
+
+  finish:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@v4
+        with:
+          name: satisfy-work
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: satisfy-frames-*
+          path: work/frames
+          merge-multiple: true
+      - name: Sound, video and private upload
+        run: python scripts/satisfy.py finish --work work ${{ (github.event_name == 'schedule' || github.event.inputs.upload == 'true') && '--upload' || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: satisfy-video
+          path: |
+            work/*.mp4
+            work/metadata.json
+          retention-days: 14
