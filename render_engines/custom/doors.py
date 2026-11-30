@@ -159,11 +159,11 @@ def _beach(o, rng) -> None:
 
 
 def _snow(o, rng, f0: int, f1: int) -> None:
-    _flat_sky(bpy.context.scene, "#c9d8e6")
+    _flat_sky(bpy.context.scene, "#5f93d1")
     _sun(2.6, (40, 0, 30))
-    _ground("snowfield", o, "#f6f8fb")
+    _ground("snowfield", o, "#d9e6f4")
     pines = [
-        (o.x + rng.uniform(-50, 50), o.y - rng.uniform(3, 70), 0, rng.uniform(1.4, 2.4), rng.uniform(5, 9))
+        (o.x + rng.uniform(-50, 50), o.y - rng.uniform(3, 30), 0, rng.uniform(1.4, 2.4), rng.uniform(5, 9))
         for _ in range(60)
     ]
     pines = [p for p in pines if abs(p[0] - o.x) > 3.5]
