@@ -144,3 +144,20 @@ Periodo: 30 jul – 27 nov. Solo datos devueltos por la API; lo que falta no se 
 - **Cola llena para el 28 nov**: cama elástica (ES) y piscina de bolas (EN), cada canal con su idea.
 
 Plan completo y siguientes pasos: `docs/PLAN_CRECIMIENTO.md`.
+
+## Revisión del 30 de noviembre (primera semana con apertura con voz, ~30 s y final en bucle)
+
+Vistas públicas a 30 nov (la analítica de retención de estos vídeos aún no ha llegado):
+
+| | Español | Inglés |
+|---|---|---|
+| 28 nov | Cama elástica **1.625** | Bolas 902 |
+| 29 nov | Ruedas **1.467** | Paraguas 885 |
+| 30 nov (horas) | Ascensor 582 | Puertas 278 |
+
+- La cama elástica es el mejor vídeo del canal en español desde el 18 nov; las ruedas, el tercero mejor del mes.
+- Público en español: México 3.738 vistas, EE. UU. 2.800, Argentina 1.906, España 1.670, Colombia 1.240, Chile
+  1.160. España es solo ~10 %: los guiones evitan palabras solo de España («coche», «vale», «ordenador»).
+- Edad: sobre todo 25-44 años en los dos canales; en inglés, un 23 % de 13-17. Público principal: EE. UU. y Filipinas.
+- La descripción de los dos canales está vacía (0 caracteres) y no tienen país ni idioma: arreglo fácil en YouTube
+  Studio (Personalización → Información básica).
