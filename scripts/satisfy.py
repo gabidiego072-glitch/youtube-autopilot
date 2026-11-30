@@ -1,0 +1,174 @@
+"""Satisfy3D channel (Nov 30): one oddly satisfying physics Short a day, no voice.
+
+  python scripts/satisfy.py bake   --work work            # build + bake the simulation (Blender)
+  python scripts/satisfy.py render --work work --shard 3 --shards 12
+  python scripts/satisfy.py finish --work work [--upload] # soundtrack from the collisions, video, private upload
+
+The soundtrack is made from the simulation itself: every peg hit is a glassy note (its pitch from where it hits,
+on a pentatonic scale, so the cascade plays a melody), every landing in the bins a soft wooden clack.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import subprocess
+import sys
+import wave
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+RATE = 48000
+PENTATONIC = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24]  # C major pentatonic over two octaves
+
+
+def blender() -> str:
+    return os.environ.get("BLENDER_BINARY", "blender")
+
+
+def todays_seed() -> int:
+    return date.today().toordinal()
+
+
+def plan_balls(seed: int) -> int:
+    return 330 + (seed * 37) % 90
+
+
+def synth(plan: dict, out: Path) -> Path:
+    import numpy as np
+
+    duration = plan["frames"] / plan["fps"] + 0.5
+    n = int(duration * RATE)
+    mix = np.zeros(n, dtype=np.float64)
+    t_note = np.arange(int(0.35 * RATE)) / RATE
+    t_clack = np.arange(int(0.08 * RATE)) / RATE
+    rng = np.random.default_rng(plan["seed"])
+    last_slot: dict[int, int] = {}
+    for when, strength, x, kind in plan["impacts"]:
+        slot = int(when * 100)  # at most 3 sounds per 10 ms: a cascade, never a wall of noise
+        if last_slot.get(slot, 0) >= 3:
+            continue
+        last_slot[slot] = last_slot.get(slot, 0) + 1
+        start = int(when * RATE)
+        if kind == "peg":
+            step = PENTATONIC[min(len(PENTATONIC) - 1, max(0, round((x + 1) / 2 * (len(PENTATONIC) - 1))))]
+            f0 = 523.25 * 2 ** (step / 12)  # from C5 up
+            env = np.exp(-t_note * 18) * np.minimum(1, t_note * 400)
+            tone = np.sin(2 * math.pi * f0 * t_note) + 0.35 * np.sin(2 * math.pi * f0 * 2.0 * t_note)
+            tone += 0.12 * np.sin(2 * math.pi * f0 * 3.1 * t_note) * np.exp(-t_note * 40)
+            sound = (0.05 + 0.16 * strength) * env * tone
+        else:
+            f0 = 240 + 120 * rng.random()
+            env = np.exp(-t_clack * 70)
+            noise = np.convolve(rng.standard_normal(len(t_clack)), np.ones(6) / 6, mode="same")
+            sound = (0.05 + 0.12 * strength) * env * (0.6 * np.sin(2 * math.pi * f0 * t_clack) + 0.4 * noise)
+        end = min(n, start + len(sound))
+        mix[start:end] += sound[: end - start]
+    # a soft, warm pad under it (Cmaj9), fading in and out
+    t = np.arange(n) / RATE
+    pad = sum(np.sin(2 * math.pi * f * t) for f in (130.81, 164.81, 196.0, 246.94, 293.66)) / 5
+    fade = np.minimum(1, t / 1.5) * np.minimum(1, (duration - t) / 1.5)
+    mix += 0.05 * pad * (0.8 + 0.2 * np.sin(2 * math.pi * 0.2 * t)) * fade
+    mix /= max(1e-6, np.abs(mix).max()) / 0.9
+    data = (mix * 32767).astype("<i2")
+    stereo = np.repeat(data[:, None], 2, axis=1)
+    with wave.open(str(out), "wb") as w:
+        w.setnchannels(2)
+        w.setsampwidth(2)
+        w.setframerate(RATE)
+        w.writeframes(stereo.tobytes())
+    return out
+
+
+def metadata(plan: dict) -> dict:
+    balls, seed = plan["balls"], plan["seed"]
+    titles = [
+        f"{balls} marbles vs a Galton board 🎱",
+        f"Will {balls} marbles make a bell curve? 🎱",
+        f"Rainbow marble cascade 🌈🎱 ({balls} marbles)",
+        f"{balls} marbles, 1 funnel, 0 luck 🎱",
+    ]
+    return {
+        "title": titles[seed % len(titles)] + " #satisfying",
+        "description": (
+            f"Real physics: {balls} marbles pour through a Galton board and pile up into (almost) a bell curve. "
+            "Every sound you hear is a real collision in the simulation. 100% 3D, made with code. 🎱\n\n"
+            "#satisfying #oddlysatisfying #asmr #physics #shorts"
+        ),
+        "tags": [
+            "satisfying",
+            "oddly satisfying",
+            "galton board",
+            "marble run",
+            "physics simulation",
+            "asmr",
+            "relaxing",
+            "3d animation",
+            "marbles",
+            "bell curve",
+        ],  # fmt: skip
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["bake", "render", "finish"])
+    parser.add_argument("--work", type=Path, default=Path("work"))
+    parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--shard", type=int, default=0)
+    parser.add_argument("--shards", type=int, default=1)
+    parser.add_argument("--upload", action="store_true")
+    args = parser.parse_args()
+    cli = str(ROOT / "render_engines" / "satisfy" / "cli.py")
+    if args.command == "bake":
+        seed = args.seed or todays_seed()
+        subprocess.run([blender(), "-b", "--factory-startup", "-P", cli, "--", "bake", str(args.work), str(seed),
+                        str(plan_balls(seed))], check=True)  # fmt: skip
+        return 0
+    plan = json.loads((args.work / "plan.json").read_text())
+    if args.command == "render":
+        frames = plan["frames"]
+        per = math.ceil(frames / args.shards)
+        first, last = 1 + args.shard * per, min(frames, (args.shard + 1) * per)
+        if first <= last:
+            subprocess.run(
+                [blender(), "-b", "-P", cli, "--", "render", str(args.work), str(first), str(last)], check=True
+            )
+        return 0
+    audio = synth(plan, args.work / "sound.wav")
+    video = args.work / f"satisfy_{plan['seed']}.mp4"
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(plan["fps"]),
+         "-i", str(args.work / "frames" / "%05d.png"), "-i", str(audio),
+         "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart",
+         str(video)],
+        check=True,
+    )  # fmt: skip
+    meta = metadata(plan)
+    (args.work / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
+    result = {"video": str(video), **meta}
+    if args.upload:
+        from app.core.config import get_settings
+        from app.models.enums import PrivacyStatus
+        from app.services.youtube.base import UploadRequest
+        from app.services.youtube.data_api import YouTubeDataAPIPublisher
+
+        publisher = YouTubeDataAPIPublisher(get_settings())
+        up = publisher.upload(
+            UploadRequest(video_path=video, title=meta["title"], description=meta["description"], tags=meta["tags"],
+                          category_id="24", privacy=PrivacyStatus.PRIVATE, made_for_kids=False, language="en")
+        )  # fmt: skip
+        result["youtube_video_id"] = up.youtube_video_id
+        result["privacy"] = up.privacy
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

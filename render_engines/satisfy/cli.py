@@ -1,0 +1,53 @@
+"""Run inside Blender: `blender -b -P render_engines/satisfy/cli.py -- bake WORK SEED BALLS` or
+`... -- render WORK FIRST LAST`. Bake writes WORK/scene.blend and WORK/plan.json; render writes WORK/frames/."""
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+import bpy  # noqa: E402
+
+from render_engines.satisfy import galton as G  # noqa: E402
+
+args = sys.argv[sys.argv.index("--") + 1 :]
+cmd, work = args[0], Path(args[1])
+work.mkdir(parents=True, exist_ok=True)
+if cmd == "bake":
+    seed, balls = int(args[2]), int(args[3])
+    frames = 720
+    G.build(seed=seed, balls=balls, frames=frames, hue=(seed * 0.137) % 1.0)
+    events, _ = G.impacts(frames)
+    last_hit = max((e[0] for e in events), default=frames / G.FPS)
+    end = min(frames, int(last_hit * G.FPS) + int(1.5 * G.FPS))  # a calm moment after the last marble lands
+    G.stage(seed)
+    sc = bpy.context.scene
+    sc.frame_end = end
+    bpy.ops.wm.save_as_mainfile(filepath=str(work / "scene.blend"))
+    plan = {
+        "seed": seed,
+        "balls": balls,
+        "fps": G.FPS,
+        "frames": end,
+        "impacts": [e for e in events if e[0] * G.FPS <= end],
+    }
+    (work / "plan.json").write_text(json.dumps(plan))
+    print("BAKED", seed, balls, end, len(plan["impacts"]))
+elif cmd == "render":
+    first, last = int(args[2]), int(args[3])
+    bpy.ops.wm.open_mainfile(filepath=str(work / "scene.blend"))
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = 16
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+    sc.render.image_settings.file_format = "PNG"
+    out = work / "frames"
+    out.mkdir(exist_ok=True)
+    for f in range(first, last + 1):
+        sc.frame_set(f)
+        sc.render.filepath = str(out / f"{f:05d}.png")
+        bpy.ops.render.render(write_still=True)
+    print("RENDERED", first, last)
