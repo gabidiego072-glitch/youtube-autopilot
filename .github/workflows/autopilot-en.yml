@@ -17,7 +17,7 @@ on:
       command:
         description: "Qué hacer"
         type: choice
-        options: [run, approve, resume, status, sync-analytics, ai-check, learning, channel-report]
+        options: [run, approve, resume, status, sync-analytics, ai-check, learning, channel-report, channel-profile]
         default: run
       run_id:
         description: "run id (approve / resume / status) o carpeta (publish-file)"
@@ -133,6 +133,8 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
             # Preview fragments are rendered by 'finish'; whole videos in parallel shards.
             if [ "$MODE" != "preview" ]; then echo "render=true" >> "$GITHUB_OUTPUT"; fi
+          elif [ "$CMD" = "channel-profile" ]; then
+            python scripts/autopilot.py channel-profile --language "$CHANNEL_LANGUAGE"
           elif [ "$CMD" = "channel-report" ]; then
             python scripts/autopilot.py channel-report
           elif [ "$CMD" = "ai-check" ]; then
