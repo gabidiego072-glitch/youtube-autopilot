@@ -33,7 +33,7 @@ on:
       command:
         description: "Qué hacer"
         type: choice
-        options: [run, approve, resume, status, sync-analytics, ai-check, publish-file, learning, channel-report, image-test, market-report, asset-test]
+        options: [run, approve, resume, status, sync-analytics, ai-check, publish-file, learning, channel-report, channel-profile, image-test, market-report, asset-test]
         default: run
       run_id:
         description: "run id (approve / resume / status) o carpeta (publish-file)"
@@ -146,6 +146,8 @@ jobs:
           elif [ "$CMD" = "publish-file" ]; then
             # Started by hand = authorised upload of that folder (privacy comes from its metadata.json).
             YOUTUBE_PUBLISHING_ENABLED=true python scripts/autopilot.py publish-file "${RUN_ID_IN:-productions/what_if_earth_stops_v2/publish}"
+          elif [ "$CMD" = "channel-profile" ]; then
+            python scripts/autopilot.py channel-profile --language "es"
           elif [ "$CMD" = "channel-report" ]; then
             python scripts/autopilot.py channel-report
           elif [ "$CMD" = "market-report" ]; then

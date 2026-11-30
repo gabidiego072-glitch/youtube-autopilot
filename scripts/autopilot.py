@@ -126,13 +126,17 @@ def main() -> int:
     report_p = sub.add_parser("channel-report", help="real YouTube data for every upload (views, retention, traffic)")
     report_p.add_argument("--days", type=int, default=120)
     report_p.add_argument("--out", type=Path, default=Path("channel_report.json"))
+    profile_p = sub.add_parser("channel-profile", help="set the channel's description, country and language")
+    profile_p.add_argument("--language", default="es")
     market_p = sub.add_parser("market-report", help="the most viewed recent 'what if' Shorts of the market")
     market_p.add_argument("--days", type=int, default=180)  # half a year: the biggest hits, not only this month
     market_p.add_argument("--out", type=Path, default=Path("market_report.json"))
     args = parser.parse_args()
     settings = get_settings()
 
-    if args.command in ("youtube-check", "upload-test", "trends", "publish-file", "channel-report", "market-report"):
+    if args.command in (
+        "youtube-check", "upload-test", "trends", "publish-file", "channel-report", "market-report", "channel-profile"
+    ):  # fmt: skip
         return youtube_command(args, settings)
     if args.command == "ai-check":
         provider = get_ai_provider(settings)
@@ -313,6 +317,11 @@ def youtube_command(args, settings) -> int:
         report["mid_channels_30d"] = channel_months(publisher.api, mid[:40])
         args.out.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(report["summary"], ensure_ascii=False, indent=1))
+        return 0
+    if args.command == "channel-profile":
+        from app.services.youtube.channel_settings import apply_profile
+
+        print(json.dumps(apply_profile(publisher.api, args.language), ensure_ascii=False))
         return 0
     if args.command == "channel-report":
         end = date.today()
