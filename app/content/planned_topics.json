@@ -1,5 +1,617 @@
 [
   {
+    "premise": "¿Qué pasaría si tu patinete no tuviera FRENOS? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu patinete no tiene frenos.",
+    "angle": "Un niño, una colina y un patinete sin frenos: cuesta abajo, el parque, la carretera, un embarcadero que hace de rampa y el río; hook adelantado.",
+    "science_basis": "La gravedad acelera en las cuestas; sin frenos solo te para el rozamiento; el agua frena mucho más que el aire.",
+    "notes": "Hand-made world (render_engines/custom/scooter.py, the zipline town) and script by Claude (Dec 1). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu patinete no tuviera FRENOS? 😱",
+      "hook": "Esto es lo que pasa si tu patinete no tiene frenos.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "¡Plaf! Al agua. Y el colegio está en la otra orilla. ¿Tú habrías saltado?",
+      "visual_bible": {
+        "look": "toon 3D, a kid on a kick scooter racing down a hill through a town to a river",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots riding with you, low and close",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu patinete no tiene frenos.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu patinete no tiene frenos.",
+          "claims": [
+            {
+              "text": "Un patinete cuesta abajo puede ir más rápido que un coche en la ciudad.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Vives en lo alto de una colina. Y tu patinete no tiene frenos.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Vives en lo alto de una colina. Y tu patinete no tiene frenos.",
+          "claims": [
+            {
+              "text": "Sin frenos, lo único que te para es el rozamiento.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "top",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Un empujoncito… y empieza a rodar solo.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Un empujoncito… y empieza a rodar solo.",
+          "claims": [
+            {
+              "text": "En una cuesta, la gravedad te acelera sin que hagas nada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "push",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Cada vez más rápido. Ya vas a cuarenta por hora.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cada vez más rápido. Ya vas a cuarenta por hora.",
+          "claims": [
+            {
+              "text": "Bajando una cuesta larga se pueden pasar los 40 km/h.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "40 km/h",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "hill",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "La cuesta se pone cada vez más empinada… y das un salto.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La cuesta se pone cada vez más empinada… y das un salto.",
+          "claims": [
+            {
+              "text": "Cuanto más inclinada la cuesta, más rápido aceleras.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "steep",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Atraviesas el parque. Todo el mundo se aparta.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Atraviesas el parque. Todo el mundo se aparta.",
+          "claims": [
+            {
+              "text": "A esa velocidad necesitarías varios metros para pararte.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "park",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Cruzas la carretera. Un coche pasa justo detrás de ti.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cruzas la carretera. Un coche pasa justo detrás de ti.",
+          "claims": [
+            {
+              "text": "Por eso los patinetes deben llevar frenos que funcionen.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "road",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Delante tienes el río. Y un embarcadero que sube como una rampa.",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Delante tienes el río. Y un embarcadero que sube como una rampa.",
+          "claims": [
+            {
+              "text": "Una rampa convierte tu velocidad en altura.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "pier",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Sales volando por encima del agua…",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Sales volando por encima del agua…",
+          "claims": [
+            {
+              "text": "Un salto a esa velocidad puede recorrer más de diez metros.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "fly",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "ending",
+          "narration": "¡Plaf! Al agua. Y el colegio está en la otra orilla. ¿Tú habrías saltado?",
+          "visual": "custom scooter",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Plaf! Al agua. Y el colegio está en la otra orilla. ¿Tú habrías saltado?",
+          "claims": [
+            {
+              "text": "El agua frena muchísimo más que el aire.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "scooter",
+            "params": {
+              "stage": "splash",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if a GIANT magnet switched on over your city? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens when a GIANT magnet switches on above you.",
+    "angle": "One street, one giant magnet: keys, bikes, then every car falls UP and sticks to it; you don't move; it switches off and every car lands in one pile; flash-forward hook.",
+    "science_basis": "Magnets pull steel; the pull grows fast as you get closer; people have too little iron to be pulled.",
+    "notes": "Hand-made world (render_engines/custom/magnet.py, the ramp city) and script by Claude (Dec 1). Idea new on both channels.",
+    "script": {
+      "title_question": "What if a GIANT magnet switched on over your city? 😱",
+      "hook": "This is what happens when a GIANT magnet switches on above you.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Every car in the city, in one pile. Good luck finding yours.",
+      "visual_bible": {
+        "look": "toon 3D, a giant red horseshoe magnet over a city street pulling up every car",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "street level looking up, then high shots of the magnet",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens when a GIANT magnet switches on above you.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens when a GIANT magnet switches on above you.",
+          "claims": [
+            {
+              "text": "Magnets pull on steel, and cars are mostly steel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "One afternoon, a giant magnet is hanging over your street.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "One afternoon, a giant magnet is hanging over your street.",
+          "claims": [
+            {
+              "text": "The strongest magnets on Earth weigh many tonnes.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then it switches on. Your keys fly out of your pocket.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then it switches on. Your keys fly out of your pocket.",
+          "claims": [
+            {
+              "text": "Most keys are made of steel or brass; steel ones are pulled by magnets.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "on",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then the bikes. The bins. The street signs.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then the bikes. The bins. The street signs.",
+          "claims": [
+            {
+              "text": "Bike frames and street signs are often made of steel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "bins",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "The cars start to slide toward it…",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The cars start to slide toward it…",
+          "claims": [
+            {
+              "text": "A car weighs over a tonne, but a strong enough magnet can still pull it.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "slide",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "…and then they fall UP.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "…and then they fall UP.",
+          "claims": [
+            {
+              "text": "Magnetic pull gets much stronger the closer you get.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "fly",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "Every car in the city, stuck to one magnet.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Every car in the city, stuck to one magnet.",
+          "claims": [
+            {
+              "text": "A city can have hundreds of thousands of cars.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "stuck",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "But you don't move. People aren't magnetic.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "But you don't move. People aren't magnetic.",
+          "claims": [
+            {
+              "text": "Your body has a little iron in its blood, but far too little to be pulled.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "you",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then it switches off.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then it switches off.",
+          "claims": [
+            {
+              "text": "Without the magnet, gravity takes over again.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "off",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Every car in the city, in one pile. Good luck finding yours.",
+          "visual": "custom magnet",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Every car in the city, in one pile. Good luck finding yours.",
+          "claims": [
+            {
+              "text": "Cars dropped from that height would be wrecked.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "magnet",
+            "params": {
+              "stage": "pile",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si tu cama fuera una CAMA ELÁSTICA? 😱",
     "language": "es",
     "style": "pov",
