@@ -19,3 +19,31 @@ def test_titles_are_english_and_say_what_happens():
     meta = satisfy.metadata({"seed": 2, "balls": 401})
     assert "401" in meta["title"] and meta["title"].endswith("#satisfying") and "#shorts" in meta["description"]
     assert 330 <= satisfy.plan_balls(739950) < 420
+
+
+def test_the_kinds_take_turns_and_dominoes_get_their_own_titles():
+    assert {satisfy.plan_kind(s) for s in (739951, 739952)} == {"galton", "dominoes"}
+    meta = satisfy.metadata({"kind": "dominoes", "seed": 3, "balls": 368})
+    assert "368 dominoes" in meta["title"] and "dominoes" in meta["tags"]
+
+
+def test_the_domino_spiral_runs_from_the_outside_in(monkeypatch):
+    import math
+    import sys
+    import types
+
+    for name in ("bpy", "bmesh", "mathutils"):  # stand-ins, only for this test: spiral() is plain maths
+        if name not in sys.modules:
+            stub = types.ModuleType(name)
+            stub.Vector = tuple
+            monkeypatch.setitem(sys.modules, name, stub)
+    monkeypatch.delitem(sys.modules, "render_engines.satisfy.dominoes", raising=False)
+    monkeypatch.delitem(sys.modules, "render_engines.satisfy.galton", raising=False)
+    from render_engines.satisfy.dominoes import R_IN, R_OUT, SPACING, spiral
+
+    path = spiral(5)
+    assert 300 < len(path) < 450
+    radii = [math.hypot(x, y) for x, y, _ in path]
+    assert radii[0] == R_OUT and radii[-1] >= R_IN and radii == sorted(radii, reverse=True)
+    steps = [math.dist(a[:2], b[:2]) for a, b in zip(path, path[1:], strict=False)]
+    assert all(abs(s - SPACING) < 0.3 for s in steps)
