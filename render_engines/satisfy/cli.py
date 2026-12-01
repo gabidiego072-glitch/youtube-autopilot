@@ -1,4 +1,4 @@
-"""Run inside Blender: `blender -b -P render_engines/satisfy/cli.py -- bake WORK SEED BALLS` or
+"""Run inside Blender: `blender -b -P render_engines/satisfy/cli.py -- bake WORK SEED BALLS [KIND]` or
 `... -- render WORK FIRST LAST`. Bake writes WORK/scene.blend and WORK/plan.json; render writes WORK/frames/."""
 
 import json
@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import bpy  # noqa: E402
 
+from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
@@ -16,24 +17,34 @@ cmd, work = args[0], Path(args[1])
 work.mkdir(parents=True, exist_ok=True)
 if cmd == "bake":
     seed, balls = int(args[2]), int(args[3])
+    kind = args[4] if len(args) > 4 else "galton"
     frames = 720
-    G.build(seed=seed, balls=balls, frames=frames, hue=(seed * 0.137) % 1.0)
-    events, _ = G.impacts(frames)
-    last_hit = max((e[0] for e in events), default=frames / G.FPS)
-    end = min(frames, int(last_hit * G.FPS) + int(1.5 * G.FPS))  # a calm moment after the last marble lands
-    G.stage(seed)
+    if kind == "dominoes":
+        facts = D.build(seed=seed, frames=frames, hue=(seed * 0.137) % 1.0)
+        events, last = D.impacts(frames)
+        end = min(frames, last + int(3.5 * D.FPS))  # the camera rises for the whole spiral at the end
+        D.stage(seed, end)
+        fps, count = D.FPS, facts["count"]
+    else:
+        G.build(seed=seed, balls=balls, frames=frames, hue=(seed * 0.137) % 1.0)
+        events, _ = G.impacts(frames)
+        last_hit = max((e[0] for e in events), default=frames / G.FPS)
+        end = min(frames, int(last_hit * G.FPS) + int(1.5 * G.FPS))  # a calm moment after the last marble lands
+        G.stage(seed)
+        fps, count = G.FPS, balls
     sc = bpy.context.scene
     sc.frame_end = end
     bpy.ops.wm.save_as_mainfile(filepath=str(work / "scene.blend"))
     plan = {
+        "kind": kind,
         "seed": seed,
-        "balls": balls,
-        "fps": G.FPS,
+        "balls": count,
+        "fps": fps,
         "frames": end,
-        "impacts": [e for e in events if e[0] * G.FPS <= end],
+        "impacts": [e for e in events if e[0] * fps <= end],
     }
     (work / "plan.json").write_text(json.dumps(plan))
-    print("BAKED", seed, balls, end, len(plan["impacts"]))
+    print("BAKED", kind, seed, count, end, len(plan["impacts"]))
 elif cmd == "render":
     first, last = int(args[2]), int(args[3])
     bpy.ops.wm.open_mainfile(filepath=str(work / "scene.blend"))

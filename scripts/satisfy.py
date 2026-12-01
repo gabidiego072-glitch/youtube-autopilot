@@ -35,6 +35,13 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
+KINDS = ("dominoes", "galton")  # one a day, in turn (Dec 1, the owner: "que no sean iguales todos los vídeos")
+
+
+def plan_kind(seed: int) -> str:
+    return KINDS[seed % len(KINDS)]
+
+
 def plan_balls(seed: int) -> int:
     return 330 + (seed * 37) % 90
 
@@ -87,6 +94,33 @@ def synth(plan: dict, out: Path) -> Path:
 
 def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
+    if plan.get("kind") == "dominoes":
+        titles = [
+            f"{balls} dominoes in a rainbow spiral 🌈",
+            f"Watch {balls} dominoes fall to the centre 🌀",
+            f"The most satisfying domino spiral ({balls} dominoes) 🌈",
+            f"{balls} dominoes, 1 push 👉🌀",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"One push and {balls} dominoes fall in a rainbow spiral, all the way to the centre. "
+                "Every click you hear is a domino hitting the next one. 100% 3D, made with code. 🌀\n\n"
+                "#satisfying #oddlysatisfying #asmr #dominoes #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "dominoes",
+                "domino effect",
+                "domino spiral",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "rainbow",
+                "chain reaction",
+            ],  # fmt: skip
+        }
     titles = [
         f"{balls} marbles vs a Galton board 🎱",
         f"Will {balls} marbles make a bell curve? 🎱",
@@ -120,6 +154,7 @@ def main() -> int:
     parser.add_argument("command", choices=["bake", "render", "finish"])
     parser.add_argument("--work", type=Path, default=Path("work"))
     parser.add_argument("--seed", type=int, default=None)
+    parser.add_argument("--kind", choices=KINDS, default=None)
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--upload", action="store_true")
@@ -127,8 +162,9 @@ def main() -> int:
     cli = str(ROOT / "render_engines" / "satisfy" / "cli.py")
     if args.command == "bake":
         seed = args.seed or todays_seed()
+        kind = args.kind or plan_kind(seed)
         subprocess.run([blender(), "-b", "--factory-startup", "-P", cli, "--", "bake", str(args.work), str(seed),
-                        str(plan_balls(seed))], check=True)  # fmt: skip
+                        str(plan_balls(seed)), kind], check=True)  # fmt: skip
         return 0
     plan = json.loads((args.work / "plan.json").read_text())
     if args.command == "render":
