@@ -1,5 +1,617 @@
 [
   {
+    "premise": "¿Qué pasaría si cayera una bola de bolos GIGANTE en tu calle? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si cae una bola de bolos GIGANTE.",
+    "angle": "Una bola de bolos gigante cae en tu calle, rueda, los coches vuelan como bolos, pasa detrás de ti y acaba en un pleno contra diez bolos gigantes; hook adelantado.",
+    "science_basis": "Lo pesado cuesta pararlo (inercia); en los bolos, diez bolos en triángulo.",
+    "notes": "Hand-made world (render_engines/custom/bowling.py, the ramp city) and script by Claude (Dec 2). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si cayera una bola de bolos GIGANTE en tu calle? 😱",
+      "hook": "Esto es lo que pasa si cae una bola de bolos GIGANTE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pleno. La pregunta es… ¿quién la ha tirado?",
+      "visual_bible": {
+        "look": "toon 3D, a giant bowling ball rolling down a city street",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "street level, chase shots with the ball, high shot of the crossing",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si cae una bola de bolos GIGANTE.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si cae una bola de bolos GIGANTE.",
+          "claims": [
+            {
+              "text": "Una bola de bolos de verdad pesa hasta 7 kilos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Un día miras al cielo… y viene directa a tu calle.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Un día miras al cielo… y viene directa a tu calle.",
+          "claims": [
+            {
+              "text": "Una bola de ocho metros pesaría miles de toneladas.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "sky",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "¡BUM! Aterriza en medio de la calle.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡BUM! Aterriza en medio de la calle.",
+          "claims": [
+            {
+              "text": "Un impacto así haría temblar todo el barrio.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "land",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y empieza a rodar.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y empieza a rodar.",
+          "claims": [
+            {
+              "text": "Una esfera en una calle con pendiente sigue rodando por inercia.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "roll",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Los coches salen volando como si fueran bolos.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los coches salen volando como si fueran bolos.",
+          "claims": [
+            {
+              "text": "Un coche pesa más de una tonelada, mucho menos que la bola.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "cars",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pasa justo delante de ti.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pasa justo delante de ti.",
+          "claims": [
+            {
+              "text": "A esa velocidad no te daría tiempo a apartarte dos veces.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "you",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Cruza el semáforo sin frenar.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cruza el semáforo sin frenar.",
+          "claims": [
+            {
+              "text": "Cuanto más pesa algo, más cuesta pararlo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "cross",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y al final de la calle… diez bolos gigantes.",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y al final de la calle… diez bolos gigantes.",
+          "claims": [
+            {
+              "text": "En los bolos hay diez bolos colocados en triángulo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "pins",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡STRIKE!",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡STRIKE!",
+          "claims": [
+            {
+              "text": "Un pleno es tirar los diez bolos de una vez.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "strike",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "ending",
+          "narration": "Pleno. La pregunta es… ¿quién la ha tirado?",
+          "visual": "custom bowling",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pleno. La pregunta es… ¿quién la ha tirado?",
+          "claims": [
+            {
+              "text": "Nadie sabe quién la tiró.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bowling",
+            "params": {
+              "stage": "who",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if you dug a hole straight through the Earth? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if you dig straight through the Earth.",
+    "angle": "Dig a hole through the Earth and jump in: crust, glowing mantle, the core at 8 km/s, slow down, pop out on a beach on the other side, fall back forever; flash-forward hook.",
+    "science_basis": "Gravity tunnel: about 42 minutes to fall through, top speed about 8 km/s at the centre, oscillating forever without air.",
+    "notes": "Hand-made world (render_engines/custom/tunnel.py, the balloon backyard and the doors beach) and script by Claude (Dec 2). Idea new on both channels.",
+    "script": {
+      "title_question": "What if you dug a hole straight through the Earth? 😱",
+      "hook": "This is what happens if you dig straight through the Earth.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Then you fall back in. Forever.",
+      "visual_bible": {
+        "look": "toon 3D, a kid falling through a glowing tunnel through the Earth",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "the backyard hole, then a chase camera falling with you",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if you dig straight through the Earth.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if you dig straight through the Earth.",
+          "claims": [
+            {
+              "text": "The Earth is about 12,700 kilometres across.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You start digging in your backyard.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You start digging in your backyard.",
+          "claims": [
+            {
+              "text": "The deepest hole ever dug is about 12 kilometres deep.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "yard",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You keep digging. All the way through.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You keep digging. All the way through.",
+          "claims": [
+            {
+              "text": "A hole through the Earth would be over 12,700 kilometres long.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "deep",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then you jump in.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then you jump in.",
+          "claims": [
+            {
+              "text": "With no air, you would fall the whole way.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "jump",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You fall past the crust in seconds.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You fall past the crust in seconds.",
+          "claims": [
+            {
+              "text": "The crust is only about 35 kilometres thick under land.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "crust",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "The rock around you glows. It's hotter than lava.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The rock around you glows. It's hotter than lava.",
+          "claims": [
+            {
+              "text": "The mantle can reach about 3,700 degrees Celsius.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "mantle",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "At the core you're going 8 kilometres a second.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "At the core you're going 8 kilometres a second.",
+          "claims": [
+            {
+              "text": "In a frictionless tunnel you'd pass the centre at about 8 km/s.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "core",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then gravity pulls you back. You slow down.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then gravity pulls you back. You slow down.",
+          "claims": [
+            {
+              "text": "Past the centre, gravity points backwards and slows you.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "slow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "And you pop out on the other side. 42 minutes later.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And you pop out on the other side. 42 minutes later.",
+          "claims": [
+            {
+              "text": "A fall through the Earth takes about 42 minutes.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "pop",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Then you fall back in. Forever.",
+          "visual": "custom tunnel",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then you fall back in. Forever.",
+          "claims": [
+            {
+              "text": "With no air to slow you, you'd swing back and forth.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "tunnel",
+            "params": {
+              "stage": "back",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si tu patinete no tuviera FRENOS? 😱",
     "language": "es",
     "style": "pov",
