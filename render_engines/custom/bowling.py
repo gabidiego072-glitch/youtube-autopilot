@@ -151,13 +151,10 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     dur = (f1 - f0) / fps
 
     if stage == "sky":  # a giant bowling ball, falling out of the sky
-        key(ball, "location", f0, (LAND_X, 0, 160))
-        key(ball, "location", f1, (LAND_X, 0, 60))
+        key(ball, "location", f0, (LAND_X, 0, 110))
+        key(ball, "location", f1, (LAND_X, 0, 40))
         key(ball, "rotation_euler", f1, (0.4, 0.6, 0))
-        you = _hero((LAND_X - 30, -8.5, 0.18), -math.pi / 2, f0)
-        you.look_at(f0, (LAND_X, 0, 100))
-        you.raise_arm(at(0.3), at(0.4), "R", hold=60)
-        _camera(scene, (LAND_X - 38, -6.0, 1.6), (LAND_X, 0, 70), 20, f0, f1, 0.03)
+        _camera(scene, (-16, -9, -26), (0, 0, 0), 22, f0, f1, follow=ball)  # from below, the ball coming down at you
 
     elif stage == "land":  # BOOM, in the middle of the street
         hit = at(0.3)
@@ -184,10 +181,9 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
 
     elif stage == "you":  # it passes right behind you
         _roll(ball, f0, f1, 70.0, 70.0 + speed * dur)
-        you = _hero((110, -8.5, 0.18), 0.0, f0)
-        you.walk(f0, at(0.6), (110, -8.5), (110, -12.0), fps)
-        you.cover(at(0.55), f1)
-        _camera(scene, (104, -11.5, 1.7), (110, -6.0, 2.6), 22, f0, f1, 0.03)
+        you = _hero((110, 9.5, 0.18), math.pi, f0)  # on the far pavement, facing the street
+        you.cover(at(0.3), f1)
+        _camera(scene, (103, -4.0, 1.5), (110, 9.0, 1.6), 30, f0, f1, 0.03)
 
     elif stage == "cross":  # straight through the crossing, from high above
         _roll(ball, f0, f1, R.CROSS_X - 45, R.CROSS_X - 45 + speed * dur)

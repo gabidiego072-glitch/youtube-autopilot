@@ -163,12 +163,12 @@
         },
         {
           "beat": "escalation",
-          "narration": "Pasa justo detrás de ti.",
+          "narration": "Pasa justo delante de ti.",
           "visual": "custom bowling",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Pasa justo detrás de ti.",
+          "consequence": "Pasa justo delante de ti.",
           "claims": [
             {
               "text": "A esa velocidad no te daría tiempo a apartarte dos veces.",
