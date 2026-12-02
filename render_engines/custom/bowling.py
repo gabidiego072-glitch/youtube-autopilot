@@ -116,7 +116,9 @@ def _street_cars(f0: int, f1: int, hit_x: tuple, fps: int, rng: random.Random) -
     x0, x1 = hit_x
     for i, x in enumerate(range(-40, 240, 11)):
         lane = 2.6 if i % 2 else -2.6
-        car = P.car(f"car{i}", (x + rng.uniform(-2, 2), lane, 0), 0.0, "sedan" if i % 3 else "taxi", COLS[i % len(COLS)])
+        car = P.car(
+            f"car{i}", (x + rng.uniform(-2, 2), lane, 0), 0.0, "sedan" if i % 3 else "taxi", COLS[i % len(COLS)]
+        )
         if x0 <= x <= x1:
             hit = f0 + int((f1 - f0) * (x - x0) / max(1.0, x1 - x0))
             side = 1 if lane > 0 else -1

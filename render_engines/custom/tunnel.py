@@ -30,22 +30,30 @@ R = 1.6  # the hole's radius
 TUBE = Vector((0.0, 0.0, -3000.0))  # the tunnel is built far below everything, one section per stage
 LAYERS = {  # wall colours (two bands for the sense of speed), glow, and the light in the tunnel
     "crust": ("#7a5a3c", "#5c4330", 0.0, "#ffe2b8"),
-    "mantle": ("#e0561b", "#b8320f", 2.2, "#ff9a4a"),
-    "core": ("#ffd23f", "#ffb020", 3.0, "#fff0b0"),
-    "slow": ("#6f7c8a", "#55606d", 0.0, "#d8e6ff"),
+    "mantle": ("#c2410c", "#7c2d12", 0.9, "#ff9a4a"),
+    "core": ("#f59e0b", "#a1460a", 1.0, "#fff0b0"),
+    "slow": ("#4b5a6b", "#323d4a", 0.0, "#d8e6ff"),
 }
 
 
 def _hole(at: Vector, radius: float = R, rim: str = "#6b4a2e") -> None:
     """A round black hole in the ground with a ring of dug-out earth around it."""
-    P._mesh_object(f"hole_{at.x:.0f}", [(P.mat("hole_dark", "#050505", rough=1.0), [((at.x, at.y, -0.02), (2 * radius, 2 * radius, 0.06))])])
+    P._mesh_object(
+        f"hole_{at.x:.0f}",
+        [(P.mat("hole_dark", "#050505", rough=1.0), [((at.x, at.y, -0.02), (2 * radius, 2 * radius, 0.06))])],
+    )
     dirt = P.mat("dirt", rim, rough=1.0)
     rng = random.Random(SEED)
     lumps = []
     for k in range(16):
         a = k / 16 * 2 * math.pi
         r = radius + rng.uniform(0.4, 1.4)
-        lumps.append(((at.x + math.cos(a) * r, at.y + math.sin(a) * r, 0), (rng.uniform(0.8, 1.4),) * 2 + (rng.uniform(0.3, 0.6),)))
+        lumps.append(
+            (
+                (at.x + math.cos(a) * r, at.y + math.sin(a) * r, 0),
+                (rng.uniform(0.8, 1.4),) * 2 + (rng.uniform(0.3, 0.6),),
+            )
+        )
     P._mesh_object(f"dirt_{at.x:.0f}", [(dirt, lumps)])
 
 
@@ -91,6 +99,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     stage = params.get("stage", "yard")
     stage = stage if stage in STAGES else "yard"
     f0, f1 = ctx.frame_start, ctx.frame_end
+
     def at(fr: float) -> int:
         return f0 + int((f1 - f0) * fr)
 
@@ -105,7 +114,9 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             for k, f in enumerate(range(f0, f1, 10)):  # digging: arms down and up
                 for side in ("L", "R"):
                     key(you.arms[side], "rotation_euler", f, (math.radians(70 if k % 2 else 20), 0, 0))
-            tool = P._mesh_object("shovel", [(spade, [((0, 0, 0), (0.08, 0.08, 1.4)), ((0, 0, -0.2), (0.5, 0.1, 0.5))])])
+            tool = P._mesh_object(
+                "shovel", [(spade, [((0, 0, 0), (0.08, 0.08, 1.4)), ((0, 0, -0.2), (0.5, 0.1, 0.5))])]
+            )
             tool.location = HOLE + Vector((1.6, 0.4, 0.6))
             tool.rotation_euler = (0, 0.5, 0)
             _camera(scene, (HOLE.x + 7, HOLE.y - 6, 3.0), (HOLE.x + 1, HOLE.y, 0.6), 24, f0, f1, 0.06)
@@ -170,7 +181,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             key(you.root, "location", fall, tuple(spot + Vector((0, 0, 1.6))))
             key(you.root, "location", f1, tuple(spot + Vector((0, 0, -12))))
             you.look_at(f0, (o.x, o.y - 30, 0))
-        _camera(scene, (spot.x - 5, spot.y - 8, 2.6), (spot.x, spot.y, 1.6), 24, f0, f1, 0.05)
+        _camera(scene, (spot.x + 4, spot.y + 8, 2.4), (spot.x, spot.y - 2, 1.6), 24, f0, f1, 0.05)
 
     if params.get("outlines") is False:
         scene.render.use_freestyle = False
