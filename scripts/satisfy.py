@@ -35,10 +35,16 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
-CALENDAR = {"2026-12-02": "dominoes", "2026-12-03": "galton", "2026-12-04": "pour", "2026-12-05": "liquids"}
+CALENDAR = {
+    "2026-12-02": "dominoes",
+    "2026-12-03": "galton",
+    "2026-12-04": "pour",
+    "2026-12-05": "crush",
+    "2026-12-06": "liquids",
+}
 
 
 def plan_kind(seed: int) -> str:
@@ -107,6 +113,34 @@ def synth(plan: dict, out: Path) -> Path:
 
 def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
+    if plan.get("kind") == "crush":
+        rounds = plan.get("rounds", ["1 KG", "5 KG", "10 KG"])
+        heavy = rounds[-1].lower()
+        titles = [
+            f"{' vs '.join(r.lower() for r in rounds)} steel ball vs a cube of 729 magnets 🧲",
+            f"How heavy does a ball need to be to break this cube? ({heavy}) 🧲",
+            f"Dropping a {heavy} steel ball on a cube of magnetic balls 🧲",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"A steel ball dropped three times on a cube of 729 magnetic balls: {', '.join(rounds)}. "
+                "Real physics: the heavier the ball, the more of the cube it tears apart. 100% 3D, made with code. "
+                "🧲\n\n#satisfying #oddlysatisfying #asmr #physics #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "magnetic balls",
+                "physics simulation",
+                "steel ball",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "destruction",
+                "blender",
+            ],  # fmt: skip
+        }
     if plan.get("kind") == "pour":
         names = plan.get("liquids", ["peanut butter", "honey", "maple syrup", "water"])
         titles = [

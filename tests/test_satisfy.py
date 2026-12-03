@@ -61,3 +61,8 @@ def test_liquid_titles_name_the_liquids():
 def test_pour_titles_go_from_thick_to_runny():
     meta = satisfy.metadata({"kind": "pour", "seed": 0, "balls": 4, "liquids": ["caramel", "honey", "milk", "water"]})
     assert "caramel" in meta["title"] and "water" in meta["title"] and len(meta["title"]) <= 100
+
+
+def test_crush_titles_show_the_weights():
+    meta = satisfy.metadata({"kind": "crush", "seed": 0, "balls": 3, "rounds": ["1 KG", "10 KG", "100 KG"]})
+    assert "100 kg" in meta["title"] and len(meta["title"]) <= 100
