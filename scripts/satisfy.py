@@ -96,15 +96,15 @@ def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
     if plan.get("kind") == "dominoes":
         titles = [
-            f"{balls} dominoes in a rainbow spiral 🌈",
+            f"{balls} dominoes in a perfect spiral 🌀",
             f"Watch {balls} dominoes fall to the centre 🌀",
-            f"The most satisfying domino spiral ({balls} dominoes) 🌈",
+            f"The most satisfying domino spiral ({balls} dominoes) 🌀",
             f"{balls} dominoes, 1 push 👉🌀",
         ]
         return {
             "title": titles[seed % len(titles)] + " #satisfying",
             "description": (
-                f"One push and {balls} dominoes fall in a rainbow spiral, all the way to the centre. "
+                f"One push and {balls} dominoes fall in a spiral, all the way to the centre. "
                 "Every click you hear is a domino hitting the next one. 100% 3D, made with code. 🌀\n\n"
                 "#satisfying #oddlysatisfying #asmr #dominoes #shorts"
             ),
@@ -117,14 +117,14 @@ def metadata(plan: dict) -> dict:
                 "asmr",
                 "relaxing",
                 "3d animation",
-                "rainbow",
+                "wooden dominoes",
                 "chain reaction",
             ],  # fmt: skip
         }
     titles = [
         f"{balls} marbles vs a Galton board 🎱",
         f"Will {balls} marbles make a bell curve? 🎱",
-        f"Rainbow marble cascade 🌈🎱 ({balls} marbles)",
+        f"Glass marble cascade 🎱 ({balls} marbles)",
         f"{balls} marbles, 1 funnel, 0 luck 🎱",
     ]
     return {
