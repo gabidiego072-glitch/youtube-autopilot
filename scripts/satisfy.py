@@ -42,12 +42,12 @@ CALENDAR = {"2026-12-02": "dominoes", "2026-12-03": "galton", "2026-12-04": "liq
 
 
 def plan_kind(seed: int) -> str:
-    def calendar(s: int) -> str | None:
-        return CALENDAR.get(date.fromordinal(s).isoformat())
-
-    kind = calendar(seed) or KINDS[seed % len(KINDS)]
-    if not calendar(seed) and kind == (calendar(seed - 1) or KINDS[(seed - 1) % len(KINDS)]):
-        kind = KINDS[(seed + 1) % len(KINDS)]  # never the same kind two days running
+    first = min(date.fromisoformat(d).toordinal() for d in CALENDAR)
+    kind = KINDS[seed % len(KINDS)]
+    for day in range(min(first, seed), seed + 1):  # walk forward from the first calendar day
+        prev, kind = kind, CALENDAR.get(date.fromordinal(day).isoformat()) or KINDS[day % len(KINDS)]
+        if date.fromordinal(day).isoformat() not in CALENDAR and day > first and kind == prev:
+            kind = KINDS[(day + 1) % len(KINDS)]  # never the same kind two days running
     return kind
 
 
