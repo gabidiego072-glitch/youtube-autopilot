@@ -6,7 +6,6 @@ built at 10x scale with 10x gravity: Bullet is stable with big objects and the m
 
 from __future__ import annotations
 
-import colorsys
 import math
 import random
 
@@ -36,6 +35,50 @@ def _mat(name, rgb, rough=0.25, metal=0.0, emit=0.0):
     if emit:
         b.inputs["Emission Color"].default_value = (*rgb, 1)
         b.inputs["Emission Strength"].default_value = emit
+    return m
+
+
+def _wood(name, light, dark, scale=1.0, rough=0.45):
+    """Real-looking wood: grain bands from a distorted wave texture, between a light and a dark tone (linear RGB)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    coord, mapping = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMapping")
+    mapping.inputs["Scale"].default_value = (0.15 * scale, 0.15 * scale, 2.2 * scale)
+    wave, ramp = nt.nodes.new("ShaderNodeTexWave"), nt.nodes.new("ShaderNodeValToRGB")
+    wave.inputs["Scale"].default_value = 1.6
+    wave.inputs["Distortion"].default_value = 7.0
+    wave.inputs["Detail"].default_value = 3.0
+    ramp.color_ramp.elements[0].color = (*dark, 1)
+    ramp.color_ramp.elements[1].color = (*light, 1)
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.25, 0.75
+    nt.links.new(coord.outputs["Object"], mapping.inputs["Vector"])
+    nt.links.new(mapping.outputs["Vector"], wave.inputs["Vector"])
+    nt.links.new(wave.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = rough
+    return m
+
+
+# Real glass marbles (linear RGB, how much light goes through): no rainbow, a few real colours per video.
+MARBLES = {
+    "clear blue": ((0.12, 0.38, 0.95), 0.92),
+    "emerald": ((0.04, 0.5, 0.14), 0.92),
+    "amber": ((0.95, 0.42, 0.04), 0.9),
+    "ruby": ((0.75, 0.03, 0.04), 0.85),
+    "crystal": ((0.92, 0.95, 0.95), 0.97),
+    "cobalt": ((0.03, 0.07, 0.55), 0.8),
+    "milky": ((0.85, 0.83, 0.78), 0.0),
+    "jade": ((0.3, 0.6, 0.45), 0.4),
+}
+
+
+def _glass(name, rgb, transmission):
+    m = _mat(name, rgb, rough=0.03)
+    b = m.node_tree.nodes["Principled BSDF"]
+    b.inputs["Transmission Weight"].default_value = transmission
+    b.inputs["IOR"].default_value = 1.5
     return m
 
 
@@ -80,8 +123,8 @@ def build(seed: int = 1, balls: int = 380, frames: int = 720, hue: float = 0.0) 
     rbw.point_cache.frame_start, rbw.point_cache.frame_end = 1, frames
     rng = random.Random(seed)
 
-    wood = _mat("board", (0.035, 0.03, 0.06), rough=0.6)
-    frame_m = _mat("frame", (0.85, 0.86, 0.9), rough=0.2, metal=0.8)
+    wood = _wood("board", (0.6, 0.38, 0.19), (0.42, 0.24, 0.1))  # a light maple back
+    frame_m = _wood("frame", (0.2, 0.1, 0.045), (0.09, 0.04, 0.018), scale=2.0, rough=0.35)  # walnut frame and bins
     # back panel, glass (invisible, collides), side walls, floor
     tall = H + 16  # the back, the glass and the sides go above the hopper: no marble can fall out of the board
     # no friction on the back and the glass: marbles rubbing on them would jam in the hopper
@@ -124,12 +167,12 @@ def build(seed: int = 1, balls: int = 380, frames: int = 720, hue: float = 0.0) 
     for k in range(1, nbins):
         x = (k - nbins / 2) * (W / nbins)
         _box(f"bin{k}", (x, 0, bin_top / 2), (0.3, GAP + 0.8, bin_top), frame_m)
-    # the marbles, stacked in the hopper above the funnel, coloured in bands (the pile becomes a rainbow)
+    _box("table", (0, -10, -3.0), (300, 160, 4.0), _wood("table", (0.32, 0.17, 0.07), (0.16, 0.07, 0.025), 0.5))
+    # the marbles, stacked in the hopper above the funnel: real glass, a mix of four colours chosen by the seed
     sphere = _sphere_mesh()
-    mats = [
-        _mat(f"marble{c}", colorsys.hsv_to_rgb((c / COLOURS + hue) % 1.0, 0.85, 1.0), rough=0.08)
-        for c in range(COLOURS)
-    ]
+    names = sorted(MARBLES)
+    pick = random.Random(seed * 7 + 3).sample(names, 4)
+    mats = [_glass(f"marble_{n}", *MARBLES[n]) for n in pick]
     # marbles stacked inside the V, row by row from the mouth up, as wide as the V is at each height
     placed, z = 0, mouth_z + 2.0
     while placed < balls and z < H + 12:
@@ -143,7 +186,7 @@ def build(seed: int = 1, balls: int = 380, frames: int = 720, hue: float = 0.0) 
             b.location = (x, rng.uniform(-0.05, 0.05), z)
             sc.collection.objects.link(b)
             b.material_slots[0].link = "OBJECT"  # one shared mesh, a colour per marble
-            b.material_slots[0].material = mats[(placed * COLOURS // balls) % COLOURS]
+            b.material_slots[0].material = rng.choice(mats)
             _rigid(b, "ACTIVE", "SPHERE", friction=0.1, bounce=0.25)
             placed += 1
         z += BALL_R * 2.1
@@ -164,7 +207,7 @@ def _cyl_mesh():
         bm.to_mesh(_CYL)
         bm.free()
         _CYL.polygons.foreach_set("use_smooth", [True] * len(_CYL.polygons))
-        _CYL.materials.append(_mat("pegm", (0.95, 0.95, 0.97), rough=0.15, metal=0.9))
+        _CYL.materials.append(_mat("pegm", (0.8, 0.55, 0.25), rough=0.25, metal=1.0))  # brass pins
     return _CYL
 
 
@@ -186,7 +229,7 @@ def stage(seed: int = 1) -> None:
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (0.02, 0.015, 0.04, 1)
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.2, 0.18, 0.16, 1)  # a warm room, for reflections
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
     sc.collection.objects.link(cam)
     cam.location = (0, -112, H / 2 + 5)
@@ -198,7 +241,7 @@ def stage(seed: int = 1) -> None:
     aim = bpy.data.objects.new("aim", None)
     aim.location = (0, 0, H / 2)
     sc.collection.objects.link(aim)
-    for loc, e, c in (((25, -40, 70), 60000, (1, 0.92, 0.85)), ((-30, -45, 20), 30000, (0.6, 0.7, 1))):
+    for loc, e, c in (((25, -40, 70), 60000, (1, 0.9, 0.8)), ((-30, -45, 20), 26000, (0.9, 0.92, 1))):
         light = bpy.data.objects.new("light", bpy.data.lights.new("light", "AREA"))
         light.data.energy, light.data.size, light.data.color = e, 25, c
         light.location = loc

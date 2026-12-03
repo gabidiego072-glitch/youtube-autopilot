@@ -1,18 +1,17 @@
-"""A rainbow spiral of dominoes: the first one tips over and the wave runs all the way to the centre, the camera
+"""A spiral of real-looking dominoes: the first one tips over and the wave runs all the way to the centre, the camera
 riding just behind the front, then rising for the full spiral at the end. Sizes in cm (a real domino), the wave at
 about real speed; animated by hand (see build()).
 """
 
 from __future__ import annotations
 
-import colorsys
 import math
 
 import bmesh
 import bpy
 from mathutils import Vector
 
-from render_engines.satisfy.galton import _box, _clear, _mat
+from render_engines.satisfy.galton import _box, _clear, _mat, _wood
 
 FPS = 30
 THICK, WIDE, TALL = 0.75, 2.4, 4.8  # a real domino, in cm
@@ -46,7 +45,7 @@ def build(seed: int = 1, frames: int = 720, hue: float = 0.0) -> dict:
     sc = bpy.context.scene
     sc.render.fps = FPS
     sc.frame_start, sc.frame_end = 1, frames
-    floor = _mat("floor", (0.03, 0.03, 0.045), rough=0.7)
+    floor = _wood("floor", (0.32, 0.17, 0.07), (0.16, 0.07, 0.025), scale=0.3)  # a wooden table
     _box("floor", (0, 0, -1.0), (400, 400, 2.0), floor, passive=False)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)
@@ -61,9 +60,13 @@ def build(seed: int = 1, frames: int = 720, hue: float = 0.0) -> dict:
     rate = 20.0 + (seed % 5)  # dominoes a second
     hit = math.degrees(math.asin((SPACING - THICK) / TALL))  # where its top touches the next one
     rest = math.degrees(math.acos(THICK / SPACING))  # lying on the next one, all parallel
-    mats = [
-        _mat(f"dom{c}", colorsys.hsv_to_rgb((c / COLOURS + hue) % 1.0, 0.8, 0.95), rough=0.2) for c in range(COLOURS)
+    sets = [  # real domino sets, no rainbow: (light tone, dark tone) per set, chosen by the seed
+        ((0.85, 0.8, 0.68), (0.02, 0.02, 0.02)),  # ivory and black
+        ((0.6, 0.38, 0.19), (0.2, 0.1, 0.045)),  # maple and walnut
+        ((0.85, 0.8, 0.68), (0.45, 0.04, 0.03)),  # ivory and deep red
     ]
+    light, dark = sets[seed % len(sets)]
+    mats = [_mat("dom_light", light, rough=0.3), _mat("dom_dark", dark, rough=0.3)]
     _TOPPLE.clear()
     for i, (x, y, a) in enumerate(path):
         d = bpy.data.objects.new(f"dom{i:04d}", mesh)
@@ -72,7 +75,7 @@ def build(seed: int = 1, frames: int = 720, hue: float = 0.0) -> dict:
         d.location = (x + fx, y + fy, 0)
         sc.collection.objects.link(d)
         d.material_slots[0].link = "OBJECT"
-        d.material_slots[0].material = mats[(i * COLOURS // n) % COLOURS]
+        d.material_slots[0].material = mats[(i // 12) % 2]  # bands of twelve, light and dark
         f0 = 10 + i / rate * FPS
         last = i == n - 1
         for df, ang in ((0, 0.0), (0.17 * FPS, hit), (0.45 * FPS, 89.0 if last else rest)):
@@ -102,7 +105,7 @@ def stage(seed: int = 1, end: int | None = None) -> None:
     w = bpy.data.worlds.new("w")
     sc.world = w
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (0.015, 0.015, 0.025, 1)
+    w.node_tree.nodes["Background"].inputs[0].default_value = (0.2, 0.18, 0.16, 1)
     for loc, e, c in (((40, -60, 90), 250000, (1, 0.93, 0.85)), ((-70, 40, 50), 120000, (0.6, 0.7, 1))):
         light = bpy.data.objects.new("light", bpy.data.lights.new("light", "AREA"))
         light.data.energy, light.data.size, light.data.color = e, 60, c
