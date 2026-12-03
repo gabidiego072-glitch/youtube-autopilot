@@ -161,7 +161,8 @@ def build(seed: int = 1, frames: int = 600) -> dict:
                     o.location = (cx - side / 2 + BEAD_R + a * 2 * BEAD_R, -side / 2 + BEAD_R + b * 2 * BEAD_R,
                                   BEAD_R + c * 2 * BEAD_R * 0.999)  # fmt: skip
                     sc.collection.objects.link(o)
-                    sc.rigidbody_world.collection.objects.link(o)
+                    if o.name not in sc.rigidbody_world.collection.objects:
+                        sc.rigidbody_world.collection.objects.link(o)
                     grid[a, b, c] = o
         _glue(grid, f"glue{i}")
         ball = bpy.data.objects.new(f"ball{i}", _sphere_mesh(f"ballm{i}", radius, 4, steel))
