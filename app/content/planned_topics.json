@@ -1,5 +1,617 @@
 [
   {
+    "premise": "¿Qué pasaría si tu coche tuviera HÉLICES? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu coche tiene HÉLICES.",
+    "angle": "Atrapado en un atasco eterno, pulsas un botón, salen cuatro hélices, despegas, pasas por encima del atasco, del cruce y de tu casa, subes sobre toda la ciudad… y la batería se queda al 1 %; hook adelantado.",
+    "science_basis": "Un dron levanta peso empujando aire hacia abajo con sus hélices; para un coche harían falta hélices enormes y mucha batería.",
+    "notes": "Hand-made world (render_engines/custom/propcar.py) and script by Claude (Dec 3). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu coche tuviera HÉLICES? 😱",
+      "hook": "Esto es lo que pasa si tu coche tiene HÉLICES.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Batería: 1 %. ¿Dónde aterrizarías tú?",
+      "visual_bible": {
+        "look": "toon 3D, a red car with four drone propellers over a city street",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots behind the flying car, street level looking up, high shot of the crossing",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu coche tiene HÉLICES.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu coche tiene HÉLICES.",
+          "claims": [
+            {
+              "text": "Los drones vuelan con cuatro hélices.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Estás en un atasco que no se mueve nada.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Estás en un atasco que no se mueve nada.",
+          "claims": [
+            {
+              "text": "En las grandes ciudades se pierden horas en atascos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "jam",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pulsas un botón… y salen cuatro hélices.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pulsas un botón… y salen cuatro hélices.",
+          "claims": [
+            {
+              "text": "Un dron necesita al menos cuatro hélices para ir estable.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "props",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y despegas. Así, sin más.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y despegas. Así, sin más.",
+          "claims": [
+            {
+              "text": "Las hélices empujan aire hacia abajo y el coche sube.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "lift",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Todo el mundo sale del coche a mirarte.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Todo el mundo sale del coche a mirarte.",
+          "claims": [
+            {
+              "text": "Nadie ha visto nunca un coche volar en su calle.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "look",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pasas por encima de todo el atasco.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pasas por encima de todo el atasco.",
+          "claims": [
+            {
+              "text": "Por el aire no hay semáforos ni atascos.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "over",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "El cruce, desde arriba, ni lo notas.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El cruce, desde arriba, ni lo notas.",
+          "claims": [
+            {
+              "text": "Desde arriba, una calle parece una maqueta.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "cross",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pasas sobre tu casa. Tu vecino no se lo cree.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pasas sobre tu casa. Tu vecino no se lo cree.",
+          "claims": [
+            {
+              "text": "Tu vecino lo grabaría todo.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "house",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Subes tanto que ves toda la ciudad.",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Subes tanto que ves toda la ciudad.",
+          "claims": [
+            {
+              "text": "A cien metros ves barrios enteros.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "high",
+              "outlines": false
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Batería: 1 %. ¿Dónde aterrizarías tú?",
+          "visual": "custom propcar",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Batería: 1 %. ¿Dónde aterrizarías tú?",
+          "claims": [
+            {
+              "text": "Volar gasta muchísima batería.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "propcar",
+            "params": {
+              "stage": "battery",
+              "outlines": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if you flew to school on a GIANT paper plane? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens when you fly a GIANT paper plane.",
+    "angle": "You fold a giant paper plane on your hill, surf it off the edge, glide over the park, the road and the river, a gust throws you into the clouds, you dive to the school, land on the pitch… and remember it was your homework; hook up front.",
+    "science_basis": "A paper plane glides: its wings turn forward speed into lift, and it slowly trades height for distance.",
+    "notes": "Hand-made world (render_engines/custom/paperplane.py) and script by Claude (Dec 3). Idea new on both channels.",
+    "script": {
+      "title_question": "What if you flew to school on a GIANT paper plane? 😱",
+      "hook": "This is what happens when you fly a GIANT paper plane.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Then you remember… it was your homework.",
+      "visual_bible": {
+        "look": "toon 3D, a giant white paper plane with ruled lines, a kid surfing on it over a small town",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots behind and in front of the plane, low over water, high in the clouds",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens when you fly a GIANT paper plane.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens when you fly a GIANT paper plane.",
+          "claims": [
+            {
+              "text": "Paper planes glide on air, with no engine.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You fold the biggest paper plane ever made.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You fold the biggest paper plane ever made.",
+          "claims": [
+            {
+              "text": "A good paper plane needs sharp, even folds.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "fold",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You climb on… and run off the hill.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You climb on… and run off the hill.",
+          "claims": [
+            {
+              "text": "Starting high gives a glider more distance.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "launch",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You glide right over the park.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You glide right over the park.",
+          "claims": [
+            {
+              "text": "A glider slowly trades height for distance.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "park",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "The traffic just stops to look.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The traffic just stops to look.",
+          "claims": [
+            {
+              "text": "A giant plane overhead would stop anyone.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "road",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Down low, almost touching the water.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Down low, almost touching the water.",
+          "claims": [
+            {
+              "text": "Near the ground, wings glide a little further.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then a gust throws you up to the clouds!",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then a gust throws you up to the clouds!",
+          "claims": [
+            {
+              "text": "Rising air can lift a glider for kilometres.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "gust",
+              "outlines": false
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "You dive straight down to school.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You dive straight down to school.",
+          "claims": [
+            {
+              "text": "Diving trades height for speed.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "dive",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "And you land right on the football pitch.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And you land right on the football pitch.",
+          "claims": [
+            {
+              "text": "Gliders land slow and flat.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "land",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Then you remember… it was your homework.",
+          "visual": "custom paperplane",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then you remember… it was your homework.",
+          "claims": [
+            {
+              "text": "Paper planes are made of paper.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "paperplane",
+            "params": {
+              "stage": "homework",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si cayera una bola de bolos GIGANTE en tu calle? 😱",
     "language": "es",
     "style": "pov",
