@@ -18,7 +18,7 @@ FPS = 30
 GRAV = 98.1  # 10x scale, like the Galton board: Bullet is stable with big objects
 BEAD_R = 0.5
 N = 9  # beads per side
-GLUE = float(__import__('os').environ.get('CRUSH_GLUE', '0.6'))  # how hard the magnetic beads hold on (impulse)
+GLUE = float(__import__("os").environ.get("CRUSH_GLUE", "0.6"))  # how hard the magnetic beads hold on (impulse)
 SEG = 4.2  # seconds per drop
 GAP_X = 120.0  # the three cubes stand far apart in the same world
 DROP_Z = 34.0
@@ -148,7 +148,7 @@ def build(seed: int = 1, frames: int = 600) -> dict:
     rng = random.Random(seed)
     _EVENTS.clear()
     _TEMPLATES.clear()
-    for i, (label, mass, radius) in enumerate(rounds):
+    for i, (_label, mass, radius) in enumerate(rounds):
         cx = i * GAP_X
         side = N * 2 * BEAD_R
         grid = {}
