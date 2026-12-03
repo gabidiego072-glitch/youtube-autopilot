@@ -72,24 +72,60 @@ def _floor():
     _rigid(fl, "PASSIVE", "BOX", friction=0.6, bounce=0.2)
 
 
+_TEMPLATES: dict = {}
+
+
+def _template_constraint():
+    """One FIXED joint made with the operator; every other joint is a copy of it (the operator is far too slow to
+    call thousands of times: it rebuilds the scene each call)."""
+    if "joint" not in _TEMPLATES:
+        e = bpy.data.objects.new("joint_tpl", None)
+        bpy.context.scene.collection.objects.link(e)
+        bpy.context.view_layer.objects.active = e
+        bpy.ops.rigidbody.constraint_add(type="FIXED")
+        e.rigid_body_constraint.use_breaking = True
+        e.rigid_body_constraint.breaking_threshold = GLUE
+        e.rigid_body_constraint.enabled = False  # the template itself holds nothing
+        _TEMPLATES["joint"] = e
+    return _TEMPLATES["joint"]
+
+
 def _glue(grid: dict, name: str) -> None:
     """Magnetic beads: each one held to its neighbours by a joint that breaks under a hard enough hit."""
     sc = bpy.context.scene
+    tpl = _template_constraint()
+    joints = sc.rigidbody_world.constraints
     k = 0
     for (a, b, c), o in grid.items():
         for d in ((1, 0, 0), (0, 1, 0), (0, 0, 1)):
             other = grid.get((a + d[0], b + d[1], c + d[2]))
             if other is None:
                 continue
-            e = bpy.data.objects.new(f"{name}_{k}", None)
+            e = tpl.copy()
+            e.name = f"{name}_{k}"
             e.location = (o.location + other.location) / 2
             sc.collection.objects.link(e)
-            bpy.context.view_layer.objects.active = e
-            bpy.ops.rigidbody.constraint_add(type="FIXED")
+            if e.name not in joints.objects:
+                joints.objects.link(e)
             rc = e.rigid_body_constraint
+            rc.enabled = True
             rc.object1, rc.object2 = o, other
-            rc.use_breaking, rc.breaking_threshold = True, GLUE
             k += 1
+
+
+def _bead_template(mesh):
+    if "bead" not in _TEMPLATES:
+        o = bpy.data.objects.new("bead_tpl", mesh)
+        bpy.context.scene.collection.objects.link(o)
+        _rigid(o, "ACTIVE", "SPHERE", friction=0.5, bounce=0.1)
+        o.rigid_body.mass = 0.05
+        o.rigid_body.use_deactivation = True
+        o.rigid_body.use_start_deactivated = True  # asleep: the cube stands until it is hit
+        o.location = (0, 0, -500)  # out of sight, under the floor, and far from everything
+        o.rigid_body.enabled = False
+        o.hide_render = True
+        _TEMPLATES["bead"] = o
+    return _TEMPLATES["bead"]
 
 
 def build(seed: int = 1, frames: int = 600) -> dict:
@@ -111,6 +147,7 @@ def build(seed: int = 1, frames: int = 600) -> dict:
     steel = _mat("steel", (0.85, 0.85, 0.87), rough=0.05, metal=1.0)
     rng = random.Random(seed)
     _EVENTS.clear()
+    _TEMPLATES.clear()
     for i, (label, mass, radius) in enumerate(rounds):
         cx = i * GAP_X
         side = N * 2 * BEAD_R
@@ -118,14 +155,13 @@ def build(seed: int = 1, frames: int = 600) -> dict:
         for a in range(N):
             for b in range(N):
                 for c in range(N):
-                    o = bpy.data.objects.new(f"bead{i}_{a}_{b}_{c}", bead)
+                    o = _bead_template(bead).copy()
+                    o.name = f"bead{i}_{a}_{b}_{c}"
+                    o.rigid_body.enabled, o.hide_render = True, False
                     o.location = (cx - side / 2 + BEAD_R + a * 2 * BEAD_R, -side / 2 + BEAD_R + b * 2 * BEAD_R,
                                   BEAD_R + c * 2 * BEAD_R * 0.999)  # fmt: skip
                     sc.collection.objects.link(o)
-                    _rigid(o, "ACTIVE", "SPHERE", friction=0.5, bounce=0.1)
-                    o.rigid_body.mass = 0.05
-                    o.rigid_body.use_deactivation = True
-                    o.rigid_body.use_start_deactivated = True  # asleep: the cube stands until it is hit
+                    sc.rigidbody_world.collection.objects.link(o)
                     grid[a, b, c] = o
         _glue(grid, f"glue{i}")
         ball = bpy.data.objects.new(f"ball{i}", _sphere_mesh(f"ballm{i}", radius, 4, steel))
@@ -157,7 +193,7 @@ def build(seed: int = 1, frames: int = 600) -> dict:
 def impacts(frames: int, fps: int = FPS) -> tuple[list, int]:
     """The ball's thud, then a rattle of clacks as the beads scatter (how many move each frame)."""
     sc = bpy.context.scene
-    beads = [o for o in sc.objects if o.name.startswith("bead")]
+    beads = [o for o in sc.objects if o.name.startswith("bead") and "tpl" not in o.name]
     prev = None
     events = list(_EVENTS)
     for f in range(1, sc.frame_end + 1, 2):
