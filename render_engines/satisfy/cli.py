@@ -11,6 +11,7 @@ import bpy  # noqa: E402
 
 from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
+from render_engines.satisfy import liquids as L  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 cmd, work = args[0], Path(args[1])
@@ -19,7 +20,13 @@ if cmd == "bake":
     seed, balls = int(args[2]), int(args[3])
     kind = args[4] if len(args) > 4 else "galton"
     frames = 720
-    if kind == "dominoes":
+    extra = {}
+    if kind == "liquids":
+        facts = L.build(seed=seed, frames=frames)
+        events, end = L.impacts(frames)
+        L.stage(seed, end)
+        fps, count, extra = L.FPS, facts["count"], {"liquids": facts["liquids"]}
+    elif kind == "dominoes":
         facts = D.build(seed=seed, frames=frames, hue=(seed * 0.137) % 1.0)
         events, last = D.impacts(frames)
         end = min(frames, last + int(3.5 * D.FPS))  # the camera rises for the whole spiral at the end
@@ -42,6 +49,7 @@ if cmd == "bake":
         "fps": fps,
         "frames": end,
         "impacts": [e for e in events if e[0] * fps <= end],
+        **extra,
     }
     (work / "plan.json").write_text(json.dumps(plan))
     print("BAKED", kind, seed, count, end, len(plan["impacts"]))

@@ -35,11 +35,20 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton")  # one a day, in turn (Dec 1, the owner: "que no sean iguales todos los vídeos")
+KINDS = ("dominoes", "galton", "liquids")
+# Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
+# not in the calendar take the kinds in turn.
+CALENDAR = {"2026-12-02": "dominoes", "2026-12-03": "galton", "2026-12-04": "liquids"}
 
 
 def plan_kind(seed: int) -> str:
-    return KINDS[seed % len(KINDS)]
+    first = min(date.fromisoformat(d).toordinal() for d in CALENDAR)
+    kind = KINDS[seed % len(KINDS)]
+    for day in range(min(first, seed), seed + 1):  # walk forward from the first calendar day
+        prev, kind = kind, CALENDAR.get(date.fromordinal(day).isoformat()) or KINDS[day % len(KINDS)]
+        if date.fromordinal(day).isoformat() not in CALENDAR and day > first and kind == prev:
+            kind = KINDS[(day + 1) % len(KINDS)]  # never the same kind two days running
+    return kind
 
 
 def plan_balls(seed: int) -> int:
@@ -62,7 +71,11 @@ def synth(plan: dict, out: Path) -> Path:
             continue
         last_slot[slot] = last_slot.get(slot, 0) + 1
         start = int(when * RATE)
-        if kind == "peg":
+        if kind == "plop":  # a ball into a liquid: a deep plop whose pitch rises, like a real bubble
+            t = t_note[: int(0.12 * RATE)]
+            sweep = 2 * math.pi * np.cumsum(180 + 900 * t / t[-1]) / RATE
+            sound = (0.12 + 0.2 * strength) * np.exp(-t * 30) * np.minimum(1, t * 600) * np.sin(sweep)
+        elif kind == "peg":
             step = PENTATONIC[min(len(PENTATONIC) - 1, max(0, round((x + 1) / 2 * (len(PENTATONIC) - 1))))]
             f0 = 523.25 * 2 ** (step / 12)  # from C5 up
             env = np.exp(-t_note * 18) * np.minimum(1, t_note * 400)
@@ -94,6 +107,38 @@ def synth(plan: dict, out: Path) -> Path:
 
 def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
+    if plan.get("kind") == "liquids":
+        names = plan.get("liquids", ["water", "oil", "honey", "mercury"])
+        last = names[-1]
+        titles = [
+            f"Steel ball vs {', '.join(names[:-1])} and {last} 🫗",
+            f"Which liquid stops a steel ball? Wait for the {last} 😳",
+            f"Dropping steel balls into {len(names)} liquids 🫗 (the {last} one…)",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"The same steel ball, dropped into {', '.join(names)}. The thicker the liquid, the slower it sinks"
+                + (
+                    " — and on mercury steel floats, because mercury is heavier than steel."
+                    if "mercury" in names
+                    else "."
+                )
+                + " 100% 3D, made with code. 🫗\n\n#satisfying #oddlysatisfying #asmr #physics #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "liquids",
+                "viscosity",
+                "steel ball",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "experiment",
+            ],  # fmt: skip
+        }
     if plan.get("kind") == "dominoes":
         titles = [
             f"{balls} dominoes in a perfect spiral 🌀",

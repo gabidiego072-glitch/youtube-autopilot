@@ -21,8 +21,12 @@ def test_titles_are_english_and_say_what_happens():
     assert 330 <= satisfy.plan_balls(739950) < 420
 
 
-def test_the_kinds_take_turns_and_dominoes_get_their_own_titles():
-    assert {satisfy.plan_kind(s) for s in (739951, 739952)} == {"galton", "dominoes"}
+def test_a_different_kind_every_day_and_dominoes_get_their_own_titles():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 4).toordinal()) == "liquids"  # the calendar wins
+    days = [satisfy.plan_kind(s) for s in range(739960, 739990)]
+    assert all(a != b for a, b in zip(days, days[1:], strict=False))  # never the same kind two days running
     meta = satisfy.metadata({"kind": "dominoes", "seed": 3, "balls": 368})
     assert "368 dominoes" in meta["title"] and "dominoes" in meta["tags"]
 
@@ -47,3 +51,8 @@ def test_the_domino_spiral_runs_from_the_outside_in(monkeypatch):
     assert radii[0] == R_OUT and radii[-1] >= R_IN and radii == sorted(radii, reverse=True)
     steps = [math.dist(a[:2], b[:2]) for a, b in zip(path, path[1:], strict=False)]
     assert all(abs(s - SPACING) < 0.3 for s in steps)
+
+
+def test_liquid_titles_name_the_liquids():
+    meta = satisfy.metadata({"kind": "liquids", "seed": 1, "balls": 4, "liquids": ["water", "oil", "honey", "mercury"]})
+    assert "mercury" in meta["title"] and "floats" in meta["description"] and len(meta["title"]) <= 100
