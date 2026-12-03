@@ -24,7 +24,7 @@ def test_titles_are_english_and_say_what_happens():
 def test_a_different_kind_every_day_and_dominoes_get_their_own_titles():
     from datetime import date
 
-    assert satisfy.plan_kind(date(2026, 12, 4).toordinal()) == "liquids"  # the calendar wins
+    assert satisfy.plan_kind(date(2026, 12, 4).toordinal()) == "pour"  # the calendar wins
     days = [satisfy.plan_kind(s) for s in range(739960, 739990)]
     assert all(a != b for a, b in zip(days, days[1:], strict=False))  # never the same kind two days running
     meta = satisfy.metadata({"kind": "dominoes", "seed": 3, "balls": 368})
@@ -56,3 +56,8 @@ def test_the_domino_spiral_runs_from_the_outside_in(monkeypatch):
 def test_liquid_titles_name_the_liquids():
     meta = satisfy.metadata({"kind": "liquids", "seed": 1, "balls": 4, "liquids": ["water", "oil", "honey", "mercury"]})
     assert "mercury" in meta["title"] and "floats" in meta["description"] and len(meta["title"]) <= 100
+
+
+def test_pour_titles_go_from_thick_to_runny():
+    meta = satisfy.metadata({"kind": "pour", "seed": 0, "balls": 4, "liquids": ["caramel", "honey", "milk", "water"]})
+    assert "caramel" in meta["title"] and "water" in meta["title"] and len(meta["title"]) <= 100

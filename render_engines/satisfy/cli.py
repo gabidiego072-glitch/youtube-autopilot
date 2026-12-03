@@ -12,6 +12,7 @@ import bpy  # noqa: E402
 from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
+from render_engines.satisfy import pour as PO  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 cmd, work = args[0], Path(args[1])
@@ -21,11 +22,12 @@ if cmd == "bake":
     kind = args[4] if len(args) > 4 else "galton"
     frames = 720
     extra = {}
-    if kind == "liquids":
-        facts = L.build(seed=seed, frames=frames)
-        events, end = L.impacts(frames)
-        L.stage(seed, end)
-        fps, count, extra = L.FPS, facts["count"], {"liquids": facts["liquids"]}
+    if kind in ("liquids", "pour"):
+        mod = L if kind == "liquids" else PO
+        facts = mod.build(seed=seed, frames=900)
+        events, end = mod.impacts(900)
+        mod.stage(seed, end)
+        fps, count, extra = mod.FPS, facts["count"], {"liquids": facts["liquids"]}
     elif kind == "dominoes":
         facts = D.build(seed=seed, frames=frames, hue=(seed * 0.137) % 1.0)
         events, last = D.impacts(frames)

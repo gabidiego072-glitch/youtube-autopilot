@@ -35,10 +35,10 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids")
+KINDS = ("dominoes", "galton", "liquids", "pour")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
-CALENDAR = {"2026-12-02": "dominoes", "2026-12-03": "galton", "2026-12-04": "liquids"}
+CALENDAR = {"2026-12-02": "dominoes", "2026-12-03": "galton", "2026-12-04": "pour", "2026-12-05": "liquids"}
 
 
 def plan_kind(seed: int) -> str:
@@ -107,6 +107,33 @@ def synth(plan: dict, out: Path) -> Path:
 
 def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
+    if plan.get("kind") == "pour":
+        names = plan.get("liquids", ["peanut butter", "honey", "maple syrup", "water"])
+        titles = [
+            f"From {names[0]} to {names[-1]}: pouring 4 liquids, thick to runny 🍯",
+            f"Thickest to runniest: {', '.join(names)} 🍯",
+            f"Watch {names[1]} fold like a rope 🍯 (then {names[-1]})",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"{', '.join(names).capitalize()}: poured one after another, from the thickest to the runniest. "
+                "Thick ones stack up in coils, runny ones spread flat. 100% 3D, made with code. 🍯\n\n"
+                "#satisfying #oddlysatisfying #asmr #honey #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "pouring",
+                "honey",
+                "liquid",
+                "viscosity",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "honey coiling",
+            ],  # fmt: skip
+        }
     if plan.get("kind") == "liquids":
         names = plan.get("liquids", ["water", "oil", "honey", "mercury"])
         last = names[-1]
