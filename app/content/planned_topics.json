@@ -171,8 +171,8 @@
           "consequence": "Tus vecinos reman en sus bañeras.",
           "claims": [
             {
-              "text": "Una bañera también puede flotar.",
-              "type": "estimate",
+              "text": "Una bañera de plástico vacía flota, como un barco pequeño.",
+              "type": "established",
               "source": ""
             }
           ],
@@ -199,8 +199,8 @@
           "consequence": "Y alguien pesca desde su ventana.",
           "claims": [
             {
-              "text": "Pescar en la calle sería lo nunca visto.",
-              "type": "estimate",
+              "text": "En las inundaciones, a veces aparecen peces en las calles.",
+              "type": "established",
               "source": ""
             }
           ],
@@ -227,8 +227,8 @@
           "consequence": "El cruce es ahora un lago.",
           "claims": [
             {
-              "text": "Donde se juntan dos calles, el agua se acumula.",
-              "type": "estimate",
+              "text": "El agua se acumula en los sitios más bajos.",
+              "type": "established",
               "source": ""
             }
           ],
