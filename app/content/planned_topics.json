@@ -303,7 +303,8 @@
           }
         }
       ]
-    }
+    },
+    "max_attempts": 6
   },
   {
     "premise": "What if a GIANT whale swam through the sky? 😱",
