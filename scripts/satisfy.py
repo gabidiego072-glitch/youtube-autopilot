@@ -329,6 +329,9 @@ def main() -> int:
         from app.services.youtube.data_api import YouTubeDataAPIPublisher
 
         publisher = YouTubeDataAPIPublisher(get_settings())
+        if meta["title"] in publisher.recent_titles():  # a late scheduled run re-made today's video (Dec 4)
+            print(json.dumps({**result, "skipped": "already uploaded"}, ensure_ascii=False, indent=1))
+            return 0
         up = publisher.upload(
             UploadRequest(video_path=video, title=meta["title"], description=meta["description"], tags=meta["tags"],
                           category_id="24", privacy=PrivacyStatus.PRIVATE, made_for_kids=False, language="en")

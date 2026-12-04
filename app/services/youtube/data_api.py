@@ -296,6 +296,19 @@ class YouTubeDataAPIPublisher:
             "processing": item.get("processingDetails", {}).get("processingStatus"),
         }
 
+    def recent_titles(self, limit: int = 15) -> list[str]:
+        """Titles of the channel's latest uploads (private ones too), newest first."""
+        data = self.api.json("GET", CHANNELS_URL, params={"part": "contentDetails", "mine": "true"})
+        if not data.get("items"):
+            return []
+        uploads = data["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+        page = self.api.json(
+            "GET",
+            "https://www.googleapis.com/youtube/v3/playlistItems",
+            params={"part": "snippet", "playlistId": uploads, "maxResults": limit},
+        )
+        return [it["snippet"]["title"] for it in page.get("items", [])]
+
     def channel(self) -> dict:
         """The channel the refresh token belongs to (used to verify the credentials)."""
         data = self.api.json("GET", CHANNELS_URL, params={"part": "snippet,status", "mine": "true"})
