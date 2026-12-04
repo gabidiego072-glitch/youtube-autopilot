@@ -14,6 +14,7 @@ from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
 from render_engines.satisfy import pour as PO  # noqa: E402
+from render_engines.satisfy import press as PR  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 cmd, work = args[0], Path(args[1])
@@ -28,6 +29,11 @@ if cmd == "bake":
         events, end = C.impacts(frames)
         C.stage(seed, end)
         fps, count, extra = C.FPS, facts["count"], {"rounds": facts["rounds"], "colour": facts["colour"]}
+    elif kind == "press":
+        facts = PR.build(seed=seed)
+        events, end = PR.impacts(900)
+        PR.stage(seed, end)
+        fps, count, extra = PR.FPS, facts["count"], {"things": facts["things"]}
     elif kind in ("liquids", "pour"):
         mod = L if kind == "liquids" else PO
         facts = mod.build(seed=seed, frames=900)

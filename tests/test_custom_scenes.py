@@ -59,6 +59,8 @@ def test_the_ramp_scripts_pass_the_structure_rules_and_use_every_stage():
         ("tunnel", "en", 10),
         ("propcar", "es", 10),
         ("paperplane", "en", 10),
+        ("rivers", "es", 10),
+        ("skywhale", "en", 10),
     ],
 )
 def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, language, count):

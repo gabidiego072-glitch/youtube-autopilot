@@ -66,3 +66,8 @@ def test_pour_titles_go_from_thick_to_runny():
 def test_crush_titles_show_the_weights():
     meta = satisfy.metadata({"kind": "crush", "seed": 0, "balls": 3, "rounds": ["1 KG", "10 KG", "100 KG"]})
     assert "100 kg" in meta["title"] and len(meta["title"]) <= 100
+
+
+def test_press_titles_name_the_things():
+    meta = satisfy.metadata({"kind": "press", "seed": 0, "balls": 4, "things": ["jelly", "candle", "clay", "orange"]})
+    assert "orange" in meta["title"] and len(meta["title"]) <= 100
