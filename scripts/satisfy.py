@@ -35,7 +35,7 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -44,6 +44,7 @@ CALENDAR = {
     "2026-12-04": "pour",
     "2026-12-05": "crush",
     "2026-12-06": "liquids",
+    "2026-12-07": "press",
 }
 
 
@@ -113,6 +114,32 @@ def synth(plan: dict, out: Path) -> Path:
 
 def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
+    if plan.get("kind") == "press":
+        things = plan.get("things", ["rubber ball", "soda can", "jelly", "orange"])
+        titles = [
+            f"Hydraulic press vs {', '.join(things[:-1])} and {things[-1]} 🔩",
+            f"Which ones spring back? Hydraulic press vs {len(things)} things 🔩",
+            f"Hydraulic press vs a {things[-1]} (wait for it) 🔩",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"A hydraulic press slowly crushes {', '.join(things)}. Some spring back, some stay flat for ever. "
+                "100% 3D, made with code. 🔩\n\n#satisfying #oddlysatisfying #asmr #hydraulicpress #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "hydraulic press",
+                "crushing",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "squish",
+                "press",
+                "blender",
+            ],  # fmt: skip
+        }
     if plan.get("kind") == "crush":
         rounds = plan.get("rounds", ["1 KG", "5 KG", "10 KG"])
         heavy = rounds[-1].lower()

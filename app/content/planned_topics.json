@@ -1,5 +1,617 @@
 [
   {
+    "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si las calles son RÍOS.",
+    "angle": "Abres la puerta y tu calle es un río: los coches flotan, te subes a un flotador, bajas por la calle, los vecinos reman en bañeras, el cruce es un lago, la corriente acelera… y mañana, ¿lava?; hook adelantado.",
+    "science_basis": "El agua corre hacia abajo buscando el camino más fácil: en una ciudad, ese camino son las calles.",
+    "notes": "Hand-made world (render_engines/custom/rivers.py) and script by Claude (Dec 3). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si las calles fueran RÍOS? 😱",
+      "hook": "Esto es lo que pasa si las calles son RÍOS.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Toda la ciudad es agua. ¿Y si mañana fuera lava?",
+      "visual_bible": {
+        "look": "toon 3D, a city whose streets are rivers, a kid floating in a red rubber ring",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots just above the water, chase shots behind the ring, a high shot of the city",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si las calles son RÍOS.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si las calles son RÍOS.",
+          "claims": [
+            {
+              "text": "En Venecia las calles son canales de verdad.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Abres la puerta… y tu calle es un río.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Abres la puerta… y tu calle es un río.",
+          "claims": [
+            {
+              "text": "Un coche puede flotar unos minutos antes de hundirse.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "door",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Los coches se van flotando.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los coches se van flotando.",
+          "claims": [
+            {
+              "text": "Con 30 centímetros de agua, un coche ya puede flotar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "cars",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Así que saltas a un flotador.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Así que saltas a un flotador.",
+          "claims": [
+            {
+              "text": "Un flotador aguanta a una persona sin problema.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "ring",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y bajas por tu calle, sin coches, sin atascos.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y bajas por tu calle, sin coches, sin atascos.",
+          "claims": [
+            {
+              "text": "El agua siempre baja por el camino más fácil.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "float",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Tus vecinos reman en sus bañeras.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Tus vecinos reman en sus bañeras.",
+          "claims": [
+            {
+              "text": "Una bañera también puede flotar.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "bath",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y alguien pesca desde su ventana.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y alguien pesca desde su ventana.",
+          "claims": [
+            {
+              "text": "Pescar en la calle sería lo nunca visto.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "fish",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "El cruce es ahora un lago.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El cruce es ahora un lago.",
+          "claims": [
+            {
+              "text": "Donde se juntan dos calles, el agua se acumula.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "cross",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "La corriente va cada vez más rápido.",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La corriente va cada vez más rápido.",
+          "claims": [
+            {
+              "text": "Cuanto más baja la calle, más rápido corre el agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "fast",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "ending",
+          "narration": "Toda la ciudad es agua. ¿Y si mañana fuera lava?",
+          "visual": "custom rivers",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Toda la ciudad es agua. ¿Y si mañana fuera lava?",
+          "claims": [
+            {
+              "text": "La lava es mucho más lenta que el agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "rivers",
+            "params": {
+              "stage": "city",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if a GIANT whale swam through the sky? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens when a whale swims through the sky.",
+    "angle": "A huge shadow slides over your street, a whale swims in the air, passes over your roof, swishes its tail, blows rain on everyone, lets you ride on its back through the clouds, drops you by the lake with a giant splash… and tomorrow brings its family; hook up front.",
+    "science_basis": "A blue whale is the biggest animal that has ever lived: up to 30 metres long.",
+    "notes": "Hand-made world (render_engines/custom/skywhale.py) and script by Claude (Dec 3). Idea new on both channels.",
+    "script": {
+      "title_question": "What if a GIANT whale swam through the sky? 😱",
+      "hook": "This is what happens when a whale swims through the sky.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Tomorrow… it brings its whole family.",
+      "visual_bible": {
+        "look": "toon 3D, a giant blue whale swimming in the sky over a sunny neighbourhood",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "street level looking up, chase shots on the whale's back, high in the clouds",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens when a whale swims through the sky.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens when a whale swims through the sky.",
+          "claims": [
+            {
+              "text": "Blue whales are the biggest animals ever.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "First, a huge shadow slides over your street.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "First, a huge shadow slides over your street.",
+          "claims": [
+            {
+              "text": "A blue whale is as long as three buses.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "shadow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You look up… and it's a WHALE.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You look up… and it's a WHALE.",
+          "claims": [
+            {
+              "text": "Whales breathe air, just like you.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "look",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It swims right over your roof.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It swims right over your roof.",
+          "claims": [
+            {
+              "text": "A blue whale weighs as much as 30 elephants.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "house",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Its tail swishes right over your head.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Its tail swishes right over your head.",
+          "claims": [
+            {
+              "text": "A whale's tail can be 7 metres wide.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "tail",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then it blows… and it rains on the whole street.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then it blows… and it rains on the whole street.",
+          "claims": [
+            {
+              "text": "A whale's blow can shoot 9 metres high.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "spray",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It lowers its head… and you climb on.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It lowers its head… and you climb on.",
+          "claims": [
+            {
+              "text": "Whales are gentle with people.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "climb",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Up you go, right through the clouds!",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Up you go, right through the clouds!",
+          "claims": [
+            {
+              "text": "Clouds float about 2 kilometres up.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "clouds",
+              "outlines": false
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It drops you by the lake… with a GIANT splash.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It drops you by the lake… with a GIANT splash.",
+          "claims": [
+            {
+              "text": "Whales love to breach and splash.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "lake",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "ending",
+          "narration": "Tomorrow… it brings its whole family.",
+          "visual": "custom skywhale",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Tomorrow… it brings its whole family.",
+          "claims": [
+            {
+              "text": "Whales often travel in family groups.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "skywhale",
+            "params": {
+              "stage": "family",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si tu coche tuviera HÉLICES? 😱",
     "language": "es",
     "style": "pov",
