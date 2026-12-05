@@ -1,5 +1,617 @@
 [
   {
+    "premise": "¿Qué pasaría si tu casa tuviera PATAS GIGANTES? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu casa tiene PATAS.",
+    "angle": "Una mañana tu casa tiembla, le salen cuatro patas gigantes con zapatillas, da su primer paso, baja por la calle dejando huellas, los coches pasan entre sus patas, cruza el lago, ves todos los tejados desde el porche, se sienta cansada en el parque… y mañana, ¿correrá?; hook adelantado.",
+    "science_basis": "Cuanto más grande es un animal, más largos y lentos son sus pasos.",
+    "notes": "Hand-made world (render_engines/custom/legs.py) and script by Claude (Dec 5). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu casa tuviera PATAS GIGANTES? 😱",
+      "hook": "Esto es lo que pasa si tu casa tiene PATAS.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Se sienta a descansar. ¿Y si mañana echa a correr?",
+      "visual_bible": {
+        "look": "toon 3D, a house walking on four giant legs in jeans and trainers through a sunny neighbourhood",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low street shots looking up at the house, chase shots beside it, a view from its porch over the roofs",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu casa tiene PATAS.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu casa tiene PATAS.",
+          "claims": [
+            {
+              "text": "Hay casas que se han trasladado enteras de un sitio a otro.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Una mañana, tu casa empieza a temblar.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Una mañana, tu casa empieza a temblar.",
+          "claims": [
+            {
+              "text": "Las casas están sujetas al suelo por los cimientos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "wake",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Le salen cuatro patas gigantes… y se levanta.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Le salen cuatro patas gigantes… y se levanta.",
+          "claims": [
+            {
+              "text": "Las jirafas tienen las patas más largas de todos los animales.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "stand",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Da su primer paso hacia la calle.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Da su primer paso hacia la calle.",
+          "claims": [
+            {
+              "text": "Los elefantes pisan suave gracias a una almohadilla en las patas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "step",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y baja por la calle, dejando huellas enormes.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y baja por la calle, dejando huellas enormes.",
+          "claims": [
+            {
+              "text": "Cuanto más pesa algo, más se hunde al pisar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Los coches pasan por debajo, entre sus patas.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los coches pasan por debajo, entre sus patas.",
+          "claims": [
+            {
+              "text": "Un coche mide más o menos un metro y medio de alto.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "cars",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Cruza el lago sin mojarse la casa.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cruza el lago sin mojarse la casa.",
+          "claims": [
+            {
+              "text": "El agua frena todo lo que se mueve dentro de ella.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "lake",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Desde tu porche ves todos los tejados del barrio.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Desde tu porche ves todos los tejados del barrio.",
+          "claims": [
+            {
+              "text": "Cuanto más alto estás, más lejos puedes ver.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "view",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Al final, se sienta en el parque, cansada.",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Al final, se sienta en el parque, cansada.",
+          "claims": [
+            {
+              "text": "Caminar con patas largas gasta mucha energía.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "sit",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Se sienta a descansar. ¿Y si mañana echa a correr?",
+          "visual": "custom legs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se sienta a descansar. ¿Y si mañana echa a correr?",
+          "claims": [
+            {
+              "text": "Los avestruces corren más rápido que cualquier otra ave.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "legs",
+            "params": {
+              "stage": "run",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your skateboard had a JET ENGINE? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens with a JET-powered skateboard.",
+    "angle": "You strap a jet engine to your old skateboard, light it, blast off down the street, overtake the cars, weave through a traffic jam, jump the whole crossing, then the fuel runs out and it coughs to a stop… and tomorrow, wings?; hook up front.",
+    "science_basis": "A jet engine pushes by blasting hot air out of the back, and the board is pushed forward.",
+    "notes": "Hand-made world (render_engines/custom/jetboard.py) and script by Claude (Dec 5). Idea new on both channels.",
+    "script": {
+      "title_question": "What if your skateboard had a JET ENGINE? 😱",
+      "hook": "This is what happens with a JET-powered skateboard.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Out of fuel. Tomorrow… wings?",
+      "visual_bible": {
+        "look": "toon 3D, a kid riding a red skateboard with a small jet engine on its tail through a sunny city street",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low chase shots beside the board, flames and smoke, a big jump over a crossing",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens with a JET-powered skateboard.",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens with a JET-powered skateboard.",
+          "claims": [
+            {
+              "text": "Jet engines push by blasting hot air backwards.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "This is your old skateboard.",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is your old skateboard.",
+          "claims": [
+            {
+              "text": "Skateboard wheels are made of hard plastic.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "board",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "So you strap a jet engine to the back.",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "So you strap a jet engine to the back.",
+          "claims": [
+            {
+              "text": "Jet engines are used to fly planes.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "engine",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You light it… and it roars.",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You light it… and it roars.",
+          "claims": [
+            {
+              "text": "Burning fuel makes hot gas that rushes out of the engine.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "ignite",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "And you BLAST off down the street!",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And you BLAST off down the street!",
+          "claims": [
+            {
+              "text": "Pushing air backwards pushes you forwards.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "launch",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Faster than the cars!",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Faster than the cars!",
+          "claims": [
+            {
+              "text": "In many cities, cars must drive slower than 50 km/h.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "You weave right through the traffic jam.",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You weave right through the traffic jam.",
+          "claims": [
+            {
+              "text": "A skateboard is much narrower than a car.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "traffic",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then you jump the WHOLE crossing!",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then you jump the WHOLE crossing!",
+          "claims": [
+            {
+              "text": "The faster you go, the farther you can jump.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "jump",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "But then… the fuel runs out.",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "But then… the fuel runs out.",
+          "claims": [
+            {
+              "text": "An engine stops when it runs out of fuel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "empty",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Out of fuel. Tomorrow… wings?",
+          "visual": "custom jetboard",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Out of fuel. Tomorrow… wings?",
+          "claims": [
+            {
+              "text": "Wings keep planes up by pushing air downwards.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "jetboard",
+            "params": {
+              "stage": "stop",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
