@@ -124,11 +124,14 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     zg = ground_z(SX)
 
     if stage == "build":  # a giant slingshot on your hill
-        _slingshot()
+        # The pouch still bounces from a test shot (a dying twang), and the camera pushes in: never a still shot.
+        twang = [(f0, REST + Vector((-2.5, 0, -3.0)))]
+        twang += [(at(0.08 * k), REST + Vector((0, 0, 2.2 * (-0.6) ** k))) for k in range(1, 8)] + [(f1, REST)]
+        _slingshot(twang)
         you = _hero((SX - 6, -8, ground_z(SX - 6) + 0.05), math.pi * 0.25, f0)
         you.look_at(f0, (SX, 0, zg + 10))
         you.raise_arm(at(0.45), at(0.55), "R", hold=50)
-        _camera(scene, (SX - 22, -26, zg + 3), (SX, 0, zg + 7), 22, f0, f1, 0.05)
+        _camera(scene, (SX - 22, -26, zg + 3), (SX, 0, zg + 7), 22, f0, f1, 0.3)
     elif stage == "pull":  # you climb into the pouch and pull it back
         keys = [(f0, REST), (at(0.2), REST)] + [(at(0.2 + 0.7 * k / 6), REST.lerp(PULLED, k / 6)) for k in range(1, 7)]
         pouch = _slingshot(keys)
