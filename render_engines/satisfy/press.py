@@ -15,6 +15,7 @@ from render_engines.satisfy.liquids import _cylinder, _sphere, _splash
 
 FPS = 30
 SEG = 4.0  # seconds per object
+LEAD = 0.1  # Dec 5: the ram already moves in the first frames (an idle first second makes people swipe)
 TOP = 22.0  # where the press plate waits
 BASE = 1.0  # the top of the anvil
 # name: (shape, size, colour, roughness, transmission, how flat it gets (0-1 of its height), springs back, bursts)
@@ -90,7 +91,7 @@ def build(seed: int = 1, frames: int = 900) -> dict:
         ram.location = (x, 0, TOP)
         o, h = _thing(name, i, x)
         _, _, _, _, _, flat, springs, bursts = THINGS[name]
-        t0 = 0.6 + SEG * i
+        t0 = LEAD + SEG * i
         touch, crush, up, done = t0 + 1.0, t0 + 2.2, t0 + 3.0, t0 + SEG
         fr = lambda t: round(t * FPS)  # noqa: E731
         ram.keyframe_insert("location", frame=fr(t0))
@@ -125,7 +126,7 @@ def build(seed: int = 1, frames: int = 900) -> dict:
             for fc in ad.action.fcurves:
                 for kp in fc.keyframe_points:
                     kp.interpolation = "LINEAR"
-    _END[0] = min(frames, round((0.6 + SEG * len(names) + 0.8) * FPS))
+    _END[0] = min(frames, round((LEAD + SEG * len(names) + 0.8) * FPS))
     sc.frame_end = _END[0]
     return {"count": len(names), "things": names, "frames": _END[0], "fps": FPS}
 
@@ -154,8 +155,8 @@ def stage(seed: int = 1, end: int | None = None) -> None:
         light.data.energy, light.data.size, light.data.color = 9000, 14, (1, 0.93, 0.84)
         light.location, light.rotation_euler = (x + 10, -22, 30), (math.radians(40), 0, math.radians(25))
         sc.collection.objects.link(light)
-        f0 = 1 if i == 0 else round((0.6 + SEG * i) * FPS)
-        f1 = round((0.6 + SEG * (i + 1)) * FPS) - 1
+        f0 = 1 if i == 0 else round((LEAD + SEG * i) * FPS)
+        f1 = round((LEAD + SEG * (i + 1)) * FPS) - 1
         cam.location, cam.rotation_euler = (x + 3, -32, 10), (math.radians(85), 0, math.radians(5))
         cam.keyframe_insert("location", frame=f0)
         cam.keyframe_insert("rotation_euler", frame=f0)
