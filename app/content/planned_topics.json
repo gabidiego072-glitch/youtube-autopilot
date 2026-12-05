@@ -612,6 +612,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu perro fuera del tamaño de un EDIFICIO? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu perro es GIGANTE.",
+    "angle": "Tu perro crece y crece hasta ser tan alto como los edificios, te mira desde arriba con la lengua fuera, camina por la calle con los coches pasando entre sus patas, persigue una furgoneta como si fuera una pelota, te subes a su cabeza, se sienta en el cruce y toda la ciudad se para, se echa la siesta… y mañana, ¿tu gato?; hook adelantado.",
+    "science_basis": "Los perros mueven la cola cuando están contentos.",
+    "notes": "Hand-made world (render_engines/custom/bigdog.py) and script by Claude (Dec 5, for Dec 6). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu perro fuera del tamaño de un EDIFICIO? 😱",
+      "hook": "Esto es lo que pasa si tu perro es GIGANTE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Se echa la siesta en mitad de la calle. ¿Y si mañana fuera tu gato?",
+      "visual_bible": {
+        "look": "toon 3D, a golden dog as tall as the buildings in a sunny city street",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low street shots looking up at the dog, chase shots, a ride on its head over the roofs",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu perro es GIGANTE.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu perro es GIGANTE.",
+          "claims": [
+            {
+              "text": "Los perros mueven la cola cuando están contentos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Este es tu perro. Normal… por ahora.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Este es tu perro. Normal… por ahora.",
+          "claims": [
+            {
+              "text": "Los perros llevan miles de años viviendo con las personas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "small",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y de repente crece… y crece… hasta ser como un edificio.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y de repente crece… y crece… hasta ser como un edificio.",
+          "claims": [
+            {
+              "text": "Hay perros, como el gran danés, más altos que un niño.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "grow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Te mira desde arriba, con la lengua fuera.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Te mira desde arriba, con la lengua fuera.",
+          "claims": [
+            {
+              "text": "Los perros sacan la lengua para refrescarse.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "look",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Sale a pasear… y los coches pasan entre sus patas.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Sale a pasear… y los coches pasan entre sus patas.",
+          "claims": [
+            {
+              "text": "Los perros caminan moviendo las patas en diagonal.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "walk",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ve una furgoneta amarilla… y la persigue como a una pelota.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ve una furgoneta amarilla… y la persigue como a una pelota.",
+          "claims": [
+            {
+              "text": "A muchos perros les encanta perseguir cosas que se mueven.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "chase",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Te subes a su cabeza y ves todos los tejados.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Te subes a su cabeza y ves todos los tejados.",
+          "claims": [
+            {
+              "text": "Cuanto más alto estás, más lejos puedes ver.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "ride",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Se sienta en mitad del cruce… y toda la ciudad se para.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se sienta en mitad del cruce… y toda la ciudad se para.",
+          "claims": [
+            {
+              "text": "Los perros pueden aprender a sentarse cuando se lo pides.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "sit",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y se echa la siesta en mitad de la calle.",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y se echa la siesta en mitad de la calle.",
+          "claims": [
+            {
+              "text": "Los perros duermen más horas al día que las personas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "nap",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Se echa la siesta en mitad de la calle. ¿Y si mañana fuera tu gato?",
+          "visual": "custom bigdog",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se echa la siesta en mitad de la calle. ¿Y si mañana fuera tu gato?",
+          "claims": [
+            {
+              "text": "Los gatos duermen todavía más que los perros.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bigdog",
+            "params": {
+              "stage": "city",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if you had a GIANT slingshot? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens with a GIANT slingshot.",
+    "angle": "A giant wooden slingshot on your hill, you climb into the pouch and pull it back, aim at the school far away, launch, fly over the park and the road, skip across the river like a stone, crash-land in the school sandpit right on time… and tomorrow, a bigger one?; hook up front.",
+    "science_basis": "A stretched band stores energy, and lets it all go at once when you let go.",
+    "notes": "Hand-made world (render_engines/custom/slingshot.py) and script by Claude (Dec 5, for Dec 6). Idea new on both channels.",
+    "script": {
+      "title_question": "What if you had a GIANT slingshot? 😱",
+      "hook": "This is what happens with a GIANT slingshot.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Right on time. Tomorrow… a BIGGER one?",
+      "visual_bible": {
+        "look": "toon 3D, a kid flying like a superhero after a giant wooden slingshot launch over a sunny town",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots beside the flying kid, low shots of the slingshot, a skip across the river",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens with a GIANT slingshot.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens with a GIANT slingshot.",
+          "claims": [
+            {
+              "text": "A stretched band stores energy.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "There's a GIANT slingshot on your hill.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "There's a GIANT slingshot on your hill.",
+          "claims": [
+            {
+              "text": "Slingshots are thousands of years old.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "build",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You climb in… and pull it back.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You climb in… and pull it back.",
+          "claims": [
+            {
+              "text": "The more you stretch it, the harder it pushes.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "pull",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "You aim at the school. Far, far away.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You aim at the school. Far, far away.",
+          "claims": [
+            {
+              "text": "Aiming higher sends things farther.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "aim",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "And… LAUNCH!",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And… LAUNCH!",
+          "claims": [
+            {
+              "text": "A stretched band lets all its energy go at once.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "launch",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "You fly right over the park.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You fly right over the park.",
+          "claims": [
+            {
+              "text": "Air pushes back on anything that moves through it.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "park",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Over the road and all the cars.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Over the road and all the cars.",
+          "claims": [
+            {
+              "text": "Gravity pulls everything back down to the ground.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "road",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then you skip across the river like a stone!",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then you skip across the river like a stone!",
+          "claims": [
+            {
+              "text": "A flat stone can skip on water if it's thrown fast.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "And land in the school sandpit. Right on time.",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And land in the school sandpit. Right on time.",
+          "claims": [
+            {
+              "text": "Sand is soft because its grains move out of the way.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "school",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Right on time. Tomorrow… a BIGGER one?",
+          "visual": "custom slingshot",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Right on time. Tomorrow… a BIGGER one?",
+          "claims": [
+            {
+              "text": "Bigger slingshots can throw things farther.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "slingshot",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
