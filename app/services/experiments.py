@@ -45,7 +45,8 @@ VOICES = {
     "kokoro_alex": Voice("em_alex", engine="kokoro"),
     "kokoro_dora": Voice("ef_dora", engine="kokoro"),
     "kokoro_michael": Voice("am_michael", language="en", engine="kokoro"),
-    "kokoro_onyx": Voice("am_onyx", language="en", engine="kokoro"),
+    # Dec 5: onyx is the lowest graded Kokoro voice (D, in Kokoro's own VOICES.md; heart is A): no longer tried.
+    "kokoro_onyx": Voice("am_onyx", language="en", engine="kokoro", explore=False),
     "kokoro_heart": Voice("af_heart", language="en", engine="kokoro"),
     # Piper voices of earlier videos (robotic next to Kokoro): kept so old videos still resolve, not tried.
     # All allow commercial use (CC0, CC BY 3.0, Apache-2.0, Unlicense, CC BY-SA 4.0, public domain).
