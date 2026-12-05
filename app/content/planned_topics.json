@@ -624,7 +624,7 @@
       "title_question": "¿Qué pasaría si tu perro fuera del tamaño de un EDIFICIO? 😱",
       "hook": "Esto es lo que pasa si tu perro es GIGANTE.",
       "ending_type": "surprising_conclusion",
-      "ending_line": "Se echa la siesta en mitad de la calle. ¿Y si mañana fuera tu gato?",
+      "ending_line": "Toda la ciudad lo mira dormir. Y ahora ya sabes…",
       "visual_bible": {
         "look": "toon 3D, a golden dog as tall as the buildings in a sunny city street",
         "recurring_subjects": [],
@@ -663,12 +663,12 @@
         },
         {
           "beat": "setup",
-          "narration": "Este es tu perro. Normal… por ahora.",
+          "narration": "Este es tu perro… y de repente, ¡empieza a CRECER!",
           "visual": "custom bigdog",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Este es tu perro. Normal… por ahora.",
+          "consequence": "Este es tu perro… y de repente, ¡empieza a CRECER!",
           "claims": [
             {
               "text": "Los perros llevan miles de años viviendo con las personas.",
@@ -691,12 +691,12 @@
         },
         {
           "beat": "escalation",
-          "narration": "Y de repente crece… y crece… hasta ser como un edificio.",
+          "narration": "Crece… y crece… hasta ser como un edificio.",
           "visual": "custom bigdog",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Y de repente crece… y crece… hasta ser como un edificio.",
+          "consequence": "Crece… y crece… hasta ser como un edificio.",
           "claims": [
             {
               "text": "Hay perros, como el gran danés, más altos que un niño.",
@@ -888,12 +888,12 @@
         },
         {
           "beat": "ending",
-          "narration": "Se echa la siesta en mitad de la calle. ¿Y si mañana fuera tu gato?",
+          "narration": "Toda la ciudad lo mira dormir. Y ahora ya sabes…",
           "visual": "custom bigdog",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Se echa la siesta en mitad de la calle. ¿Y si mañana fuera tu gato?",
+          "consequence": "Toda la ciudad lo mira dormir. Y ahora ya sabes…",
           "claims": [
             {
               "text": "Los gatos duermen todavía más que los perros.",
@@ -930,7 +930,7 @@
       "title_question": "What if you had a GIANT slingshot? 😱",
       "hook": "This is what happens with a GIANT slingshot.",
       "ending_type": "surprising_conclusion",
-      "ending_line": "Right on time. Tomorrow… a BIGGER one?",
+      "ending_line": "Right on time. And that's…",
       "visual_bible": {
         "look": "toon 3D, a kid flying like a superhero after a giant wooden slingshot launch over a sunny town",
         "recurring_subjects": [],
@@ -969,12 +969,12 @@
         },
         {
           "beat": "setup",
-          "narration": "There's a GIANT slingshot on your hill.",
+          "narration": "A GIANT slingshot, right on your hill!",
           "visual": "custom slingshot",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "There's a GIANT slingshot on your hill.",
+          "consequence": "A GIANT slingshot, right on your hill!",
           "claims": [
             {
               "text": "Slingshots are thousands of years old.",
@@ -1194,12 +1194,12 @@
         },
         {
           "beat": "ending",
-          "narration": "Right on time. Tomorrow… a BIGGER one?",
+          "narration": "Right on time. And that's…",
           "visual": "custom slingshot",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Right on time. Tomorrow… a BIGGER one?",
+          "consequence": "Right on time. And that's…",
           "claims": [
             {
               "text": "Bigger slingshots can throw things farther.",

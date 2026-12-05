@@ -118,10 +118,15 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     _wag(tail, f0, f1)
 
     if stage == "small":  # your dog, on the pavement in front of your house
-        dog.location, dog.scale = (H.x + 1.5, -8.6, 0.18), (SMALL,) * 3
+        dog.location = (H.x + 1.5, -8.6, 0.18)
+        # It already starts: two jolts bigger in the second half, so the shot after the hook is never still.
+        jolts = ((f0, SMALL), (at(0.45), SMALL), (at(0.55), 0.07), (at(0.62), 0.062), (at(0.78), 0.095), (f1, 0.09))
+        for f, sc in jolts:
+            key(dog, "scale", f, (sc,) * 3)
         you = _hero((H.x - 0.8, -9.4, 0.18), 0.0, f0)
         you.look_at(f0, (H.x + 1.5, -8.6, 0.5))
-        _camera(scene, (H.x + 4.5, -5.2, 0.9), (H.x + 0.6, -8.8, 0.7), 22, f0, f1, 0.06)
+        you.look_at(at(0.6), (H.x + 1.5, -8.6, 2.0))
+        _camera(scene, (H.x + 4.5, -5.2, 0.9), (H.x + 0.6, -8.8, 0.7), 22, f0, f1, 0.25)
     elif stage == "grow":  # it grows, and grows, as tall as the buildings
         dog.location = (H.x + 4, 0, 0)
         for f, s in ((f0, SMALL), (at(0.15), SMALL), (at(0.5), 0.4), (at(0.85), 1.0), (at(0.9), 1.05), (f1, 1.0)):
