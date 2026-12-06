@@ -65,6 +65,8 @@ def test_the_ramp_scripts_pass_the_structure_rules_and_use_every_stage():
         ("jetboard", "en", 10),
         ("bigdog", "es", 10),
         ("slingshot", "en", 10),
+        ("sofa", "es", 10),
+        ("springs", "en", 10),
     ],
 )
 def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, language, count):
