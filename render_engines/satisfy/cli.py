@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import bpy  # noqa: E402
 
+from render_engines.satisfy import cans as CA  # noqa: E402
 from render_engines.satisfy import crush as C  # noqa: E402
 from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
@@ -29,6 +30,11 @@ if cmd == "bake":
         events, end = C.impacts(frames)
         C.stage(seed, end)
         fps, count, extra = C.FPS, facts["count"], {"rounds": facts["rounds"], "colour": facts["colour"]}
+    elif kind == "cans":
+        facts = CA.build(seed=seed)
+        events, end = CA.impacts(frames)
+        CA.stage(seed, end)
+        fps, count, extra = CA.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "press":
         facts = PR.build(seed=seed)
         events, end = PR.impacts(900)
