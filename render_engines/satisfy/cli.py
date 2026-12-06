@@ -16,6 +16,7 @@ from render_engines.satisfy import galton as G  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
 from render_engines.satisfy import pour as PO  # noqa: E402
 from render_engines.satisfy import press as PR  # noqa: E402
+from render_engines.satisfy import towers as TW  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 cmd, work = args[0], Path(args[1])
@@ -35,6 +36,11 @@ if cmd == "bake":
         events, end = CA.impacts(frames)
         CA.stage(seed, end)
         fps, count, extra = CA.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "towers":
+        facts = TW.build(seed=seed)
+        events, end = TW.impacts(frames)
+        TW.stage(seed, end)
+        fps, count, extra = TW.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "press":
         facts = PR.build(seed=seed)
         events, end = PR.impacts(900)
