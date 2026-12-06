@@ -35,7 +35,7 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -44,17 +44,23 @@ CALENDAR = {
     "2026-12-04": "pour",
     "2026-12-05": "crush",
     "2026-12-06": "press",
-    "2026-12-07": "liquids",
+    # Dec 6: "liquids" (balls sinking through hand-animated syrups) would look as fake as the pour the owner
+    # disliked; it waits for a real fluid simulation. A new real-physics kind takes its day.
+    "2026-12-07": "cans",
 }
+
+
+# Days without a calendar entry take these in turn; "liquids" is left out until it is a real fluid simulation.
+ROTATION = tuple(k for k in KINDS if k != "liquids")
 
 
 def plan_kind(seed: int) -> str:
     first = min(date.fromisoformat(d).toordinal() for d in CALENDAR)
-    kind = KINDS[seed % len(KINDS)]
+    kind = ROTATION[seed % len(ROTATION)]
     for day in range(min(first, seed), seed + 1):  # walk forward from the first calendar day
-        prev, kind = kind, CALENDAR.get(date.fromordinal(day).isoformat()) or KINDS[day % len(KINDS)]
+        prev, kind = kind, CALENDAR.get(date.fromordinal(day).isoformat()) or ROTATION[day % len(ROTATION)]
         if date.fromordinal(day).isoformat() not in CALENDAR and day > first and kind == prev:
-            kind = KINDS[(day + 1) % len(KINDS)]  # never the same kind two days running
+            kind = ROTATION[(day + 1) % len(ROTATION)]  # never the same kind two days running
     return kind
 
 
@@ -82,6 +88,15 @@ def synth(plan: dict, out: Path) -> Path:
             t = t_note[: int(0.12 * RATE)]
             sweep = 2 * math.pi * np.cumsum(180 + 900 * t / t[-1]) / RATE
             sound = (0.12 + 0.2 * strength) * np.exp(-t * 30) * np.minimum(1, t * 600) * np.sin(sweep)
+        elif kind == "thud":  # a heavy ball hitting the stack: a low knock
+            t = t_note[: int(0.25 * RATE)]
+            pitch = 70 + 40 * np.exp(-t * 30)
+            sound = 0.35 * np.exp(-t * 18) * np.minimum(1, t * 900) * np.sin(2 * math.pi * pitch * t)
+        elif kind == "can":  # an empty aluminium can: a bright, short, inharmonic clank
+            f0 = 900 + 700 * rng.random()
+            env = np.exp(-t_clack * 45) * np.minimum(1, t_clack * 2000)
+            tone = np.sin(2 * math.pi * f0 * t_clack) + 0.6 * np.sin(2 * math.pi * f0 * 2.76 * t_clack)
+            sound = (0.04 + 0.1 * strength) * env * tone
         elif kind == "peg":
             step = PENTATONIC[min(len(PENTATONIC) - 1, max(0, round((x + 1) / 2 * (len(PENTATONIC) - 1))))]
             f0 = 523.25 * 2 ** (step / 12)  # from C5 up
@@ -114,6 +129,34 @@ def synth(plan: dict, out: Path) -> Path:
 
 def metadata(plan: dict) -> dict:
     balls, seed = plan["balls"], plan["seed"]
+    if plan.get("kind") == "cans":
+        rounds = plan.get("rounds", ["10 CANS", "21 CANS", "55 CANS"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"Bowling ball vs {', '.join(counts[:-1])} and {counts[-1]} cans 🎳",
+            f"Can a bowling ball knock down {counts[-1]} cans? 🎳",
+            f"Bowling ball vs a {counts[-1]}-can pyramid (wait for it) 🎳",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"A bowling ball rolls into pyramids of {', '.join(counts)} cans, each one bigger. "
+                "Real physics, every can simulated. 100% 3D, made with code. 🎳\n\n"
+                "#satisfying #oddlysatisfying #asmr #bowling #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "bowling",
+                "cans",
+                "can pyramid",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
     if plan.get("kind") == "press":
         things = plan.get("things", ["rubber ball", "soda can", "jelly", "orange"])
         titles = [

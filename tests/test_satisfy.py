@@ -71,3 +71,14 @@ def test_crush_titles_show_the_weights():
 def test_press_titles_name_the_things():
     meta = satisfy.metadata({"kind": "press", "seed": 0, "balls": 4, "things": ["jelly", "candle", "clay", "orange"]})
     assert "orange" in meta["title"] and len(meta["title"]) <= 100
+
+
+def test_cans_titles_name_the_counts():
+    meta = satisfy.metadata({"kind": "cans", "seed": 0, "balls": 3, "rounds": ["10 CANS", "21 CANS", "55 CANS"]})
+    assert "55" in meta["title"] and meta["title"].endswith("#satisfying")
+
+
+def test_cans_is_tomorrows_kind():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 7).toordinal()) == "cans"
