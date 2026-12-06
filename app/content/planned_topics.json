@@ -1224,6 +1224,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu SOFÁ pudiera VOLAR? 😱",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu sofá puede VOLAR.",
+    "angle": "Estás sentado en tu sofá y de repente flota, sube más que el tejado de tu casa, vuela por la calle por encima de los coches, pasa rozando el atasco, gira en el cruce, sube por encima de todos los edificios, baja en picado y aterriza en tu puerta… y vuelve a flotar; hook adelantado.",
+    "science_basis": "Para levantar algo hay que empujar hacia abajo con una fuerza mayor que su peso; un sofá pesa unos 50 kilos.",
+    "notes": "Hand-made world (render_engines/custom/sofa.py) and script by Claude (Dec 6, for Dec 7). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu SOFÁ pudiera VOLAR? 😱",
+      "hook": "Esto es lo que pasa si tu sofá puede VOLAR.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y vuelve a flotar. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a red fabric sofa flying over a sunny city street with a kid sitting on it",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots beside the flying sofa, low over the cars, high above the roofs",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu sofá puede VOLAR.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu sofá puede VOLAR.",
+          "claims": [
+            {
+              "text": "Para volar hay que vencer al peso.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Estás en tu sofá… y de repente, ¡empieza a FLOTAR!",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Estás en tu sofá… y de repente, ¡empieza a FLOTAR!",
+          "claims": [
+            {
+              "text": "Un sofá normal pesa unos 50 kilos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "lift",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Sube… y sube… más alto que tu tejado.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Sube… y sube… más alto que tu tejado.",
+          "claims": [
+            {
+              "text": "Cuanto más subes, más lejos ves.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "roof",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y sales volando calle abajo.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y sales volando calle abajo.",
+          "claims": [
+            {
+              "text": "El aire empuja contra todo lo que se mueve.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pasas rozando el atasco. Nadie se lo cree.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pasas rozando el atasco. Nadie se lo cree.",
+          "claims": [
+            {
+              "text": "En las ciudades se pierden horas en atascos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "cars",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Giras en el cruce… inclinándote como un avión.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Giras en el cruce… inclinándote como un avión.",
+          "claims": [
+            {
+              "text": "Los aviones se inclinan para girar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "turn",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y subes por encima de todos los edificios.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y subes por encima de todos los edificios.",
+          "claims": [
+            {
+              "text": "Desde arriba, una ciudad parece una maqueta.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "high",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Bajas en picado… ¡a toda velocidad!",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Bajas en picado… ¡a toda velocidad!",
+          "claims": [
+            {
+              "text": "Al caer, las cosas van cada vez más rápido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "dive",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y aterrizas justo en tu puerta.",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y aterrizas justo en tu puerta.",
+          "claims": [
+            {
+              "text": "Frenar poco a poco hace el golpe más suave.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "land",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Y vuelve a flotar. Y ahora ya sabes…",
+          "visual": "custom sofa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y vuelve a flotar. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Para levantar algo hay que empujar más que su peso.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sofa",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your shoes had SPRINGS? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens when your shoes have SPRINGS.",
+    "angle": "Springs under your shoes, you bounce in front of your house, one bounce higher than the roof, across the park in giant hops, over the road and the cars, one huge bounce over the river, faster and faster hops, you land at school and everyone wants a pair… and that's what happens; hook up front.",
+    "science_basis": "A squashed spring stores energy and gives it back when it stretches out again.",
+    "notes": "Hand-made world (render_engines/custom/springs.py) and script by Claude (Dec 6, for Dec 7). Idea new on both channels.",
+    "script": {
+      "title_question": "What if your shoes had SPRINGS? 😱",
+      "hook": "This is what happens when your shoes have SPRINGS.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Everyone wants a pair. And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a kid bouncing on steel springs under their shoes over a sunny small town",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots beside the bouncing kid, low shots of the springs squashing, a huge bounce over the river",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens when your shoes have SPRINGS.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens when your shoes have SPRINGS.",
+          "claims": [
+            {
+              "text": "A squashed spring stores energy.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You take one step… and BOING! Higher every time.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You take one step… and BOING! Higher every time.",
+          "claims": [
+            {
+              "text": "A spring pushes back when you squash it.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "boing",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "One bounce… higher than your roof.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "One bounce… higher than your roof.",
+          "claims": [
+            {
+              "text": "The harder you squash a spring, the harder it pushes.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "higher",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Across the park in giant hops.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Across the park in giant hops.",
+          "claims": [
+            {
+              "text": "Kangaroos store energy in their legs like springs.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "park",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Right over the road and all the cars.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Right over the road and all the cars.",
+          "claims": [
+            {
+              "text": "Gravity pulls everything back down.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "road",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then one HUGE bounce over the river!",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then one HUGE bounce over the river!",
+          "claims": [
+            {
+              "text": "A jump goes farthest when you leave at an angle.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Faster… and faster… and faster.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Faster… and faster… and faster.",
+          "claims": [
+            {
+              "text": "Small, quick hops use less energy.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "faster",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "And you land at school. Right on time.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And you land at school. Right on time.",
+          "claims": [
+            {
+              "text": "Bending your knees makes a landing softer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "school",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Now everyone wants a pair.",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Now everyone wants a pair.",
+          "claims": [
+            {
+              "text": "Springs are inside pens, beds and cars.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "friends",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Everyone wants a pair. And that's…",
+          "visual": "custom springs",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Everyone wants a pair. And that's…",
+          "claims": [
+            {
+              "text": "A spring gives back the energy you put in.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "springs",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
