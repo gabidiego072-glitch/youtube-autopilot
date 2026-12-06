@@ -35,7 +35,7 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -47,6 +47,7 @@ CALENDAR = {
     # Dec 6: "liquids" (balls sinking through hand-animated syrups) would look as fake as the pour the owner
     # disliked; it waits for a real fluid simulation. A new real-physics kind takes its day.
     "2026-12-07": "cans",
+    "2026-12-08": "towers",
 }
 
 
@@ -150,6 +151,34 @@ def metadata(plan: dict) -> dict:
                 "bowling",
                 "cans",
                 "can pyramid",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "towers":
+        rounds = plan.get("rounds", ["24 BLOCKS", "42 BLOCKS", "60 BLOCKS"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"Wrecking ball vs {', '.join(counts[:-1])} and {counts[-1]} wooden blocks 🧱",
+            f"Can a wrecking ball topple a {counts[-1]}-block tower? 🧱",
+            f"Wrecking ball vs a {counts[-1]}-block tower (wait for it) 🧱",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"A steel wrecking ball swings through towers of {', '.join(counts)} wooden blocks, each one taller. "
+                "Real physics, every block simulated. 100% 3D, made with code. 🧱\n\n"
+                "#satisfying #oddlysatisfying #asmr #wreckingball #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "wrecking ball",
+                "wooden blocks",
+                "block tower",
                 "physics",
                 "asmr",
                 "relaxing",
