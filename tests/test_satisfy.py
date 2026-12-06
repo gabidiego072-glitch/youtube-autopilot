@@ -85,7 +85,8 @@ def test_cans_is_tomorrows_kind():
 
 
 def test_towers_titles_name_the_counts():
-    meta = satisfy.metadata({"kind": "towers", "seed": 1, "balls": 3, "rounds": ["24 BLOCKS", "42 BLOCKS", "60 BLOCKS"]})
+    rounds = ["24 BLOCKS", "42 BLOCKS", "60 BLOCKS"]
+    meta = satisfy.metadata({"kind": "towers", "seed": 1, "balls": 3, "rounds": rounds})
     assert "60" in meta["title"] and meta["title"].endswith("#satisfying")
 
 
