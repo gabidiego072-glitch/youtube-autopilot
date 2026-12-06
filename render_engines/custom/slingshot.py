@@ -147,7 +147,9 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         you = _hero((PULLED.x - 0.6, 0, PULLED.z - 0.3), -math.pi / 2, f0)
         you.look_at(f0, (Z.SCHOOL_X, 0, 10))
         you.raise_arm(at(0.35), at(0.45), "R", hold=60)
-        _camera(scene, (PULLED.x - 5, -1.6, PULLED.z + 2.0), (Z.SCHOOL_X, 0, 10), 24, f0, f1, 0.0)
+        cam = _camera(scene, (PULLED.x - 5, -1.6, PULLED.z + 2.0), (Z.SCHOOL_X, 0, 10), 24, f0, f1, 0.0)
+        # Dec 6: a still aim shot froze 1.5 s and failed the video QA. The camera now rises behind you.
+        key(cam, "location", f1, (PULLED.x - 5.0, -0.9, PULLED.z + 2.5))
     elif stage == "launch":  # launch!
         go = at(0.2)
         _slingshot([(f0, PULLED), (go, PULLED), (go + 3, REST + Vector((1.5, 0, 0.6))), (go + 8, REST)])
