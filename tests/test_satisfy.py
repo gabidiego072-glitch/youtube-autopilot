@@ -94,3 +94,15 @@ def test_towers_is_the_day_after_cans():
     from datetime import date
 
     assert satisfy.plan_kind(date(2026, 12, 8).toordinal()) == "towers"
+
+
+def test_stairs_titles_name_the_counts():
+    rounds = ["5 BALLS", "25 BALLS", "100 BALLS"]
+    meta = satisfy.metadata({"kind": "stairs", "seed": 2, "balls": 3, "rounds": rounds})
+    assert "100" in meta["title"] and meta["title"].endswith("#satisfying")
+
+
+def test_stairs_follows_towers():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 9).toordinal()) == "stairs"

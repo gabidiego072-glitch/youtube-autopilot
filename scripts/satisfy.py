@@ -35,7 +35,7 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers", "stairs")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -48,6 +48,7 @@ CALENDAR = {
     # disliked; it waits for a real fluid simulation. A new real-physics kind takes its day.
     "2026-12-07": "cans",
     "2026-12-08": "towers",
+    "2026-12-09": "stairs",
 }
 
 
@@ -151,6 +152,34 @@ def metadata(plan: dict) -> dict:
                 "bowling",
                 "cans",
                 "can pyramid",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "stairs":
+        rounds = plan.get("rounds", ["5 BALLS", "25 BALLS", "100 BALLS"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"{', '.join(counts[:-1])} and {counts[-1]} tennis balls down the stairs 🎾",
+            f"What do {counts[-1]} tennis balls sound like on the stairs? 🎾",
+            f"{counts[-1]} tennis balls vs a staircase (wait for it) 🎾",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"Tennis balls bouncing down a long wooden staircase: {', '.join(counts)} of them. "
+                "Real physics, every bounce simulated, every tock is a real bounce. 100% 3D, made with code. 🎾\n\n"
+                "#satisfying #oddlysatisfying #asmr #tennisball #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "tennis balls",
+                "stairs",
+                "bouncing balls",
                 "physics",
                 "asmr",
                 "relaxing",
