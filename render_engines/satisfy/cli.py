@@ -2,6 +2,7 @@
 `... -- render WORK FIRST LAST`. Bake writes WORK/scene.blend and WORK/plan.json; render writes WORK/frames/."""
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -73,6 +74,10 @@ if cmd == "bake":
         fps, count = G.FPS, balls
     sc = bpy.context.scene
     sc.frame_end = end
+    if os.environ.get("SATISFY_LOOK", "1") != "0":
+        from render_engines.satisfy import look
+
+        look.apply(sc)  # Dec 7: real materials, sky, rounded edges, depth of field and colour grade
     bpy.ops.wm.save_as_mainfile(filepath=str(work / "scene.blend"))
     plan = {
         "kind": kind,

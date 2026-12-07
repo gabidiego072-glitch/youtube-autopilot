@@ -85,7 +85,7 @@ def _texture(mat, bump: bool) -> None:
     rng = nodes.new("ShaderNodeMapRange")
     links.new(mix_n.outputs[0], rng.inputs["Value"])
     rng.inputs["From Min"].default_value, rng.inputs["From Max"].default_value = 0.3, 0.7
-    rng.inputs["To Min"].default_value, rng.inputs["To Max"].default_value = 0.78, 1.14
+    rng.inputs["To Min"].default_value, rng.inputs["To Max"].default_value = 0.72, 1.16
     mul = nodes.new("ShaderNodeMix")
     mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
     mul.inputs["Factor"].default_value = 1.0
@@ -94,7 +94,7 @@ def _texture(mat, bump: bool) -> None:
     links.new(mul.outputs[2], bsdf.inputs["Base Color"])
     if bump:
         b = nodes.new("ShaderNodeBump")
-        b.inputs["Strength"].default_value = 0.12
+        b.inputs["Strength"].default_value = 0.2
         b.inputs["Distance"].default_value = 0.05
         links.new(small.outputs["Fac"], b.inputs["Height"])
         links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
@@ -178,51 +178,119 @@ def sky(scene, seed: int = 7) -> None:
             o.visible_diffuse = False
 
 
-def haze(scene, start: float = 80.0, depth: float = 1400.0, amount: float = 0.45) -> None:
-    """Atmospheric perspective: far away things fade towards the horizon colour (mist pass in the compositor)."""
+def _node(tree, kind: str, **inputs):
+    n = tree.nodes.new(kind)
+    for k, v in inputs.items():
+        n.inputs[k].default_value = v
+    return n
+
+
+def grade(
+    scene,
+    haze: bool = True,
+    start: float = 80.0,
+    depth: float = 1400.0,
+    amount: float = 0.45,
+    ao: float = 0.45,
+    saturation: float = 1.18,
+    vignette: float = 0.28,
+    glow: bool = True,
+) -> None:
+    """The look of a real camera, in the compositor: contact shadows (ambient occlusion) in every crease,
+    atmospheric haze far away (never on the sky), a soft glow on the brightest highlights, a little more colour,
+    and a gentle vignette that pulls the eye to the middle."""
+    from render_engines.core.blender.scene import _set
+
     layer = scene.view_layers[0]
-    layer.use_pass_mist = True
+    layer.use_pass_mist = haze
     layer.use_pass_z = True
+    layer.use_pass_ambient_occlusion = ao > 0
     w = scene.world
-    if w is None:
-        return
-    w.mist_settings.start, w.mist_settings.depth, w.mist_settings.falloff = start, depth, "QUADRATIC"
     colour = (0.78, 0.86, 0.94, 1.0)
-    if w.use_nodes:
-        ramp = next((n for n in w.node_tree.nodes if n.type == "VALTORGB"), None)
-        if ramp is not None:  # the gradient skies: haze in their horizon colour
-            colour = tuple(ramp.color_ramp.elements[0].color)
+    if w is not None:
+        w.mist_settings.start, w.mist_settings.depth, w.mist_settings.falloff = start, depth, "QUADRATIC"
+        if w.use_nodes:
+            ramp = next((n for n in w.node_tree.nodes if n.type == "VALTORGB"), None)
+            if ramp is not None:  # the gradient skies: haze in their horizon colour
+                colour = tuple(ramp.color_ramp.elements[0].color)
     scene.use_nodes = True
     tree = scene.node_tree
     rl = next((n for n in tree.nodes if n.type == "R_LAYERS"), None) or tree.nodes.new("CompositorNodeRLayers")
     comp = next((n for n in tree.nodes if n.type == "COMPOSITE"), None) or tree.nodes.new("CompositorNodeComposite")
-    with contextlib.suppress(Exception):
-        tree.links.new(rl.outputs["Image"], comp.inputs["Image"])
-    if "Mist" not in rl.outputs:
-        return
-    scale = tree.nodes.new("CompositorNodeMath")
-    scale.operation = "MULTIPLY"
-    scale.inputs[1].default_value = amount
-    tree.links.new(rl.outputs["Mist"], scale.inputs[0])
-    solid = tree.nodes.new("CompositorNodeMath")  # 1 on geometry, 0 on the sky (the sky has no depth)
+    img = rl.outputs["Image"]
+    solid = _node(tree, "CompositorNodeMath")  # 1 on geometry, 0 on the sky (the sky has no depth)
     solid.operation = "LESS_THAN"
     solid.inputs[1].default_value = 20000.0
     tree.links.new(rl.outputs["Depth"], solid.inputs[0])
-    only = tree.nodes.new("CompositorNodeMath")
-    only.operation = "MULTIPLY"
-    tree.links.new(scale.outputs[0], only.inputs[0])
-    tree.links.new(solid.outputs[0], only.inputs[1])
-    scale = only
-    mix = tree.nodes.new("CompositorNodeMixRGB")
-    mix.inputs[2].default_value = colour
-    tree.links.new(scale.outputs[0], mix.inputs[0])
-    tree.links.new(rl.outputs["Image"], mix.inputs[1])
-    sat = tree.nodes.new("CompositorNodeHueSat")  # AgX is a little pastel: a touch more colour
-    sat.inputs["Saturation"].default_value = 1.15
-    tree.links.new(mix.outputs[0], sat.inputs["Image"])
+    if ao > 0 and "AO" in rl.outputs:
+        occl = _node(tree, "CompositorNodeMixRGB")
+        occl.blend_type = "MULTIPLY"
+        occl.inputs[0].default_value = ao
+        tree.links.new(img, occl.inputs[1])
+        tree.links.new(rl.outputs["AO"], occl.inputs[2])
+        img = occl.outputs[0]
+    if haze and "Mist" in rl.outputs:
+        scale = _node(tree, "CompositorNodeMath")
+        scale.operation = "MULTIPLY"
+        scale.inputs[1].default_value = amount
+        tree.links.new(rl.outputs["Mist"], scale.inputs[0])
+        only = _node(tree, "CompositorNodeMath")
+        only.operation = "MULTIPLY"
+        tree.links.new(scale.outputs[0], only.inputs[0])
+        tree.links.new(solid.outputs[0], only.inputs[1])
+        mix = _node(tree, "CompositorNodeMixRGB")
+        mix.inputs[2].default_value = colour
+        tree.links.new(only.outputs[0], mix.inputs[0])
+        tree.links.new(img, mix.inputs[1])
+        img = mix.outputs[0]
+    if glow:
+        g = tree.nodes.new("CompositorNodeGlare")
+        with contextlib.suppress(Exception):
+            _set(g, "Glare_type", "FOG_GLOW")
+            _set(g, "glare_type", "FOG_GLOW")
+        for name, value in (
+            ("Threshold", 0.9),
+            ("threshold", 0.9),
+            ("Mix", -0.75),
+            ("mix", -0.75),
+            ("Strength", 0.25),
+            ("Size", 7),
+            ("size", 7),
+        ):
+            with contextlib.suppress(Exception):
+                _set(g, name, value)
+        tree.links.new(img, g.inputs["Image"])
+        img = g.outputs["Image"]
+    sat = _node(tree, "CompositorNodeHueSat")
+    sat.inputs["Saturation"].default_value = saturation
+    tree.links.new(img, sat.inputs["Image"])
+    img = sat.outputs[0]
+    if vignette > 0:
+        mask = tree.nodes.new("CompositorNodeEllipseMask")
+        mask.width, mask.height = 0.95, 0.75
+        with contextlib.suppress(Exception):
+            mask.inputs["Value"].default_value = 1.0
+        blur = tree.nodes.new("CompositorNodeBlur")
+        with contextlib.suppress(Exception):
+            blur.use_relative = True
+            blur.factor_x = blur.factor_y = 25
+        with contextlib.suppress(Exception):
+            blur.size_x = blur.size_y = 200
+        tree.links.new(mask.outputs[0], blur.inputs[0])
+        dark = _node(tree, "CompositorNodeMath")  # 1 in the middle, 1 - vignette at the corners
+        dark.operation = "MULTIPLY_ADD"
+        dark.inputs[1].default_value = vignette
+        dark.inputs[2].default_value = 1.0 - vignette
+        tree.links.new(blur.outputs[0], dark.inputs[0])
+        vig = _node(tree, "CompositorNodeMixRGB")
+        vig.blend_type = "MULTIPLY"
+        vig.inputs[0].default_value = 1.0
+        tree.links.new(img, vig.inputs[1])
+        tree.links.new(dark.outputs[0], vig.inputs[2])
+        img = vig.outputs[0]
     for link in list(comp.inputs["Image"].links):
         tree.links.remove(link)
-    tree.links.new(sat.outputs[0], comp.inputs["Image"])
+    tree.links.new(img, comp.inputs["Image"])
 
 
 GRASSY = ("grass", "w_ground", "hill_grass", "pitch")
@@ -312,5 +380,7 @@ def apply(scene, params: dict | None = None) -> None:
     edges(scene)
     light(scene)
     sky(scene)
-    with contextlib.suppress(Exception):  # the compositor API moves between Blender versions
-        haze(scene)
+    try:  # the compositor API moves between Blender versions
+        grade(scene)
+    except Exception as e:  # a plain render is still a render
+        print("polish: grade skipped:", e)
