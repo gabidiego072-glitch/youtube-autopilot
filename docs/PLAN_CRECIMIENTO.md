@@ -43,6 +43,19 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   Latinoamérica, conviene un vocabulario neutro (coche/carro, ascensor/elevador) y probar otra voz.
 - Revisión semanal con los números de cada vídeo nuevo frente a la línea base de este informe.
 
+## Seguimiento 7 dic 2026 (channel-report, datos reales de la API)
+
+| Canal | Suscriptores | Vistas totales | engaged_ratio mediano (vídeos con dato) | Mejor |
+|---|---|---|---|---|
+| Español | 36 (25 el 28 nov) | 34.403 | 0,39 (30 vídeos) | 1,0 |
+| Inglés | 10 (4 el 28 nov) | 19.732 | 0,36 (23) | 0,51 |
+| Satisfy | 7 | 21.789 | 0,44 (5) | 0,46 |
+
+- Suben los tres canales, pero ninguno llega aún al objetivo de 0,55: el gancho de los 2 primeros segundos
+  sigue siendo el freno. Satisfy (ya en acción en el fotograma 1) es el que mejor retiene.
+- Hecho esta semana: mundos nuevos (playa, granja, nieve, desierto), gráficos mejorados en todos los mundos y
+  materiales reales en Satisfy. Medir el lunes 14 dic si sube el engaged_ratio de los vídeos nuevos.
+
 ## Decisiones del dueño
 
 1. Una sesión semanal para escribir y montar los 7 + 7 guiones de la semana siguiente.
