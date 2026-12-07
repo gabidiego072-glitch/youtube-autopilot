@@ -16,4 +16,8 @@ def run_custom(spec: dict, ctx, scene) -> None:
     if not name.isidentifier():
         raise ValueError(f"bad custom module {name!r}")
     module = importlib.import_module(f"render_engines.custom.{name}")
-    module.build(spec, ctx, scene, dict(custom.get("params") or {}))
+    params = dict(custom.get("params") or {})
+    module.build(spec, ctx, scene, params)
+    from render_engines.custom import polish
+
+    polish.apply(scene, params)  # Dec 7: better surfaces, edges, light, sky and haze for every world

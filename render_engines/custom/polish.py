@@ -1,0 +1,316 @@
+"""A finishing pass over every hand-made scene (Dec 7, the owner: "mejora los gráficos de todos los mundos
+bastante más"). Run after the kit has built its scene, so every world gets it at once:
+
+- surfaces: big flat-coloured things (ground, roads, walls, roofs, mountains, cars) get a soft procedural colour
+  variation and, when rough, a fine bump, so they stop looking like plastic;
+- edges: boxy objects get a small bevel that catches the light;
+- light: softer sun shadows and a little more sky light, so shadows are never dead flat;
+- sky: a few far clouds when the sky is empty;
+- depth: atmospheric haze in the distance (the mist pass, mixed in the compositor), so far things fade into the
+  sky like in a real photo.
+Characters and small props are left as they are (noise on a face looks like dirt).
+"""
+
+from __future__ import annotations
+
+import contextlib
+import math
+import os
+import random
+
+import bpy
+
+BIG = 3.0  # metres: anything this size or bigger gets the surface variation
+BUMPY = 6.0  # ...and this size or bigger, if rough, a fine bump too
+MAX_BEVEL_FACES = 3000  # big batched meshes (cities) are skipped: the bevel would multiply their faces
+
+
+def _skip(mat) -> bool:
+    if not mat or not mat.use_nodes:
+        return True
+    bsdf = next((n for n in mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None or bsdf.inputs["Base Color"].links:
+        return True  # already textured (wood, ice with a texture, ...)
+    if bsdf.inputs["Emission Strength"].default_value > 0.05:
+        return True  # lamps, screens, labels
+    if bsdf.inputs["Transmission Weight"].default_value > 0.5 or bsdf.inputs["Alpha"].default_value < 0.99:
+        return True
+    r, g, b, _a = bsdf.inputs["Base Color"].default_value
+    if min(r, g, b) > 0.7:
+        return True  # snow and white paint stay clean
+    return any(
+        w in mat.name.lower()
+        for w in (
+            "glass",
+            "water",
+            "sea",
+            "river",
+            "lake",
+            "ice",
+            "cloud",
+            "puff",
+            "mist",
+            "smoke",
+            "label",
+            "sky",
+            "line",
+            "snow",
+        )
+    )
+
+
+def _texture(mat, bump: bool) -> None:
+    nt = mat.node_tree
+    nodes, links = nt.nodes, nt.links
+    bsdf = next(n for n in nodes if n.type == "BSDF_PRINCIPLED")
+    base = tuple(bsdf.inputs["Base Color"].default_value)
+    coord = nodes.new("ShaderNodeTexCoord")
+    big = nodes.new("ShaderNodeTexNoise")  # large soft patches: wear, dirt, sun-bleached areas
+    big.inputs["Scale"].default_value = 0.08
+    big.inputs["Detail"].default_value = 4.0
+    small = nodes.new("ShaderNodeTexNoise")  # fine grain
+    small.inputs["Scale"].default_value = 1.4
+    small.inputs["Detail"].default_value = 6.0
+    for n in (big, small):
+        links.new(coord.outputs["Object"], n.inputs["Vector"])
+    mix_n = nodes.new("ShaderNodeMath")
+    mix_n.operation = "MULTIPLY_ADD"  # big * 0.7 + small * 0.3
+    links.new(big.outputs["Fac"], mix_n.inputs[0])
+    mix_n.inputs[1].default_value = 0.7
+    sm = nodes.new("ShaderNodeMath")
+    sm.operation = "MULTIPLY"
+    links.new(small.outputs["Fac"], sm.inputs[0])
+    sm.inputs[1].default_value = 0.3
+    links.new(sm.outputs[0], mix_n.inputs[2])
+    rng = nodes.new("ShaderNodeMapRange")
+    links.new(mix_n.outputs[0], rng.inputs["Value"])
+    rng.inputs["From Min"].default_value, rng.inputs["From Max"].default_value = 0.3, 0.7
+    rng.inputs["To Min"].default_value, rng.inputs["To Max"].default_value = 0.78, 1.14
+    mul = nodes.new("ShaderNodeMix")
+    mul.data_type, mul.blend_type = "RGBA", "MULTIPLY"
+    mul.inputs["Factor"].default_value = 1.0
+    mul.inputs[6].default_value = base  # A
+    links.new(rng.outputs["Result"], mul.inputs[7])  # B (a grey)
+    links.new(mul.outputs[2], bsdf.inputs["Base Color"])
+    if bump:
+        b = nodes.new("ShaderNodeBump")
+        b.inputs["Strength"].default_value = 0.12
+        b.inputs["Distance"].default_value = 0.05
+        links.new(small.outputs["Fac"], b.inputs["Height"])
+        links.new(b.outputs["Normal"], bsdf.inputs["Normal"])
+
+
+def surfaces(scene) -> int:
+    seen: dict = {}
+    for ob in scene.objects:
+        if ob.type != "MESH" or not ob.material_slots:
+            continue
+        size = max(ob.dimensions) if ob.dimensions else 0.0
+        if size < BIG:
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is not None:
+                seen[m.name] = max(seen.get(m.name, 0.0), size)
+    done = 0
+    for name, size in seen.items():
+        m = bpy.data.materials[name]
+        if _skip(m):
+            continue
+        bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        _texture(m, bump=size >= BUMPY and bsdf.inputs["Roughness"].default_value >= 0.6)
+        done += 1
+    return done
+
+
+def edges(scene) -> None:
+    for ob in scene.objects:
+        if ob.type != "MESH" or not ob.data or len(ob.data.polygons) > MAX_BEVEL_FACES or ob.modifiers:
+            continue
+        if max(ob.dimensions) < 0.8 or any(w in ob.name.lower() for w in ("ground", "sea", "river", "lake", "road")):
+            continue
+        if len(ob.data.polygons) and all(len(p.vertices) == 4 for p in ob.data.polygons[:24]):  # boxy
+            mod = ob.modifiers.new("polish_bevel", "BEVEL")
+            mod.width, mod.segments, mod.limit_method, mod.angle_limit = 0.04, 1, "ANGLE", 0.6
+            with contextlib.suppress(AttributeError):
+                mod.harden_normals = False
+
+
+def light(scene) -> None:
+    for ob in scene.objects:
+        if ob.type == "LIGHT" and ob.data.type == "SUN":
+            ob.data.angle = max(ob.data.angle, 0.05)  # about 3 degrees: soft shadow edges, like a real sun
+    w = scene.world
+    if w and w.use_nodes and "Background" in w.node_tree.nodes:
+        bg = w.node_tree.nodes["Background"].inputs[1]
+        bg.default_value = max(bg.default_value, 1.15)
+
+
+def sky(scene, seed: int = 7) -> None:
+    """Far clouds around the scene, when it has none, so the sky is not an empty gradient."""
+    if any("cloud" in o.name.lower() or "puff" in o.name.lower() for o in scene.objects):
+        return
+    from render_engines.custom import parts as P
+
+    rng = random.Random(seed)
+    cam = scene.camera
+    c = cam.matrix_world.translation if cam else (0, 0, 0)
+    me = P.ball_mesh("polish_cloud", 1.0, 0.45, 2)
+    white = P.mat("polish_cloud_white", "#ffffff", rough=1.0, emit=0.25)
+    for k in range(18):
+        a = k / 18 * 6.283 + rng.uniform(-0.15, 0.15)
+        r = rng.uniform(900, 1400)
+        z = rng.uniform(160, 320)
+        s = rng.uniform(50, 110)
+        for j in range(rng.randint(3, 5)):
+            o = P.instance(
+                f"polish_cloud{k}_{j}",
+                me,
+                white,
+                (
+                    c[0] + r * math.cos(a) + rng.uniform(-1, 1) * s,
+                    c[1] + r * math.sin(a) + rng.uniform(-0.5, 0.5) * s,
+                    z + rng.uniform(-0.1, 0.2) * s,
+                ),
+                s * rng.uniform(0.5, 1.0),
+            )
+            o.visible_shadow = False
+            o.visible_diffuse = False
+
+
+def haze(scene, start: float = 80.0, depth: float = 1400.0, amount: float = 0.45) -> None:
+    """Atmospheric perspective: far away things fade towards the horizon colour (mist pass in the compositor)."""
+    layer = scene.view_layers[0]
+    layer.use_pass_mist = True
+    layer.use_pass_z = True
+    w = scene.world
+    if w is None:
+        return
+    w.mist_settings.start, w.mist_settings.depth, w.mist_settings.falloff = start, depth, "QUADRATIC"
+    colour = (0.78, 0.86, 0.94, 1.0)
+    if w.use_nodes:
+        ramp = next((n for n in w.node_tree.nodes if n.type == "VALTORGB"), None)
+        if ramp is not None:  # the gradient skies: haze in their horizon colour
+            colour = tuple(ramp.color_ramp.elements[0].color)
+    scene.use_nodes = True
+    tree = scene.node_tree
+    rl = next((n for n in tree.nodes if n.type == "R_LAYERS"), None) or tree.nodes.new("CompositorNodeRLayers")
+    comp = next((n for n in tree.nodes if n.type == "COMPOSITE"), None) or tree.nodes.new("CompositorNodeComposite")
+    with contextlib.suppress(Exception):
+        tree.links.new(rl.outputs["Image"], comp.inputs["Image"])
+    if "Mist" not in rl.outputs:
+        return
+    scale = tree.nodes.new("CompositorNodeMath")
+    scale.operation = "MULTIPLY"
+    scale.inputs[1].default_value = amount
+    tree.links.new(rl.outputs["Mist"], scale.inputs[0])
+    solid = tree.nodes.new("CompositorNodeMath")  # 1 on geometry, 0 on the sky (the sky has no depth)
+    solid.operation = "LESS_THAN"
+    solid.inputs[1].default_value = 20000.0
+    tree.links.new(rl.outputs["Depth"], solid.inputs[0])
+    only = tree.nodes.new("CompositorNodeMath")
+    only.operation = "MULTIPLY"
+    tree.links.new(scale.outputs[0], only.inputs[0])
+    tree.links.new(solid.outputs[0], only.inputs[1])
+    scale = only
+    mix = tree.nodes.new("CompositorNodeMixRGB")
+    mix.inputs[2].default_value = colour
+    tree.links.new(scale.outputs[0], mix.inputs[0])
+    tree.links.new(rl.outputs["Image"], mix.inputs[1])
+    sat = tree.nodes.new("CompositorNodeHueSat")  # AgX is a little pastel: a touch more colour
+    sat.inputs["Saturation"].default_value = 1.15
+    tree.links.new(mix.outputs[0], sat.inputs["Image"])
+    for link in list(comp.inputs["Image"].links):
+        tree.links.remove(link)
+    tree.links.new(sat.outputs[0], comp.inputs["Image"])
+
+
+GRASSY = ("grass", "w_ground", "hill_grass", "pitch")
+
+
+def _is_green(m) -> bool:
+    if not m or not m.use_nodes:
+        return False
+    bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    if bsdf is None:
+        return False
+    r, g, b, _a = bsdf.inputs["Base Color"].default_value if not bsdf.inputs["Base Color"].links else (0, 0, 0, 0)
+    return g > r * 1.25 and g > b * 1.25
+
+
+def grass(scene, count: int = 7000, radius: float = 60.0, seed: int = 11) -> None:
+    """Tufts of grass and a few flowers on green ground around where the camera looks, one batched mesh: the
+    lawns stop looking like painted plastic. Placed by casting rays down, so they sit on hills too."""
+    import bmesh
+    from mathutils import Matrix, Vector
+
+    cam = scene.camera
+    if cam is None:
+        return
+    deps = bpy.context.evaluated_depsgraph_get()
+    f_mid = (scene.frame_start + scene.frame_end) // 2
+    scene.frame_set(f_mid)
+    deps.update()
+    origin = cam.matrix_world.translation.copy()
+    look = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1))
+    rng = random.Random(seed)
+    blades, flowers = bmesh.new(), bmesh.new()
+    placed = 0
+    for _ in range(count * 3):
+        if placed >= count:
+            break
+        d = rng.uniform(2.0, radius) ** 1.0
+        a = rng.uniform(-0.75, 0.75)
+        fx, fy = look.x, look.y
+        n = math.hypot(fx, fy) or 1.0
+        fx, fy = fx / n, fy / n
+        x = origin.x + d * (fx * math.cos(a) - fy * math.sin(a))
+        y = origin.y + d * (fx * math.sin(a) + fy * math.cos(a))
+        hit, loc, _nrm, _i, ob, _m = scene.ray_cast(deps, Vector((x, y, origin.z + 400)), Vector((0, 0, -1)))
+        if not hit or not ob or not ob.material_slots:
+            continue
+        m = ob.material_slots[0].material
+        if not (_is_green(m) or (m and m.name.split(".")[0] in GRASSY and _is_green(m))):
+            continue
+        h = rng.uniform(0.12, 0.3)
+        target = flowers if rng.random() < 0.03 else blades
+        g = bmesh.ops.create_cone(
+            target,
+            cap_ends=False,
+            segments=3,
+            radius1=rng.uniform(0.04, 0.08),
+            radius2=0.0,
+            depth=h if target is blades else 0.06,
+        )
+        z = loc.z + (h / 2 if target is blades else 0.2)
+        bmesh.ops.transform(
+            target,
+            matrix=Matrix.Translation((loc.x, loc.y, z)) @ Matrix.Rotation(rng.uniform(0, 6.3), 4, "Z"),
+            verts=g["verts"],
+        )
+        placed += 1
+    for name, bm, colour in (("polish_grass", blades, "#3f8f37"), ("polish_flowers", flowers, "#f4f1ea")):
+        me = bpy.data.meshes.new(name)
+        bm.to_mesh(me)
+        bm.free()
+        if not me.polygons:
+            continue
+        from render_engines.custom import parts as P
+
+        me.materials.append(P.mat(name, colour, rough=0.9))
+        obj = bpy.data.objects.new(name, me)
+        scene.collection.objects.link(obj)
+
+
+def apply(scene, params: dict | None = None) -> None:
+    params = params or {}
+    if params.get("polish") is False or os.environ.get("POLISH") == "0":  # off for one scene, or for an A/B test
+        return
+    with contextlib.suppress(Exception):
+        grass(scene)
+    surfaces(scene)
+    edges(scene)
+    light(scene)
+    sky(scene)
+    with contextlib.suppress(Exception):  # the compositor API moves between Blender versions
+        haze(scene)
