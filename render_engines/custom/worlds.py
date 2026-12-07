@@ -1,0 +1,426 @@
+"""New 3D worlds for both channels (Dec 7: the owner asked for more variety than the same hill, river, school and
+houses). Each world is a function that builds the whole place and returns its key points, so a story kit can put its
+action there:
+
+    W.beach(scene)   -> sand, the sea, a long wooden pier, a lighthouse, umbrellas, boats, palm trees, beach houses
+    W.farm(scene)    -> crop fields, a red barn, a silo, a windmill, cows, hay bales, a tractor, fences
+    W.snow(scene)    -> snowy mountains, pine forest, wooden cabins, a frozen lake, a ski lift, a snowman
+    W.desert(scene)  -> orange sand, red rock mesas, cactus, a long straight road, a petrol station, rocks
+
+All of them are flat where the action is (z = 0), so characters, cars and props stand on the ground without a
+height function. params for previews: stage = the world's name; a person stands at its "spot" and the camera looks
+at the landmark.
+"""
+
+from __future__ import annotations
+
+import math
+import random
+
+import bmesh
+import bpy
+from mathutils import Matrix, Vector
+
+from render_engines.core.blender.animation import key
+from render_engines.core.colors import hex_to_linear
+from render_engines.custom import parts as P
+from render_engines.custom.ramp import _camera, _hero
+
+STAGES = ("beach", "farm", "snow", "desert")
+
+
+# ------------------------------------------------------------------ shared helpers
+
+
+def sky(scene, low: str, high: str, sun: float = 3.6, sun_dir=(50, -30)) -> None:
+    """A gradient sky (low colour at the horizon, high colour overhead) and a sun."""
+    world = scene.world or bpy.data.worlds.new("w_world")
+    scene.world = world
+    world.use_nodes = True
+    nodes, links = world.node_tree.nodes, world.node_tree.links
+    coord, split, ramp = (
+        nodes.new("ShaderNodeTexCoord"),
+        nodes.new("ShaderNodeSeparateXYZ"),
+        nodes.new("ShaderNodeValToRGB"),
+    )
+    links.new(coord.outputs["Generated"], split.inputs[0])
+    links.new(split.outputs["Z"], ramp.inputs["Fac"])
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[1].position = 0.0, 0.3
+    ramp.color_ramp.elements[0].color = hex_to_linear(low)
+    ramp.color_ramp.elements[1].color = hex_to_linear(high)
+    links.new(ramp.outputs["Color"], nodes["Background"].inputs[0])
+    s = bpy.data.objects.new("w_sun", bpy.data.lights.new("w_sun", "SUN"))
+    s.data.energy = sun
+    s.rotation_euler = (math.radians(sun_dir[0]), 0, math.radians(sun_dir[1]))
+    scene.collection.objects.link(s)
+
+
+def ground(colour: str, rough: float = 1.0, size: float = 6000) -> None:
+    P._mesh_object("w_ground", [(P.mat("w_ground", colour, rough), [((0, 0, -0.12), (size, size, 0.1))])])
+
+
+def cones(name: str, material, items, segments: int = 12):
+    """Many cones/cylinders in ONE object (fast): items = [(x, y, z_base, r_bottom, r_top, height), ...]."""
+    bm = bmesh.new()
+    for x, y, z, r1, r2, h in items:
+        geom = bmesh.ops.create_cone(bm, cap_ends=True, segments=segments, radius1=r1, radius2=r2, depth=h)
+        bmesh.ops.transform(bm, matrix=Matrix.Translation((x, y, z + h / 2)), verts=geom["verts"])
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(material)
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def spheres(name: str, material, items, subdivisions: int = 2):
+    """Many smooth balls in ONE object: items = [(x, y, z, rx, ry, rz), ...]."""
+    bm = bmesh.new()
+    for x, y, z, rx, ry, rz in items:
+        geom = bmesh.ops.create_icosphere(bm, subdivisions=subdivisions, radius=1.0)
+        bmesh.ops.transform(
+            bm, matrix=Matrix.Translation((x, y, z)) @ Matrix.Diagonal((rx, ry, rz, 1)), verts=geom["verts"]
+        )
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    me.materials.append(material)
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+    return obj
+
+
+def _gable(name: str, x: float, y: float, w: float, d: float, h: float, rise: float, colour: str) -> None:
+    """A pitched roof over a w x d box whose walls are h high (ridge along x)."""
+    verts = [
+        (x - w / 2 - 0.5, y - d / 2 - 0.5, h),
+        (x + w / 2 + 0.5, y - d / 2 - 0.5, h),
+        (x + w / 2 + 0.5, y + d / 2 + 0.5, h),
+        (x - w / 2 - 0.5, y + d / 2 + 0.5, h),
+        (x - w / 2 - 0.5, y, h + rise),
+        (x + w / 2 + 0.5, y, h + rise),
+    ]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], [(0, 1, 5, 4), (3, 4, 5, 2), (0, 4, 3), (1, 2, 5)])
+    me.materials.append(P.mat(name, colour, rough=0.8))
+    obj = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(obj)
+
+
+def _boats(rng, xs, ys) -> None:
+    hulls, cabins, sails, masts = [], [], [], []
+    for x, y in zip(xs, ys, strict=True):
+        hulls.append(((x, y, -0.4), (6.5, 2.4, 1.2)))
+        if rng.random() < 0.5:
+            cabins.append(((x - 0.6, y, 0.8), (2.4, 1.8, 1.2)))
+        else:
+            masts.append((x, y, 0.8, 0.08, 0.08, 7.0))
+            sails.append((x + 0.3, y, 1.6))
+    P._mesh_object("w_hulls", [(P.mat("w_hull", "#f2f2f2", 0.5), hulls), (P.mat("w_cabin", "#2f6db5", 0.6), cabins)])
+    if masts:
+        cones("w_masts", P.mat("w_mast", "#8a6b3d"), masts, 6)
+        verts, faces = [], []
+        for x, y, z in sails:
+            b = len(verts)
+            verts += [(x, y, z), (x, y, z + 5.5), (x + 3.2, y, z)]
+            faces.append((b, b + 1, b + 2))
+        me = bpy.data.meshes.new("w_sails")
+        me.from_pydata(verts, [], faces)
+        me.materials.append(P.mat("w_sail", "#fbf7ee", 0.9))
+        obj = bpy.data.objects.new("w_sails", me)
+        bpy.context.scene.collection.objects.link(obj)
+
+
+def _palms(name: str, points, rng) -> None:
+    trunks, leaves = [], []
+    for x, y in points:
+        h = rng.uniform(6, 9)
+        trunks.append((x, y, 0, 0.35, 0.25, h))
+        for k in range(6):
+            a = k / 6 * 2 * math.pi + rng.uniform(-0.2, 0.2)
+            leaves.append((x + 1.8 * math.cos(a), y + 1.8 * math.sin(a), h - 0.2, 2.2, 0.6, 0.25))
+    cones(f"{name}_trunks", P.mat("w_palm_trunk", "#9a7b4f"), trunks, 8)
+    spheres(f"{name}_leaves", P.mat("w_palm_leaf", "#3c9a3c"), leaves, 1)
+
+
+def _pines(name: str, points, rng, snowy: bool = False) -> None:
+    trunks, needles, caps = [], [], []
+    for x, y in points:
+        s = rng.uniform(0.8, 1.5)
+        trunks.append((x, y, 0, 0.3 * s, 0.3 * s, 1.5 * s))
+        for k in range(3):
+            needles.append((x, y, (1.2 + 1.6 * k) * s, (2.4 - 0.6 * k) * s, 0.0, 3.0 * s))
+            if snowy:
+                caps.append((x, y, (2.6 + 1.6 * k) * s, (1.0 - 0.25 * k) * s, 0.0, 1.6 * s))
+    cones(f"{name}_trunks", P.mat("trunk", "#7a4f2a"), trunks, 6)
+    cones(f"{name}_needles", P.mat("w_pine", "#2f6b3a"), needles, 8)
+    if caps:
+        cones(f"{name}_snow", P.mat("w_snowcap", "#f7fbff", 0.9), caps, 8)
+
+
+# ------------------------------------------------------------------ the worlds
+
+
+def beach(scene) -> dict:
+    """Sand along y; the sea from x = 40 on; a pier out to sea at y = 0; the lighthouse on a rock at the pier's end."""
+    rng = random.Random(1201)
+    sky(scene, "#f6e6c8", "#6fb7ea", sun=4.2)
+    ground("#d6b06e")
+    P._mesh_object("w_sea", [(P.mat("w_sea", "#1f86b8", rough=0.06), [((1540, 0, -0.06), (3000, 6000, 0.08))])])
+    foam = [((40.5 + 1.2 * k, 0, -0.04), (0.6, 6000, 0.06)) for k in range(2)]
+    P._mesh_object("w_foam", [(P.mat("w_foam", "#f4fbff", 0.6), foam)])
+    deck = [((40 + 60, 0, 1.6), (120, 5, 0.35))]
+    posts = [(x, s * 2.2, -0.5, 0.25, 0.25, 2.2) for x in range(42, 160, 6) for s in (1, -1)]
+    P._mesh_object("w_pier", [(P.mat("w_plank", "#a0764b", 0.8), deck)])
+    cones("w_pier_posts", P.mat("w_post", "#6b4a2e"), posts, 6)
+    lx = 168.0
+    spheres("w_rock", P.mat("w_rock", "#7d7a74", 0.95), [(lx, 0, 0, 12, 10, 4)], 2)
+    tower = [(lx, 0, 3.0 + 4 * k, 2.6 - 0.25 * k, 2.6 - 0.25 * (k + 1), 4) for k in range(5)]
+    cones("w_lighthouse_red", P.mat("w_lh_red", "#c0392b", 0.6), tower[0::2], 20)
+    cones("w_lighthouse_white", P.mat("w_lh_white", "#f4f4f4", 0.6), tower[1::2], 20)
+    cones("w_lamp", P.mat("w_lamp", "#ffe08a", 0.3, emit=2.0), [(lx, 0, 23, 1.3, 1.3, 2.0)], 16)
+    cones("w_lamp_roof", P.mat("w_lh_red", "#c0392b"), [(lx, 0, 25, 1.7, 0.0, 1.6)], 16)
+    # umbrellas, towels, palms, a kiosk and the beach houses behind
+    poles, tops, towels = [], [], []
+    colours = ["#e74c3c", "#f1c40f", "#3498db", "#ecf0f1", "#2ecc71"]
+    tops_by = {c: [] for c in colours}
+    for _ in range(40):
+        x, y = rng.uniform(5, 34), rng.uniform(-160, 160)
+        if abs(y) < 8:
+            continue
+        poles.append((x, y, 0, 0.06, 0.06, 2.4))
+        tops_by[rng.choice(colours)].append((x, y, 2.0, 1.8, 0.0, 0.7))
+        towels.append(((x + 1.6, y, 0.0), (1.0, 1.9, 0.03)))
+    cones("w_umbrella_poles", P.mat("w_pole", "#ecf0f1"), poles, 6)
+    for c, items in tops_by.items():
+        if items:
+            tops.append(cones(f"w_umbrella_{c[1:]}", P.mat(f"w_umb_{c[1:]}", c, 0.7), items, 12))
+    P._mesh_object("w_towels", [(P.mat("w_towel", "#e67e22", 0.9), towels)])
+    _palms("w_palms", [(rng.uniform(-30, -8), rng.uniform(-200, 200)) for _ in range(30)], rng)
+    P._mesh_object(
+        "w_kiosk",
+        [
+            (P.mat("w_kiosk", "#f6e7cf", 0.8), [((-6, 14, 0), (5, 4, 3))]),
+            (P.mat("w_kiosk_top", "#e74c3c", 0.7), [((-6, 14, 3), (6, 5, 0.4))]),
+        ],
+    )
+    P._mesh_object("w_prom", [(P.mat("walk", "#c9c3b8", 0.9), [((-40, 0, -0.02), (10, 6000, 0.05))])])
+    lots = [
+        (x + rng.uniform(-2, 2), y, rng.uniform(9, 12), rng.uniform(8, 10), rng.uniform(5, 8), 1)
+        for x in (-60, -82)
+        for y in range(-300, 300, 20)
+    ]
+    P.houses("w_beach_houses", lots, seed=1201)
+    _boats(rng, [rng.uniform(70, 260) for _ in range(8)], [rng.uniform(-150, 150) for _ in range(8)])
+    return {
+        "spot": Vector((20, -12, 0)),
+        "landmark": Vector((lx, 0, 12)),
+        "pier_end": Vector((160, 0, 1.95)),
+        "sea_x": 40.0,
+        "beach_x": (0, 40),
+    }
+
+
+def farm(scene) -> dict:
+    """Fields all around; a dirt road along x at y = 0; the barn and silo at x = 30, y = 25; a windmill on the left."""
+    rng = random.Random(1202)
+    sky(scene, "#fbe9c9", "#7cb9e8", sun=4.0)
+    ground("#7cc46a")
+    P._mesh_object("w_dirt_road", [(P.mat("w_dirt", "#b08a5a", 1.0), [((0, 0, -0.03), (6000, 7, 0.04))])])
+    crops = {"#e2c044": [], "#6fae3c": [], "#8a5a34": []}
+    keys = list(crops)
+    for i, (fx, fy) in enumerate([(x, y) for x in range(-300, 320, 90) for y in (-60, 60, -150, 150)]):
+        if abs(fx - 30) < 50 and fy == 60:
+            continue  # the farmyard
+        c = keys[(i + rng.randrange(3)) % 3]
+        for r in range(14):
+            crops[c].append(((fx, fy - 38 + r * 5.6, 0), (80, 3.2, 0.7 if c != "#8a5a34" else 0.2)))
+    for c, boxes in crops.items():
+        P._mesh_object(f"w_crop{c[1:]}", [(P.mat(f"w_crop{c[1:]}", c, 1.0), boxes)])
+    bx, by = 30.0, 28.0
+    P._mesh_object(
+        "w_barn",
+        [
+            (P.mat("w_barn", "#b23a2e", 0.85), [((bx, by, 0), (16, 12, 8))]),
+            (
+                P.mat("w_trim", "#f4f1ea", 0.8),
+                [((bx, by - 6.06, 0), (4.5, 0.14, 5)), ((bx, by - 6.06, 5.6), (3, 0.14, 1.6))],
+            ),
+        ],
+    )
+    _gable("w_barn_roof", bx, by, 16, 12, 8, 5, "#5b5f66")
+    cones("w_silo", P.mat("w_silo", "#c9ced6", 0.4, metal=0.5), [(bx + 13, by + 2, 0, 3.2, 3.2, 15)], 24)
+    spheres("w_silo_top", P.mat("w_silo", "#c9ced6"), [(bx + 13, by + 2, 15, 3.2, 3.2, 2.4)])
+    wx, wy = -40.0, 30.0
+    cones("w_mill", P.mat("w_mill", "#efe6d4", 0.8), [(wx, wy, 0, 3.2, 2.0, 14)], 16)
+    cones("w_mill_cap", P.mat("w_mill_cap", "#7a4f2a", 0.8), [(wx, wy, 14, 2.4, 0.0, 3)], 16)
+    blades = P._mesh_object(
+        "w_blades",
+        [(P.mat("w_blade", "#f7f3ea", 0.8), [((0, 0, -0.1), (0.4, 0.3, 14)), ((0, 0, -0.1), (14, 0.3, 0.4))])],
+    )
+    blades.location = (wx, wy - 2.6, 13.5)
+    for f, a in ((1, 0.0), (241, math.pi)):  # always turning
+        key(blades, "rotation_euler", f, (0, a, 0))
+    fence = [((x, s * 6.5, 0), (0.2, 0.2, 1.3)) for x in range(-200, 260, 4) for s in (1, -1)]
+    fence += [((30, s * 6.5, z), (460, 0.12, 0.12)) for s in (1, -1) for z in (0.6, 1.1)]
+    P._mesh_object("w_fence", [(P.mat("w_fence", "#d9cbb0", 0.9), fence)])
+    bales = [(x, by - 14 + rng.uniform(-3, 3), 0, 1.2, 1.2, 1.4) for x in range(int(bx) - 20, int(bx) + 22, 5)]
+    cones("w_bales", P.mat("w_hay", "#d9b44a", 1.0), bales, 14)
+    # cows: white bodies with dark patches, grazing in the field on the left
+    bodies, patches, heads = [], [], []
+    for _ in range(12):
+        x, y = rng.uniform(-120, -60), rng.uniform(15, 50)
+        bodies.append(((x, y, 0.8), (2.4, 1.0, 1.1)))
+        patches.append(((x + rng.uniform(-0.6, 0.6), y - 0.51, 1.1), (0.8, 0.04, 0.6)))
+        heads.append(((x + 1.4, y, 1.4), (0.7, 0.6, 0.6)))
+        bodies += [((x + dx, y + dy, 0), (0.22, 0.22, 0.8)) for dx in (-0.9, 0.9) for dy in (-0.35, 0.35)]
+    P._mesh_object(
+        "w_cows", [(P.mat("w_cow", "#f4f1ea", 0.9), bodies), (P.mat("w_cow_patch", "#2b2b2b", 0.9), patches + heads)]
+    )
+    tractor = P._mesh_object(
+        "w_tractor",
+        [(P.mat("w_tractor", "#2e8b3d", 0.5), [((0, 0, 0.9), (3.4, 1.8, 1.4)), ((-0.6, 0, 2.3), (1.6, 1.6, 1.6))])],
+    )
+    tractor.location = (8, -2.4, 0)
+    cones(
+        "w_tractor_wheels",
+        P.mat("w_tyre", "#1d1f22", 0.8),
+        [(8 + dx, -2.4 + dy, 0, r, r, 0.5) for dx, r in ((-1.1, 1.2), (1.3, 0.7)) for dy in (-1.1, 1.1)],
+        16,
+    )
+    return {
+        "spot": Vector((14, -4, 0)),
+        "landmark": Vector((bx, by, 6)),
+        "windmill": Vector((wx, wy, 14)),
+        "road_y": 0.0,
+    }
+
+
+def snow(scene) -> dict:
+    """A snowy valley: cabins along a path at y = 0, a frozen lake at x = 80, the ski lift up the slope behind."""
+    rng = random.Random(1203)
+    sky(scene, "#eef3f8", "#7aa9d6", sun=3.6, sun_dir=(55, 20))
+    ground("#f2f6fa", rough=0.85)
+    P._mesh_object("w_lake", [(P.mat("w_lake_ice", "#bfe3f5", rough=0.05), [((80, 30, -0.06), (70, 45, 0.08))])])
+    P._mesh_object("w_path", [(P.mat("w_path", "#d9d4cc", 0.9), [((0, 0, -0.04), (6000, 4, 0.05))])])
+    rock = P.mat("w_mtn_rock", "#7b8591", 0.95)
+    cap = P.mat("w_mtn_snow", "#fbfdff", 0.8)
+    peaks, tops = [], []
+    for k in range(14):
+        x, y = -400 + k * 65 + rng.uniform(-20, 20), rng.uniform(260, 420)
+        h, r = rng.uniform(120, 260), rng.uniform(120, 190)
+        peaks.append((x, y, -1, r, 0.0, h))
+        tops.append((x, y, h * 0.55 - 1, r * 0.45 + 2, 0.0, h * 0.45 + 2))
+    cones("w_mountains", rock, peaks, 10)
+    cones("w_mountain_snow", cap, tops, 10)
+    _pines(
+        "w_forest",
+        [(rng.uniform(-300, 300), rng.choice((-1, 1)) * rng.uniform(14, 200)) for _ in range(260)],
+        rng,
+        snowy=True,
+    )
+    logs = P.mat("w_log", "#8a5a34", 0.9)
+    cabins = []
+    for i, x in enumerate(range(-60, 61, 24)):
+        y = 12 if i % 2 else -12
+        cabins.append(((x, y, 0), (9, 7, 4.5)))
+        _gable(f"w_cabin_roof{i}", x, y, 9, 7, 4.5, 3.2, "#f7fbff")
+    P._mesh_object(
+        "w_cabins",
+        [
+            (logs, cabins),
+            (
+                P.mat("bld_glass", "#33475c", rough=0.2),
+                [((x, y - 3.56 * (1 if y > 0 else -1), 1.6), (2.0, 0.12, 1.6)) for (x, y, _), _s in cabins],
+            ),
+        ],
+    )
+    poles = [(140 + 40 * k, 0, 0, 0.5, 0.5, 10 + 22 * k) for k in range(6)]
+    cones("w_lift_poles", P.mat("w_lift", "#5d6670", 0.5, metal=0.6), poles, 8)
+    P.rope("w_lift_cable", [(140 + 40 * k, 0, 10 + 22 * k) for k in range(6)], 0.08, P.mat("w_cable", "#2b2b2b"))
+    chairs = [((140 + 40 * k + 20, 0, 10 + 22 * k + 11 - 2.2), (1.6, 1.2, 0.3)) for k in range(5)]
+    P._mesh_object("w_lift_chairs", [(P.mat("w_chair", "#c0392b", 0.6), chairs)])
+    spheres(
+        "w_snowman",
+        P.mat("w_snowball", "#fbfdff", 0.9),
+        [(20, -8, 1.2, 1.2, 1.2, 1.2), (20, -8, 3.0, 0.85, 0.85, 0.85), (20, -8, 4.3, 0.6, 0.6, 0.6)],
+    )
+    return {
+        "spot": Vector((10, -4, 0)),
+        "landmark": Vector((80, 30, 0)),
+        "lift_base": Vector((140, 0, 0)),
+        "mountains_y": 260.0,
+    }
+
+
+def desert(scene) -> dict:
+    """A long straight road along x at y = 0, a petrol station at x = 20, red mesas far off on both sides."""
+    rng = random.Random(1204)
+    sky(scene, "#fbe2b8", "#5fa6e0", sun=4.6, sun_dir=(45, -60))
+    ground("#cf9156")
+    road, line = P.mat("road", "#4f5257", 0.9), P.mat("w_yellow", "#f2c230", 0.8)
+    P._mesh_object("w_road", [(road, [((0, 0, -0.03), (6000, 10, 0.03))])])
+    P._mesh_object("w_road_lines", [(line, [((x, 0, 0.0), (3.0, 0.2, 0.02)) for x in range(-600, 600, 8)])])
+    layers = ["#b5532f", "#c9693a", "#a8472a", "#d07b45"]
+    mesas = {c: [] for c in layers}
+    for k in range(24):
+        x, y = rng.uniform(-500, 600), rng.choice((-1, 1)) * rng.uniform(120, 420)
+        w, d, h = rng.uniform(40, 110), rng.uniform(30, 80), rng.uniform(30, 80)
+        n = 4
+        for j in range(n):
+            mesas[layers[(j + k) % 4]].append(((x, y, h * j / n), (w * (1 - 0.04 * j), d * (1 - 0.04 * j), h / n)))
+    for c, boxes in mesas.items():
+        P._mesh_object(f"w_mesa{c[1:]}", [(P.mat(f"w_mesa{c[1:]}", c, 0.95), boxes)])
+    trunks, arms = [], []
+    for _ in range(70):
+        x, y = rng.uniform(-300, 300), rng.choice((-1, 1)) * rng.uniform(9, 90)
+        h = rng.uniform(3, 7)
+        trunks.append((x, y, 0, 0.45, 0.45, h))
+        trunks.append((x, y, h, 0.45, 0.0, 0.5))
+        for s in (-1, 1):
+            if rng.random() < 0.7:
+                z = h * rng.uniform(0.35, 0.6)
+                arms.append(((x + s * 0.8, y, z), (1.2, 0.6, 0.6)))
+                trunks.append((x + s * 1.3, y, z, 0.32, 0.32, h * 0.35))
+    cones("w_cactus", P.mat("w_cactus", "#3f8a4a", 0.8), trunks, 10)
+    P._mesh_object("w_cactus_arms", [(P.mat("w_cactus", "#3f8a4a"), arms)])
+    rocks = [
+        (rng.uniform(-300, 300), rng.choice((-1, 1)) * rng.uniform(8, 120), 0, r, r * 0.8, r * 0.6)
+        for r in [rng.uniform(0.6, 2.5) for _ in range(90)]
+    ]
+    spheres("w_rocks", P.mat("w_rock_red", "#9c5a3c", 0.95), rocks, 1)
+    gx = 20.0
+    P._mesh_object(
+        "w_station",
+        [
+            (P.mat("w_station", "#f4f1ea", 0.7), [((gx + 10, 18, 0), (12, 8, 4))]),
+            (P.mat("w_canopy", "#c0392b", 0.6), [((gx, 12, 5.0), (14, 8, 0.6))]),
+            (P.mat("w_pump", "#ecf0f1", 0.5), [((gx + dx, 12, 0), (0.8, 0.6, 1.8)) for dx in (-3, 3)]),
+            (
+                P.mat("w_post", "#9aa3ad", 0.5),
+                [((gx + dx, 12 + dy, 0), (0.3, 0.3, 5.0)) for dx in (-6, 6) for dy in (-3, 3)],
+            ),
+        ],
+    )
+    return {"spot": Vector((14, -6, 0)), "landmark": Vector((gx, 12, 3)), "road_y": 0.0}
+
+
+WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert}
+
+
+def build(spec: dict, ctx, scene, params: dict) -> None:
+    """A preview of one world: you stand at its spot, the camera looks past you at the landmark."""
+    stage = params.get("stage", "beach")
+    stage = stage if stage in STAGES else "beach"
+    f0, f1 = ctx.frame_start, ctx.frame_end
+    pts = WORLDS[stage](scene)
+    spot, mark = pts["spot"], pts["landmark"]
+    d = (mark - spot).normalized()
+    d.z = 0
+    you = _hero(tuple(spot), math.atan2(d.y, d.x) - math.pi / 2, f0)
+    you.raise_arm(f0 + 10, f0 + 20, "R", hold=40)
+    cam = spot - d * 9 + Vector((-d.y, d.x, 0)) * -3 + Vector((0, 0, 2.0))
+    _camera(scene, tuple(cam), tuple(spot.lerp(mark, 0.12) + Vector((0, 0, 3))), 22, f0, f1, 0.2)
