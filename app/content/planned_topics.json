@@ -1836,6 +1836,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu NEVERA lo congelara TODO? 🥶",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu nevera lo congela TODO.",
+    "angle": "Abres la nevera y el frío sale sin parar: tu casa se congela y le crecen carámbanos, el hielo corre calle abajo, los coches patinan, tú patinas por mitad de la calle, el atasco entero congelado, nieva en toda la ciudad, los vecinos hacen un muñeco de nieve gigante… y cierras la nevera y todo se derrite; hook adelantado.",
+    "science_basis": "El agua se congela a 0 grados; una nevera saca el calor de dentro y lo suelta por detrás.",
+    "notes": "Hand-made world (render_engines/custom/fridge.py) and script by Claude (Dec 7, for Dec 8). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu NEVERA lo congelara TODO? 🥶",
+      "hook": "Esto es lo que pasa si tu nevera lo congela TODO.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y todo se derrite. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a city street covered in pale blue ice, a white fridge with its door open on the pavement",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots along the frozen street, chase shots while skating, wide shots of the snow",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu nevera lo congela TODO.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu nevera lo congela TODO.",
+          "claims": [
+            {
+              "text": "El agua se congela a 0 grados.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Abres la nevera… y de repente, ¡todo empieza a CONGELARSE!",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Abres la nevera… y de repente, ¡todo empieza a CONGELARSE!",
+          "claims": [
+            {
+              "text": "El aire frío pesa más y baja hacia el suelo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "open",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Tu casa se congela… y le crecen carámbanos.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Tu casa se congela… y le crecen carámbanos.",
+          "claims": [
+            {
+              "text": "Los carámbanos crecen gota a gota.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "house",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "El hielo corre calle abajo.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El hielo corre calle abajo.",
+          "claims": [
+            {
+              "text": "El hielo resbala mucho más que el asfalto.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "street",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Los coches patinan sin poder frenar.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los coches patinan sin poder frenar.",
+          "claims": [
+            {
+              "text": "Sobre hielo, un coche tarda mucho más en frenar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "cars",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y tú patinas por mitad de la calle.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y tú patinas por mitad de la calle.",
+          "claims": [
+            {
+              "text": "Patinar sobre hielo es un deporte olímpico de invierno.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "skate",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Todo el atasco, congelado.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Todo el atasco, congelado.",
+          "claims": [
+            {
+              "text": "El hielo flota porque pesa menos que el agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "jam",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y empieza a nevar en toda la ciudad.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y empieza a nevar en toda la ciudad.",
+          "claims": [
+            {
+              "text": "No hay dos copos de nieve exactamente iguales.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "snow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Los vecinos hacen un muñeco de nieve GIGANTE.",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los vecinos hacen un muñeco de nieve GIGANTE.",
+          "claims": [
+            {
+              "text": "La nieve está hecha de cristales de hielo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "snowman",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "La cierras… y todo se derrite. Y ahora ya sabes…",
+          "visual": "custom fridge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La cierras… y todo se derrite. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Una nevera saca el calor de dentro y lo suelta por detrás.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "fridge",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if you had a GIANT vacuum cleaner? 😱",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens with a GIANT vacuum cleaner.",
+    "angle": "A giant vacuum on your hill: you switch it on and everything flies in, the leaves off every tree, the balls and benches in the park, the cars off the road, the river up the hose, the bag swells bigger than your house, you suck in a cloud, the bag bursts and it all rains back down… and that's what happens; hook up front.",
+    "science_basis": "A vacuum cleaner works by lowering the air pressure inside, so the air outside pushes in and carries things with it.",
+    "notes": "Hand-made world (render_engines/custom/vacuum.py) and script by Claude (Dec 7, for Dec 8). Idea new on both channels.",
+    "script": {
+      "title_question": "What if you had a GIANT vacuum cleaner? 😱",
+      "hook": "This is what happens with a GIANT vacuum cleaner.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "It all rains back down. And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a giant red canister vacuum on a green hill over a small sunny town",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots of things flying into the nozzle, wide shots of the swelling bag",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens with a GIANT vacuum cleaner.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens with a GIANT vacuum cleaner.",
+          "claims": [
+            {
+              "text": "A vacuum lowers the air pressure inside.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You switch it on… and EVERYTHING starts flying in!",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You switch it on… and EVERYTHING starts flying in!",
+          "claims": [
+            {
+              "text": "Air rushes from high pressure to low pressure.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "switch",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Every leaf off every tree.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Every leaf off every tree.",
+          "claims": [
+            {
+              "text": "Leaves are light, so air carries them easily.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "leaves",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "The balls… the benches… the whole park.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The balls… the benches… the whole park.",
+          "claims": [
+            {
+              "text": "The faster the air, the more it can carry.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "park",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then the cars come off the road!",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then the cars come off the road!",
+          "claims": [
+            {
+              "text": "A small car weighs about a tonne.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "cars",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "The river goes straight up the hose.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The river goes straight up the hose.",
+          "claims": [
+            {
+              "text": "A litre of water weighs one kilogram.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "The bag gets bigger than your house.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The bag gets bigger than your house.",
+          "claims": [
+            {
+              "text": "Vacuum bags let air out but keep dust in.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "bag",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "You even suck in a cloud.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You even suck in a cloud.",
+          "claims": [
+            {
+              "text": "Clouds are made of tiny drops of water.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "cloud",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then the bag bursts… and it all rains back down.",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then the bag bursts… and it all rains back down.",
+          "claims": [
+            {
+              "text": "Gravity pulls everything back down.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "burst",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "It all rains back down. And that's…",
+          "visual": "custom vacuum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It all rains back down. And that's…",
+          "claims": [
+            {
+              "text": "A vacuum works because the air outside pushes in.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "vacuum",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
