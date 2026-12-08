@@ -370,9 +370,9 @@ def metadata(plan: dict) -> dict:
         }
     if plan.get("theme") == "xmas":
         titles = [
-            f"{balls} Christmas ornaments vs a Galton board 🎄",
-            f"Will {balls} Christmas baubles make a bell curve? 🎄",
-            f"{balls} Christmas ornaments, 1 funnel, 0 luck 🎄",
+            f"{balls} mixed Christmas ornaments end up perfectly sorted 🎄🌈",
+            f"Wait for the end: {balls} Christmas baubles sort themselves 🎄",
+            f"{balls} Christmas ornaments, 1 funnel, a perfect rainbow 🎄",
         ]
         return {
             "title": titles[seed % len(titles)] + " #satisfying",
@@ -396,10 +396,10 @@ def metadata(plan: dict) -> dict:
             ],  # fmt: skip
         }
     titles = [
-        f"{balls} marbles vs a Galton board 🎱",
-        f"Will {balls} marbles make a bell curve? 🎱",
-        f"Glass marble cascade 🎱 ({balls} marbles)",
-        f"{balls} marbles, 1 funnel, 0 luck 🎱",
+        f"{balls} mixed marbles end up perfectly sorted 🌈",
+        f"Wait for the end: {balls} marbles sort themselves by colour 🌈",
+        f"{balls} marbles, 1 funnel, a perfect rainbow 🌈",
+        f"Random mix in, perfect rainbow out ({balls} marbles) 🌈",
     ]
     return {
         "title": titles[seed % len(titles)] + " #satisfying",
