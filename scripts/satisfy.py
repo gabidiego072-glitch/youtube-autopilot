@@ -35,7 +35,7 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers", "stairs")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers", "stairs", "jar")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -49,6 +49,7 @@ CALENDAR = {
     "2026-12-07": "cans",
     "2026-12-08": "towers",
     "2026-12-09": "stairs",
+    "2026-12-10": "jar",
 }
 
 
@@ -94,6 +95,11 @@ def synth(plan: dict, out: Path) -> Path:
             t = t_note[: int(0.25 * RATE)]
             pitch = 70 + 40 * np.exp(-t * 30)
             sound = 0.35 * np.exp(-t * 18) * np.minimum(1, t * 900) * np.sin(2 * math.pi * pitch * t)
+        elif kind == "clink":  # a glass marble on glass or on other marbles: a high, bright, short ring
+            f0 = 2400 + 1600 * rng.random()
+            env = np.exp(-t_clack * 55) * np.minimum(1, t_clack * 3000)
+            tone = np.sin(2 * math.pi * f0 * t_clack) + 0.4 * np.sin(2 * math.pi * f0 * 2.4 * t_clack)
+            sound = (0.03 + 0.09 * strength) * env * tone
         elif kind == "can":  # an empty aluminium can: a bright, short, inharmonic clank
             f0 = 900 + 700 * rng.random()
             env = np.exp(-t_clack * 45) * np.minimum(1, t_clack * 2000)
@@ -193,6 +199,34 @@ def metadata(plan: dict) -> dict:
                 "tennis balls",
                 "stairs",
                 "bouncing balls",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "jar":
+        rounds = plan.get("rounds", ["1 MARBLE", "10 MARBLES", "100 MARBLES", "1000 MARBLES"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"{', '.join(counts[:-1])} and {counts[-1]} marbles into one jar (perfect rainbow) 🌈",
+            f"Can {counts[-1]} marbles fit in one jar? 🌈",
+            f"{counts[-1]} marbles fill a glass jar (wait for the rainbow) 🌈",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"Marbles poured into a big glass jar: {', '.join(counts)} of them, and the last ones fill it to "
+                "the brim in perfect rainbow layers. Real physics, every marble simulated, every clink is a real "
+                "hit. 100% 3D, made with code. 🌈\n\n#satisfying #oddlysatisfying #asmr #marbles #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "marbles",
+                "glass jar",
+                "rainbow",
                 "physics",
                 "asmr",
                 "relaxing",

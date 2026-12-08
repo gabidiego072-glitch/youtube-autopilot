@@ -106,3 +106,15 @@ def test_stairs_follows_towers():
     from datetime import date
 
     assert satisfy.plan_kind(date(2026, 12, 9).toordinal()) == "stairs"
+
+
+def test_jar_titles_name_the_counts():
+    rounds = ["1 MARBLE", "10 MARBLES", "100 MARBLES", "1000 MARBLES"]
+    meta = satisfy.metadata({"kind": "jar", "seed": 1, "balls": 4, "rounds": rounds})
+    assert "1000" in meta["title"] and meta["title"].endswith("#satisfying")
+
+
+def test_jar_follows_stairs():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 10).toordinal()) == "jar"
