@@ -14,6 +14,7 @@ from render_engines.satisfy import cans as CA  # noqa: E402
 from render_engines.satisfy import crush as C  # noqa: E402
 from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
+from render_engines.satisfy import jar as JA  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
 from render_engines.satisfy import pour as PO  # noqa: E402
 from render_engines.satisfy import press as PR  # noqa: E402
@@ -44,6 +45,11 @@ if cmd == "bake":
         events, end = ST.impacts(frames)
         ST.stage(seed, end)
         fps, count, extra = ST.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "jar":
+        facts = JA.build(seed=seed)
+        events, end = JA.impacts(frames)
+        JA.stage(seed, end)
+        fps, count, extra = JA.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "towers":
         facts = TW.build(seed=seed)
         events, end = TW.impacts(frames)
