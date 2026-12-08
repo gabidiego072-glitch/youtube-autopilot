@@ -2448,6 +2448,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si quitaras el TAPÓN del mar? 🌊",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si quitas el tapón del mar.",
+    "angle": "En la orilla hay un tapón gigante: tiras de la cadena y el mar se vacía como una bañera, un remolino enorme, los barcos bajan hasta la arena, el muelle se queda sobre patas altísimas, los peces saltan en el fondo, todos paseamos por el fondo del mar, el faro sobre una torre de roca… y pones el tapón y el mar vuelve; hook adelantado.",
+    "science_basis": "El mar cubre más de dos tercios de la Tierra y su agua es salada.",
+    "notes": "Hand-made world (render_engines/custom/seaplug.py) and script by Claude (Dec 8, for Dec 9). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si quitaras el TAPÓN del mar? 🌊",
+      "hook": "Esto es lo que pasa si quitas el tapón del mar.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y vuelve a estar lleno. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny beach with a long wooden pier and a red and white lighthouse, a giant red bath plug in the shallows",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots on the wet seabed, wide shots of the draining sea and the whirlpool",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si quitas el tapón del mar.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si quitas el tapón del mar.",
+          "claims": [
+            {
+              "text": "El mar cubre más de dos tercios de la Tierra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Tiras de la cadena del tapón… y de repente, ¡el mar empieza a BAJAR!",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Tiras de la cadena del tapón… y de repente, ¡el mar empieza a BAJAR!",
+          "claims": [
+            {
+              "text": "Las mareas suben y bajan dos veces al día.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "plug",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Se forma un remolino gigante.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se forma un remolino gigante.",
+          "claims": [
+            {
+              "text": "El agua que se va por un desagüe suele girar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "whirl",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Los barcos bajan… hasta quedarse en la arena.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los barcos bajan… hasta quedarse en la arena.",
+          "claims": [
+            {
+              "text": "Los barcos flotan porque desplazan agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "boats",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "El muelle se queda sobre patas altísimas.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El muelle se queda sobre patas altísimas.",
+          "claims": [
+            {
+              "text": "Los muelles se apoyan en postes clavados en el fondo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "pier",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Los peces saltan por el fondo.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los peces saltan por el fondo.",
+          "claims": [
+            {
+              "text": "Los peces respiran el oxígeno del agua con las branquias.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "fish",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y todos paseamos por el fondo del mar.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y todos paseamos por el fondo del mar.",
+          "claims": [
+            {
+              "text": "El agua del mar es salada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "walk",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "El faro, sobre una torre de roca.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El faro, sobre una torre de roca.",
+          "claims": [
+            {
+              "text": "Los faros avisan a los barcos con su luz.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "lighthouse",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pones el tapón… y el mar vuelve de golpe.",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pones el tapón… y el mar vuelve de golpe.",
+          "claims": [
+            {
+              "text": "El agua siempre baja hacia el punto más bajo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "refill",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Y vuelve a estar lleno. Y ahora ya sabes…",
+          "visual": "custom seaplug",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y vuelve a estar lleno. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "El mar cubre más de dos tercios de la Tierra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "seaplug",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your popcorn popped GIANT? 🍿",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your popcorn pops GIANT.",
+    "angle": "On a farm you heat the corn and the first kernel pops GIANT: popcorn bursts out of the barn, the whole field starts popping, the cows get buried, the tractor ploughs through it like snow, the silo overflows, the windmill blows it everywhere, it rains popcorn… you take one bite and that's what happens; hook up front.",
+    "science_basis": "Popcorn pops because the water inside a kernel turns to steam and bursts the shell.",
+    "notes": "Hand-made world (render_engines/custom/popcorn.py) and script by Claude (Dec 8, for Dec 9). Idea new on both channels.",
+    "script": {
+      "title_question": "What if your popcorn popped GIANT? 🍿",
+      "hook": "This is what happens if your popcorn pops GIANT.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "You take one bite… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny farm with a red barn, a silo and a windmill, everything buried in giant white popcorn",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots of popcorn bursting, wide shots of the farm filling up",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your popcorn pops GIANT.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your popcorn pops GIANT.",
+          "claims": [
+            {
+              "text": "Popcorn is a special kind of corn.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You heat the corn… and the first kernel pops GIANT!",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You heat the corn… and the first kernel pops GIANT!",
+          "claims": [
+            {
+              "text": "Popcorn pops because the water inside a kernel turns to steam.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "pop",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Popcorn bursts out of the barn.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Popcorn bursts out of the barn.",
+          "claims": [
+            {
+              "text": "A kernel pops at about 180 degrees Celsius.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "barn",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then the whole field starts popping.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then the whole field starts popping.",
+          "claims": [
+            {
+              "text": "Corn grows in tall rows in the field.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "field",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "The cows get buried in it.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The cows get buried in it.",
+          "claims": [
+            {
+              "text": "Cows spend hours a day eating.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "cows",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "The tractor ploughs through it like snow.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The tractor ploughs through it like snow.",
+          "claims": [
+            {
+              "text": "Tractors pull heavy machines across fields.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "tractor",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "The silo fills up and overflows.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The silo fills up and overflows.",
+          "claims": [
+            {
+              "text": "Farmers store grain in tall silos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "silo",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "The windmill blows it all over the farm.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The windmill blows it all over the farm.",
+          "claims": [
+            {
+              "text": "Windmills turn wind into motion.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "windmill",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "And it rains popcorn on everything.",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And it rains popcorn on everything.",
+          "claims": [
+            {
+              "text": "Popped popcorn is mostly air.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "rain",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "You take one bite… And that's…",
+          "visual": "custom popcorn",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You take one bite… And that's…",
+          "claims": [
+            {
+              "text": "Popcorn pops because the water inside a kernel turns to steam.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "popcorn",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",

@@ -155,8 +155,10 @@ def _outline_material():
     mix = nodes.new("ShaderNodeMixShader")
     out = nodes.new("ShaderNodeOutputMaterial")
     links.new(geo.outputs["Backfacing"], mix.inputs["Fac"])
-    links.new(clear.outputs["BSDF"], mix.inputs[1])  # the shell's outside: invisible
-    links.new(ink.outputs["Emission"], mix.inputs[2])  # its inside, seen around the edges: a dark ink line
+    # the shell's normals are flipped: from outside the camera sees its BACK faces (make them invisible) and only
+    # around the silhouette its front faces show behind the object: those are the ink line
+    links.new(ink.outputs["Emission"], mix.inputs[1])
+    links.new(clear.outputs["BSDF"], mix.inputs[2])
     links.new(mix.outputs["Shader"], out.inputs["Surface"])
     return m
 
