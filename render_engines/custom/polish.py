@@ -136,6 +136,63 @@ def edges(scene) -> None:
                 mod.harden_normals = False
 
 
+NO_OUTLINE = ("ground", "sea", "river", "lake", "road", "walk", "grass", "flower", "cloud", "sky", "label", "glass",
+              "puff", "mist", "smoke", "line", "foam", "water", "shadow", "w_ground")  # fmt: skip
+
+
+def _outline_material():
+    m = bpy.data.materials.get("polish_outline")
+    if m:
+        return m
+    m = bpy.data.materials.new("polish_outline")
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    nodes.clear()
+    geo = nodes.new("ShaderNodeNewGeometry")
+    clear = nodes.new("ShaderNodeBsdfTransparent")
+    ink = nodes.new("ShaderNodeEmission")
+    ink.inputs["Color"].default_value = (0.012, 0.01, 0.018, 1)
+    mix = nodes.new("ShaderNodeMixShader")
+    out = nodes.new("ShaderNodeOutputMaterial")
+    links.new(geo.outputs["Backfacing"], mix.inputs["Fac"])
+    links.new(clear.outputs["BSDF"], mix.inputs[1])  # the shell's outside: invisible
+    links.new(ink.outputs["Emission"], mix.inputs[2])  # its inside, seen around the edges: a dark ink line
+    links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
+def outlines(scene) -> int:
+    """Dec 8 ("hay cosas que ni se diferencian de qué son"): a thin dark cartoon outline around every object
+    (an inverted shell), so each thing reads at a glance against the others. Stylised, not realistic."""
+    ink = _outline_material()
+    done = 0
+    for ob in scene.objects:
+        if ob.type != "MESH" or not ob.data or not ob.data.polygons or len(ob.data.polygons) > 60000:
+            continue
+        name = ob.name.lower()
+        if (
+            any(w in name for w in NO_OUTLINE)
+            or any(m and any(w in m.name.lower() for w in NO_OUTLINE) for m in ob.data.materials if m)
+            and len(ob.data.materials) == 1
+        ):
+            continue  # fmt: skip
+        size = max(ob.dimensions)
+        if size < 0.15 or size > 400:
+            continue
+        me = ob.data
+        if ink.name not in me.materials:
+            me.materials.append(ink)
+        idx = list(me.materials).index(ink)
+        sol = ob.modifiers.new("polish_outline", "SOLIDIFY")
+        sol.thickness = max(0.02, min(0.14, 0.012 * size)) / (max(ob.scale) or 1.0)
+        sol.offset, sol.use_flip_normals, sol.use_rim = 1.0, True, False
+        sol.material_offset = idx
+        with contextlib.suppress(AttributeError):
+            sol.use_quality_normals = True
+        done += 1
+    return done
+
+
 def light(scene) -> None:
     for ob in scene.objects:
         if ob.type == "LIGHT" and ob.data.type == "SUN":
@@ -370,16 +427,124 @@ def grass(scene, count: int = 7000, radius: float = 60.0, seed: int = 11) -> Non
         scene.collection.objects.link(obj)
 
 
+# Dec 8: real scanned surfaces (Poly Haven, CC0) for the worlds. keyword in the material name -> (texture,
+# metres per copy, keep the material's own colour). The worlds are built about 1 unit to the metre.
+SCANS = (
+    (("road", "asphalt"), "asphalt_02", 6.0, False),
+    (("walk", "pavement", "w_path"), "brick_pavement_02", 3.0, False),
+    (("sand", "shore"), "coast_sand_01", 5.0, False),
+    (("dirt", "field"), "dirt", 5.0, False),
+    (("mtn_rock", "w_rock", "mesa"), "aerial_rocks_02", 40.0, True),
+    (("brick", "chimney"), "brick_4", 2.5, False),
+    (("roof",), "clay_roof_tiles", 3.0, True),
+    (("trunk", "bark"), "bark_brown_02", 1.5, False),
+    (("plank", "post", "fence", "bench", "barn_wood", "deck"), "wood_planks", 3.0, False),
+    (("wall", "bld_body", "kiosk", "station", "cabin"), "painted_plaster_wall", 4.0, True),
+)
+GROUNDS = {"green": ("sparse_grass", 6.0), "sand": ("coast_sand_01", 5.0), "desert": ("dry_ground_01", 6.0)}
+SKY_HDRI = "kloofendal_48d_partly_cloudy_puresky"
+
+
+def _day_sky(world) -> bool:
+    """True for a plain daytime sky (a colour or a gradient) that a photographed sky can replace."""
+    if not world or not world.use_nodes:
+        return False
+    nodes = world.node_tree.nodes
+    if any(n.type in ("TEX_SKY", "TEX_ENVIRONMENT") for n in nodes):
+        return False
+    ramp = next((n for n in nodes if n.type == "VALTORGB"), None)
+    if ramp:
+        c = ramp.color_ramp.elements[-1].color
+    else:
+        bg = nodes.get("Background")
+        if not bg or bg.inputs[0].is_linked:
+            return False
+        c = bg.inputs[0].default_value
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.08  # not night
+
+
+def photo_sky(scene) -> bool:
+    from render_engines.core import assets
+
+    if not _day_sky(scene.world) or not assets.sky(scene, SKY_HDRI, strength=1.0):
+        return False
+    for ob in scene.objects:
+        if ob.type == "LIGHT" and ob.data.type == "SUN":
+            ob.data.energy *= 0.75  # the photographed sky already brings light
+    return True
+
+
+def _ground_kind(rgb) -> str:
+    r, g, b = rgb[:3]
+    if min(r, g, b) > 0.55:
+        return "snow"
+    if g > r and g > b:
+        return "green"
+    return "sand" if g / max(r, 1e-3) > 0.6 else "desert"  # (linear colour) beach sand is yellower
+
+
+def scans(scene) -> int:
+    """Swaps flat colours for real photographed materials where the name says what the thing is."""
+    from render_engines.core import assets
+
+    done = 0
+    seen = set()
+    for ob in scene.objects:
+        if ob.type != "MESH":
+            continue
+        for m in ob.data.materials:
+            if not m or m in seen or _skip(m) and m.name not in ("grass", "w_ground"):
+                continue
+            seen.add(m)
+            bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+            if bsdf is None or bsdf.inputs["Base Color"].is_linked:
+                continue
+            base = tuple(bsdf.inputs["Base Color"].default_value)[:3]
+            name = m.name.lower()
+            pick = None
+            if name in ("grass", "w_ground", "st_grass") or name.endswith("_ground"):
+                kind = _ground_kind(base)
+                pick = (*GROUNDS[kind], False) if kind in GROUNDS else None  # snow stays clean white
+            else:
+                pick = next(((t, sz, keep) for keys, t, sz, keep in SCANS if any(k in name for k in keys)), None)
+            if not pick:
+                continue
+            tex, size, keep = pick
+            tint = None
+            if keep:  # plaster and tiles take the material's own colour, so the town keeps its colours
+                top = max(base) or 1.0
+                tint = tuple(min(1.0, c / top * 1.05) for c in base)
+            if assets.scanned(m, tex, size, tint=tint):
+                done += 1
+    return done
+
+
 def apply(scene, params: dict | None = None) -> None:
     params = params or {}
     if params.get("polish") is False or os.environ.get("POLISH") == "0":  # off for one scene, or for an A/B test
         return
     with contextlib.suppress(Exception):
         grass(scene)
+    if params.get("scans"):  # photographed textures: off in the stories (Dec 8: the cartoon look is the point)
+        try:
+            scans(scene)
+        except Exception as e:  # no network or an odd material: the procedural look stays
+            print("polish: scans skipped:", e)
     surfaces(scene)
     edges(scene)
+    if params.get("outlines", True):
+        try:
+            outlines(scene)
+        except Exception as e:  # noqa: BLE001
+            print("polish: outlines skipped:", e)
     light(scene)
-    sky(scene)
+    try:
+        real_sky = photo_sky(scene)
+    except Exception as e:  # noqa: BLE001
+        print("polish: photo sky skipped:", e)
+        real_sky = False
+    if not real_sky:
+        sky(scene)
     try:  # the compositor API moves between Blender versions
         grade(scene)
     except Exception as e:  # a plain render is still a render

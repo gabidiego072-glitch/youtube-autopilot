@@ -99,6 +99,12 @@ def synth(plan: dict, out: Path) -> Path:
             env = np.exp(-t_clack * 45) * np.minimum(1, t_clack * 2000)
             tone = np.sin(2 * math.pi * f0 * t_clack) + 0.6 * np.sin(2 * math.pi * f0 * 2.76 * t_clack)
             sound = (0.04 + 0.1 * strength) * env * tone
+        elif kind == "peg" and plan.get("theme") == "xmas":  # a tiny glass bell: bright, inharmonic, ringing
+            step = PENTATONIC[min(len(PENTATONIC) - 1, max(0, round((x + 1) / 2 * (len(PENTATONIC) - 1))))]
+            f0 = 1046.5 * 2 ** (step / 12)  # from C6 up
+            env = np.exp(-t_note * 9) * np.minimum(1, t_note * 900)
+            tone = sum(a * np.sin(2 * math.pi * f0 * r * t_note) for r, a in ((1, 1), (2.76, 0.45), (5.4, 0.2)))
+            sound = (0.03 + 0.12 * strength) * env * tone
         elif kind == "peg":
             step = PENTATONIC[min(len(PENTATONIC) - 1, max(0, round((x + 1) / 2 * (len(PENTATONIC) - 1))))]
             f0 = 523.25 * 2 ** (step / 12)  # from C5 up
@@ -116,6 +122,13 @@ def synth(plan: dict, out: Path) -> Path:
     # a soft, warm pad under it (Cmaj9), fading in and out
     t = np.arange(n) / RATE
     pad = sum(np.sin(2 * math.pi * f * t) for f in (130.81, 164.81, 196.0, 246.94, 293.66)) / 5
+    if plan.get("theme") == "xmas":  # sleigh bells: a soft jingle on every beat (100 bpm) over the pad
+        for beat in np.arange(0.6, duration - 0.5, 0.6):
+            st = int(beat * RATE)
+            tj = t_clack[: int(0.08 * RATE)]
+            jingle = np.exp(-tj * 60) * rng.standard_normal(len(tj)) * np.sin(2 * math.pi * 5200 * tj)
+            e = min(n, st + len(jingle))
+            mix[st:e] += 0.02 * jingle[: e - st]
     fade = np.minimum(1, t / 1.5) * np.minimum(1, (duration - t) / 1.5)
     mix += 0.05 * pad * (0.8 + 0.2 * np.sin(2 * math.pi * 0.2 * t)) * fade
     mix /= max(1e-6, np.abs(mix).max()) / 0.9
@@ -355,6 +368,33 @@ def metadata(plan: dict) -> dict:
                 "chain reaction",
             ],  # fmt: skip
         }
+    if plan.get("theme") == "xmas":
+        titles = [
+            f"{balls} Christmas ornaments vs a Galton board 🎄",
+            f"Will {balls} Christmas baubles make a bell curve? 🎄",
+            f"{balls} Christmas ornaments, 1 funnel, 0 luck 🎄",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"Real physics: {balls} shiny Christmas ornaments pour through a Galton board under the fairy lights "
+                "and pile up into (almost) a bell curve. Every jingle you hear is a real collision in the "
+                "simulation. 100% 3D, made with code. Merry Christmas! 🎄✨\n\n"
+                "#satisfying #oddlysatisfying #christmas #asmr #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "christmas",
+                "christmas ornaments",
+                "galton board",
+                "christmas asmr",
+                "physics simulation",
+                "relaxing",
+                "3d animation",
+                "bell curve",
+            ],  # fmt: skip
+        }
     titles = [
         f"{balls} marbles vs a Galton board 🎱",
         f"Will {balls} marbles make a bell curve? 🎱",
@@ -389,6 +429,7 @@ def main() -> int:
     parser.add_argument("--work", type=Path, default=Path("work"))
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--kind", choices=KINDS, default=None)
+    parser.add_argument("--theme", choices=["", "xmas"], default="")  # Dec 8: a Christmas look for the marbles
     parser.add_argument("--shard", type=int, default=0)
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--upload", action="store_true")
@@ -398,7 +439,7 @@ def main() -> int:
         seed = args.seed or todays_seed()
         kind = args.kind or plan_kind(seed)
         subprocess.run([blender(), "-b", "--factory-startup", "-P", cli, "--", "bake", str(args.work), str(seed),
-                        str(plan_balls(seed)), kind], check=True)  # fmt: skip
+                        str(plan_balls(seed)), kind, args.theme], check=True)  # fmt: skip
         return 0
     plan = json.loads((args.work / "plan.json").read_text())
     if args.command == "render":

@@ -20,6 +20,12 @@ on:
       seed:
         description: "Semilla (vacío = la del día)"
         default: ""
+      kind:
+        description: "Tipo (vacío = el del día)"
+        default: ""
+      theme:
+        description: "Tema (vacío o xmas)"
+        default: ""
 
 concurrency:
   group: satisfy
@@ -62,7 +68,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
       - name: Simulate and bake
-        run: python scripts/satisfy.py bake --work work ${{ github.event.inputs.seed && format('--seed {0}', github.event.inputs.seed) || '' }}
+        run: python scripts/satisfy.py bake --work work ${{ github.event.inputs.seed && format('--seed {0}', github.event.inputs.seed) || '' }} ${{ github.event.inputs.kind && format('--kind {0}', github.event.inputs.kind) || '' }} ${{ github.event.inputs.theme && format('--theme {0}', github.event.inputs.theme) || '' }}
       - uses: actions/upload-artifact@v4
         with:
           name: satisfy-work

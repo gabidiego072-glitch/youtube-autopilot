@@ -26,6 +26,7 @@ work.mkdir(parents=True, exist_ok=True)
 if cmd == "bake":
     seed, balls = int(args[2]), int(args[3])
     kind = args[4] if len(args) > 4 else "galton"
+    theme = args[5] if len(args) > 5 else ""
     frames = 720
     extra = {}
     if kind == "crush":
@@ -72,6 +73,10 @@ if cmd == "bake":
         end = min(frames, int(last_hit * G.FPS) + int(1.5 * G.FPS))  # a calm moment after the last marble lands
         G.stage(seed)
         fps, count = G.FPS, balls
+        if theme == "xmas":
+            from render_engines.satisfy import xmas
+
+            xmas.apply(bpy.context.scene, G.W, G.H, G.GAP, end, seed)
     sc = bpy.context.scene
     sc.frame_end = end
     if os.environ.get("SATISFY_LOOK", "1") != "0":
@@ -86,6 +91,7 @@ if cmd == "bake":
         "fps": fps,
         "frames": end,
         "impacts": [e for e in events if e[0] * fps <= end],
+        "theme": theme,
         **extra,
     }
     (work / "plan.json").write_text(json.dumps(plan))

@@ -12,7 +12,23 @@ import math
 import bpy
 from mathutils import Vector
 
+from render_engines.core import assets
 from render_engines.custom import polish
+
+# Dec 8: real scanned surfaces (Poly Haven, CC0). name -> (texture, scene units per copy, tint, rotation).
+# The scenes are built about 10 units to the metre.
+SCANS = {
+    "floor": ("herringbone_parquet", 22.0, None, 0.0),
+    "lane": ("laminate_floor_02", 24.0, None, math.pi / 2),
+    "concrete": ("concrete_floor_02", 30.0, None, 0.0),
+    "wall": ("painted_plaster_wall", 12.0, None, 0.0),
+    "stairs": ("oak_veneer_01", 14.0, None, math.pi / 2),
+    "block": ("ash_veneer", 8.0, None, 0.0),
+    "table": ("wood_table_001", 20.0, None, 0.0),
+    "bench": ("wood_table_001", 20.0, None, 0.0),
+    "board": ("wood_planks", 20.0, None, 0.0),
+}
+SKY_HDRI = "kloofendal_48d_partly_cloudy_puresky"
 
 SKIP = ("glass", "juice", "water", "milk", "liquid", "label", "checker")
 
@@ -37,6 +53,11 @@ def sky(scene) -> None:
     if not bg or bg.inputs[0].is_linked:
         return
     sun = next((o for o in scene.objects if o.type == "LIGHT" and o.data.type == "SUN"), None)
+    if assets.sky(scene, SKY_HDRI, strength=0.9):  # a photographed sky: real light, real clouds
+        if sun:
+            sun.data.energy *= 0.8
+            sun.data.angle = max(sun.data.angle, math.radians(1.5))
+        return
     elev, rot = 40.0, 0.0
     if sun:
         d = sun.matrix_world.to_quaternion() @ Vector((0, 0, -1))
@@ -366,6 +387,12 @@ def materials(scene) -> None:
         if not b or m.name.startswith(SKIP):
             continue
         name = m.name.split(".")[0]
+        if name in SCANS:
+            asset, size, tint, rot = SCANS[name]
+            if assets.scanned(m, asset, size, tint=tint, rotate=rot, bump=0.3 if name == "wall" else 1.0):
+                if name in ("stairs", "block", "table", "bench", "lane", "floor", "board"):
+                    gloss(m)  # varnished wood
+                continue
         if name in ("floor", "lane"):
             planks(m, *((40.0, 1.0, True) if name == "lane" else ()))
             continue
