@@ -20,7 +20,7 @@ RISE, RUN, WIDTH = 1.7, 2.8, 10.0  # one step (a real stair: 17 cm up, 28 cm dee
 BALL_R = 0.33  # a tennis ball: 6.7 cm across
 SEG = 4.2
 GAP_X = 160.0
-BALLS = (5, 25, 100)
+BALLS = (1, 10, 100, 1000)  # Dec 8: absurd jumps, from 1 to 1000
 SPEED = 9.0  # how fast they roll off the top step (Bullet keeps it once they are let go)
 FELTS = {"yellow": "#d4e23a", "green": "#b9d83a"}
 TOP = STEPS * RISE
@@ -93,7 +93,7 @@ def build(seed: int = 1) -> dict:
             x = cx + rng.uniform(-1.0, (3 if n > 5 else 1) * RUN)
             y = rng.uniform(-WIDTH / 2 + 1, WIDTH / 2 - 1)
             step = max(0, math.floor((x - cx) / RUN))
-            z = TOP - step * RISE + BALL_R + rng.uniform(0.5, 3.5)
+            z = TOP - step * RISE + BALL_R + rng.uniform(0.5, 3.5 + n / 25)  # a big crowd falls as a tall cloud
             v = SPEED * rng.uniform(0.8, 1.2)
             if i > 0:
                 ball.location = (x, y - 400, z)
@@ -162,7 +162,7 @@ def stage(seed: int = 1, end: int | None = None) -> None:
         f1 = round((0.1 + SEG * (i + 1)) * FPS)
         # beside the stairs, close: it rides down the stairs with the balls (a crowd goes down slower: they bump
         # into each other), measured Dec 7
-        speed = (20.0, 7.5, 6.0)[i]
+        speed = (20.0, 10.0, 7.0, 5.0)[i]
         for k in range(5):
             f = f0 + round((f1 - 1 - f0) * k / 4)
             ax = min(STEPS * RUN + 4, 2 + speed * (f - f0) / FPS)

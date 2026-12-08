@@ -136,6 +136,63 @@ def edges(scene) -> None:
                 mod.harden_normals = False
 
 
+NO_OUTLINE = ("ground", "sea", "river", "lake", "road", "walk", "grass", "flower", "cloud", "sky", "label", "glass",
+              "puff", "mist", "smoke", "line", "foam", "water", "shadow", "w_ground")  # fmt: skip
+
+
+def _outline_material():
+    m = bpy.data.materials.get("polish_outline")
+    if m:
+        return m
+    m = bpy.data.materials.new("polish_outline")
+    m.use_nodes = True
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    nodes.clear()
+    geo = nodes.new("ShaderNodeNewGeometry")
+    clear = nodes.new("ShaderNodeBsdfTransparent")
+    ink = nodes.new("ShaderNodeEmission")
+    ink.inputs["Color"].default_value = (0.012, 0.01, 0.018, 1)
+    mix = nodes.new("ShaderNodeMixShader")
+    out = nodes.new("ShaderNodeOutputMaterial")
+    links.new(geo.outputs["Backfacing"], mix.inputs["Fac"])
+    links.new(clear.outputs["BSDF"], mix.inputs[1])  # the shell's outside: invisible
+    links.new(ink.outputs["Emission"], mix.inputs[2])  # its inside, seen around the edges: a dark ink line
+    links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return m
+
+
+def outlines(scene) -> int:
+    """Dec 8 ("hay cosas que ni se diferencian de qué son"): a thin dark cartoon outline around every object
+    (an inverted shell), so each thing reads at a glance against the others. Stylised, not realistic."""
+    ink = _outline_material()
+    done = 0
+    for ob in scene.objects:
+        if ob.type != "MESH" or not ob.data or not ob.data.polygons or len(ob.data.polygons) > 60000:
+            continue
+        name = ob.name.lower()
+        if (
+            any(w in name for w in NO_OUTLINE)
+            or any(m and any(w in m.name.lower() for w in NO_OUTLINE) for m in ob.data.materials if m)
+            and len(ob.data.materials) == 1
+        ):
+            continue  # fmt: skip
+        size = max(ob.dimensions)
+        if size < 0.15 or size > 400:
+            continue
+        me = ob.data
+        if ink.name not in me.materials:
+            me.materials.append(ink)
+        idx = list(me.materials).index(ink)
+        sol = ob.modifiers.new("polish_outline", "SOLIDIFY")
+        sol.thickness = max(0.02, min(0.14, 0.012 * size)) / (max(ob.scale) or 1.0)
+        sol.offset, sol.use_flip_normals, sol.use_rim = 1.0, True, False
+        sol.material_offset = idx
+        with contextlib.suppress(AttributeError):
+            sol.use_quality_normals = True
+        done += 1
+    return done
+
+
 def light(scene) -> None:
     for ob in scene.objects:
         if ob.type == "LIGHT" and ob.data.type == "SUN":
@@ -468,12 +525,18 @@ def apply(scene, params: dict | None = None) -> None:
         return
     with contextlib.suppress(Exception):
         grass(scene)
-    try:
-        scans(scene)
-    except Exception as e:  # no network or an odd material: the procedural look stays
-        print("polish: scans skipped:", e)
+    if params.get("scans"):  # photographed textures: off in the stories (Dec 8: the cartoon look is the point)
+        try:
+            scans(scene)
+        except Exception as e:  # no network or an odd material: the procedural look stays
+            print("polish: scans skipped:", e)
     surfaces(scene)
     edges(scene)
+    if params.get("outlines", True):
+        try:
+            outlines(scene)
+        except Exception as e:  # noqa: BLE001
+            print("polish: outlines skipped:", e)
     light(scene)
     try:
         real_sky = photo_sky(scene)
