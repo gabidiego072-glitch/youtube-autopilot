@@ -82,6 +82,35 @@ def _glass(name, rgb, transmission):
     return m
 
 
+def sort_colours(end: int, theme: str = "", nbins: int = 13) -> list[int]:
+    """Dec 8 ("deberían acabar perfectamente sorted por colores"): every marble gets the colour of the bin it ends
+    up in, a rainbow from left to right. In the hopper they look like a random mix; at the end every bin is one
+    colour. The physics is untouched: only the colours are chosen from where each marble lands."""
+    import colorsys
+
+    sc = bpy.context.scene
+    sc.frame_set(end)
+    mats = []
+    for k in range(nbins):
+        rgb = colorsys.hsv_to_rgb(0.83 * k / (nbins - 1), 0.9, 0.85)  # red -> violet
+        lin = tuple(c**2.2 for c in rgb)
+        if theme == "xmas":
+            from render_engines.satisfy import xmas
+
+            mats.append(xmas.ornament(f"bin{k}", lin, glitter=k % 2 == 1))
+        else:
+            mats.append(_glass(f"marble_bin{k}", lin, 0.85))
+    counts = [0] * nbins
+    for b in (o for o in sc.objects if o.name.startswith("ball")):
+        x = b.matrix_world.translation.x
+        k = max(0, min(nbins - 1, int((x + W / 2) / (W / nbins))))
+        b.material_slots[0].link = "OBJECT"
+        b.material_slots[0].material = mats[k]
+        counts[k] += 1
+    sc.frame_set(1)
+    return counts
+
+
 def _box(name, loc, size, mat, rot=(0, 0, 0), passive=True, visible=True, friction=0.3):
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=1.0)

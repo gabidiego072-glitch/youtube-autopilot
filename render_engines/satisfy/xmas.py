@@ -203,15 +203,16 @@ def snow(sc, width: float, height: float, frames: int, seed: int = 5) -> None:
         o.visible_shadow = False
 
 
-def apply(sc, width: float, height: float, gap: float, frames: int, seed: int = 1) -> None:
+def apply(sc, width: float, height: float, gap: float, frames: int, seed: int = 1, recolour: bool = True) -> None:
     rng = random.Random(seed * 11 + 1)
     names = sorted(ORNAMENTS)
     mats = [ornament(n, ORNAMENTS[n], glitter=False) for n in names]
     mats += [ornament(n, ORNAMENTS[n], glitter=True) for n in ("red", "gold", "silver")]
     cap = _cap_mesh()
     for ob in [o for o in sc.objects if o.name.startswith("ball")]:
-        ob.material_slots[0].link = "OBJECT"
-        ob.material_slots[0].material = rng.choice(mats)
+        if recolour:
+            ob.material_slots[0].link = "OBJECT"
+            ob.material_slots[0].material = rng.choice(mats)
         c = bpy.data.objects.new(f"cap_{ob.name}", cap)
         sc.collection.objects.link(c)
         c.parent = ob

@@ -73,10 +73,12 @@ if cmd == "bake":
         end = min(frames, int(last_hit * G.FPS) + int(1.5 * G.FPS))  # a calm moment after the last marble lands
         G.stage(seed)
         fps, count = G.FPS, balls
+        G.sort_colours(end, theme)  # Dec 8: they end perfectly sorted by colour, a rainbow across the bins
+        extra = {"sorted": True}
         if theme == "xmas":
             from render_engines.satisfy import xmas
 
-            xmas.apply(bpy.context.scene, G.W, G.H, G.GAP, end, seed)
+            xmas.apply(bpy.context.scene, G.W, G.H, G.GAP, end, seed, recolour=False)
     sc = bpy.context.scene
     sc.frame_end = end
     if os.environ.get("SATISFY_LOOK", "1") != "0":
