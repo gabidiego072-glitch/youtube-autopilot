@@ -3060,6 +3060,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu SECADOR de pelo fuera GIGANTE? 🔥",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu secador es GIGANTE.",
+    "angle": "En un valle nevado enciendes un secador de pelo gigante: el muñeco de nieve se derrite, los carámbanos gotean, la nieve resbala de los tejados, intentas esquiar sobre hierba, el lago helado se derrite entre vapor, salen flores por todas partes, hasta las montañas se quedan verdes… y lo apagas y vuelve a nevar; hook adelantado.",
+    "science_basis": "Un secador calienta el aire con una resistencia y lo empuja con un ventilador; el hielo se derrite por encima de 0 grados.",
+    "notes": "Hand-made world (render_engines/custom/dryer.py) and script by Claude (Dec 9, for Dec 10). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu SECADOR de pelo fuera GIGANTE? 🔥",
+      "hook": "Esto es lo que pasa si tu secador es GIGANTE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y vuelve a nevar. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a snowy valley with log cabins, pine trees, a frozen lake and white mountains, a giant pink hair dryer on a stand",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots of the snow melting into grass, wide shots of the lake steaming",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu secador es GIGANTE.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu secador es GIGANTE.",
+          "claims": [
+            {
+              "text": "El hielo se derrite por encima de 0 grados.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Lo enciendes… y de repente, ¡la nieve empieza a DERRETIRSE!",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Lo enciendes… y de repente, ¡la nieve empieza a DERRETIRSE!",
+          "claims": [
+            {
+              "text": "Un secador calienta el aire con una resistencia eléctrica.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "switch",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "El muñeco de nieve se derrite en un charco.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El muñeco de nieve se derrite en un charco.",
+          "claims": [
+            {
+              "text": "La nieve está hecha de cristales de hielo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "snowman",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Los carámbanos gotean… y desaparecen.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los carámbanos gotean… y desaparecen.",
+          "claims": [
+            {
+              "text": "Los carámbanos se forman cuando el agua gotea y se congela.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "icicles",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "La nieve resbala de todos los tejados.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La nieve resbala de todos los tejados.",
+          "claims": [
+            {
+              "text": "Los tejados inclinados ayudan a que la nieve resbale.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "roofs",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Intentas esquiar… pero ya no hay nieve.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Intentas esquiar… pero ya no hay nieve.",
+          "claims": [
+            {
+              "text": "Los esquís se deslizan bien sobre la nieve, no sobre la hierba.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "skis",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "El lago helado se derrite entre nubes de vapor.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El lago helado se derrite entre nubes de vapor.",
+          "claims": [
+            {
+              "text": "El hielo de un lago se forma primero en la superficie.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "lake",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Y salen flores por todas partes.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y salen flores por todas partes.",
+          "claims": [
+            {
+              "text": "Las plantas necesitan calor y luz para crecer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "flowers",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Hasta las montañas se quedan verdes.",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Hasta las montañas se quedan verdes.",
+          "claims": [
+            {
+              "text": "En lo alto de las montañas hace más frío.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "mountains",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Lo apagas… y vuelve a nevar. Y ahora ya sabes…",
+          "visual": "custom dryer",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Lo apagas… y vuelve a nevar. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Un secador empuja aire caliente con un ventilador.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "dryer",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your bubbles were GIANT? 🫧",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your bubbles are GIANT.",
+    "angle": "On a desert road you blow through a giant bubble wand: a bubble swallows a cactus and lifts it, another lifts a car off the road, bubbles drift over the petrol station, hundreds fill the sky, you float up inside one high over the red mesas, it pops and you drift down… you blow another one and that's what happens; hook up front.",
+    "science_basis": "A soap bubble is a thin layer of water trapped between two layers of soap.",
+    "notes": "Hand-made world (render_engines/custom/bubbles.py) and script by Claude (Dec 9, for Dec 10). Idea new on both channels.",
+    "script": {
+      "title_question": "What if your bubbles were GIANT? 🫧",
+      "hook": "This is what happens if your bubbles are GIANT.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "You blow another one… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a straight desert road with red mesas, cacti and a petrol station, giant shiny soap bubbles floating everywhere",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at bubbles, wide shots of the bubbles filling the sky",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your bubbles are GIANT.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your bubbles are GIANT.",
+          "claims": [
+            {
+              "text": "A soap bubble is a thin layer of water between two layers of soap.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You blow… and suddenly a GIANT bubble starts to grow!",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You blow… and suddenly a GIANT bubble starts to grow!",
+          "claims": [
+            {
+              "text": "Bubbles are round because a sphere holds the most air with the least surface.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "blow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "One swallows a cactus and lifts it out of the sand.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "One swallows a cactus and lifts it out of the sand.",
+          "claims": [
+            {
+              "text": "Cacti store water in their thick stems.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "cactus",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Another one lifts a car off the road.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Another one lifts a car off the road.",
+          "claims": [
+            {
+              "text": "A soap film can be thinner than a human hair.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "car",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "They drift over the petrol station.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "They drift over the petrol station.",
+          "claims": [
+            {
+              "text": "Bubble colours come from light bouncing off the thin soap film.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "station",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then hundreds of them fill the sky.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then hundreds of them fill the sky.",
+          "claims": [
+            {
+              "text": "Deserts get very little rain.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "sky",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "And you float up inside one.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And you float up inside one.",
+          "claims": [
+            {
+              "text": "Bubbles pop when the water in their wall dries out.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "you",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "High over the red mesas.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "High over the red mesas.",
+          "claims": [
+            {
+              "text": "Mesas are flat-topped hills shaped by wind and water.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "mesas",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Then it pops… and you drift down.",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then it pops… and you drift down.",
+          "claims": [
+            {
+              "text": "A bubble pops in a tiny fraction of a second.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "pop",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "You blow another one… And that's…",
+          "visual": "custom bubbles",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You blow another one… And that's…",
+          "claims": [
+            {
+              "text": "A soap bubble is a thin layer of water between two layers of soap.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "bubbles",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
