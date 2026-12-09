@@ -35,7 +35,7 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers", "stairs", "jar")
+KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers", "stairs", "jar", "funnel")
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -50,6 +50,7 @@ CALENDAR = {
     "2026-12-08": "towers",
     "2026-12-09": "stairs",
     "2026-12-10": "jar",
+    "2026-12-11": "funnel",
 }
 
 
@@ -199,6 +200,35 @@ def metadata(plan: dict) -> dict:
                 "tennis balls",
                 "stairs",
                 "bouncing balls",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "funnel":
+        rounds = plan.get("rounds", ["1 MARBLE", "10 MARBLES", "100 MARBLES", "1000 MARBLES"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"{', '.join(counts[:-1])} and {counts[-1]} marbles spinning down a giant funnel 🌀",
+            f"What happens when {counts[-1]} marbles spin down a funnel? 🌀",
+            f"{counts[-1]} marbles vs a giant funnel (wait for the rainbow) 🌀",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"Marbles spinning round and round a giant funnel before they drop through the hole: "
+                f"{', '.join(counts)} of them, landing in a tray that ends as a perfect rainbow wheel. Real physics, "
+                "every marble simulated. 100% 3D, made with code. 🌀\n\n"
+                "#satisfying #oddlysatisfying #asmr #marbles #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "marbles",
+                "funnel",
+                "gravity well",
                 "physics",
                 "asmr",
                 "relaxing",

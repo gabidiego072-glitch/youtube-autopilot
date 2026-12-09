@@ -13,6 +13,7 @@ import bpy  # noqa: E402
 from render_engines.satisfy import cans as CA  # noqa: E402
 from render_engines.satisfy import crush as C  # noqa: E402
 from render_engines.satisfy import dominoes as D  # noqa: E402
+from render_engines.satisfy import funnel as FU  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
 from render_engines.satisfy import jar as JA  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
@@ -45,6 +46,11 @@ if cmd == "bake":
         events, end = ST.impacts(frames)
         ST.stage(seed, end)
         fps, count, extra = ST.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "funnel":
+        facts = FU.build(seed=seed)
+        events, end = FU.impacts(frames)
+        FU.stage(seed, end)
+        fps, count, extra = FU.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "jar":
         facts = JA.build(seed=seed)
         events, end = JA.impacts(frames)
