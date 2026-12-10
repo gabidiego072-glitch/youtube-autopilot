@@ -153,7 +153,7 @@ def build(seed: int = 1) -> dict:
     wall = bpy.context.object
     wall.scale = (600, 1, 60)
     wall.data.materials.append(_mat("wall", (0.62, 0.58, 0.52), rough=0.9))
-    paint = _mat("paint", (0.55, 0.06, 0.04), rough=0.2)  # a glossy red hub and side plates
+    paint = _mat("press_paint", (0.55, 0.06, 0.04), rough=0.2)  # a glossy red hub and side plates
     wood = _mat("block", (0.45, 0.28, 0.14), rough=0.4)  # ash veneer (look.py scans it)
     board = _mat("board", (0.25, 0.12, 0.05), rough=0.4)
     steel = _mat("steel", (0.6, 0.6, 0.62), rough=0.25, metal=0.9)
@@ -265,20 +265,20 @@ def stage(seed: int = 1, end: int | None = None) -> None:
     for i, label in enumerate(p["rounds"]):
         cx = i * GAP_X
         f0, f1 = st[i], st[i + 1]
-        aim.location = (cx, 0, AX_Z * 0.75)
+        aim.location = (cx + 1.5, 0, AX_Z * 0.68)
         aim.keyframe_insert("location", frame=f0)
-        cam.location = (cx + 3, -56, AX_Z + 6)
+        cam.location = (cx + 3, -44, AX_Z + 2)
         cam.keyframe_insert("location", frame=f0)
-        aim.location = (cx, 0, AX_Z * 0.72)  # a slow push in
+        aim.location = (cx + 1.5, 0, AX_Z * 0.66)  # a slow push in
         aim.keyframe_insert("location", frame=f1 - 1)
         last = i == len(p["rounds"]) - 1
-        cam.location = (cx + 2, -50, AX_Z + 5)
+        cam.location = (cx + 2, -39, AX_Z + 1.5)
         cam.keyframe_insert("location", frame=f1 - 1 - (75 if last else 0))
         if last:  # the end: down onto the rainbow in the box
             aim.keyframe_insert("location", frame=f1 - 76)
             aim.location = (cx, 0.0, 2.5)
             aim.keyframe_insert("location", frame=f1 - 1)
-            cam.location = (cx + 1, -40, 8.0)
+            cam.location = (cx + 1, -30, 6.0)
             cam.keyframe_insert("location", frame=f1 - 1)
         txt = bpy.data.curves.new(f"label{i}", "FONT")
         txt.body, txt.align_x, txt.size, txt.extrude = label, "CENTER", 1.1, 0.02
