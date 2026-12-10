@@ -130,3 +130,15 @@ def test_funnel_follows_jar():
     from datetime import date
 
     assert satisfy.plan_kind(date(2026, 12, 11).toordinal()) == "funnel"
+
+
+def test_wheel_titles_name_the_counts():
+    rounds = ["1 MARBLE", "10 MARBLES", "100 MARBLES", "1000 MARBLES"]
+    meta = satisfy.metadata({"kind": "wheel", "seed": 1, "balls": 4, "rounds": rounds})
+    assert "1000" in meta["title"] and meta["title"].endswith("#satisfying")
+
+
+def test_wheel_follows_funnel():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 12).toordinal()) == "wheel"

@@ -35,7 +35,20 @@ def todays_seed() -> int:
     return date.today().toordinal()
 
 
-KINDS = ("dominoes", "galton", "liquids", "pour", "crush", "press", "cans", "towers", "stairs", "jar", "funnel")
+KINDS = (
+    "dominoes",
+    "galton",
+    "liquids",
+    "pour",
+    "crush",
+    "press",
+    "cans",
+    "towers",
+    "stairs",
+    "jar",
+    "funnel",
+    "wheel",
+)
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
 CALENDAR = {
@@ -51,6 +64,7 @@ CALENDAR = {
     "2026-12-09": "stairs",
     "2026-12-10": "jar",
     "2026-12-11": "funnel",
+    "2026-12-12": "wheel",
 }
 
 
@@ -200,6 +214,35 @@ def metadata(plan: dict) -> dict:
                 "tennis balls",
                 "stairs",
                 "bouncing balls",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "wheel":
+        rounds = plan.get("rounds", ["1 MARBLE", "10 MARBLES", "100 MARBLES", "1000 MARBLES"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"{', '.join(counts[:-1])} and {counts[-1]} marbles spin a giant wheel 🎡",
+            f"How fast can {counts[-1]} marbles spin a wheel? 🎡",
+            f"{counts[-1]} marbles vs a paddle wheel (wait for the rainbow) 🎡",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"Marbles pouring onto a big wooden paddle wheel and pushing it round: {', '.join(counts)} of them, "
+                "faster every time, tumbling into a box that ends as a perfect rainbow. Real physics, every marble "
+                "and the wheel simulated. 100% 3D, made with code. 🎡\n\n"
+                "#satisfying #oddlysatisfying #asmr #marbles #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "marbles",
+                "water wheel",
+                "paddle wheel",
                 "physics",
                 "asmr",
                 "relaxing",
