@@ -86,40 +86,81 @@ def plan_balls(seed: int) -> int:
     return 330 + (seed * 37) % 90
 
 
+# Dec 10, the owner: "los sonidos hay que mejorarlos". Every hit is now a small physical model: a sharp contact
+# click plus the object's own ringing modes (inharmonic, each dying away at its own speed), brighter and louder the
+# harder the hit, placed left/right where it happens, in a small room (a short reverb), through a soft limiter.
+MODES = {  # kind -> (base frequency range Hz, [(ratio, level, decay per second)], click brightness, length s)
+    "clink": ((2600, 4200), [(1, 1.0, 38), (1.62, 0.5, 50), (2.32, 0.4, 65), (3.4, 0.15, 100)], 0.9, 0.18),
+    "can": ((650, 1150), [(1, 1.0, 22), (1.47, 0.6, 30), (2.76, 0.45, 40), (3.9, 0.3, 55), (5.4, 0.2, 70)], 0.7, 0.3),
+    "clack": ((520, 900), [(1, 1.0, 55), (2.57, 0.45, 80), (4.6, 0.2, 130)], 0.6, 0.12),
+    "thud": ((70, 110), [(1, 1.0, 14), (1.9, 0.35, 25), (3.1, 0.15, 40)], 0.25, 0.4),
+}
+
+
+def _hit(kind: str, strength: float, rng):
+    """One impact of a physical kind (see MODES): mono samples."""
+    import numpy as np
+
+    (lo, hi), modes, bright, length = MODES[kind]
+    t = np.arange(int(length * RATE)) / RATE
+    f0 = rng.uniform(lo, hi)
+    s = 0.35 + 0.65 * strength
+    out = np.zeros_like(t)
+    for ratio, level, decay in modes:
+        f = f0 * ratio * rng.uniform(0.985, 1.015)
+        if f > 16000:  # above hearing for most, and would fold back (alias) near the top of the range
+            continue
+        upper = level * (strength ** (0.6 * (ratio > 1.5)))  # soft touches sound duller: high modes fade
+        out += upper * np.exp(-t * decay * rng.uniform(0.85, 1.2)) * np.sin(2 * math.pi * f * t + rng.uniform(0, 6.28))
+    if kind == "thud":  # the pitch drops as the body settles
+        sweep = 2 * math.pi * np.cumsum(f0 * (1 + 0.6 * np.exp(-t * 35))) / RATE
+        out = 0.7 * out + 0.6 * np.exp(-t * 16) * np.sin(sweep)
+    n_click = int(0.004 * RATE)
+    click = rng.standard_normal(n_click) * np.exp(-np.arange(n_click) / (0.0008 * RATE))
+    k = max(1, int(8 * (1 - bright * strength)))  # a softer hit: a duller (smoothed) click
+    click = np.convolve(click, np.ones(k) / k, mode="same")
+    out[:n_click] += 0.3 * bright * strength * click
+    out *= np.minimum(1, t * 8000)  # no pop at the very start
+    return s * out / len(modes) ** 0.5
+
+
+def _room(dry, rng, seconds: float = 0.6, wet: float = 0.08):
+    """A small room: convolution with a short, decaying, slightly different noise tail on each side."""
+    import numpy as np
+
+    t = np.arange(int(seconds * RATE)) / RATE
+    outs = []
+    for side in range(2):
+        ir = rng.standard_normal(len(t)) * np.exp(-t / (0.12 + 0.02 * side))
+        ir = np.convolve(ir, np.ones(5) / 5, mode="same")  # walls soak up the very top
+        ir[: int(0.012 * RATE)] = 0  # the first reflection arrives after 12 ms
+        ir /= np.sqrt((ir**2).sum())
+        size = 1 << int(np.ceil(np.log2(len(dry[:, side]) + len(ir))))
+        tail = np.fft.irfft(np.fft.rfft(dry[:, side], size) * np.fft.rfft(ir, size), size)[: len(dry)]
+        outs.append(dry[:, side] + wet * tail)
+    return np.stack(outs, axis=1)
+
+
 def synth(plan: dict, out: Path) -> Path:
     import numpy as np
 
     duration = plan["frames"] / plan["fps"] + 0.5
     n = int(duration * RATE)
-    mix = np.zeros(n, dtype=np.float64)
+    mix = np.zeros((n, 2), dtype=np.float64)
     t_note = np.arange(int(0.35 * RATE)) / RATE
-    t_clack = np.arange(int(0.08 * RATE)) / RATE
     rng = np.random.default_rng(plan["seed"])
-    last_slot: dict[int, int] = {}
+    per_slot: dict[int, int] = {}
     for when, strength, x, kind in plan["impacts"]:
-        slot = int(when * 100)  # at most 3 sounds per 10 ms: a cascade, never a wall of noise
-        if last_slot.get(slot, 0) >= 3:
+        slot = int(when * 100)  # a cascade, never a wall of noise: at most 6 sounds per 10 ms, each a bit softer
+        per_slot[slot] = per_slot.get(slot, 0) + 1
+        if per_slot[slot] > 6:
             continue
-        last_slot[slot] = last_slot.get(slot, 0) + 1
+        crowd = 1 / per_slot[slot] ** 0.5
         start = int(when * RATE)
         if kind == "plop":  # a ball into a liquid: a deep plop whose pitch rises, like a real bubble
             t = t_note[: int(0.12 * RATE)]
             sweep = 2 * math.pi * np.cumsum(180 + 900 * t / t[-1]) / RATE
             sound = (0.12 + 0.2 * strength) * np.exp(-t * 30) * np.minimum(1, t * 600) * np.sin(sweep)
-        elif kind == "thud":  # a heavy ball hitting the stack: a low knock
-            t = t_note[: int(0.25 * RATE)]
-            pitch = 70 + 40 * np.exp(-t * 30)
-            sound = 0.35 * np.exp(-t * 18) * np.minimum(1, t * 900) * np.sin(2 * math.pi * pitch * t)
-        elif kind == "clink":  # a glass marble on glass or on other marbles: a high, bright, short ring
-            f0 = 2400 + 1600 * rng.random()
-            env = np.exp(-t_clack * 55) * np.minimum(1, t_clack * 3000)
-            tone = np.sin(2 * math.pi * f0 * t_clack) + 0.4 * np.sin(2 * math.pi * f0 * 2.4 * t_clack)
-            sound = (0.03 + 0.09 * strength) * env * tone
-        elif kind == "can":  # an empty aluminium can: a bright, short, inharmonic clank
-            f0 = 900 + 700 * rng.random()
-            env = np.exp(-t_clack * 45) * np.minimum(1, t_clack * 2000)
-            tone = np.sin(2 * math.pi * f0 * t_clack) + 0.6 * np.sin(2 * math.pi * f0 * 2.76 * t_clack)
-            sound = (0.04 + 0.1 * strength) * env * tone
         elif kind == "peg" and plan.get("theme") == "xmas":  # a tiny glass bell: bright, inharmonic, ringing
             step = PENTATONIC[min(len(PENTATONIC) - 1, max(0, round((x + 1) / 2 * (len(PENTATONIC) - 1))))]
             f0 = 1046.5 * 2 ** (step / 12)  # from C6 up
@@ -134,32 +175,37 @@ def synth(plan: dict, out: Path) -> Path:
             tone += 0.12 * np.sin(2 * math.pi * f0 * 3.1 * t_note) * np.exp(-t_note * 40)
             sound = (0.05 + 0.16 * strength) * env * tone
         else:
-            f0 = 240 + 120 * rng.random()
-            env = np.exp(-t_clack * 70)
-            noise = np.convolve(rng.standard_normal(len(t_clack)), np.ones(6) / 6, mode="same")
-            sound = (0.05 + 0.12 * strength) * env * (0.6 * np.sin(2 * math.pi * f0 * t_clack) + 0.4 * noise)
+            sound = 0.22 * _hit(kind if kind in MODES else "clack", float(strength), rng)
+        pan = float(x) if x else float(rng.uniform(-0.35, 0.35))
+        pan = max(-1.0, min(1.0, pan))
+        a = (pan + 1) * math.pi / 4  # equal-power: as loud in the middle as at the sides
         end = min(n, start + len(sound))
-        mix[start:end] += sound[: end - start]
-    # a soft, warm pad under it (Cmaj9), fading in and out
+        mix[start:end, 0] += crowd * math.cos(a) * sound[: end - start]
+        mix[start:end, 1] += crowd * math.sin(a) * sound[: end - start]
+    # a very soft, warm pad under it (Cmaj9), fading in and out
     t = np.arange(n) / RATE
     pad = sum(np.sin(2 * math.pi * f * t) for f in (130.81, 164.81, 196.0, 246.94, 293.66)) / 5
     if plan.get("theme") == "xmas":  # sleigh bells: a soft jingle on every beat (100 bpm) over the pad
+        t_j = np.arange(int(0.08 * RATE)) / RATE
         for beat in np.arange(0.6, duration - 0.5, 0.6):
             st = int(beat * RATE)
-            tj = t_clack[: int(0.08 * RATE)]
-            jingle = np.exp(-tj * 60) * rng.standard_normal(len(tj)) * np.sin(2 * math.pi * 5200 * tj)
+            jingle = np.exp(-t_j * 60) * rng.standard_normal(len(t_j)) * np.sin(2 * math.pi * 5200 * t_j)
             e = min(n, st + len(jingle))
-            mix[st:e] += 0.02 * jingle[: e - st]
+            mix[st:e] += 0.02 * jingle[: e - st, None]
     fade = np.minimum(1, t / 1.5) * np.minimum(1, (duration - t) / 1.5)
-    mix += 0.05 * pad * (0.8 + 0.2 * np.sin(2 * math.pi * 0.2 * t)) * fade
+    loud = np.abs(mix).max() or 1.0
+    mix += (0.015 * loud * pad * (0.8 + 0.2 * np.sin(2 * math.pi * 0.2 * t)) * fade)[:, None]
+    mix = _room(mix, rng)
+    # a soft limiter: the busy moments get squeezed, the single hits stay clear and loud
+    top = 0.6 * np.abs(mix).max() or 1e-6  # only the loudest moments are squeezed
+    mix = np.tanh(mix / top)
     mix /= max(1e-6, np.abs(mix).max()) / 0.9
     data = (mix * 32767).astype("<i2")
-    stereo = np.repeat(data[:, None], 2, axis=1)
     with wave.open(str(out), "wb") as w:
         w.setnchannels(2)
         w.setsampwidth(2)
         w.setframerate(RATE)
-        w.writeframes(stereo.tobytes())
+        w.writeframes(data.tobytes())
     return out
 
 

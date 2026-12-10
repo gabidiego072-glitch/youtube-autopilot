@@ -381,9 +381,24 @@ def gloss(m) -> None:
     _inp(b, "Coat Roughness", 0.08)
 
 
+def marble(m) -> None:
+    """Dec 10 ("se tiene que ver mucho mejor"): real glass marbles, see-through and tinted, not plastic beads."""
+    b = _bsdf(m)
+    _inp(b, "Transmission Weight", 1.0)
+    _inp(b, "Roughness", 0.02)
+    _inp(b, "IOR", 1.52)
+    _inp(b, "Coat Weight", 0.3)
+    r, g, bl, _a = b.inputs["Base Color"].default_value
+    top = max(r, g, bl, 1e-3)
+    b.inputs["Base Color"].default_value = (r / top, g / top, bl / top, 1)  # a clean, saturated tint
+
+
 def materials(scene) -> None:
     for m in bpy.data.materials:
         b = _bsdf(m)
+        if b and m.name.startswith("glass_marble"):
+            marble(m)
+            continue
         if not b or m.name.startswith(SKIP):
             continue
         name = m.name.split(".")[0]

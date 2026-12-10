@@ -103,6 +103,14 @@ if cmd == "bake":
         from render_engines.satisfy import look
 
         look.apply(sc)  # Dec 7: real materials, sky, rounded edges, depth of field and colour grade
+    # Dec 10: the textures and the sky were only on the bake machine, so the 12 render machines drew every scanned
+    # surface in Blender's "missing image" magenta (the jar video). Now they travel inside scene.blend.
+    for im in bpy.data.images:
+        if im.source == "FILE" and not im.packed_file and im.filepath:
+            try:
+                im.pack()
+            except RuntimeError as e:
+                print("pack skipped:", im.name, e)
     bpy.ops.wm.save_as_mainfile(filepath=str(work / "scene.blend"))
     plan = {
         "kind": kind,
@@ -120,6 +128,18 @@ elif cmd == "render":
     first, last = int(args[2]), int(args[3])
     bpy.ops.wm.open_mainfile(filepath=str(work / "scene.blend"))
     sc = bpy.context.scene
+    lost = [
+        im
+        for im in bpy.data.images
+        if im.source == "FILE" and not im.packed_file and not os.path.exists(bpy.path.abspath(im.filepath))
+    ]
+    trees = [m.node_tree for m in bpy.data.materials if m.use_nodes]
+    trees += [w.node_tree for w in bpy.data.worlds if w.use_nodes]
+    for im in lost:  # never render magenta: a texture that is not here falls back to its plain colour
+        for nt in trees:
+            for n in [n for n in nt.nodes if n.type in ("TEX_IMAGE", "TEX_ENVIRONMENT") and n.image == im]:
+                nt.nodes.remove(n)
+        print("missing texture, plain colour instead:", im.name)
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
     sc.cycles.samples = 16
