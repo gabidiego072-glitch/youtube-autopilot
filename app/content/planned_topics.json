@@ -3672,6 +3672,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu ALGODÓN DE AZÚCAR fuera GIGANTE? 🍭",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu algodón de azúcar es GIGANTE.",
+    "angle": "En una feria enciendes la máquina de algodón de azúcar: el algodón crece hasta ser más grande que tú, cubre el tiovivo, la montaña rusa se queda pegada, la noria se llena de nubes rosas, el cielo entero se vuelve rosa, llueve azúcar, le das un mordisco y se deshace… pero la máquina sigue girando; hook adelantado.",
+    "science_basis": "La máquina de algodón de azúcar derrite el azúcar y lo lanza girando muy rápido; al enfriarse en el aire forma hilos finísimos.",
+    "notes": "Hand-made world (render_engines/custom/candy.py) and script by Claude (Dec 10, for Dec 11). Idea new on both channels.",
+    "script": {
+      "title_question": "¿Qué pasaría si tu ALGODÓN DE AZÚCAR fuera GIGANTE? 🍭",
+      "hook": "Esto es lo que pasa si tu algodón de azúcar es GIGANTE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero la máquina sigue girando… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny funfair with a big Ferris wheel, a striped carousel, a red roller coaster and striped stalls, giant pink cotton candy clouds",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at the pink clouds, wide shots of the fair filling with candy",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu algodón de azúcar es GIGANTE.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu algodón de azúcar es GIGANTE.",
+          "claims": [
+            {
+              "text": "El algodón de azúcar está hecho de hilos finísimos de azúcar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Enciendes la máquina… y de repente, ¡el algodón empieza a CRECER!",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Enciendes la máquina… y de repente, ¡el algodón empieza a CRECER!",
+          "claims": [
+            {
+              "text": "La máquina derrite el azúcar y lo lanza girando muy rápido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "machine",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ya es más grande que tú.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ya es más grande que tú.",
+          "claims": [
+            {
+              "text": "Al enfriarse en el aire, el azúcar derretido forma hilos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "grow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Cubre el tiovivo entero.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cubre el tiovivo entero.",
+          "claims": [
+            {
+              "text": "El algodón de azúcar es casi todo aire.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "carousel",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "La montaña rusa se queda pegada.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La montaña rusa se queda pegada.",
+          "claims": [
+            {
+              "text": "El azúcar derretido se vuelve pegajoso.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "coaster",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Hasta la noria se llena de nubes rosas.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Hasta la noria se llena de nubes rosas.",
+          "claims": [
+            {
+              "text": "El color rosa del algodón viene de un colorante.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "wheel",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "El cielo entero se vuelve rosa.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "El cielo entero se vuelve rosa.",
+          "claims": [
+            {
+              "text": "El algodón de azúcar se inventó hace más de cien años.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "sky",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y empieza a llover azúcar.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y empieza a llover azúcar.",
+          "claims": [
+            {
+              "text": "El azúcar se disuelve en el agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "rain",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Le das un mordisco… y se deshace en tu boca.",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Le das un mordisco… y se deshace en tu boca.",
+          "claims": [
+            {
+              "text": "El algodón se deshace porque la saliva disuelve el azúcar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "bite",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero la máquina sigue girando… Y ahora ya sabes…",
+          "visual": "custom candy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero la máquina sigue girando… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "La máquina derrite el azúcar y lo lanza girando muy rápido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "candy",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your water gun was GIANT? 💦",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your water gun is GIANT.",
+    "angle": "On the beach you pump a giant water gun: it blasts a sandcastle flat, shoots a beach ball into the sky, sends the umbrellas flying, pushes a sailboat across the sea, the spray makes a giant rainbow, the jet reaches the top of the lighthouse, it shoves YOU backwards across the sand, then it runs dry and you fill it up in the sea… and aim again; hook up front.",
+    "science_basis": "Pumping a water gun squeezes air into its tank, and the squeezed air pushes the water out of the nozzle.",
+    "notes": "Hand-made world (render_engines/custom/watergun.py) and script by Claude (Dec 10, for Dec 11). Idea new on both channels.",
+    "script": {
+      "title_question": "What if your water gun was GIANT? 💦",
+      "hook": "This is what happens if your water gun is GIANT.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "You fill it up again… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny beach with a long wooden pier, a red and white lighthouse, umbrellas and palm trees, a giant orange toy water gun shooting huge arcs of water",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots along the jet of water, wide shots of the arc and the rainbow over the sea",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your water gun is GIANT.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your water gun is GIANT.",
+          "claims": [
+            {
+              "text": "Sunlight passing through water drops can make a rainbow.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You pump it… and suddenly a GIANT jet blasts out!",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You pump it… and suddenly a GIANT jet blasts out!",
+          "claims": [
+            {
+              "text": "Pumping squeezes air into the tank, and the air pushes the water out.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "pump",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It blasts a sandcastle flat.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It blasts a sandcastle flat.",
+          "claims": [
+            {
+              "text": "Wet sand sticks together better than dry sand.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "castle",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It shoots a beach ball into the sky.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It shoots a beach ball into the sky.",
+          "claims": [
+            {
+              "text": "A beach ball is light because it is mostly air.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "ball",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "The umbrellas go flying.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The umbrellas go flying.",
+          "claims": [
+            {
+              "text": "A fast jet of water can push surprisingly hard.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "umbrellas",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It pushes a sailboat across the sea.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It pushes a sailboat across the sea.",
+          "claims": [
+            {
+              "text": "Boats float because they push water out of the way.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "boat",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "The spray makes a GIANT rainbow.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The spray makes a GIANT rainbow.",
+          "claims": [
+            {
+              "text": "Sunlight passing through water drops can make a rainbow.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "rainbow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It reaches the top of the lighthouse.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It reaches the top of the lighthouse.",
+          "claims": [
+            {
+              "text": "Lighthouses warn ships away from rocks.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "lighthouse",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "And it pushes YOU backwards.",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And it pushes YOU backwards.",
+          "claims": [
+            {
+              "text": "Every push has an equal push back the other way.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "back",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "You fill it up again… And that's…",
+          "visual": "custom watergun",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You fill it up again… And that's…",
+          "claims": [
+            {
+              "text": "Pumping squeezes air into the tank, and the air pushes the water out.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watergun",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",

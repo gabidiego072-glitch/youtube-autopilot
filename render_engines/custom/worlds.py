@@ -6,6 +6,7 @@ action there:
     W.farm(scene)    -> crop fields, a red barn, a silo, a windmill, cows, hay bales, a tractor, fences
     W.snow(scene)    -> snowy mountains, pine forest, wooden cabins, a frozen lake, a ski lift, a snowman
     W.desert(scene)  -> orange sand, red rock mesas, cactus, a long straight road, a petrol station, rocks
+    W.fair(scene)    -> a funfair: a big Ferris wheel, a carousel, a roller coaster, striped stalls, lights (Dec 10)
 
 All of them are flat where the action is (z = 0), so characters, cars and props stand on the ground without a
 height function. params for previews: stage = the world's name; a person stands at its "spot" and the camera looks
@@ -26,7 +27,7 @@ from render_engines.core.colors import hex_to_linear
 from render_engines.custom import parts as P
 from render_engines.custom.ramp import _camera, _hero
 
-STAGES = ("beach", "farm", "snow", "desert")
+STAGES = ("beach", "farm", "snow", "desert", "fair")
 
 
 # ------------------------------------------------------------------ shared helpers
@@ -408,7 +409,164 @@ def desert(scene) -> dict:
     return {"spot": Vector((14, -6, 0)), "landmark": Vector((gx, 12, 3)), "road_y": 0.0}
 
 
-WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert}
+def fair(scene) -> dict:
+    """A funfair on a big paved square: the Ferris wheel at (0, 40) (hub 17 m up, turning slowly), the carousel at
+    (-26, 12), the roller coaster loop around (42, 30), a row of striped stalls along y = -12, lights everywhere."""
+    rng = random.Random(1205)
+    sky(scene, "#fde3c4", "#6fa8e6", sun=4.0, sun_dir=(50, -40))
+    ground("#6fae4f")
+    P._mesh_object("w_plaza", [(P.mat("walk", "#bfae92", 0.9), [((0, 18, -0.02), (150, 110, 0.05))])])
+    bright = ["#e63946", "#ffb703", "#219ebc", "#8ac926", "#ff70a6", "#9b5de5"]
+    # the Ferris wheel: an A-frame each side, a turning wheel (rims, spokes) and gondolas that stay level
+    hub = Vector((0, 40, 17))
+    steel = P.mat("w_steel", "#eef1f4", 0.4, metal=0.3)
+    legs = []
+    for s in (-1, 1):
+        for dx in (-7, 7):
+            a, b = Vector((dx, 40 + s * 2.6, 0)), Vector((0, 40 + s * 2.6, 17))
+            d = b - a
+            ob = cones(f"w_fw_leg{s}{dx}", steel, [(0, 0, 0, 0.45, 0.35, d.length)], 8)
+            ob.location = a
+            ob.rotation_euler = d.to_track_quat("Z", "Y").to_euler()
+            legs.append(ob)
+    wheel = P._empty("w_fw_wheel", tuple(hub))
+    R, N = 14.0, 16
+    for s in (-1, 1):
+        pts = [(R * math.cos(k / 48 * 2 * math.pi), s * 2.0, R * math.sin(k / 48 * 2 * math.pi)) for k in range(49)]
+        rim = P.rope(f"w_fw_rim{s}", pts, 0.28, P.mat("w_fw_rim", "#e63946", 0.5))
+        rim.parent = wheel
+        for k in range(N):
+            a = k / N * 2 * math.pi
+            sp = P.rope(
+                f"w_fw_spoke{s}_{k}", [(0, s * 2.0, 0), (R * math.cos(a), s * 2.0, R * math.sin(a))], 0.1, steel
+            )
+            sp.parent = wheel
+    axle = cones("w_fw_axle", steel, [(0, 0, -3.2, 0.8, 0.8, 6.4)], 16)
+    axle.parent, axle.rotation_euler = wheel, (math.pi / 2, 0, 0)
+    lamps = spheres(
+        "w_fw_lamps",
+        P.mat("w_bulb", "#fff3b0", 0.3, emit=3.0),
+        [
+            (R * math.cos(k / 32 * 2 * math.pi), s * 2.2, R * math.sin(k / 32 * 2 * math.pi), 0.3, 0.3, 0.3)
+            for k in range(32)
+            for s in (-1, 1)
+        ],
+        1,
+    )
+    lamps.parent = wheel
+    gondolas = []
+    for k in range(N):
+        a = k / N * 2 * math.pi
+        g = P._mesh_object(
+            f"w_fw_gondola{k}",
+            [
+                (P.mat(f"w_gond{k % 6}", bright[k % 6], 0.5), [((0, 0, -2.6), (2.2, 2.6, 1.6))]),
+                (steel, [((0, 0, -1.0), (2.4, 2.8, 0.2)), ((0, 0, -1.0), (0.15, 0.15, 1.0))]),
+            ],
+        )
+        g.parent = wheel
+        g.location = (R * math.cos(a), 0, R * math.sin(a))
+        gondolas.append(g)
+    f0, f1 = scene.frame_start, scene.frame_end
+    for f, ang in ((f0, 0.0), (f1, 0.25)):
+        key(wheel, "rotation_euler", f, (0, ang, 0))
+        for g in gondolas:
+            key(g, "rotation_euler", f, (0, -ang, 0))
+    for ob in [wheel, *gondolas]:
+        if ob.animation_data and ob.animation_data.action:
+            for fc in ob.animation_data.action.fcurves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"
+    # the carousel: a turning platform with horses on golden poles under a striped roof
+    cx, cy = -26.0, 12.0
+    car = P._empty("w_carousel", (cx, cy, 0))
+    base = cones("w_car_base", P.mat("w_car_base", "#f4e1c1", 0.6), [(0, 0, 0, 8.0, 8.0, 0.8)], 32)
+    pole = cones("w_car_pole", P.mat("w_gold", "#f2c94c", 0.3, metal=0.6), [(0, 0, 0, 1.0, 1.0, 7.5)], 16)
+    for k in range(12):
+        c = ("#e63946", "#ffffff")[k % 2]
+        a0, a1 = k / 12 * 2 * math.pi, (k + 1) / 12 * 2 * math.pi
+        verts = [
+            (0, 0, 9.6),
+            (8.8 * math.cos(a0), 8.8 * math.sin(a0), 6.4),
+            (8.8 * math.cos(a1), 8.8 * math.sin(a1), 6.4),
+        ]
+        me = bpy.data.meshes.new(f"w_car_roof{k}")
+        me.from_pydata(verts, [], [(0, 1, 2)])
+        me.materials.append(P.mat(f"w_car_roof{k % 2}", c, 0.6))
+        ob = bpy.data.objects.new(f"w_car_roof{k}", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = car
+    horses, rods = [], []
+    for k in range(8):
+        a = k / 8 * 2 * math.pi
+        x, y = 6.0 * math.cos(a), 6.0 * math.sin(a)
+        z = 2.2 + 0.5 * (k % 2)
+        horses += [((x, y, z), (0.7, 0.7, 0.9)), ((x, y, z + 0.6), (0.5, 0.5, 0.9))]
+        rods.append((x, y, 0.8, 0.08, 0.08, 5.8))
+    hs = P._mesh_object("w_car_horses", [(P.mat("w_horse", "#ffffff", 0.5), horses)])
+    for ob in (base, pole, hs, cones("w_car_rods", P.mat("w_gold", "#f2c94c"), rods, 6)):
+        ob.parent = car
+    key(car, "rotation_euler", f0, (0, 0, 0))
+    key(car, "rotation_euler", f1, (0, 0, 1.2))
+    for fc in car.animation_data.action.fcurves:
+        for kp in fc.keyframe_points:
+            kp.interpolation = "LINEAR"
+
+    # the roller coaster: a red track looping round and up and down on white posts, a train parked on it
+    def track(t):
+        return Vector((42 + 22 * math.cos(t), 30 + 13 * math.sin(t), 7 + 5 * math.sin(2 * t) + 2 * math.cos(t)))
+
+    pts = [tuple(track(k / 120 * 2 * math.pi)) for k in range(121)]
+    for s in (-0.7, 0.7):
+        P.rope(f"w_rc_rail{s}", [(x, y + s, z) for x, y, z in pts], 0.18, P.mat("w_rc_rail", "#d62828", 0.4))
+    posts = [(p[0], p[1], 0, 0.25, 0.25, p[2] - 0.2) for p in pts[::5]]
+    cones("w_rc_posts", P.mat("w_rc_post", "#f4f4f4", 0.5), posts, 8)
+    train = []
+    for k in range(4):
+        p = track(1.2 + 0.1 * k)
+        train.append(((p.x, p.y, p.z + 0.2), (2.2, 1.8, 1.0)))
+    P._mesh_object("w_rc_train", [(P.mat("w_rc_train", "#ffb703", 0.4), train)])
+    # the stalls: striped awnings, counters, a sign of lights
+    stalls = {"#e63946": [], "#219ebc": [], "#8ac926": []}
+    for i, x in enumerate(range(-36, 37, 9)):
+        c = list(stalls)[i % 3]
+        stalls[c].append(((x, -12, 3.2), (7.6, 4.6, 0.4)))
+        stalls[c].append(((x, -14, 0), (7.6, 0.4, 3.2)))
+    for c, boxes in stalls.items():
+        P._mesh_object(f"w_stall{c[1:]}", [(P.mat(f"w_stall{c[1:]}", c, 0.6), boxes)])
+    P._mesh_object(
+        "w_stall_counters",
+        [(P.mat("w_counter", "#f6efe2", 0.7), [((x, -10.4, 0), (7.0, 1.2, 1.1)) for x in range(-36, 37, 9)])],
+    )
+    cones(
+        "w_stall_posts",
+        P.mat("w_post_white", "#ffffff"),
+        [(x + s * 3.6, -10, 0, 0.12, 0.12, 3.2) for x in range(-36, 37, 9) for s in (-1, 1)],
+        6,
+    )
+    bulbs = [(x * 0.8, -9.8, 3.6, 0.1, 0.1, 0.1) for x in range(-50, 51)]
+    spheres("w_stall_bulbs", P.mat("w_bulb", "#fff3b0"), bulbs, 1)
+    # trees and flags all round the square
+    trees = [(rng.uniform(-150, 150), rng.choice((-1, 1)) * rng.uniform(80, 160)) for _ in range(90)]
+    trees += [(rng.choice((-1, 1)) * rng.uniform(80, 160), rng.uniform(-40, 80)) for _ in range(40)]
+    cones("w_fair_trunks", P.mat("trunk", "#7a4f2a"), [(x, y, 0, 0.4, 0.3, 3) for x, y in trees], 6)
+    spheres("w_fair_crowns", P.mat("w_crown", "#3f8f45", 0.9), [(x, y, 5, 3, 3, 3.2) for x, y in trees], 1)
+    flags = [(-70 + 10 * k, -40 + (k % 2) * 120, 0, 0.12, 0.12, 9) for k in range(15)]
+    cones("w_flag_poles", P.mat("w_post_white", "#ffffff"), flags, 6)
+    for k, (x, y, *_r) in enumerate(flags):
+        P._mesh_object(
+            f"w_flag{k}", [(P.mat(f"w_gond{k % 6}", bright[k % 6]), [((x + 1.2, y, 7.6), (2.4, 0.08, 1.4))])]
+        )
+    return {
+        "spot": Vector((2, -4, 0)),
+        "landmark": hub,
+        "carousel": Vector((cx, cy, 0)),
+        "coaster": Vector((42, 30, 0)),
+        "stalls_y": -12.0,
+    }
+
+
+WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert, "fair": fair}
 
 
 def build(spec: dict, ctx, scene, params: dict) -> None:

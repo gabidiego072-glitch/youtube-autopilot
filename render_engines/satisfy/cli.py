@@ -21,6 +21,7 @@ from render_engines.satisfy import pour as PO  # noqa: E402
 from render_engines.satisfy import press as PR  # noqa: E402
 from render_engines.satisfy import stairs as ST  # noqa: E402
 from render_engines.satisfy import towers as TW  # noqa: E402
+from render_engines.satisfy import wheel as WH  # noqa: E402
 
 args = sys.argv[sys.argv.index("--") + 1 :]
 cmd, work = args[0], Path(args[1])
@@ -51,6 +52,11 @@ if cmd == "bake":
         events, end = FU.impacts(frames)
         FU.stage(seed, end)
         fps, count, extra = FU.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "wheel":
+        facts = WH.build(seed=seed)
+        events, end = WH.impacts(frames)
+        WH.stage(seed, end)
+        fps, count, extra = WH.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "jar":
         facts = JA.build(seed=seed)
         events, end = JA.impacts(frames)
