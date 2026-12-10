@@ -209,7 +209,7 @@ def impacts(frames: int, fps: int = FPS) -> tuple[list, int]:
                 v1, v2 = b - a, c - b
                 dv = (v2 - v1).length
                 if dv > 0.35 and v1.length > 0.15:
-                    events.append([round((f - 1) / fps, 3), min(1.0, dv / 1.5), 0.0, "clack"])
+                    events.append([round((f - 1) / fps, 3), min(1.0, dv / 1.5), 0.0, "clink"])
         prev2, prev = prev, p
     return sorted(events), sc.frame_end
 
