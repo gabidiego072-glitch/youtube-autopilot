@@ -13,7 +13,7 @@ import bmesh
 import bpy
 from mathutils import Vector
 
-from render_engines.satisfy.galton import _clear, _mat, _rigid, _wood
+from render_engines.satisfy.galton import _clear, _mat, _rigid
 
 FPS = 30
 GRAV = 98.1  # same scale as the other kinds (about 10x real size)
@@ -21,7 +21,7 @@ DICE = (6, 60, 600)
 SEGS = (3.6, 4.6, 7.4)  # seconds per round: a bigger pour takes longer to settle
 POUR = (0.0, 0.8, 3.6)  # seconds the stream of dice lasts
 S = 1.6  # a die: 16 mm
-TRAY_W, TRAY_D, WALL = 26.0, 18.0, 3.0  # inside of the tray, and its wall height
+TRAY_W, TRAY_D, WALL = 26.0, 18.0, 4.5  # inside of the tray, and its wall height
 GAP_X = 80.0
 # (body, pips): classic white with black pips, casino red with white pips, black with white pips
 COLOURS = (
@@ -124,7 +124,7 @@ def build(seed: int = 1) -> dict:
     baize.node_tree.nodes["Principled BSDF"].inputs["Sheen Weight"].default_value = 0.8  # soft cloth
     fl.data.materials.append(baize)
     _rigid(fl, "PASSIVE", "BOX", friction=0.8, bounce=0.2)
-    wood = _wood("frame", (0.42, 0.2, 0.08), (0.2, 0.08, 0.03), scale=2.0, rough=0.35)
+    wood = _mat("table", (0.3, 0.15, 0.06), rough=0.35)  # look.py: a photographed wood table, varnished
     meshes = []
     for k, (body, pip) in enumerate(COLOURS):
         bm = _mat(f"dice_body{k}", body, rough=0.25)
