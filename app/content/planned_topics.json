@@ -4284,6 +4284,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu CALABAZA no parara de CRECER? 🎃",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu calabaza no para de crecer.",
+    "angle": "En una granja riegas una calabaza pequeña: empieza a crecer, ya es más grande que tú, levanta el tractor, es más grande que el granero, se suelta y rueda por el camino, tumba las balas de paja, frena justo en el molino, le haces una puerta y es tu nueva casa… pero aún te queda otra semilla; hook adelantado.",
+    "science_basis": "Las plantas usan agua y luz del sol para crecer; las calabazas récord pesan más de mil kilos.",
+    "notes": "Hand-made world (render_engines/custom/pumpkin.py) and script by Claude (Dec 11, for Dec 12). Idea new on both channels. World: farm (Dec 11 ES was the fair).",
+    "script": {
+      "title_question": "¿Qué pasaría si tu CALABAZA no parara de CRECER? 🎃",
+      "hook": "Esto es lo que pasa si tu calabaza no para de crecer.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero aún te queda una semilla… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny farm with a red barn, a silo, a windmill, hay bales and a green tractor, a giant shiny orange pumpkin",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at the pumpkin, wide shots of the farm and the road",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu calabaza no para de crecer.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu calabaza no para de crecer.",
+          "claims": [
+            {
+              "text": "Las calabazas récord pesan más de mil kilos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "La riegas… y de repente, ¡empieza a CRECER!",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La riegas… y de repente, ¡empieza a CRECER!",
+          "claims": [
+            {
+              "text": "Las plantas necesitan agua para crecer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "seed",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ya es más grande que tú.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ya es más grande que tú.",
+          "claims": [
+            {
+              "text": "Una calabaza es casi toda agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "grow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Levanta el tractor del suelo.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Levanta el tractor del suelo.",
+          "claims": [
+            {
+              "text": "Las calabazas crecen en plantas rastreras.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "tractor",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ya es más grande que el granero.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ya es más grande que el granero.",
+          "claims": [
+            {
+              "text": "Las calabazas récord pesan más de mil kilos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "barn",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Se suelta… y rueda por el camino.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se suelta… y rueda por el camino.",
+          "claims": [
+            {
+              "text": "Una bola redonda rueda cuesta abajo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "roll",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Tumba todas las balas de paja.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Tumba todas las balas de paja.",
+          "claims": [
+            {
+              "text": "La paja son los tallos secos del cereal.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "bales",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y frena justo en el molino.",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y frena justo en el molino.",
+          "claims": [
+            {
+              "text": "Los molinos de viento usan el viento para moverse.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "mill",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Le haces una puerta… ¡y es tu nueva casa!",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Le haces una puerta… ¡y es tu nueva casa!",
+          "claims": [
+            {
+              "text": "Las calabazas por dentro están huecas y tienen semillas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "house",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero aún te queda una semilla… Y ahora ya sabes…",
+          "visual": "custom pumpkin",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero aún te queda una semilla… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Las plantas necesitan agua para crecer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "pumpkin",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your snowball never stopped ROLLING? ❄️",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your snowball never stops rolling.",
+    "angle": "On a snow day you push a little snowball: it starts to grow, it is bigger than you, it swallows the snowman, pine trees get stuck in it, it is bigger than the cabins, it slides across the frozen lake, from above it is as big as a hill, it stops and you climb to the top… and you start a new one; hook up front.",
+    "science_basis": "A snowball rolling over sticky snow picks up a new layer every turn, so it grows faster and faster.",
+    "notes": "Hand-made world (render_engines/custom/snowball.py) and script by Claude (Dec 11, for Dec 12). Idea new on both channels. World: snow (Dec 11 EN was the beach).",
+    "script": {
+      "title_question": "What if your snowball never stopped ROLLING? ❄️",
+      "hook": "This is what happens if your snowball never stops rolling.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "So you start a new one… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a snowy valley with wooden cabins, pine trees, a frozen lake and white mountains, a giant snowball with pine trees stuck in it",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots of the snowball rolling at the camera, a high wide shot over the valley",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your snowball never stops rolling.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your snowball never stops rolling.",
+          "claims": [
+            {
+              "text": "A rolling snowball picks up more snow as it turns.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You push it… and suddenly it starts to GROW!",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You push it… and suddenly it starts to GROW!",
+          "claims": [
+            {
+              "text": "Wet snow is sticky, so it packs into balls.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "push",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It's already bigger than you.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It's already bigger than you.",
+          "claims": [
+            {
+              "text": "The bigger a snowball gets, the more snow it picks up each turn.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "bigger",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It flattens the snowman.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It flattens the snowman.",
+          "claims": [
+            {
+              "text": "Snow is made of tiny ice crystals.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "snowman",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pine trees get stuck in it.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pine trees get stuck in it.",
+          "claims": [
+            {
+              "text": "Pine trees keep their needles all winter.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "pines",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It's bigger than the cabins.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It's bigger than the cabins.",
+          "claims": [
+            {
+              "text": "Packed snow is heavy.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "cabin",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "It slides across the frozen lake.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It slides across the frozen lake.",
+          "claims": [
+            {
+              "text": "Ice is slippery, so things slide on it easily.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "lake",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "From above, it's as big as a hill.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "From above, it's as big as a hill.",
+          "claims": [
+            {
+              "text": "A rolling snowball picks up more snow as it turns.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "valley",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It finally stops… and you climb to the top.",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It finally stops… and you climb to the top.",
+          "claims": [
+            {
+              "text": "Snow melts back into water when it warms up.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "top",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "So you start a new one… And that's…",
+          "visual": "custom snowball",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "So you start a new one… And that's…",
+          "claims": [
+            {
+              "text": "Wet snow is sticky, so it packs into balls.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowball",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",

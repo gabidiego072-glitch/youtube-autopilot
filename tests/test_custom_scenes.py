@@ -75,6 +75,8 @@ def test_the_ramp_scripts_pass_the_structure_rules_and_use_every_stage():
         ("bubbles", "en", 10),
         ("candy", "es", 10),
         ("watergun", "en", 10),
+        ("pumpkin", "es", 10),
+        ("snowball", "en", 10),
     ],
 )
 def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, language, count):

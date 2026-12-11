@@ -12,6 +12,7 @@ import bpy  # noqa: E402
 
 from render_engines.satisfy import cans as CA  # noqa: E402
 from render_engines.satisfy import crush as C  # noqa: E402
+from render_engines.satisfy import dice as DI  # noqa: E402
 from render_engines.satisfy import dominoes as D  # noqa: E402
 from render_engines.satisfy import funnel as FU  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
@@ -57,6 +58,11 @@ if cmd == "bake":
         events, end = WH.impacts(frames)
         WH.stage(seed, end)
         fps, count, extra = WH.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "dice":
+        facts = DI.build(seed=seed)
+        events, end = DI.impacts(frames)
+        DI.stage(seed, end)
+        fps, count, extra = DI.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "jar":
         facts = JA.build(seed=seed)
         events, end = JA.impacts(frames)

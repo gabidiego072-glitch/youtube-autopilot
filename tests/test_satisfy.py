@@ -142,3 +142,15 @@ def test_wheel_follows_funnel():
     from datetime import date
 
     assert satisfy.plan_kind(date(2026, 12, 12).toordinal()) == "wheel"
+
+
+def test_dice_titles_name_the_counts():
+    meta = satisfy.metadata({"kind": "dice", "seed": 1, "balls": 3, "rounds": ["6 DICE", "60 DICE", "600 DICE"]})
+    assert "600" in meta["title"] and meta["title"].endswith("#satisfying")
+
+
+def test_dice_follows_wheel():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 13).toordinal()) == "dice"
+    assert satisfy.BANKS["dice"][0]
