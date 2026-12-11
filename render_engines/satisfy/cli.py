@@ -142,7 +142,16 @@ elif cmd == "render":
         print("missing texture, plain colour instead:", im.name)
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
-    sc.cycles.samples = 16
+    # Dec 11 ("mejora infinitamente los gráficos"): more samples where the picture needs them (adaptive), deeper
+    # light paths for the glass, a camera-like motion blur on everything that moves, no fireflies.
+    sc.cycles.samples = int(os.environ.get("SATISFY_SAMPLES", "32"))
+    sc.cycles.use_adaptive_sampling = True
+    sc.cycles.adaptive_threshold = 0.03
+    sc.cycles.max_bounces, sc.cycles.transmission_bounces, sc.cycles.glossy_bounces = 12, 12, 6
+    sc.cycles.blur_glossy = 0.5
+    sc.cycles.sample_clamp_indirect = 8
+    sc.render.use_motion_blur = os.environ.get("SATISFY_BLUR", "1") != "0"
+    sc.render.motion_blur_shutter = 0.35
     sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
     sc.render.image_settings.file_format = "PNG"

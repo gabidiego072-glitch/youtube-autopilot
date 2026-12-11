@@ -1,5 +1,5 @@
 # Satisfy3D (Nov 30): one oddly satisfying physics Short a day, no voice, fully on GitHub (free for public repos).
-#   bake (simulate once) -> render x 12 shards (frames) -> finish (sound from the collisions, video, private upload)
+#   bake (simulate once) -> render x 18 shards (frames) -> finish (sound from the collisions, video, private upload)
 # Uploads stay PRIVATE; the owner publishes them. Token: secret YOUTUBE_REFRESH_TOKEN_SATISFY.
 name: Satisfy3D
 
@@ -78,11 +78,11 @@ jobs:
   render:
     needs: bake
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/setup
@@ -91,7 +91,7 @@ jobs:
           name: satisfy-work
           path: work
       - name: Render this shard's frames
-        run: python scripts/satisfy.py render --work work --shard ${{ matrix.shard }} --shards 12
+        run: python scripts/satisfy.py render --work work --shard ${{ matrix.shard }} --shards 18
       - uses: actions/upload-artifact@v4
         with:
           name: satisfy-frames-${{ matrix.shard }}
