@@ -97,6 +97,63 @@ MODES = {  # kind -> (base frequency range Hz, [(ratio, level, decay per second)
 }
 
 
+# Dec 11, the owner: "mejora infinitamente el canal de satisfy en gráficos y sonidos". Real recorded impacts
+# (Kenney "Impact Sounds", CC0: free for any use, render_engines/satisfy/sfx/) replace the modelled ones: each hit
+# picks a take from the right material and weight, tuned a little up or down so no two sound the same.
+SFX = Path(__file__).resolve().parents[1] / "render_engines" / "satisfy" / "sfx"
+BANKS = {  # kind -> [(file prefix, from strength)], semitones (small things ring higher)
+    "clink": ([("impactGlass_light", 0.0), ("impactGlass_medium", 0.45), ("impactGlass_heavy", 0.8)], 3.0),
+    "clack": ([("impactWood_light", 0.0), ("impactWood_medium", 0.5), ("impactPlank_medium", 0.8)], 0.0),
+    "can": ([("impactTin_medium", 0.0), ("impactMetal_light", 0.5), ("impactMetal_medium", 0.85)], 0.0),
+    "thud": ([("impactSoft_medium", 0.0), ("impactSoft_heavy", 0.4), ("impactWood_heavy", 0.75)], -2.0),
+    "steel": ([("impactMetal_light", 0.0), ("impactMetal_medium", 0.4), ("impactMetal_heavy", 0.75)], 0.0),
+    "plate": ([("impactPlate_light", 0.0), ("impactPlate_medium", 0.45), ("impactPlate_heavy", 0.8)], 0.0),
+}
+# what each video's collision words are made of: (video kind, word) -> material bank
+ALIAS = {
+    ("crush", "pile"): "steel",  # magnetic steel balls
+    ("galton", "pile"): "clink",  # glass marbles landing in the bins
+    ("dominoes", "pile"): "clack",
+    ("press", "pile"): "thud",
+    ("stairs", "tock"): "clink",  # marbles bouncing down wooden stairs
+    ("towers", "block"): "clack",  # wooden blocks
+    ("towers", "thud"): "steel",  # the steel wrecking ball
+    ("cans", "thud"): "thud",  # the bowling ball
+}
+_TAKES: dict[str, list] = {}
+
+
+def _takes(prefix: str) -> list:
+    import numpy as np
+
+    if prefix not in _TAKES:
+        out = []
+        for f in sorted(SFX.glob(f"{prefix}_*.wav")):
+            with wave.open(str(f)) as w:
+                x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(np.float64)
+            out.append(x / max(1.0, np.abs(x).max()))
+        _TAKES[prefix] = out
+    return _TAKES[prefix]
+
+
+def _recorded(kind: str, strength: float, rng):
+    """A real recorded impact for this kind and strength, or None when the recordings are not there."""
+    import numpy as np
+
+    if kind not in BANKS:
+        return None
+    bank, shift = BANKS[kind]
+    prefix = [p for p, at in bank if strength >= at][-1]
+    takes = _takes(prefix)
+    if not takes:
+        return None
+    x = takes[int(rng.integers(len(takes)))]
+    rate = 2 ** ((shift + rng.uniform(-1.5, 1.5)) / 12)  # a semitone and a half either way
+    idx = np.arange(0, len(x) - 1, rate)
+    y = np.interp(idx, np.arange(len(x)), x)
+    return (0.3 + 0.7 * strength) * y
+
+
 def _hit(kind: str, strength: float, rng):
     """One impact of a physical kind (see MODES): mono samples."""
     import numpy as np
@@ -175,7 +232,12 @@ def synth(plan: dict, out: Path) -> Path:
             tone += 0.12 * np.sin(2 * math.pi * f0 * 3.1 * t_note) * np.exp(-t_note * 40)
             sound = (0.05 + 0.16 * strength) * env * tone
         else:
-            sound = 0.22 * _hit(kind if kind in MODES else "clack", float(strength), rng)
+            bank = ALIAS.get((plan.get("kind"), kind), kind)
+            rec = _recorded(bank if bank in BANKS else "clack", float(strength), rng)
+            if rec is not None:
+                sound = 0.3 * rec
+            else:
+                sound = 0.22 * _hit(kind if kind in MODES else "clack", float(strength), rng)
         pan = float(x) if x else float(rng.uniform(-0.35, 0.35))
         pan = max(-1.0, min(1.0, pan))
         a = (pan + 1) * math.pi / 4  # equal-power: as loud in the middle as at the sides
