@@ -48,6 +48,7 @@ KINDS = (
     "jar",
     "funnel",
     "wheel",
+    "dice",
 )
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
@@ -65,6 +66,7 @@ CALENDAR = {
     "2026-12-10": "jar",
     "2026-12-11": "funnel",
     "2026-12-12": "wheel",
+    "2026-12-13": "dice",
 }
 
 
@@ -108,6 +110,7 @@ BANKS = {  # kind -> [(file prefix, from strength)], semitones (small things rin
     "thud": ([("impactSoft_medium", 0.0), ("impactSoft_heavy", 0.4), ("impactWood_heavy", 0.75)], -2.0),
     "steel": ([("impactMetal_light", 0.0), ("impactMetal_medium", 0.4), ("impactMetal_heavy", 0.75)], 0.0),
     "plate": ([("impactPlate_light", 0.0), ("impactPlate_medium", 0.45), ("impactPlate_heavy", 0.8)], 0.0),
+    "dice": ([("impactWood_light", 0.0), ("impactPlank_medium", 0.6)], 6.0),  # small hard plastic: a high clack
 }
 # what each video's collision words are made of: (video kind, word) -> material bank
 ALIAS = {
@@ -380,6 +383,33 @@ def metadata(plan: dict) -> dict:
                 "marbles",
                 "funnel",
                 "gravity well",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "dice":
+        rounds = plan.get("rounds", ["6 DICE", "60 DICE", "600 DICE"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"{', '.join(counts[:-1])} and {counts[-1]} dice into one tray 🎲",
+            f"What do {counts[-1]} dice sound like? 🎲",
+            f"Pouring {counts[-1]} real dice (wait for the pile) 🎲",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"Dice poured into a wooden tray on green felt: {', '.join(counts)} of them, the last ones piling "
+                "up in a heap. Real physics, every die simulated, every clack is a real hit. 100% 3D, made with "
+                "code. 🎲\n\n#satisfying #oddlysatisfying #asmr #dice #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "dice",
+                "dice tray",
                 "physics",
                 "asmr",
                 "relaxing",
