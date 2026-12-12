@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import bpy  # noqa: E402
 
+from render_engines.satisfy import billiards as BI  # noqa: E402
 from render_engines.satisfy import cans as CA  # noqa: E402
 from render_engines.satisfy import crush as C  # noqa: E402
 from render_engines.satisfy import dice as DI  # noqa: E402
@@ -63,6 +64,11 @@ if cmd == "bake":
         events, end = DI.impacts(frames)
         DI.stage(seed, end)
         fps, count, extra = DI.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "billiards":
+        facts = BI.build(seed=seed)
+        events, end = BI.impacts(frames)
+        BI.stage(seed, end)
+        fps, count, extra = BI.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "jar":
         facts = JA.build(seed=seed)
         events, end = JA.impacts(frames)

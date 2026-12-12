@@ -30,7 +30,7 @@ SCANS = {
 }
 SKY_HDRI = "kloofendal_48d_partly_cloudy_puresky"
 
-SKIP = ("glass", "juice", "water", "milk", "liquid", "label", "checker")
+SKIP = ("glass", "juice", "water", "milk", "liquid", "label", "checker", "pool")  # pool: polished resin balls
 
 
 def _bsdf(m):
