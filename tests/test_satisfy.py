@@ -154,3 +154,17 @@ def test_dice_follows_wheel():
 
     assert satisfy.plan_kind(date(2026, 12, 13).toordinal()) == "dice"
     assert satisfy.BANKS["dice"][0]
+
+
+def test_billiards_titles_name_the_counts():
+    meta = satisfy.metadata(
+        {"kind": "billiards", "seed": 1, "balls": 3, "rounds": ["15 BALLS", "105 BALLS", "1035 BALLS"]}
+    )
+    assert "1035" in meta["title"] and meta["title"].endswith("#satisfying")
+
+
+def test_billiards_follows_dice():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 14).toordinal()) == "billiards"
+    assert satisfy.BANKS["pool"][0]

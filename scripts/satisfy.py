@@ -49,6 +49,7 @@ KINDS = (
     "funnel",
     "wheel",
     "dice",
+    "billiards",
 )
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
@@ -67,6 +68,7 @@ CALENDAR = {
     "2026-12-11": "funnel",
     "2026-12-12": "wheel",
     "2026-12-13": "dice",
+    "2026-12-14": "billiards",
 }
 
 
@@ -111,6 +113,7 @@ BANKS = {  # kind -> [(file prefix, from strength)], semitones (small things rin
     "steel": ([("impactMetal_light", 0.0), ("impactMetal_medium", 0.4), ("impactMetal_heavy", 0.75)], 0.0),
     "plate": ([("impactPlate_light", 0.0), ("impactPlate_medium", 0.45), ("impactPlate_heavy", 0.8)], 0.0),
     "dice": ([("impactWood_light", 0.0), ("impactPlank_medium", 0.6)], 6.0),  # small hard plastic: a high clack
+    "pool": ([("impactPlate_light", 0.0), ("impactGlass_medium", 0.6)], 2.0),  # hard resin balls: a sharp click
 }
 # what each video's collision words are made of: (video kind, word) -> material bank
 ALIAS = {
@@ -410,6 +413,34 @@ def metadata(plan: dict) -> dict:
                 "oddly satisfying",
                 "dice",
                 "dice tray",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "billiards":
+        rounds = plan.get("rounds", ["15 BALLS", "105 BALLS", "1035 BALLS"])
+        counts = [r.split()[0] for r in rounds]
+        titles = [
+            f"Breaking {', '.join(counts[:-1])} and {counts[-1]} pool balls 🎱",
+            f"What does a {counts[-1]}-ball break look like? 🎱",
+            f"1 cue ball vs {counts[-1]} pool balls (wait for it) 🎱",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                f"The break shot on a pool table, three times: {', '.join(counts)} balls racked in a triangle and one "
+                "white cue ball. Real physics, every ball simulated, every click is a real hit. 100% 3D, made with "
+                "code. 🎱\n\n#satisfying #oddlysatisfying #asmr #pool #billiards #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "pool",
+                "billiards",
+                "break shot",
                 "physics",
                 "asmr",
                 "relaxing",
