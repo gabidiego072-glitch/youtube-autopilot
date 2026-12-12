@@ -4896,6 +4896,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu CUBITO DE HIELO fuera GIGANTE? 🧊",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu cubito de hielo es GIGANTE.",
+    "angle": "En el desierto se te cae un cubito del vaso a la carretera: empieza a crecer, ya es más grande que tú, más grande que la gasolinera, el sol lo derrite, un río baja por la carretera, los cactus quedan en el agua, se forma un lago en mitad del desierto, lo que queda flota… y tu vaso aún tiene otro cubito; hook adelantado.",
+    "science_basis": "El hielo es agua congelada: con calor se derrite, y flota porque es menos denso que el agua líquida.",
+    "notes": "Hand-made world (render_engines/custom/icecube.py) and script by Claude (Dec 12, for Dec 13). Idea new on both channels. World: desert (Dec 12 ES was the farm).",
+    "script": {
+      "title_question": "¿Qué pasaría si tu CUBITO DE HIELO fuera GIGANTE? 🧊",
+      "hook": "Esto es lo que pasa si tu cubito de hielo es GIGANTE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero en tu vaso queda otro cubito… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a hot red desert with mesas, cactus, a straight road and a petrol station, a giant clear blue ice cube melting into a lake",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at the ice cube, a high shot over the new lake",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu cubito de hielo es GIGANTE.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu cubito de hielo es GIGANTE.",
+          "claims": [
+            {
+              "text": "El hielo es agua congelada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Se te cae del vaso… y de repente, ¡empieza a CRECER!",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se te cae del vaso… y de repente, ¡empieza a CRECER!",
+          "claims": [
+            {
+              "text": "El hielo es agua congelada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "drop",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ya es más grande que tú.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ya es más grande que tú.",
+          "claims": [
+            {
+              "text": "El agua se congela a cero grados.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "grow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ya es más grande que la gasolinera.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ya es más grande que la gasolinera.",
+          "claims": [
+            {
+              "text": "El agua ocupa más espacio cuando se congela.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "station",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Pero el sol del desierto empieza a derretirlo.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero el sol del desierto empieza a derretirlo.",
+          "claims": [
+            {
+              "text": "El hielo se derrite más rápido con calor.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "melt",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Baja un río entero por la carretera.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Baja un río entero por la carretera.",
+          "claims": [
+            {
+              "text": "El agua corre siempre hacia abajo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Los cactus se quedan en mitad del agua.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Los cactus se quedan en mitad del agua.",
+          "claims": [
+            {
+              "text": "Los cactus guardan agua dentro para aguantar la sequía.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "cactus",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Ahora hay un lago en mitad del desierto.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ahora hay un lago en mitad del desierto.",
+          "claims": [
+            {
+              "text": "En el desierto casi nunca llueve.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "lake",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y lo que queda del cubito… flota.",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y lo que queda del cubito… flota.",
+          "claims": [
+            {
+              "text": "El hielo flota porque pesa menos que el agua líquida.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "float",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero en tu vaso queda otro cubito… Y ahora ya sabes…",
+          "visual": "custom icecube",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero en tu vaso queda otro cubito… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "El hielo es agua congelada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "icecube",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your spinning top was GIANT? 🌀",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your spinning top is GIANT.",
+    "angle": "At the funfair you pull the string and your top starts to spin: it starts to grow, it is bigger than you, it races along the stalls and the prizes fly, it spins next to the carousel, it shoots under the roller coaster, it is almost as tall as the Ferris wheel, it slows down and wobbles, it falls over with a huge thud… and you wind the string again; hook up front.",
+    "science_basis": "A spinning top stays upright while it spins fast; friction slowly slows it down, it starts to wobble and then it falls.",
+    "notes": "Hand-made world (render_engines/custom/spintop.py) and script by Claude (Dec 12, for Dec 13). Idea new on both channels. World: fair (Dec 12 EN was the snow).",
+    "script": {
+      "title_question": "What if your spinning top was GIANT? 🌀",
+      "hook": "This is what happens if your spinning top is GIANT.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "So you wind the string again… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny funfair with a Ferris wheel, a carousel, a red roller coaster and striped stalls, a giant wooden spinning top with coloured spots",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots of the spinning top at the camera, wide shots of the fair",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your spinning top is GIANT.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your spinning top is GIANT.",
+          "claims": [
+            {
+              "text": "A spinning top stays upright while it spins fast.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You pull the string… and suddenly it starts to GROW!",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You pull the string… and suddenly it starts to GROW!",
+          "claims": [
+            {
+              "text": "Pulling the string fast makes a top spin.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "spin",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It's already bigger than you.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It's already bigger than you.",
+          "claims": [
+            {
+              "text": "A spinning top stays upright while it spins fast.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "bigger",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It races along the stalls and the prizes fly.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It races along the stalls and the prizes fly.",
+          "claims": [
+            {
+              "text": "Spinning tops are one of the oldest toys in the world.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "stalls",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It spins much faster than the carousel.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It spins much faster than the carousel.",
+          "claims": [
+            {
+              "text": "A carousel turns slowly so the riders stay on.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "carousel",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It shoots right under the roller coaster.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It shoots right under the roller coaster.",
+          "claims": [
+            {
+              "text": "Roller coasters run on steel tracks.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "coaster",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It's almost as tall as the Ferris wheel.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It's almost as tall as the Ferris wheel.",
+          "claims": [
+            {
+              "text": "The first Ferris wheel was built in 1893.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "wheel",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Then it slows down… and starts to wobble.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then it slows down… and starts to wobble.",
+          "claims": [
+            {
+              "text": "Friction slowly slows a spinning top down.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "wobble",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "And it falls over with a huge THUD.",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And it falls over with a huge THUD.",
+          "claims": [
+            {
+              "text": "When a top spins too slowly, it falls over.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "fall",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "So you wind the string again… And that's…",
+          "visual": "custom spintop",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "So you wind the string again… And that's…",
+          "claims": [
+            {
+              "text": "Pulling the string fast makes a top spin.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "spintop",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",

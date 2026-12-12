@@ -67,9 +67,10 @@ def _melt(ob, frames) -> None:
         key(ob, "scale", f, (s * (1 + 0.15 * q), s * (1 + 0.15 * q), s * (1 - 0.6 * q)))
 
 
-def _water(name: str, centre, size, frames, z: float = 0.02):
+def _water(name: str, centre, size, frames, z: float = 0.02, deep: bool = False):
     """A flat blue pool (a puddle, the river on the road, a lake) that spreads out: keyed as (frame, sx, sy)."""
-    ob = P._mesh_object(name, [(P.mat("lake_water", "#3fa3e8", 0.05, emit=0.35), [((0, 0, 0), (1.0, 1.0, 0.04))])])
+    m = P.mat("lake_deep", "#1f6fb8", 0.05, emit=0.15) if deep else P.mat("lake_water", "#3fa3e8", 0.05, emit=0.35)
+    ob = P._mesh_object(name, [(m, [((0, 0, 0), (1.0, 1.0, 0.04))])])
     ob.location = (centre[0], centre[1], z)
     for f, sx, sy in frames:
         key(ob, "scale", f, (size[0] * sx, size[1] * sy, 1.0))
@@ -185,11 +186,11 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         _camera(scene, (-14.0, -44.0, 1.6), (-22.0, -20.0, 3.0), 22, f0, f1, 0.25)
     elif stage == "lake":  # a lake in the middle of the desert, seen from high up
         p = Vector((gx - 16.0, 14.0, 0.0))
-        _water("ice_lake", (p.x - 10.0, 0.0), (140.0, 110.0), ((f0, 0.75, 0.75), (f1, 1.0, 1.0)), z=0.05)
+        _water("ice_lake", (p.x - 10.0, 0.0), (140.0, 110.0), ((f0, 0.75, 0.75), (f1, 1.0, 1.0)), z=0.05, deep=True)
         c = _ice("ice_lake_cube", 7.0, seed=5)
         c.location = tuple(p)
         _melt(c, ((f0, 1.0, 0.4), (f1, 1.0, 0.5)))
-        _camera(scene, (p.x + 40.0, p.y - 70.0, 40.0), (p.x - 6.0, p.y, 0.0), 24, f0, f1, 0.25)
+        _camera(scene, (p.x + 30.0, p.y - 62.0, 16.0), (p.x - 4.0, p.y + 10.0, 3.0), 22, f0, f1, 0.25)
     elif stage == "float":  # what is left of it floats on the lake (ice floats on water)
         p = Vector((gx - 18.0, 6.0, 0.0))
         _water("ice_lake_f", (p.x - 10.0, 0.0), (140.0, 110.0), ((f0, 1.0, 1.0), (f1, 1.0, 1.0)), z=0.05)
