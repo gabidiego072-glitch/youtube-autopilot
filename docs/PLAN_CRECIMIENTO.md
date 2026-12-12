@@ -56,6 +56,18 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
 - Hecho esta semana: mundos nuevos (playa, granja, nieve, desierto), gráficos mejorados en todos los mundos y
   materiales reales en Satisfy. Medir el lunes 14 dic si sube el engaged_ratio de los vídeos nuevos.
 
+## Seguimiento 12 dic 2026 (channel-report, datos reales de la API)
+
+| Canal | Suscriptores | Vistas totales | engaged_ratio de los vídeos nuevos (7-9 dic) |
+|---|---|---|---|
+| Español | 41 (36 el 7 dic) | 51.078 (34.403) | 0,47 / 0,42 / 0,44 (antes ~0,39) |
+| Inglés | 14 (10) | 25.416 (19.732) | 0,47 / 0,46 / 0,33 (antes ~0,36) |
+| Satisfy | 13 (7) | 31.814 (21.789) | — |
+
+- Semana claramente mejor: +16.700 vistas en español, el tapón del mar ya va por 8.589 y el algodón de azúcar
+  por 3.741 en un día. Satisfy casi duplica sus suscriptores.
+- Todavía lejos de 0,55 de engaged_ratio: seguir con la escena 2 en movimiento y el final en bucle.
+
 ## Decisiones del dueño
 
 1. Una sesión semanal para escribir y montar los 7 + 7 guiones de la semana siguiente.
