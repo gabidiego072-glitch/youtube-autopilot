@@ -50,6 +50,7 @@ KINDS = (
     "wheel",
     "dice",
     "billiards",
+    "cradle",
 )
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
@@ -69,6 +70,7 @@ CALENDAR = {
     "2026-12-12": "wheel",
     "2026-12-13": "dice",
     "2026-12-14": "billiards",
+    "2026-12-15": "cradle",
 }
 
 
@@ -113,6 +115,7 @@ BANKS = {  # kind -> [(file prefix, from strength)], semitones (small things rin
     "steel": ([("impactMetal_light", 0.0), ("impactMetal_medium", 0.4), ("impactMetal_heavy", 0.75)], 0.0),
     "plate": ([("impactPlate_light", 0.0), ("impactPlate_medium", 0.45), ("impactPlate_heavy", 0.8)], 0.0),
     "dice": ([("impactWood_light", 0.0), ("impactPlank_medium", 0.6)], 6.0),  # small hard plastic: a high clack
+    "click": ([("impactMetal_light", 0.0), ("impactGlass_light", 0.75)], 5.0),  # chrome balls: a bright tick
     "pool": ([("impactPlate_light", 0.0), ("impactGlass_medium", 0.6)], 2.0),  # hard resin balls: a sharp click
 }
 # what each video's collision words are made of: (video kind, word) -> material bank
@@ -418,6 +421,31 @@ def metadata(plan: dict) -> dict:
                 "relaxing",
                 "3d animation",
                 "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "cradle":
+        titles = [
+            "Newton's cradle: 1, 2, 3 and 4 balls 🔘",
+            "Why does the same number of balls fly out? 🔘",
+            "The most satisfying desk toy ever made 🔘",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                "A Newton's cradle on a wooden desk: swing 1, 2, 3, then 4 chrome balls in and exactly as many fly out "
+                "the other side, because momentum and energy are both kept. Every click is a real steel hit. 100% 3D, "
+                "made with code. 🔘\n\n#satisfying #oddlysatisfying #asmr #newtonscradle #physics #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "newton's cradle",
+                "desk toy",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "momentum",
             ],  # fmt: skip
         }
     if plan.get("kind") == "billiards":

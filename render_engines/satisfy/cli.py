@@ -12,6 +12,7 @@ import bpy  # noqa: E402
 
 from render_engines.satisfy import billiards as BI  # noqa: E402
 from render_engines.satisfy import cans as CA  # noqa: E402
+from render_engines.satisfy import cradle as CR  # noqa: E402
 from render_engines.satisfy import crush as C  # noqa: E402
 from render_engines.satisfy import dice as DI  # noqa: E402
 from render_engines.satisfy import dominoes as D  # noqa: E402
@@ -69,6 +70,11 @@ if cmd == "bake":
         events, end = BI.impacts(frames)
         BI.stage(seed, end)
         fps, count, extra = BI.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "cradle":
+        facts = CR.build(seed=seed)
+        events, end = CR.impacts(frames)
+        CR.stage(seed, end)
+        fps, count, extra = CR.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "jar":
         facts = JA.build(seed=seed)
         events, end = JA.impacts(frames)
