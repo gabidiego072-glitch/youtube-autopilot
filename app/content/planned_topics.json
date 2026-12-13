@@ -5508,6 +5508,618 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu PATITO DE GOMA fuera GIGANTE? 🦆",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu patito de goma es GIGANTE.",
+    "angle": "En un campamento en la selva metes tu patito de goma en la bañera: empieza a crecer, ya es más grande que tú, se cae al río y se va flotando, llega al borde de la cascada, cae, hace un chapuzón gigante, vuelve a salir a flote, pasa por debajo del puente colgante… y aún te queda otro patito; hook adelantado.",
+    "science_basis": "Los patitos de goma son huecos y están llenos de aire, por eso pesan menos que el agua y flotan.",
+    "notes": "Hand-made world (render_engines/custom/duck.py) and script by Claude (Dec 13, for Dec 14). Idea new on both channels. World: jungle, new this week (Dec 13 ES was the desert).",
+    "script": {
+      "title_question": "¿Qué pasaría si tu PATITO DE GOMA fuera GIGANTE? 🦆",
+      "hook": "Esto es lo que pasa si tu patito de goma es GIGANTE.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero aún te queda otro patito… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a green jungle with giant trees, vines, a tall waterfall into a misty pool and a rope bridge, a giant shiny yellow rubber duck",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at the duck and the waterfall, wide shots of the river",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu patito de goma es GIGANTE.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu patito de goma es GIGANTE.",
+          "claims": [
+            {
+              "text": "Los patitos de goma flotan porque están llenos de aire.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "Lo metes en la bañera… y de repente, ¡empieza a CRECER!",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Lo metes en la bañera… y de repente, ¡empieza a CRECER!",
+          "claims": [
+            {
+              "text": "Los patitos de goma son huecos por dentro.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "bath",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ya es más grande que tú.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ya es más grande que tú.",
+          "claims": [
+            {
+              "text": "Los patitos de goma se hacen de goma o de plástico blando.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "bigger",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Se cae al río… y se va flotando.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se cae al río… y se va flotando.",
+          "claims": [
+            {
+              "text": "Lo que pesa menos que el agua flota.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "river",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Llega justo al borde de la cascada.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Llega justo al borde de la cascada.",
+          "claims": [
+            {
+              "text": "Una cascada se forma cuando un río cae por un acantilado.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "edge",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡Y cae por la cascada!",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Y cae por la cascada!",
+          "claims": [
+            {
+              "text": "La gravedad tira de todo hacia abajo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "fall",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Un chapuzón GIGANTE.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Un chapuzón GIGANTE.",
+          "claims": [
+            {
+              "text": "Lo que cae al agua empuja el agua hacia los lados.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "splash",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y vuelve a salir a flote.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y vuelve a salir a flote.",
+          "claims": [
+            {
+              "text": "El aire de dentro lo empuja otra vez hacia arriba.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "float",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pasa justo por debajo del puente.",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pasa justo por debajo del puente.",
+          "claims": [
+            {
+              "text": "Los puentes colgantes se sujetan con cuerdas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "bridge",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero aún te queda otro patito… Y ahora ya sabes…",
+          "visual": "custom duck",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero aún te queda otro patito… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Los patitos de goma flotan porque están llenos de aire.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "duck",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your SPONGE soaked up EVERYTHING? 🧽",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your sponge soaks up everything.",
+    "angle": "On a farm you wipe up a spilt bucket with a little sponge: it starts to grow, it is bigger than you, it drinks the cows' water trough, then the whole pond, it is bigger than the barn, a tractor drives onto it and squeezes it, a wave rushes down the road, every field is soaked… and you grab a new one; hook up front.",
+    "science_basis": "A sponge is full of tiny holes that pull water in and hold it; squeezing it pushes the water back out.",
+    "notes": "Hand-made world (render_engines/custom/sponge.py) and script by Claude (Dec 13, for Dec 14). Idea new on both channels. World: farm (Dec 13 EN was the fair).",
+    "script": {
+      "title_question": "What if your SPONGE soaked up EVERYTHING? 🧽",
+      "hook": "This is what happens if your sponge soaks up everything.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "So you grab a new one… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny farm with a red barn, a silo, a windmill, fields and a dirt road, a giant yellow kitchen sponge with a green scrubber",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots of the giant sponge, a high wide shot of the flooded farm",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your sponge soaks up everything.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your sponge soaks up everything.",
+          "claims": [
+            {
+              "text": "A sponge is full of tiny holes that hold water.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You wipe up a spill… and suddenly it starts to GROW!",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You wipe up a spill… and suddenly it starts to GROW!",
+          "claims": [
+            {
+              "text": "A sponge pulls water into its tiny holes.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "spill",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It's already bigger than you.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It's already bigger than you.",
+          "claims": [
+            {
+              "text": "A sponge swells up when it gets wet.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "bigger",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It drinks the cows' whole water trough.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It drinks the cows' whole water trough.",
+          "claims": [
+            {
+              "text": "Cows drink a lot of water every day.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "trough",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Then it drinks the whole pond.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Then it drinks the whole pond.",
+          "claims": [
+            {
+              "text": "Water is heavy: one litre weighs one kilogram.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "pond",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Now it's bigger than the barn.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Now it's bigger than the barn.",
+          "claims": [
+            {
+              "text": "A sponge can hold many times its own weight in water.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "barn",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "A tractor drives onto it… and squeezes it!",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "A tractor drives onto it… and squeezes it!",
+          "claims": [
+            {
+              "text": "Squeezing a sponge pushes the water back out.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "tractor",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "A wave of water rushes down the road.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "A wave of water rushes down the road.",
+          "claims": [
+            {
+              "text": "Water always flows downhill.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "wave",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Every field on the farm is soaked.",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Every field on the farm is soaked.",
+          "claims": [
+            {
+              "text": "Plants need water to grow.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "fields",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "So you grab a new one… And that's…",
+          "visual": "custom sponge",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "So you grab a new one… And that's…",
+          "claims": [
+            {
+              "text": "A sponge is full of tiny holes that hold water.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sponge",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
