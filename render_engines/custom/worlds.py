@@ -7,10 +7,12 @@ action there:
     W.snow(scene)    -> snowy mountains, pine forest, wooden cabins, a frozen lake, a ski lift, a snowman
     W.desert(scene)  -> orange sand, red rock mesas, cactus, a long straight road, a petrol station, rocks
     W.fair(scene)    -> a funfair: a big Ferris wheel, a carousel, a roller coaster, striped stalls, lights (Dec 10)
+    W.jungle(scene)  -> a rock plateau with a river pouring over a tall waterfall, giant trees, vines, a rope bridge,
+                        a little camp with an old bathtub up top (Dec 13; the plateau is TOP m high)
 
-All of them are flat where the action is (z = 0), so characters, cars and props stand on the ground without a
-height function. params for previews: stage = the world's name; a person stands at its "spot" and the camera looks
-at the landmark.
+All of them (but the jungle's plateau) are flat where the action is (z = 0), so characters, cars and props
+stand on the ground without a height function. params for previews: stage = the world's name; a person stands at
+its "spot" and the camera looks at the landmark.
 """
 
 from __future__ import annotations
@@ -27,7 +29,7 @@ from render_engines.core.colors import hex_to_linear
 from render_engines.custom import parts as P
 from render_engines.custom.ramp import _camera, _hero
 
-STAGES = ("beach", "farm", "snow", "desert", "fair")
+STAGES = ("beach", "farm", "snow", "desert", "fair", "jungle")
 
 
 # ------------------------------------------------------------------ shared helpers
@@ -566,7 +568,140 @@ def fair(scene) -> dict:
     }
 
 
-WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert, "fair": fair}
+TOP = 25.0  # jungle: height of the plateau above the waterfall
+
+
+def jungle(scene) -> dict:
+    """A jungle valley (Dec 13, the new world of the week). A green rock plateau TOP m high covers x < -60; a river
+    runs along y = 0 across it, pours over the edge at x = -60 as a tall waterfall into a misty pool, and carries on
+    along y = 0 on the valley floor (z = 0) under a rope bridge at x = 40. Giant trees, palms, ferns and vines
+    everywhere; a little explorers' camp with a hut and an old bathtub on the plateau at (-120, 14, TOP)."""
+    rng = random.Random(1213)
+    sky(scene, "#e9f6e4", "#5da9d6", sun=3.8, sun_dir=(55, -35))
+    ground("#3f7d34")
+    rock = [P.mat(f"w_jrock{k}", c, 0.95) for k, c in enumerate(("#6b6f5e", "#5b6150", "#7a7d68"))]
+    # the plateau: stacked slabs, a little ragged at the cliff face
+    for k in range(6):
+        z0 = TOP * k / 6
+        boxes = [((-130 - rng.uniform(0, 3), 0, z0), (140 + rng.uniform(-2, 2), 320, TOP / 6 + 0.02))]
+        P._mesh_object(f"w_plateau{k}", [(rock[k % 3], boxes)])
+    moss = P.mat("grass", "#4c8f3a", 1.0)
+    P._mesh_object("w_plateau_top", [(moss, [((-130, 0, TOP), (140, 320, 0.05))])])
+    water = P.mat("river", "#3aa0c8", 0.05, emit=0.25)
+    P._mesh_object(
+        "w_river",
+        [
+            (water, [((-130, 0, TOP + 0.08), (140, 14, 0.05)), ((120, 0, 0.03), (360, 16, 0.05))]),
+            (water, [((-45, 0, 0.03), (30, 34, 0.05))]),  # the pool under the falls
+        ],
+    )
+    fall = P.mat("river_fall", "#d9f1fb", 0.2, emit=0.9)
+    streaks = [((-59.9, y, 0), (0.2, 0.5, TOP)) for y in [-6.4 + 1.07 * k for k in range(13)]]
+    P._mesh_object(
+        "w_waterfall",
+        [(fall, [((-60.6, 0, 0), (1.2, 14, TOP + 0.2))]), (P.mat("river_fall2", "#9fd6ee", 0.2, emit=0.6), streaks)],
+    )
+    foam = [
+        (-55 + rng.uniform(-5, 5), rng.uniform(-9, 9), rng.uniform(0, 3), r, r, r * 0.7)
+        for r in [rng.uniform(1.2, 3.0) for _ in range(40)]
+    ]
+    spheres("w_fall_cloud", P.mat("cloud_mist", "#f4fbff", 1.0, emit=0.6), foam, 2)
+    lip = [(-61 + rng.uniform(-1, 1), y, TOP + 0.2, 0.9, 0.9, 0.5) for y in [-6 + 1.0 * k for k in range(13)]]
+    spheres("w_fall_lip", P.mat("cloud_mist", "#f4fbff"), lip, 1)
+    stones = [
+        (x, rng.choice((-1, 1)) * rng.uniform(7, 10), 0.2, r, r * 0.8, r * 0.6)
+        for x, r in [(rng.uniform(-50, 200), rng.uniform(0.8, 2.2)) for _ in range(40)]
+    ]
+    spheres("w_jstones", rock[1], stones, 1)
+
+    # giant trees: tall trunks, wide dark crowns in two layers; palms and ferns between them
+    def free(x, y, top):
+        if abs(y) < 13:  # keep the river (and its banks) clear
+            return False
+        if -60 < x < 90 and -60 < y < 0:  # and the south bank of the valley: the view of the falls and the bridge
+            return False
+        if -66 < x < -54 and top:  # and the cliff edge
+            return False
+        return (x < -60) == top
+
+    trunks, crowns, crowns2, ferns = [], [], [], []
+    for _ in range(420):
+        x, y = rng.uniform(-260, 260), rng.uniform(-170, 170)
+        top = x < -60
+        if not free(x, y, top):
+            continue
+        z0 = TOP if top else 0.0
+        if rng.random() < 0.45:
+            h = rng.uniform(14, 26)
+            trunks.append((x, y, z0, 0.9, 0.6, h))
+            crowns.append((x, y, z0 + h, rng.uniform(5, 8), rng.uniform(5, 8), rng.uniform(2.5, 3.5)))
+            crowns2.append((x + 2, y - 1, z0 + h - 3, rng.uniform(3, 5), rng.uniform(3, 5), 2.0))
+        else:
+            ferns.append((x, y, z0, rng.uniform(1.5, 3.0), 0.0, rng.uniform(1.2, 2.2)))
+    cones("w_jtrunks", P.mat("trunk", "#6b4a2b"), trunks, 8)
+    spheres("w_jcrowns", P.mat("w_jcrown", "#2e6e2f", 0.9), crowns, 1)
+    spheres("w_jcrowns2", P.mat("w_jcrown2", "#3f8f3a", 0.9), crowns2, 1)
+    cones("w_ferns", P.mat("w_fern", "#4aa043", 0.9), ferns, 7)
+    palms = [(x, y) for x, y in [(rng.uniform(-50, 200), rng.uniform(14, 40)) for _ in range(40)]]
+    _palms("w_jpalm", palms, rng)
+    vines = []
+    for _k in range(18):  # vines hanging down the cliff face
+        y = rng.uniform(-60, 60)
+        if abs(y) < 9:
+            continue
+        vines.append([(-60.2, y + 0.3 * math.sin(j), TOP - j * TOP / 10) for j in range(8)])
+    for k, pts in enumerate(vines):
+        P.rope(f"w_vine{k}", pts, 0.15, P.mat("w_vine", "#2f7a2a", 0.9))
+    # the rope bridge across the river at x = 40
+    bx = 40.0
+    planks = [((bx, y, 3.0 - 0.6 * math.cos(y / 12 * math.pi / 2)), (2.4, 0.5, 0.15)) for y in range(-12, 13)]
+    P._mesh_object("w_bridge", [(P.mat("w_plank", "#8b6a3e", 0.8), planks)])
+    for s in (-1, 1):
+        pts = [(bx + s * 1.2, y, 4.2 - 0.6 * math.cos(y / 12 * math.pi / 2)) for y in range(-14, 15, 2)]
+        P.rope(f"w_bridge_rope{s}", pts, 0.08, P.mat("w_rope", "#c9a96b", 0.9))
+    cones(
+        "w_bridge_posts",
+        P.mat("w_plank", "#8b6a3e"),
+        [(bx + s * 1.3, y, 0, 0.25, 0.25, 5.0) for s in (-1, 1) for y in (-14, 14)],
+    )
+    # the camp on the plateau: a hut on stilts with a palm roof, and an old white bathtub
+    cx, cy = -120.0, 14.0
+    P._mesh_object(
+        "w_hut",
+        [
+            (P.mat("w_plank", "#8b6a3e"), [((cx - 6, cy + 6, TOP + 1.2), (7, 6, 4.0))]),
+            (
+                P.mat("w_hut_post", "#6b4a2b"),
+                [((cx - 6 + dx, cy + 6 + dy, TOP), (0.4, 0.4, 1.3)) for dx in (-3, 3) for dy in (-2.6, 2.6)],
+            ),
+        ],
+    )
+    _gable("w_hut_roof", cx - 6, cy + 6, 7, 6, TOP + 5.2, 2.6, "#c2a35a")
+    P._mesh_object(
+        "w_tub",
+        [
+            (P.mat("w_tub", "#f4f2ee", 0.3), [((cx + 2, cy - 4, TOP + 0.4), (3.2, 1.6, 1.0))]),
+            (P.mat("river", "#3aa0c8"), [((cx + 2, cy - 4, TOP + 1.3), (2.8, 1.2, 0.05))]),
+        ],
+    )
+    cones(
+        "w_tub_feet",
+        P.mat("w_gold_feet", "#c9a227", 0.4, metal=0.6),
+        [(cx + 2 + dx, cy - 4 + dy, TOP, 0.2, 0.15, 0.45) for dx in (-1.3, 1.3) for dy in (-0.6, 0.6)],
+        8,
+    )
+    return {
+        "spot": Vector((cx + 6, cy - 6, TOP)),
+        "landmark": Vector((-60.0, 0.0, TOP * 0.6)),
+        "tub": Vector((cx + 2, cy - 4, TOP + 1.3)),
+        "edge": Vector((-60.0, 0.0, TOP)),
+        "pool": Vector((-48.0, 0.0, 0.0)),
+        "bridge": Vector((bx, 0.0, 3.0)),
+        "top": TOP,
+    }
+
+
+WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert, "fair": fair, "jungle": jungle}
 
 
 def build(spec: dict, ctx, scene, params: dict) -> None:
