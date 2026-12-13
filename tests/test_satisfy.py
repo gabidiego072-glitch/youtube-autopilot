@@ -168,3 +168,11 @@ def test_billiards_follows_dice():
 
     assert satisfy.plan_kind(date(2026, 12, 14).toordinal()) == "billiards"
     assert satisfy.BANKS["pool"][0]
+
+
+def test_cradle_follows_billiards():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 15).toordinal()) == "cradle"
+    assert satisfy.BANKS["click"][0]
+    assert satisfy.metadata({"kind": "cradle", "seed": 0, "balls": 4})["title"].endswith("#satisfying")
