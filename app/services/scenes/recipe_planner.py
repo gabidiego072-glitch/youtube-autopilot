@@ -442,6 +442,8 @@ def assemble(
             prev = picks[i - 1]
             through_door = prev["recipe"] in DOOR_EXITS and prev["recipe"] != recipe
             spec["transition"] = "flash" if through_door or prev["look"] != pick["look"] else "fade"
+            if recipe == "custom" and prev["recipe"] == "custom":  # Dec 14: hard cuts, like real Shorts (no ghosting)
+                spec["transition"] = "cut"
         try:
             specs.append(validate_spec(spec))
         except SpecError as exc:

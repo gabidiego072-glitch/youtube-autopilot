@@ -105,3 +105,11 @@ def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, 
     assert all(f'"{stage}"' in source for stage in stages)
     specs = plan_from_shots(None, scenes=topic["script"]["scenes"], durations=[2.8] * count, seed=3)
     assert all(s.get("custom", {}).get("module") == module for s in specs)
+
+
+def test_hand_made_stories_cut_hard_and_have_sound():
+    from app.services.production.short import story_effects
+
+    scenes = [{"beat": b} for b in ("hook", "setup", "escalation", "climax", "climax", "ending")]
+    kinds = [[e["type"] for e in story_effects(scenes, i)] for i in range(len(scenes))]
+    assert kinds == [[], ["swish"], ["swish"], ["impact"], ["swish"], []]

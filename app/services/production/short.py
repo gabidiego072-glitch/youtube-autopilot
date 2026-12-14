@@ -76,6 +76,16 @@ def _stamp(path: Path, key: str) -> None:
     path.with_suffix(path.suffix + ".key").write_text(key)
 
 
+def story_effects(scenes: list, i: int) -> list[dict]:
+    """Dec 14: sound for the hand-made story kits, which had none but the voice and the music: a light swish on
+    each hard cut while the change grows, and a deep hit on the first big moment (the first climax scene)."""
+    beat = (scenes[i] or {}).get("beat", "")
+    if i == 0 or beat == "ending":
+        return []
+    first_climax = beat == "climax" and all((s or {}).get("beat") != "climax" for s in scenes[:i])
+    return [{"type": "impact" if first_climax else "swish", "at": 0.0}]
+
+
 def scene_effects(ffmpeg: FFmpeg, spec: dict, slot, cache_dir: Path) -> list:
     """Sound effects of a scene, generated once, with their cue time scaled to the slot."""
     effects = []
@@ -249,7 +259,10 @@ def produce_short(
     companion = (script.get("visual_bible") or {}).get("companion") or {}  # who lives the story with you
     edit_scenes, offset = [], selected and slots[selected[0]].start
     for i in selected:
-        effects = scene_effects(ffmpeg, specs[i], slots[i], out_dir / "sfx") if mode.sfx else []
+        spec_i = specs[i]
+        if "custom" in spec_i and not spec_i.get("sfx"):
+            spec_i = {**spec_i, "sfx": story_effects(script["scenes"], i)}
+        effects = scene_effects(ffmpeg, spec_i, slots[i], out_dir / "sfx") if mode.sfx else []
         slot = slots[i]
         rebased = type(slot)(
             round(slot.start - offset, 4), slot.duration, slot.clip_length, slot.transition_in, slot.transition_seconds

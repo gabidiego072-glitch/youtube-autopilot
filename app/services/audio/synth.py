@@ -20,6 +20,12 @@ SFX = {
         "anoisesrc=color=pink:amplitude=0.9:duration={d}",
         "bandpass=f=900:w=1.2,volume='0.9*sin(PI*t/{d})':eval=frame,highpass=f=200",
     ),
+    # A short, light swish for a hard cut (Dec 14: the hand-made stories had no sound but the voice and music).
+    "swish": (
+        0.55,
+        "anoisesrc=color=pink:amplitude=0.8:duration={d}",
+        "bandpass=f=2200:w=1.0,volume='0.8*sin(PI*t/{d})':eval=frame,highpass=f=400",
+    ),
     # Deep hit: falling sine thump + short noise burst.
     "impact": (
         1.6,
