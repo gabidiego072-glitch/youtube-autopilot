@@ -22,7 +22,7 @@ N = 1000
 R = 0.38  # marble radius
 MARBLE_KG = 0.02
 BALL_R = 3.0
-BALL_KG = 0.95 * N * MARBLE_KG  # a little lighter than all the marbles: the beam tips near the end of the pour
+BALL_KG = 0.78 * N * MARBLE_KG  # a little lighter than all the marbles: the beam tips near the end of the pour
 ARM = 18.0  # pivot to each pan's centre
 PIVOT_Z = 34.0
 PAN = 13.0  # inside width of each square pan
@@ -31,7 +31,7 @@ WALL = 4.5
 TILT = math.radians(9)  # how far the beam can swing either way
 COUNTS = (100, 500, N)
 TIMES = (0.0, 3.5, 8.5, 14.5)  # when the count passes 0, 100, 500 and 1000 (seconds)
-TAIL = 3.5  # seconds after the last marble: the beam swings over and settles
+TAIL = 4.0  # seconds after the last marble: the beam swings over and settles
 COLOURS = [
     (0.65, 0.04, 0.03),
     (0.02, 0.18, 0.6),
@@ -131,7 +131,7 @@ def _balance(brass, dark, wood) -> bpy.types.Object:
     bpy.ops.rigidbody.constraint_add(type="HINGE")
     c = hinge.rigid_body_constraint
     c.object1, c.object2 = beam, bpy.data.objects["post_anchor"]
-    c.use_limit_ang_z, c.limit_ang_z_lower, c.limit_ang_z_upper = True, -TILT, TILT
+    c.use_limit_ang_z, c.limit_ang_z_lower, c.limit_ang_z_upper = True, -2 * TILT, 0.0  # from its tipped start
     hinge.select_set(False)
     return beam
 
@@ -286,12 +286,12 @@ def stage(seed: int = 1, end: int | None = None) -> None:
     sc.camera = cam
     aim = bpy.data.objects.new("aim", None)
     sc.collection.objects.link(aim)
-    aim.location = (0, 0, PIVOT_Z - 8)
+    aim.location = (2, 0, PIVOT_Z - 7)
     track = cam.constraints.new("TRACK_TO")
     track.target, track.track_axis, track.up_axis = aim, "TRACK_NEGATIVE_Z", "UP_Y"
     label_bg = _mat("label_bg", (0.15, 0.3, 0.28), rough=0.6)
     white = _mat("label", (1, 1, 1), emit=1.5)
-    views = ((6, -100, 30), (22, -90, 44), (-4, -104, 26))
+    views = ((6, -96, 58), (18, -90, 56), (-6, -98, 52))  # high: you see into both pans
     for i, label in enumerate(p["rounds"]):
         f0, f1 = st[i], st[i + 1]
         x, y, z = views[i]
