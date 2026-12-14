@@ -81,6 +81,8 @@ def test_the_ramp_scripts_pass_the_structure_rules_and_use_every_stage():
         ("spintop", "en", 10),
         ("duck", "es", 10),
         ("sponge", "en", 10),
+        ("snowglobe", "es", 10),
+        ("sandcastle", "en", 9),
     ],
 )
 def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, language, count):
