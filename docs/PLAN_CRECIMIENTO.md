@@ -80,6 +80,40 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   vídeo; mantener 24-27 s.
 - El 95 % de las vistas viene del feed de Shorts; la búsqueda aporta 40-150 por vídeo.
 
+## Seguimiento 14 dic 2026 (lunes, channel-report, datos reales de la API)
+
+| Canal | Suscriptores | Vistas totales | Línea base 27 nov | Media por vídeo 7-13 dic (semana anterior) |
+|---|---|---|---|---|
+| Español | 43 | 55.691 | 25 / 18.411 | 3.138 (1.354) |
+| Inglés | 13 | 28.377 | 4 / 9.648 | 1.189 (1.120) |
+| Satisfy | 14 | 38.932 | — | 1.974 (3.336) |
+
+- Hitos de enero: vídeo de >10k → el tapón del mar va por 8.624; 100 suscriptores ES → 43.
+- Español: la mejor semana hasta ahora (media ×2,3). Inglés sigue plano en ~1.100. Satisfy baja: esta semana casi
+  no hubo canicas (latas, bola de demolición, adornos, pelotas de tenis, dados).
+
+### Estudio 14 dic: 3 mejores y 3 peores de la semana (watch_ratio al 25 % / 50 % / final)
+
+- Español. Mejores: tapón del mar 8.624 (1,04 / 0,75 / 0,59), algodón de azúcar 3.952 (1,01 / 0,65 / 0,46),
+  cubito 2.610 y calabaza 2.534 (sin retención aún). Peores: secador 1.084 (0,73 / 0,43 / 0,32), nevera 1.329
+  (0,79 / 0,40 / 0,22), perro 1.368 (0,82 / 0,60 / 0,41). En común los peores: el cambio (calor, frío) no se ve
+  en el primer fotograma. Los mejores: algo enorme y visible que cambia el mundo (el mar se vacía, nube de azúcar
+  gigante). 3 de los 4 mejores se publicaron a las 10-11 h; los peores a las 12 y 15 h (muestra pequeña).
+- Inglés. Mejores: bubbles (0,98 / 0,63 / 0,41), water gun (0,87 / 0,48 / 0,34), springs (0,79 / 0,52 / 0,34).
+  Peores: popcorn (0,64 / 0,31 / 0,13), vacuum (0,70 / 0,37 / 0,26), slingshot (0,75 / 0,53 / 0,33). Los que
+  aguantan son juguetes de jugar fuera (agua, aire); comida y electrodomésticos se caen. El de mejor final en
+  inglés sigue siendo el túnel a través de la Tierra (0,95 / 0,76 / 0,65): escala de planeta.
+- Satisfy. Todos aguantan >1,2 al 25 %; las vistas las ganan las canicas a cientos (campana 8.166, cascada
+  6.477, embudo 5.516) frente a 986-1.874 del resto.
+
+### Reglas nuevas (añadidas a la regla 2c desde hoy)
+
+- (e) Español: el cambio tiene que VERSE en el primer fotograma (nada de calor o frío invisibles).
+- (f) Inglés: juguetes y cosas de jugar fuera antes que comida o electrodomésticos; 1 de cada 3 ideas a escala de
+  planeta, como en español.
+- (g) Satisfy: al menos 1 de cada 2 vídeos con cientos de canicas de cristal (siempre un tipo nuevo).
+- (h) Propuesta al dueño: publicar hacia las 10-11 h (hora de España).
+
 ## Decisiones del dueño
 
 1. Una sesión semanal para escribir y montar los 7 + 7 guiones de la semana siguiente.
