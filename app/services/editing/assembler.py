@@ -23,6 +23,7 @@ OPEN_VOICE_DELAY = 0.22  # under an overlapping cold open, after its impact
 MIN_SCENE = 1.5
 TRANSITIONS = {"cut": 0.0, "fade": 0.35, "flash": 0.3}  # flash: through white, same place, new look
 SFX_GAIN = {
+    "swish": 0.45,
     "whoosh": 0.9,
     "impact": 1.0,
     "rumble": 0.8,
@@ -324,7 +325,7 @@ def assemble_video(
             f"offset={scene.slot.start:.4f}[x{i}]"
         )
         current = f"x{i}"
-    if cold_open:  # the striking excerpt with the title, then a white flash into the story
+    if cold_open:  # the striking excerpt with the title, then a hard cut into the story
         args += ["-i", str(cold_open.clip)]
         graph.append(
             f"[{len(scenes)}:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},{lens}fps={fps},setsar=1,"
@@ -332,7 +333,7 @@ def assemble_video(
             f"duration={cold_open.length:.4f},setpts=PTS-STARTPTS[co]"
         )
         cut = f"trim=start={hidden:.4f},setpts=PTS-STARTPTS," if hidden else ""
-        graph.append(f"[{current}]{cut}fade=t=in:st=0:d=0.25:color=white[story]")
+        graph.append(f"[{current}]{cut}null[story]")  # Dec 14: a hard cut, no white frame in second 1
         graph.append("[co][story]concat=n=2:v=1:a=0[opened]")
         card = title_card(cold_open.title, cold_open.length, work_dir / "title.ass", portrait=h > w)
         graph.append(f"[opened]subtitles=filename={escape_filter_value(str(card))}[titled]")

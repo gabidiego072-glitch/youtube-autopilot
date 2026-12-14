@@ -459,3 +459,22 @@ def test_production_rejects_broken_files(tmp_path):
     path.write_text(json.dumps(data))
     with pytest.raises(ProductionError, match="one 3D scene per script scene"):
         load_production(path)
+
+
+@requires_ffmpeg
+def test_assemble_hard_cuts_with_cold_open(tmp_path):
+    from app.services.audio.synth import generate_sfx
+    from app.services.editing.assembler import ColdOpen
+
+    speech = [1.6, 1.0, 1.2]
+    slots = plan_timeline(speech, ["cut", "cut", "cut"], fps=24)
+    swish = generate_sfx(ffmpeg, "swish", tmp_path / "swish.wav")
+    scenes = [
+        EditScene(_clip(tmp_path / f"{k}.mp4", s.clip_length), _tone(tmp_path / f"{k}.wav", d), "Hola.", d, s, fx)
+        for k, (s, d, fx) in enumerate(zip(slots, speech, ([], [(swish, "swish", 0.0)], []), strict=True))
+    ]
+    opening = ColdOpen(_clip(tmp_path / "co.mp4", 2.0), 0.2, 1.0, "¿Y si…?", [], overlap=True)
+    result = assemble_video(
+        scenes, tmp_path / "out.mp4", spec=TINY, ffmpeg=ffmpeg, work_dir=tmp_path / "w", cold_open=opening
+    )
+    assert result.has_audio and abs(result.duration_seconds - (slots[-1].start + slots[-1].duration)) < 0.15
