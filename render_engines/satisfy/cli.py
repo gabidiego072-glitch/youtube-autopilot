@@ -22,6 +22,7 @@ from render_engines.satisfy import jar as JA  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
 from render_engines.satisfy import pour as PO  # noqa: E402
 from render_engines.satisfy import press as PR  # noqa: E402
+from render_engines.satisfy import scale as SC  # noqa: E402
 from render_engines.satisfy import stairs as ST  # noqa: E402
 from render_engines.satisfy import towers as TW  # noqa: E402
 from render_engines.satisfy import wheel as WH  # noqa: E402
@@ -75,6 +76,11 @@ if cmd == "bake":
         events, end = CR.impacts(frames)
         CR.stage(seed, end)
         fps, count, extra = CR.FPS, facts["count"], {"rounds": facts["rounds"]}
+    elif kind == "scale":
+        facts = SC.build(seed=seed)
+        events, end = SC.impacts(frames)
+        SC.stage(seed, end)
+        fps, count, extra = SC.FPS, facts["count"], {"rounds": facts["rounds"]}
     elif kind == "jar":
         facts = JA.build(seed=seed)
         events, end = JA.impacts(frames)

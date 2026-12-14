@@ -176,3 +176,10 @@ def test_cradle_follows_billiards():
     assert satisfy.plan_kind(date(2026, 12, 15).toordinal()) == "cradle"
     assert satisfy.BANKS["click"][0]
     assert satisfy.metadata({"kind": "cradle", "seed": 0, "balls": 4})["title"].endswith("#satisfying")
+
+
+def test_scale_follows_cradle():
+    from datetime import date
+
+    assert satisfy.plan_kind(date(2026, 12, 16).toordinal()) == "scale"
+    assert satisfy.metadata({"kind": "scale", "seed": 0, "balls": 3})["title"].endswith("#satisfying")
