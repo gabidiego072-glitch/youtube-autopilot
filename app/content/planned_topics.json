@@ -6120,6 +6120,590 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si agitaras tu BOLA DE NIEVE… y nevara en TODO el planeta? ❄️",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si agitas tu bola de nieve.",
+    "angle": "Agitas la bola de nieve de tu cuarto y empieza a nevar de verdad: la nieve sale por la ventana y cubre la granja, la playa, hasta el desierto, la feria, congela la cascada de la selva, todo el planeta se vuelve blanco, todos hacen muñecos de nieve en la playa… y puedes volver a agitarla; hook adelantado (objeto cotidiano → el planeta entero cambia).",
+    "science_basis": "Una bola de nieve tiene agua y trocitos blancos que caen despacio al agitarla; la nieve de verdad es agua congelada que cae de nubes muy frías.",
+    "notes": "Hand-made world (render_engines/custom/snowglobe.py) and script by Claude (Dec 14, for Dec 15). Idea new on both channels. World: a tour of farm, beach, desert, fair and jungle turning white (Dec 14 ES was the jungle); planet-scale formula (rule 2c).",
+    "script": {
+      "title_question": "¿Qué pasaría si agitaras tu BOLA DE NIEVE… y nevara en TODO el planeta? ❄️",
+      "hook": "Esto es lo que pasa si agitas tu bola de nieve.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero si la agitas otra vez… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a glass snow globe on a desk, then the farm, the beach, the desert, a funfair and a jungle waterfall all turning white under falling snow, and the Earth from space turning white",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up into the falling snow, wide shots of each place turning white, the Earth from space",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si agitas tu bola de nieve.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si agitas tu bola de nieve.",
+          "claims": [
+            {
+              "text": "Las bolas de nieve tienen agua y trocitos blancos dentro.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "La agitas… ¡y de repente empieza a NEVAR en tu cuarto!",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La agitas… ¡y de repente empieza a NEVAR en tu cuarto!",
+          "claims": [
+            {
+              "text": "Al agitarla, los trocitos blancos caen despacio como la nieve.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "shake",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "La nieve sale por la ventana y cubre toda la granja.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La nieve sale por la ventana y cubre toda la granja.",
+          "claims": [
+            {
+              "text": "La nieve es agua congelada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "farm",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Nieva en la playa.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Nieva en la playa.",
+          "claims": [
+            {
+              "text": "La nieve se forma en nubes muy frías.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "beach",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "¡Y hasta en el DESIERTO!",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Y hasta en el DESIERTO!",
+          "claims": [
+            {
+              "text": "En los desiertos llueve muy poco.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "desert",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "La noria, cubierta de nieve.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La noria, cubierta de nieve.",
+          "claims": [
+            {
+              "text": "Cada copo de nieve está hecho de cristales de hielo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "fair",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Hasta la cascada se congela.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Hasta la cascada se congela.",
+          "claims": [
+            {
+              "text": "El agua se congela a cero grados.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "jungle",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Todo el planeta se vuelve BLANCO.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Todo el planeta se vuelve BLANCO.",
+          "claims": [
+            {
+              "text": "La nieve refleja casi toda la luz del Sol.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "planet",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Y en la playa, todos hacen muñecos de nieve.",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y en la playa, todos hacen muñecos de nieve.",
+          "claims": [
+            {
+              "text": "Un muñeco de nieve se hace con bolas de nieve apiladas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "snowman",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero si la agitas otra vez… Y ahora ya sabes…",
+          "visual": "custom snowglobe",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero si la agitas otra vez… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Las bolas de nieve tienen agua y trocitos blancos dentro.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "snowglobe",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if your SANDCASTLE never stopped GROWING? 🏰",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if your sandcastle never stops growing.",
+    "angle": "On the beach you pat the last tower of your sandcastle and it starts to grow: bigger than you, its towers above the palm trees, taller than the lighthouse… but then the tide comes in, the waves crash into the walls and the whole castle melts into the sea… so you grab your bucket; hook up front, big shot and twist in the middle.",
+    "science_basis": "Wet sand holds its shape because thin layers of water stick the grains together; too much water makes the grains slide apart.",
+    "notes": "Hand-made world (render_engines/custom/sandcastle.py) and script by Claude (Dec 14, for Dec 15). Idea new on both channels. World: beach (Dec 14 EN was the farm); 9 scenes (25 s) with a big shot and a twist in the middle (rule 2c).",
+    "script": {
+      "title_question": "What if your SANDCASTLE never stopped GROWING? 🏰",
+      "hook": "This is what happens if your sandcastle never stops growing.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "So you grab your bucket… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny beach with a pier, a red and white lighthouse, umbrellas and palm trees, a pale golden sandcastle with round towers, cone roofs and a red flag",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at the giant castle, the lighthouse small beside it, the tide rushing in from the sea",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if your sandcastle never stops growing.",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if your sandcastle never stops growing.",
+          "claims": [
+            {
+              "text": "Wet sand sticks together because of the water between the grains.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You pat the last tower… and suddenly it starts to GROW!",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You pat the last tower… and suddenly it starts to GROW!",
+          "claims": [
+            {
+              "text": "Damp sand holds its shape better than dry sand.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "pat",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "It's already bigger than you.",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It's already bigger than you.",
+          "claims": [
+            {
+              "text": "Sand is made of tiny grains of rock and shell.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "grow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Its towers rise above the palm trees.",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Its towers rise above the palm trees.",
+          "claims": [
+            {
+              "text": "Palm trees grow well near warm seas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "towers",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Now it's taller than the lighthouse!",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Now it's taller than the lighthouse!",
+          "claims": [
+            {
+              "text": "Lighthouses help ships find their way at night.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "giant",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "But then… the tide comes in!",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "But then… the tide comes in!",
+          "claims": [
+            {
+              "text": "Tides are caused mainly by the pull of the Moon.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "tide",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "The waves crash into the walls.",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "The waves crash into the walls.",
+          "claims": [
+            {
+              "text": "Most waves are made by the wind.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "waves",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "And the whole castle melts into the sea.",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "And the whole castle melts into the sea.",
+          "claims": [
+            {
+              "text": "Too much water makes sand grains slide apart.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "melt",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "So you grab your bucket… And that's…",
+          "visual": "custom sandcastle",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "So you grab your bucket… And that's…",
+          "claims": [
+            {
+              "text": "Wet sand sticks together because of the water between the grains.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "sandcastle",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
