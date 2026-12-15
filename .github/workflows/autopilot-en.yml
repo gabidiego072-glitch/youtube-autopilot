@@ -17,7 +17,7 @@ on:
       command:
         description: "Qué hacer"
         type: choice
-        options: [run, approve, resume, status, sync-analytics, ai-check, learning, channel-report, channel-profile]
+        options: [run, approve, resume, status, sync-analytics, ai-check, publish-file, learning, channel-report, channel-profile]
         default: run
       run_id:
         description: "run id (approve / resume / status) o carpeta (publish-file)"
@@ -143,6 +143,9 @@ jobs:
             python scripts/autopilot.py "$CMD" --channel "$CHANNEL_NAME"
           elif [ "$CMD" = "status" ]; then
             python scripts/autopilot.py "$CMD" $RUN_ID_IN
+          elif [ "$CMD" = "publish-file" ]; then
+            # Upload a finished video folder (metadata.json + video) to the English channel. Private by default.
+            YOUTUBE_PUBLISHING_ENABLED=true python scripts/autopilot.py publish-file "$RUN_ID_IN"
           else
             echo "run_id=$RUN_ID_IN" >> "$GITHUB_OUTPUT"
             echo "ready=true" >> "$GITHUB_OUTPUT"
