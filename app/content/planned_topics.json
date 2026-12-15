@@ -6704,6 +6704,562 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu GOMA DE BORRAR borrara cosas DE VERDAD? ✏️",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu goma borra cosas de verdad.",
+    "angle": "En el puerto pasas tu goma de borrar por un banco y desaparece: borras el remolcador, una grúa gigante, el barco de contenedores entero… pero entonces borras el MAR, y hasta la Luna, y el puerto se llena de migas rosas; hook adelantado (objeto cotidiano → el mundo cambia), el cambio se ve desde el primer fotograma.",
+    "science_basis": "Una goma de borrar arranca las partículas de grafito del papel y se desgasta en migas que se las llevan pegadas.",
+    "notes": "Hand-made world (render_engines/custom/eraser.py) and script by Claude (Dec 15, for Dec 16). Idea new on both channels. World: the new container PORT (Dec 15 ES was a tour ending on the planet); visible change in the first frame, planet-scale formula (rule 2c a, e).",
+    "script": {
+      "title_question": "¿Qué pasaría si tu GOMA DE BORRAR borrara cosas DE VERDAD? ✏️",
+      "hook": "Esto es lo que pasa si tu goma borra cosas de verdad.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero si la usas otra vez… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a container port with giant red and blue cranes, a container ship, a tugboat and stacks of coloured containers, and a giant pink and blue eraser rubbing things out into pink crumbs",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots looking up at the cranes, the eraser scrubbing from above, pink crumbs raining down, the Moon in the daytime sky",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu goma borra cosas de verdad.",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu goma borra cosas de verdad.",
+          "claims": [
+            {
+              "text": "Las gomas de borrar arrancan el grafito del papel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "La pasas por un banco… ¡y el banco DESAPARECE!",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La pasas por un banco… ¡y el banco DESAPARECE!",
+          "claims": [
+            {
+              "text": "Al frotar, la goma se desgasta y suelta migas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "rub",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Borras el remolcador del puerto.",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Borras el remolcador del puerto.",
+          "claims": [
+            {
+              "text": "Los remolcadores ayudan a los barcos grandes a moverse en el puerto.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "tug",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "¡Y una grúa GIGANTE!",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Y una grúa GIGANTE!",
+          "claims": [
+            {
+              "text": "Las grúas del puerto pasan los contenedores del barco a tierra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "crane",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡El barco de contenedores ENTERO!",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡El barco de contenedores ENTERO!",
+          "claims": [
+            {
+              "text": "Un barco grande puede llevar miles de contenedores.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "ship",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pero entonces… ¡borras el MAR!",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero entonces… ¡borras el MAR!",
+          "claims": [
+            {
+              "text": "El agua cubre más de dos tercios de la Tierra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "sea",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡Y hasta la LUNA!",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Y hasta la LUNA!",
+          "claims": [
+            {
+              "text": "La Luna está a unos 384.000 kilómetros de la Tierra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "moon",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "Todo el puerto se llena de migas rosas.",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Todo el puerto se llena de migas rosas.",
+          "claims": [
+            {
+              "text": "Las migas de goma se llevan el grafito pegado.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "crumbs",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero si la usas otra vez… Y ahora ya sabes…",
+          "visual": "custom eraser",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero si la usas otra vez… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Las gomas de borrar arrancan el grafito del papel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "eraser",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "What if you threw your FRISBEE too hard? 🥏",
+    "language": "en",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "This is what happens if you throw your frisbee too hard.",
+    "angle": "On a desert road you throw your frisbee way too hard and it just keeps going: over the red rocks, past the windmill on the farm, over the snowy mountains, all the way around the Earth… but then it comes back, right into your hand; hook up front, big shot and twist in the middle.",
+    "science_basis": "A frisbee flies because its curved top works like a wing, and its spin keeps it steady in the air.",
+    "notes": "Hand-made world (render_engines/custom/frisbee.py) and script by Claude (Dec 15, for Dec 16). Idea new on both channels. World: desert road, farm, snow and the Earth (Dec 15 EN was the beach); toy + planet scale (rule 2c f); 9 scenes (25 s) with a big shot and a twist in the middle.",
+    "script": {
+      "title_question": "What if you threw your FRISBEE too hard? 🥏",
+      "hook": "This is what happens if you throw your frisbee too hard.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "So you throw it again… And that's…",
+      "visual_bible": {
+        "look": "toon 3D, a bright orange frisbee flying over a desert road with red mesas, a farm with a windmill, snowy mountains, and around the Earth seen from space",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "chase shots behind the spinning frisbee, the Earth from space with the frisbee circling it, the frisbee flying straight at the camera",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "This is what happens if you throw your frisbee too hard.",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "This is what happens if you throw your frisbee too hard.",
+          "claims": [
+            {
+              "text": "A frisbee's curved top works like a wing.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "setup",
+          "narration": "You throw it way too hard… and it just keeps GOING!",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "You throw it way too hard… and it just keeps GOING!",
+          "claims": [
+            {
+              "text": "Spinning keeps a frisbee steady in the air.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "throw",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Over the red rocks of the desert.",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Over the red rocks of the desert.",
+          "claims": [
+            {
+              "text": "Mesas are flat-topped hills of layered rock.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "mesas",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Past the windmill on the farm.",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Past the windmill on the farm.",
+          "claims": [
+            {
+              "text": "Windmills use the wind to turn their sails.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "farm",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Over the snowy mountains!",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Over the snowy mountains!",
+          "claims": [
+            {
+              "text": "It is colder high up on mountains.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "snow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "It flies all the way around the EARTH!",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "It flies all the way around the EARTH!",
+          "claims": [
+            {
+              "text": "Earth is about 40,000 kilometres around.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "planet",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "climax",
+          "narration": "But then… it comes BACK!",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "But then… it comes BACK!",
+          "claims": [
+            {
+              "text": "Earth is round, so going all the way around brings you back.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "back",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Right into your hand!",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Right into your hand!",
+          "claims": [
+            {
+              "text": "Frisbees are made of light plastic.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "catch",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "So you throw it again… And that's…",
+          "visual": "custom frisbee",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "So you throw it again… And that's…",
+          "claims": [
+            {
+              "text": "A frisbee's curved top works like a wing.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "frisbee",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",

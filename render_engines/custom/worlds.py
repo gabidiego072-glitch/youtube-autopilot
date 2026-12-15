@@ -9,6 +9,8 @@ action there:
     W.fair(scene)    -> a funfair: a big Ferris wheel, a carousel, a roller coaster, striped stalls, lights (Dec 10)
     W.jungle(scene)  -> a rock plateau with a river pouring over a tall waterfall, giant trees, vines, a rope bridge,
                         a little camp with an old bathtub up top (Dec 13; the plateau is TOP m high)
+    W.port(scene)    -> a container port: a concrete quay, giant red and blue container cranes, a container ship,
+                        stacks of coloured containers, warehouses, a tugboat, a breakwater light (Dec 15)
 
 All of them (but the jungle's plateau) are flat where the action is (z = 0), so characters, cars and props
 stand on the ground without a height function. params for previews: stage = the world's name; a person stands at
@@ -29,7 +31,7 @@ from render_engines.core.colors import hex_to_linear
 from render_engines.custom import parts as P
 from render_engines.custom.ramp import _camera, _hero
 
-STAGES = ("beach", "farm", "snow", "desert", "fair", "jungle")
+STAGES = ("beach", "farm", "snow", "desert", "fair", "jungle", "port")
 
 
 # ------------------------------------------------------------------ shared helpers
@@ -701,7 +703,152 @@ def jungle(scene) -> dict:
     }
 
 
-WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert, "fair": fair, "jungle": jungle}
+def _group(name: str, loc, kids) -> object:
+    """An empty at `loc` (on the ground) holding `kids`: scaling it shrinks the whole thing from the ground up."""
+    root = bpy.data.objects.new(name, None)
+    bpy.context.scene.collection.objects.link(root)
+    root.location = loc
+    for k in kids:
+        k.parent = root
+        k.location = (k.location[0] - loc[0], k.location[1] - loc[1], k.location[2] - loc[2])
+    return root
+
+
+def crane(name: str, x: float, y: float, colour: str):
+    """A container crane on the quay edge (x = 0): four legs, a boom reaching out over the water, a machine house
+    and a spreader hanging on cables. Its origin is between its legs on the ground."""
+    steel = P.mat(f"w_crane{colour[1:]}", colour, 0.5, emit=0.45)
+    legs = [((x + dx, y + dy, 0), (1.4, 1.4, 30)) for dx in (-6, 8) for dy in (-7, 7)]
+    beams = [((x + 1, y + dy, 28), (16, 1.2, 1.6)) for dy in (-7, 7)] + [
+        ((x + dx, y, 14), (1.2, 15, 1.4)) for dx in (-6, 8)
+    ]
+    boom = [((x + 18, y + dy, 30), (60, 1.2, 2.2)) for dy in (-2.5, 2.5)]
+    body = P._mesh_object(
+        f"{name}_frame",
+        [
+            (steel, legs + beams + boom),
+            (P.mat("w_crane_house", "#f2f2f2", 0.6), [((x - 2, y, 32.2), (8, 7, 4.5))]),
+            (P.mat("w_crane_dark", "#2d3436", 0.7), [((x + 34, y, 18), (5, 2.6, 1.0))]),
+        ],
+    )
+    cables = cones(
+        f"{name}_cables", P.mat("w_cable", "#2d3436"), [(x + 34 + dy * 0.6, y, 19, 0.08, 0.08, 11) for dy in (-2, 2)], 4
+    )
+    tip = cones(f"{name}_tower", steel, [(x - 2, y, 36.7, 0.5, 0.2, 9)], 6)
+    return _group(name, (x, y, 0.0), [body, cables, tip])
+
+
+def _containers(name: str, boxes_by_colour: dict) -> list:
+    out = []
+    for c, boxes in boxes_by_colour.items():
+        if boxes:
+            out.append(P._mesh_object(f"{name}_{c[1:]}", [(P.mat(f"w_box{c[1:]}", c, 0.7, emit=0.3), boxes)]))
+    return out
+
+
+BOX_COLOURS = ["#c0392b", "#2e86de", "#27ae60", "#f39c12", "#8e44ad", "#ecf0f1", "#16a085"]
+
+
+def container_ship(name: str, x: float, y: float, rng):
+    """A long container ship moored along the quay: dark hull, red bottom, white bridge at the back, stacked boxes."""
+    hull = P._mesh_object(
+        f"{name}_hull",
+        [
+            (P.mat("w_ship_hull", "#2b4a6b", 0.6, emit=0.25), [((x, y, -1.0), (16, 110, 7))]),
+            (P.mat("w_ship_red", "#a93226", 0.6), [((x, y, -2.0), (15.8, 109.8, 1.0))]),
+            (P.mat("w_ship_bridge", "#f4f4f4", 0.6), [((x, y - 46, 6), (14, 8, 12))]),
+            (P.mat("w_ship_glass", "#2c3e50", 0.2), [((x, y - 41.95, 15), (12, 0.2, 1.6))]),
+            (P.mat("w_ship_funnel", "#e67e22", 0.6), [((x, y - 50, 18), (3, 3, 5))]),
+        ],
+    )
+    bow = cones(f"{name}_bow", P.mat("w_ship_hull", "#2b4a6b"), [(x, y + 55, -1.0, 8.0, 8.0, 7.0)], 3)
+    stacks = {c: [] for c in BOX_COLOURS}
+    for by in range(-36, 52, 7):
+        for bx in (-5.4, -2.7, 0.0, 2.7, 5.4):
+            for k in range(rng.randint(2, 5)):
+                stacks[rng.choice(BOX_COLOURS)].append(((x + bx, y + by, 6 + 2.7 * k), (2.5, 6.4, 2.6)))
+    kids = [hull, bow, *_containers(f"{name}_boxes", stacks)]
+    return _group(name, (x, y, 0.0), kids)
+
+
+def tugboat(name: str, x: float, y: float):
+    hull = P._mesh_object(
+        name + "_hull",
+        [
+            (P.mat("w_tug_hull", "#c0392b", 0.6, emit=0.1), [((x, y, -0.5), (4.2, 10, 2.0))]),
+            (P.mat("w_tug_cabin", "#f4f4f4", 0.6), [((x, y - 1.0, 1.5), (3.2, 4, 2.6))]),
+            (
+                P.mat("w_tug_tyre", "#2d3436", 0.8),
+                [((x + s * 2.2, y + dy, 0.4), (0.4, 1.2, 1.0)) for s in (-1, 1) for dy in (-2, 2)],
+            ),
+        ],
+    )
+    funnel = cones(name + "_funnel", P.mat("w_tug_funnel", "#f1c40f", 0.5), [(x, y - 1.6, 4.1, 0.6, 0.6, 1.8)], 10)
+    return _group(name, (x, y, 0.0), [hull, funnel])
+
+
+def port(scene) -> dict:
+    """A container port. The quay is land (x < 0); the harbour water starts at x = 0 and the cranes stand on the
+    edge with their booms over the water; the ship is moored at x = 24; container stacks fill the yard behind."""
+    rng = random.Random(1215)
+    sky(scene, "#f3e3cf", "#5b9fdc", sun=4.4, sun_dir=(48, -40))
+    ground("#8f969c", 0.9)
+    water = P._mesh_object(
+        "w_harbour", [(P.mat("w_sea", "#1f86b8", rough=0.06), [((1500, 0, -0.08), (3000, 6000, 0.1))])]
+    )
+    P._mesh_object(
+        "w_quay",
+        [
+            (P.mat("w_quay_edge", "#d9d4c7", 0.8), [((-0.6, 0, -0.02), (1.2, 6000, 0.12))]),
+            (P.mat("w_yellow", "#f2c230", 0.8), [((-3.5, y, 0.0), (0.25, 3.0, 0.02)) for y in range(-300, 300, 6)]),
+        ],
+    )
+    cones(
+        "w_bollards",
+        P.mat("w_bollard", "#2d3436", 0.6),
+        [(-1.6, y, 0, 0.35, 0.25, 0.8) for y in range(-200, 200, 12)],
+        8,
+    )
+    rails = [((dx, 0, -0.01), (0.3, 6000, 0.06)) for dx in (-6.5, 8.5)]
+    P._mesh_object("w_rails", [(P.mat("w_rail", "#5d6d7e", 0.4, metal=0.6), rails)])
+    cranes = [
+        crane(f"w_crane{k}", 0.0, y, c)
+        for k, (y, c) in enumerate(((-50, "#c0392b"), (0, "#2e86de"), (50, "#c0392b"), (100, "#2e86de")))
+    ]
+    ship = container_ship("w_ship", 24.0, 10.0, rng)
+    stacks = {c: [] for c in BOX_COLOURS}
+    for bx in range(-70, -14, 7):
+        for by in range(-140, 140, 9):
+            if abs(by + 16) < 10:
+                continue
+            for k in range(rng.randint(1, 4)):
+                stacks[rng.choice(BOX_COLOURS)].append(((bx, by, 2.7 * k), (2.5, 6.4, 2.6)))
+    yard = _containers("w_yard", stacks)
+    P._mesh_object(
+        "w_sheds",
+        [
+            (P.mat("w_shed", "#d5dbe0", 0.8), [((-110, y, 0), (30, 50, 12)) for y in (-90, -30, 30, 90)]),
+            (P.mat("w_shed_roof", "#5d6d7e", 0.7), [((-110, y, 12), (31, 51, 0.8)) for y in (-90, -30, 30, 90)]),
+        ],
+    )
+    for k, y in enumerate((-90, -30, 30, 90)):
+        _gable(f"w_shed_gable{k}", -110, y, 30, 50, 12.8, 4.0, "#5d6d7e")
+    tug = tugboat("w_tug", 9.0, -40.0)
+    P._mesh_object("w_breakwater", [(P.mat("w_rock", "#7d7a74", 0.95), [((120, 120, -0.5), (12, 260, 3.5))])])
+    cones("w_harbour_light", P.mat("w_lh_green", "#27ae60", 0.6, emit=0.4), [(120, -10, 3, 1.4, 1.1, 8)], 16)
+    _boats(rng, [rng.uniform(150, 300) for _ in range(5)], [rng.uniform(-200, 200) for _ in range(5)])
+    return {
+        "spot": Vector((-8, -16, 0)),
+        "landmark": Vector((18, 0, 22)),
+        "cranes": cranes,
+        "ship": ship,
+        "tug": tug,
+        "water": water,
+        "yard": yard,
+    }
+
+
+WORLDS = {"beach": beach, "farm": farm, "snow": snow, "desert": desert, "fair": fair, "jungle": jungle, "port": port}
 
 
 def build(spec: dict, ctx, scene, params: dict) -> None:
