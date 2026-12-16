@@ -142,7 +142,8 @@
      "stage": "street",
      "params": {
       "view": "crane",
-      "era": 1
+      "era": 1,
+      "night": 1
      },
      "claim": ""
     },

@@ -35,7 +35,7 @@ L("En pocas horas, la red eléctrica se viene abajo.", "blackout",
 
 ch("LA PRIMERA NOCHE", "DÍA 1")
 L("Y llega la primera noche. Le das al interruptor… y no pasa nada.", "room_dark")
-L("Toda la ciudad, a oscuras.", "street", view="crane", era=1)
+L("Toda la ciudad, a oscuras.", "street", view="crane", era=1, night=1)
 L("Pero entonces miras arriba.", "stars", reveal=0)
 L("Sin las luces de la ciudad, aparecen miles de estrellas. Hasta la Vía Láctea, en mitad de la ciudad.", "stars", reveal=1,
   claim="La contaminación lumínica oculta la Vía Láctea a la mayoría de la gente que vive en ciudades.")

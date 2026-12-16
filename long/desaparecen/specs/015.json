@@ -40,7 +40,8 @@
    "stage": "street",
    "outlines": true,
    "view": "crane",
-   "era": 1
+   "era": 1,
+   "night": 1
   }
  },
  "look": "toon"
