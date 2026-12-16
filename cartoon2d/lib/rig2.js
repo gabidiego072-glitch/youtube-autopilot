@@ -178,7 +178,7 @@ function face(c, tilt, st, f, id) {
     const boost = st.browUp || 0;
     const by1 = -22 - ry - 14 - b[0] - boost, by2 = -22 - ry - 14 - b[1] - boost;
     const brow = `<path d="M${bx1} ${by1} Q${cx} ${Math.min(by1, by2) - 6} ${bx2} ${by2}" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
-    if (closed > 0.5) return `<path d="M${cx - r} -14 Q${cx} -52 ${cx + r} -14" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/>` + brow;
+    if (closed > 0.5 || (st.wink && st.wink * f === side)) return `<path d="M${cx - r} -14 Q${cx} -52 ${cx + r} -14" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/>` + brow;
     const lid = Math.max(F.lid, blink);
     const px = cx + L[0] * r * 0.45, py = -22 + L[1] * r * 0.45;
     const clip = `e${id}_${side + 1}`;
@@ -223,8 +223,8 @@ function face(c, tilt, st, f, id) {
   const hg = `hg${id}`;
   return `<g transform="translate(${c[0]},${c[1]}) rotate(${tilt})">
     <radialGradient id="${hg}" cx="${50 + 14 * f}%" cy="34%" r="70%"><stop offset="0.55" stop-color="#fdfdf8"/><stop offset="1" stop-color="#dcd8cb"/></radialGradient>
-    ${hair}<ellipse cx="0" cy="0" rx="128" ry="120" fill="url(#${hg})" stroke="${K}" stroke-width="9"/>${front}${cap}
-    <g transform="translate(${L[0] * 10},${L[1] * 6})">${eye(-44, -1)}${eye(44, 1)}${m}${acc}</g>${SY.hat && !st.nocap ? SY.hat(f, t) : ''}${sweat}</g>`;
+    ${hair}${st.puff > 0 ? [-1, 1].map(sd => `<ellipse cx="${sd * (92 + 20 * st.puff)}" cy="34" rx="${16 + 26 * st.puff}" ry="${14 + 22 * st.puff}" fill="#ebe7dc" stroke="${K}" stroke-width="9"/>`).join('') : ''}<ellipse cx="0" cy="0" rx="128" ry="120" fill="url(#${hg})" stroke="${K}" stroke-width="9"/>${st.puff > 0 ? [-1, 1].map(sd => `<ellipse cx="${sd * (92 + 20 * st.puff)}" cy="34" rx="${16 + 26 * st.puff}" ry="${14 + 22 * st.puff}" fill="#ebe7dc"/><ellipse cx="${sd * (96 + 20 * st.puff)}" cy="42" rx="${12 + 10 * st.puff}" ry="${6 + 5 * st.puff}" fill="#ff7f8f" opacity="${0.55 * st.puff}"/>`).join('') : ''}${front}${cap}
+    <g transform="translate(${L[0] * 10},${L[1] * 6})">${eye(-44, -1)}${eye(44, 1)}${st.puff > 0.5 ? `<ellipse cx="0" cy="60" rx="12" ry="9" fill="#6e1a1f" stroke="${K}" stroke-width="6"/>` : m}${acc}</g>${SY.hat && !st.nocap ? SY.hat(f, t) : ''}${sweat}</g>`;
 }
 
 function capSvg(col, f = 1) {
