@@ -33,6 +33,14 @@ and moves to 2D only if the owner says so.
   nothing.
 - **Look:** a painted background plate (wide + blurred close version) behind flat-shaded
   stick-figure characters with outlines, contact shadows and a radial head volume.
+- **New person and new job every episode (owner's rule, Dec 16):** Max and Zoe stay as the
+  recurring kids, but each episode adds a **new grown-up character with a different job**. Their
+  look and props must say the job at a glance: uniform colours, a hat or helmet drawn on the
+  head, a tool in hand and a voice from `cast.json`. Examples: firefighter, chef, astronaut,
+  vet, mail carrier, pilot, scientist, lifeguard, farmer, magician, zookeeper, plumber,
+  librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
+  costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
+  - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
