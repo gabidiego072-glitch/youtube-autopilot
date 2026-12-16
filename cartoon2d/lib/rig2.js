@@ -36,6 +36,16 @@ const POSES = {
   stomp:    { torso: 10, head: 6, la: [-30, -50], ra: [30, 50], ll: [30, 40], rl: [-6, 2], crouch: 10 },
   grabcap:  { torso: -2, head: 4, la: [-8, 4], ra: [165, 30], ll: [-4, 2], rl: [4, -2], crouch: 0 },
   cheer:    { torso: 0, head: -5, la: [-118, -12], ra: [118, 12], ll: [-12, 24], rl: [14, 30], crouch: 0 },
+  windup:   { torso: -10, head: -2, la: [-70, -30], ra: [205, 25], ll: [-12, 4], rl: [14, -2], crouch: 8 },
+  throw:    { torso: 14, head: 6, la: [-50, -20], ra: [85, 5], ll: [-16, 6], rl: [22, 14], crouch: 10 },
+  throw_up: { torso: -8, head: -16, la: [-40, -20], ra: [158, 6], ll: [-8, 4], rl: [10, -2], crouch: 2 },
+  scoop:    { torso: 26, head: 14, la: [-34, -30], ra: [34, 30], ll: [-14, 6], rl: [14, -6], crouch: 34 },
+  pack:     { torso: 4, head: 10, la: [-30, -112], ra: [30, 112], ll: [-6, 3], rl: [6, -3], crouch: 4 },
+  duck:     { torso: 14, head: 14, la: [-128, -118], ra: [128, 118], ll: [-12, 8], rl: [12, -8], crouch: 34 },
+  look_up:  { torso: -8, head: -18, la: [-16, 8], ra: [16, -8], ll: [-4, 2], rl: [4, -2], crouch: 0 },
+  wipe:     { torso: 2, head: 6, la: [-30, -125], ra: [8, -4], ll: [-4, 2], rl: [4, -2], crouch: 0 },
+  run:      { torso: 18, head: 4, la: [-70, -60], ra: [70, 60], ll: [-30, 40], rl: [34, 20], crouch: 8 },
+  backhand: { torso: -4, head: 8, la: [-8, 4], ra: [-40, -60], ll: [-4, 2], rl: [4, -2], crouch: 0 },
 };
 const FACES = {
   happy:   { eye: 30, lid: 0.05, brow: [6, 10], mouth: 'smile' },
@@ -120,6 +130,9 @@ function draw(st) {
       <ellipse cx="${hc[0] - f * 6}" cy="${neck[1] + 4}" rx="62" ry="20" fill="#000" opacity=".18"/></g>
     <path d="${shirtPath}" fill="none" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
     <path d="M${neck[0] - 20} ${neck[1] - 4} q20 18 40 0" stroke="${K}" stroke-width="6" fill="none"/>`;
+  const scarf = SY.scarf ? `<g transform="translate(${neck[0]},${neck[1] + 2}) rotate(${P.torso * f * 0.6})"><path d="M${-8 * f} 6 q${12 * f} 40 ${6 * f + Math.sin(st.t * 4) * 5} 86 l${26 * f} -4 q${-2 * f} -44 ${-8 * f} -84z" fill="${SY.scarf}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M${-4 * f} 78 l${28 * f} -4" stroke="${shade(SY.scarf, 0.75)}" stroke-width="6"/><rect x="-62" y="-18" width="124" height="36" rx="18" fill="${SY.scarf}" stroke="${K}" stroke-width="7"/>
+    <path d="M-30 -16 v32 M0 -17 v34 M30 -16 v32" stroke="${shade(SY.scarf, 0.75)}" stroke-width="7"/></g>` : '';
   const tie = SY.tie ? `<path d="M${neck[0]} ${neck[1] + 2} l-12 14 l8 60 l4 10 l4 -10 l8 -60z" fill="${SY.tie}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : '';
   const sleeves = arms.map((a, i) => { const sh = shoulder(i ? 1 : -1); const m = [sh[0] + (a.j[0] - sh[0]) * 0.45, sh[1] + (a.j[1] - sh[1]) * 0.45];
     const c = (i ? 1 : -1) === backX ? shade(SHIRT, 0.86) : SHIRT;
@@ -129,7 +142,7 @@ function draw(st) {
   const handsSvg = arms.map((a, i) => hand(a.e, a.A, H[i ? 'r' : 'l'] || 'mitt', f)).join('');
   const head = face(hc, (P.torso + P.head) * f, st, f, id);
   const shadow = st.shadow ? `<ellipse cx="0" cy="4" rx="${95 + (st.lift || 0) * -0.2}" ry="16" fill="#000" opacity="${0.16 * Math.max(0.2, 1 - (st.lift || 0) / 300)}"/>` : '';
-  const body = shadow + legs.map(l => l.svg).join('') + shoes + shirt + tie + head + arms.map(a => a.svg).join('') + sleeves + handsSvg;
+  const body = shadow + legs.map(l => l.svg).join('') + shoes + shirt + tie + head + scarf + arms.map(a => a.svg).join('') + sleeves + handsSvg;
   const tr = `translate(${st.x},${st.y}) scale(${kx},${ky})`;
   return { svg: `<g transform="${tr}">${body}</g>`, lhand: W(arms[0].e), rhand: W(arms[1].e), head: W(hc), hr: 120 * s, mouth: W(add(hc, down((P.torso + P.head) * f), 55)),
     eyes: W([hc[0] + f * 0, hc[1] - 22]) };
