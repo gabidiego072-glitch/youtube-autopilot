@@ -1,0 +1,9 @@
+episodes/*/frames/
+episodes/*/check_*.jpg
+episodes/*/vo/raw*.wav
+episodes/*/music.wav
+episodes/*/sfx.wav
+episodes/*/audio.wav
+episodes/*/video.mp4
+episodes/*/vo/
+!lib/
