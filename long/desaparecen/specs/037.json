@@ -1,0 +1,47 @@
+{
+ "engine": "cinematic",
+ "duration_seconds": 4.72,
+ "fps": 24,
+ "seed": 1037,
+ "environment": {
+  "type": "meadow",
+  "trees": 0,
+  "rocks": 0,
+  "flowers": 0
+ },
+ "characters": [],
+ "props": [],
+ "actions": [],
+ "captions": [],
+ "camera": {
+  "pov": false,
+  "shots": [
+   {
+    "time": 0.0,
+    "location": [
+     0,
+     -6,
+     2
+    ],
+    "target": [
+     0,
+     0,
+     1
+    ],
+    "lens": 24
+   }
+  ]
+ },
+ "sfx": [],
+ "recipe": "custom",
+ "custom": {
+  "module": "alone",
+  "params": {
+   "stage": "street",
+   "outlines": true,
+   "view": "car",
+   "era": 4
+  }
+ },
+ "look": "toon"
+}

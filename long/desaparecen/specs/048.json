@@ -1,0 +1,45 @@
+{
+ "engine": "cinematic",
+ "duration_seconds": 6.15,
+ "fps": 24,
+ "seed": 1048,
+ "environment": {
+  "type": "meadow",
+  "trees": 0,
+  "rocks": 0,
+  "flowers": 0
+ },
+ "characters": [],
+ "props": [],
+ "actions": [],
+ "captions": [],
+ "camera": {
+  "pov": false,
+  "shots": [
+   {
+    "time": 0.0,
+    "location": [
+     0,
+     -6,
+     2
+    ],
+    "target": [
+     0,
+     0,
+     1
+    ],
+    "lens": 24
+   }
+  ]
+ },
+ "sfx": [],
+ "recipe": "custom",
+ "custom": {
+  "module": "alone",
+  "params": {
+   "stage": "moon",
+   "outlines": true
+  }
+ },
+ "look": "toon"
+}

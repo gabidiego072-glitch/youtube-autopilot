@@ -1,0 +1,70 @@
+# Long videos (16:9), rendered scene by scene (see scripts/long_video.py and docs/VIDEO_LARGO.md).
+#
+# Separate from the daily Shorts: its own concurrency group, at most 8 machines at a time (the Shorts keep the
+# rest), and nothing here touches the Shorts' queue or database. Every scene is kept as its own artifact, so a
+# failed or cancelled run loses nothing: the schedule below starts again every few hours and only renders the
+# scenes still missing. When all are rendered, the runs do nothing (a few seconds).
+name: Long video
+
+on:
+  schedule:
+    - cron: "41 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      project:
+        description: "Proyecto (carpeta en long/)"
+        default: desaparecen
+      max:
+        description: "Escenas como máximo en esta tanda"
+        default: "16"
+
+concurrency:
+  group: long-video
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PROJECT: ${{ github.event.inputs.project || 'desaparecen' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      scenes: ${{ steps.todo.outputs.scenes }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: todo
+        run: |
+          set -euo pipefail
+          SCENES=$(python3 scripts/long_video.py missing "$PROJECT" --max "${{ github.event.inputs.max || '16' }}")
+          echo "Missing scenes in this batch: $SCENES"
+          echo "scenes=$SCENES" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    if: needs.plan.outputs.scenes != '[]' && needs.plan.outputs.scenes != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        scene: ${{ fromJSON(needs.plan.outputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Render scene ${{ matrix.scene }}
+        run: python scripts/long_video.py render "$PROJECT" "${{ matrix.scene }}" --out out --quality hd
+      - id: name
+        run: echo "artifact=$(cat out/artifact_name.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.name.outputs.artifact }}
+          path: out/${{ matrix.scene }}.mp4
+          retention-days: 30
+          compression-level: 0
