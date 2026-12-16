@@ -7260,6 +7260,284 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu LINTERNA llegara hasta la LUNA? 🔦🌕",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto es lo que pasa si tu linterna llega hasta la Luna.",
+    "angle": "De noche en la playa enciendes tu linterna y el rayo cruza la bahía: brilla más que el faro, ilumina un barco en alta mar, agujerea las nubes… pero entonces llega a la LUNA en poco más de un segundo, se ve desde el espacio y la playa brilla como de día; hook adelantado (objeto cotidiano → escala del planeta), el cambio se ve desde el primer fotograma.",
+    "science_basis": "La luz viaja a unos 300.000 kilómetros por segundo, así que tarda poco más de un segundo en llegar a la Luna.",
+    "notes": "Hand-made world (render_engines/custom/torch.py) and script by Claude (Dec 16, for Dec 17). Idea new on both channels. World: the BEACH at night (new twilight sky; Dec 16 ES was the port); visible change in the first frame, planet-scale formula (rule 2c a, e).",
+    "script": {
+      "title_question": "¿Qué pasaría si tu LINTERNA llegara hasta la LUNA? 🔦🌕",
+      "hook": "Esto es lo que pasa si tu linterna llega hasta la Luna.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero si la apagas… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a beach at night under a deep blue twilight sky with a red and white lighthouse, boats, palm trees and stars, and a bright yellow beam of light from a small torch reaching the Moon",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots from behind you looking up the beam, the beam crossing the bay, the Moon lighting up, the Earth and the Moon from space joined by a line of light",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto es lo que pasa si tu linterna llega hasta la Luna.",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto es lo que pasa si tu linterna llega hasta la Luna.",
+          "claims": [
+            {
+              "text": "La luz viaja a unos 300.000 kilómetros por segundo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "La enciendes… ¡y el rayo cruza TODA la bahía!",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La enciendes… ¡y el rayo cruza TODA la bahía!",
+          "claims": [
+            {
+              "text": "La luz viaja en línea recta.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "click",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Brilla más que el FARO.",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Brilla más que el FARO.",
+          "claims": [
+            {
+              "text": "Los faros avisan a los barcos de dónde está la costa.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "lighthouse",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Ilumina un barco en alta mar.",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Ilumina un barco en alta mar.",
+          "claims": [
+            {
+              "text": "Los barcos llevan luces para verse de noche.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "boat",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "¡Y agujerea las NUBES!",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Y agujerea las NUBES!",
+          "claims": [
+            {
+              "text": "Las nubes están hechas de gotitas de agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "clouds",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pero entonces… ¡llega a la LUNA en un segundo!",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero entonces… ¡llega a la LUNA en un segundo!",
+          "claims": [
+            {
+              "text": "La luz tarda poco más de un segundo en llegar a la Luna.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "moon",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡Se ve desde el ESPACIO!",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Se ve desde el ESPACIO!",
+          "claims": [
+            {
+              "text": "La Luna está a unos 384.000 kilómetros de la Tierra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "space",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Y la playa brilla como si fuera de DÍA.",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y la playa brilla como si fuera de DÍA.",
+          "claims": [
+            {
+              "text": "La Luna no tiene luz propia: refleja la luz del Sol.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "day",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero si la apagas… Y ahora ya sabes…",
+          "visual": "custom torch",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero si la apagas… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "La luz viaja a unos 300.000 kilómetros por segundo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "torch",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
