@@ -41,6 +41,30 @@ and moves to 2D only if the owner says so.
   librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
   - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16).
+- **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
+  at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
+  backlog below (or something better you notice in the stills). Test it with a pose/expression
+  sheet so Max and Zoe stay on-model and older episodes still render, then log it in the
+  changelog.
+  - **Backlog** (no fixed order; add to it whenever you see a weakness):
+    - Bent elbows/knees with soft joints (no straight sticks), and real hand shapes: grip,
+      pinch, thumbs-up, peace, open palm facing the camera.
+    - A 3/4 head turn, a body turn and a profile walk, plus a proper run cycle with lean and
+      squash-and-stretch on the foot plants.
+    - Body types and heights per character (tall, short, round), different shoes, and more hair
+      styles (curly, bun, afro, bob, beard) for guests.
+    - Richer faces: more mouth shapes per sound, eye highlights, squint, a wink, tears, puffed
+      cheeks, tongue-out, sleepy lids, angry vein, a sparkle grin.
+    - Secondary motion: hair, scarf, clothes and props follow through and settle; anticipation
+      before every big action; smear frames on fast moves.
+    - Shading: rim light matching the background light, soft cast shadows that follow the
+      pose, and colour grading per scene.
+    - Hands interacting with things: holding with both hands, passing objects, catching, and
+      props that sit correctly in the fingers.
+  - **Changelog:**
+    - Dec 15: articulated rig, IK hands, visemes, living shadows.
+    - Dec 16: throw/snow poses, scarves, hat/chest outfit hooks and 9 job outfits
+      (`lib/outfits.js`).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
