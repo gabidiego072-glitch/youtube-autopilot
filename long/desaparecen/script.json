@@ -1,0 +1,513 @@
+{
+ "title": "¿Qué pasaría si todo el mundo desapareciera menos tú?",
+ "language": "es",
+ "chapters": [
+  {
+   "chapter": "",
+   "hud": "",
+   "lines": [
+    {
+     "narration": "Te despiertas. Y hay algo raro… no se oye NADA.",
+     "stage": "wake",
+     "params": {},
+     "claim": ""
+    },
+    {
+     "narration": "Ni coches, ni pitidos, ni gente. La calle está completamente vacía.",
+     "stage": "street",
+     "params": {
+      "view": "window",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "No es domingo. No es fiesta. Es que todo el mundo, en todo el planeta… ha desaparecido.",
+     "stage": "street",
+     "params": {
+      "view": "low",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Ocho mil millones de personas. Menos una. Tú.",
+     "stage": "earth",
+     "params": {
+      "lights": 1.0
+     },
+     "claim": "En la Tierra viven unos 8.000 millones de personas (ONU, 2022)."
+    },
+    {
+     "narration": "¿Qué pasaría en la primera hora? ¿Y en un año? ¿Y dentro de mil años? Vamos a verlo.",
+     "stage": "street",
+     "params": {
+      "view": "crane",
+      "era": 0
+     },
+     "claim": ""
+    }
+   ]
+  },
+  {
+   "chapter": "LA PRIMERA HORA",
+   "hud": "HORA 1",
+   "lines": [
+    {
+     "narration": "Los semáforos siguen cambiando de color… para nadie.",
+     "stage": "street",
+     "params": {
+      "view": "lights",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Las pantallas de la ciudad siguen encendidas, anunciando cosas que nadie va a comprar.",
+     "stage": "street",
+     "params": {
+      "view": "signs",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Y si lo piensas… ahora todo es tuyo.",
+     "stage": "street",
+     "params": {
+      "view": "you",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "El parque de atracciones entero, sin colas, mientras aún hay electricidad.",
+     "stage": "fair",
+     "params": {
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "La playa, para ti solo.",
+     "stage": "beach",
+     "params": {},
+     "claim": ""
+    },
+    {
+     "narration": "Pero hay algo que nadie está vigilando: las centrales eléctricas.",
+     "stage": "plant",
+     "params": {
+      "on": 1
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Casi toda la electricidad se fabrica en centrales que necesitan personas en la sala de control.",
+     "stage": "plant",
+     "params": {
+      "on": 1,
+      "view": "close"
+     },
+     "claim": "Las centrales y la red eléctrica se vigilan y se ajustan de forma continua por operadores."
+    },
+    {
+     "narration": "Sin nadie a los mandos, los sistemas de seguridad las van apagando, una detrás de otra.",
+     "stage": "plant",
+     "params": {
+      "on": 0
+     },
+     "claim": "Sin ajustes humanos, los fallos y los sistemas automáticos de protección desconectarían las centrales en horas."
+    },
+    {
+     "narration": "En pocas horas, la red eléctrica se viene abajo.",
+     "stage": "blackout",
+     "params": {},
+     "claim": "Los expertos estiman que la mayor parte de la red caería en horas sin operadores."
+    }
+   ]
+  },
+  {
+   "chapter": "LA PRIMERA NOCHE",
+   "hud": "DÍA 1",
+   "lines": [
+    {
+     "narration": "Y llega la primera noche. Le das al interruptor… y no pasa nada.",
+     "stage": "room_dark",
+     "params": {},
+     "claim": ""
+    },
+    {
+     "narration": "Toda la ciudad, a oscuras.",
+     "stage": "street",
+     "params": {
+      "view": "crane",
+      "era": 1,
+      "night": 1
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Pero entonces miras arriba.",
+     "stage": "stars",
+     "params": {
+      "reveal": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Sin las luces de la ciudad, aparecen miles de estrellas. Hasta la Vía Láctea, en mitad de la ciudad.",
+     "stage": "stars",
+     "params": {
+      "reveal": 1
+     },
+     "claim": "La contaminación lumínica oculta la Vía Láctea a la mayoría de la gente que vive en ciudades."
+    },
+    {
+     "narration": "Desde el espacio, por primera vez en más de cien años, la Tierra de noche se ve casi negra.",
+     "stage": "earth",
+     "params": {
+      "lights": 0.0
+     },
+     "claim": "El alumbrado eléctrico se extendió por el mundo durante el siglo XX."
+    }
+   ]
+  },
+  {
+   "chapter": "LA PRIMERA SEMANA",
+   "hud": "DÍA 3",
+   "lines": [
+    {
+     "narration": "Las antenas de móvil tienen baterías, pero duran unas horas, como mucho unos días.",
+     "stage": "street",
+     "params": {
+      "view": "antenna",
+      "era": 1
+     },
+     "claim": "Muchas antenas tienen baterías o generadores de respaldo de horas a pocos días."
+    },
+    {
+     "narration": "Cuando se acaban, tu móvil se queda sin cobertura. Internet se apaga, poco a poco.",
+     "stage": "street",
+     "params": {
+      "view": "you",
+      "era": 1
+     },
+     "claim": "Los centros de datos usan generadores de respaldo que dependen del combustible."
+    },
+    {
+     "narration": "Bajo Nueva York, cientos de bombas sacan cada día millones de litros de agua de los túneles del metro.",
+     "stage": "subway",
+     "params": {
+      "water": 0
+     },
+     "claim": "El metro de Nueva York usa unas 700 bombas para sacar unos 50 millones de litros de agua al día."
+    },
+    {
+     "narration": "Sin electricidad, se paran. En un par de días, los túneles estarían inundados.",
+     "stage": "subway",
+     "params": {
+      "water": 1
+     },
+     "claim": "Según el libro 'El mundo sin nosotros', los túneles se inundarían en unos dos días."
+    },
+    {
+     "narration": "Y los animales empiezan a notar que algo ha cambiado.",
+     "stage": "street",
+     "params": {
+      "view": "low",
+      "era": 1,
+      "pets": 1
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Los perros y los gatos salen a buscarse la vida. Los gatos lo tienen más fácil: son grandes cazadores.",
+     "stage": "pets",
+     "params": {},
+     "claim": ""
+    },
+    {
+     "narration": "En las granjas, las vacas, las ovejas y los caballos se quedan solos, pastando a su aire.",
+     "stage": "farm",
+     "params": {},
+     "claim": ""
+    }
+   ]
+  },
+  {
+   "chapter": "EL PRIMER MES",
+   "hud": "MES 1",
+   "lines": [
+    {
+     "narration": "Las neveras llevan días apagadas. La comida fresca de todo el mundo… se estropea.",
+     "stage": "kitchen",
+     "params": {},
+     "claim": ""
+    },
+    {
+     "narration": "Te toca comer de latas. Por suerte, la comida en lata puede aguantar años.",
+     "stage": "kitchen",
+     "params": {
+      "cans": 1
+     },
+     "claim": "La comida en conserva se mantiene comestible durante años si la lata no se daña."
+    },
+    {
+     "narration": "Llueve, y nadie limpia los desagües. Las hojas los tapan y se forman charcos enormes.",
+     "stage": "street",
+     "params": {
+      "view": "low",
+      "era": 2
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Allá arriba, la Estación Espacial Internacional va perdiendo altura poco a poco.",
+     "stage": "iss",
+     "params": {},
+     "claim": "La EEI necesita impulsos periódicos de motores para no ir perdiendo altura."
+    },
+    {
+     "narration": "Nadie la empuja ya para mantenerla en órbita. Y los satélites siguen girando… sin nadie que les mande órdenes.",
+     "stage": "iss",
+     "params": {
+      "sats": 1
+     },
+     "claim": ""
+    }
+   ]
+  },
+  {
+   "chapter": "EL PRIMER AÑO",
+   "hud": "AÑO 1",
+   "lines": [
+    {
+     "narration": "En invierno, el agua se cuela en las grietas del asfalto, se congela… y las abre un poco más.",
+     "stage": "street",
+     "params": {
+      "view": "crack",
+      "era": 3
+     },
+     "claim": "El ciclo de hielo y deshielo agranda las grietas del pavimento."
+    },
+    {
+     "narration": "Y en primavera, por esas grietas asoman las primeras plantas.",
+     "stage": "street",
+     "params": {
+      "view": "crack",
+      "era": 3,
+      "sprout": 1
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Los ciervos, los zorros y los jabalíes bajan a pasear por las calles.",
+     "stage": "street",
+     "params": {
+      "view": "low",
+      "era": 3,
+      "deer": 1
+     },
+     "claim": "En 2020, con la gente en casa, se vieron animales salvajes en muchas ciudades."
+    },
+    {
+     "narration": "No es inventado: ya pasó en 2020, cuando todos nos quedamos en casa unas semanas.",
+     "stage": "street",
+     "params": {
+      "view": "crane",
+      "era": 3,
+      "deer": 1
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Sin coches ni fábricas, el aire se limpia. Y se ven montañas que la contaminación tapaba.",
+     "stage": "mountains",
+     "params": {},
+     "claim": "En 2020, en el norte de la India, se vio el Himalaya desde ciudades a más de 150 km por primera vez en décadas."
+    }
+   ]
+  },
+  {
+   "chapter": "DIEZ AÑOS DESPUÉS",
+   "hud": "AÑO 10",
+   "lines": [
+    {
+     "narration": "Diez años después… las calles parecen un bosque joven.",
+     "stage": "street",
+     "params": {
+      "view": "crane",
+      "era": 4
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Los coches, oxidados, con las ruedas desinfladas y llenos de hojas.",
+     "stage": "street",
+     "params": {
+      "view": "car",
+      "era": 4
+     },
+     "claim": ""
+    },
+    {
+     "narration": "La noria del parque se ha oxidado. Ya solo la mueve el viento.",
+     "stage": "fair",
+     "params": {
+      "era": 4
+     },
+     "claim": ""
+    },
+    {
+     "narration": "En los puertos, los barcos siguen amarrados, cubiertos de óxido y de algas.",
+     "stage": "port",
+     "params": {},
+     "claim": ""
+    },
+    {
+     "narration": "Las casas de madera empiezan a pudrirse. Y los tejados se hunden.",
+     "stage": "houses",
+     "params": {},
+     "claim": "La madera sin mantenimiento se pudre con la humedad en pocas décadas."
+    }
+   ]
+  },
+  {
+   "chapter": "CIEN AÑOS DESPUÉS",
+   "hud": "AÑO 100",
+   "lines": [
+    {
+     "narration": "Cien años después, los árboles crecen dentro de los edificios y salen por las ventanas.",
+     "stage": "street",
+     "params": {
+      "view": "crane",
+      "era": 5
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Sin pintura, el acero se oxida. Muchos puentes de hierro acabarían cayendo al río.",
+     "stage": "bridge",
+     "params": {},
+     "claim": "Los puentes de acero necesitan pintura y mantenimiento constantes para no corroerse."
+    },
+    {
+     "narration": "La Torre Eiffel, que hoy se pinta cada siete años, se iría llenando de óxido.",
+     "stage": "eiffel",
+     "params": {},
+     "claim": "La Torre Eiffel se repinta aproximadamente cada siete años."
+    },
+    {
+     "narration": "Y los rascacielos, sin nadie que los cuide, empiezan a caer uno a uno.",
+     "stage": "street",
+     "params": {
+      "view": "far",
+      "era": 5
+     },
+     "claim": ""
+    }
+   ]
+  },
+  {
+   "chapter": "MIL AÑOS DESPUÉS",
+   "hud": "AÑO 1.000",
+   "lines": [
+    {
+     "narration": "Mil años después, la ciudad es un bosque. Solo quedan colinas cubiertas de árboles.",
+     "stage": "street",
+     "params": {
+      "view": "far",
+      "era": 6
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Pero algunas cosas resisten. Las pirámides de Egipto ya llevan más de cuatro mil quinientos años en pie.",
+     "stage": "pyramids",
+     "params": {},
+     "claim": "La Gran Pirámide de Guiza se construyó hace unos 4.500 años."
+    },
+    {
+     "narration": "Y seguirían ahí, mirando al desierto, durante muchísimo tiempo más.",
+     "stage": "pyramids",
+     "params": {
+      "view": "sun"
+     },
+     "claim": ""
+    },
+    {
+     "narration": "En la Luna, las huellas de los astronautas siguen intactas. Allí no hay viento ni lluvia que las borre.",
+     "stage": "moon",
+     "params": {},
+     "claim": "Sin atmósfera, las huellas del Apolo pueden durar millones de años."
+    },
+    {
+     "narration": "Y mucho más lejos, dos naves, las Voyager, siguen viajando por el espacio.",
+     "stage": "voyager",
+     "params": {},
+     "claim": "Las sondas Voyager 1 y 2 se lanzaron en 1977 y ya están en el espacio interestelar."
+    },
+    {
+     "narration": "Llevan un disco de oro con saludos en 55 idiomas, música… y el sonido de una risa.",
+     "stage": "voyager",
+     "params": {
+      "disc": 1
+     },
+     "claim": "El Disco de Oro de las Voyager incluye saludos en 55 idiomas, música y sonidos de la Tierra."
+    }
+   ]
+  },
+  {
+   "chapter": "",
+   "hud": "",
+   "lines": [
+    {
+     "narration": "Pero volvamos a ti. A aquel primer día.",
+     "stage": "street",
+     "params": {
+      "view": "window",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "El planeta seguiría adelante sin nosotros. La naturaleza volvería a ocupar cada calle.",
+     "stage": "earth",
+     "params": {
+      "lights": 0.0,
+      "green": 1
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Lo único que no volvería nunca… es que alguien te diga: hola.",
+     "stage": "street",
+     "params": {
+      "view": "you",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Así que la próxima vez que la calle esté llena de gente y de ruido… sonríe.",
+     "stage": "street",
+     "params": {
+      "view": "busy",
+      "era": 0
+     },
+     "claim": ""
+    },
+    {
+     "narration": "Y tú, ¿qué harías el primer día, si el mundo entero fuera solo tuyo? Te leo en los comentarios.",
+     "stage": "street",
+     "params": {
+      "view": "crane",
+      "era": 0
+     },
+     "claim": ""
+    }
+   ]
+  }
+ ]
+}

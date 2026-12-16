@@ -65,6 +65,8 @@ and moves to 2D only if the owner says so.
     - Dec 15: articulated rig, IK hands, visemes, living shadows.
     - Dec 16: throw/snow poses, scarves, hat/chest outfit hooks and 9 job outfits
       (`lib/outfits.js`).
+    - Dec 17: wink (`st.wink` = 1 for the right eye) and puffed cheeks (`st.puff`), sword poses
+      (guard, raise, slash, thrust, block, jump, bash, fistbump) and elbows (`lelbow`, `relbow`).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.

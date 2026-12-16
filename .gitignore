@@ -224,3 +224,5 @@ media/
 *.db
 out/
 /models/
+long/*/vo/
+long/*/out/
