@@ -15,3 +15,10 @@ Plan:
 3. Workflow: vídeos largos fuera de la cola diaria de Shorts; ~20 shards para el render.
 4. Edición final local: zooms, capítulos, música por actos, sonido, miniatura propia.
 5. Subida privada con metadata en español; avisar al usuario.
+
+Sin prisa (usuario, 16 dic: "después, tranqui"), pero AUTOMATIZADO y a prueba de fallos:
+- Cada paso guarda su resultado en el repo o como artifact (guion, escenas, fotogramas por tramo),
+  así un fallo solo repite el tramo que falló (resume por shard, nunca desde cero).
+- Render en tramos cortos (<2 h por máquina) con reintento automático de los tramos fallidos.
+- El estado del proyecto (qué está hecho, qué falta, enlaces a los runs) se apunta aquí cada día.
+- Nada se sube hasta que el vídeo final pase el QA; se sube en privado.
