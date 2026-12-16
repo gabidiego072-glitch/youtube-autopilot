@@ -24,6 +24,8 @@ k = Kokoro(f"{MD}/kokoro-v1.0.onnx", f"{MD}/voices-v1.0.bin")
 os.makedirs("vo", exist_ok=True)
 amps = []
 for i, (who, text) in enumerate(json.load(open("lines.json"))):
+    if not text.strip():  # silent shot: a tiny silence keeps the shot/line numbering
+        sf.write(f"vo/{i}.wav", np.zeros((4410, 2)), 44100); amps.append([0.0] * 3); print(i, "(silent)"); continue
     v, sp, lg, pitch, tempo = CAST[who]
     a, sr = k.create(text, voice=v, speed=sp, lang=lg)
     sf.write(f"vo/raw{i}.wav", a, sr)
