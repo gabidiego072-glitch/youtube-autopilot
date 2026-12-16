@@ -6,3 +6,4 @@ episodes/*/sfx.wav
 episodes/*/audio.wav
 episodes/*/video.mp4
 episodes/*/vo/
+!lib/
