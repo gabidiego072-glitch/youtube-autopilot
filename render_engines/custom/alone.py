@@ -70,11 +70,12 @@ def _stars(n: int = 400, radius: float = 900.0, salt: int = 0, size: float = 1.4
             d = Vector((d.x, d.y + d.z * 0.35, d.z))
             s = size * rng.uniform(0.3, 0.8)
             pts.append((d.x, d.y, abs(d.z) + 20, s, s, s))
-    W.spheres("al_stars", P.mat("al_star", "#ffffff", 0.5, emit=6.0), pts, 0)
+    W.spheres("al_sky_stars", P.mat("al_star", "#ffffff", 0.5, emit=6.0), pts, 0)
+    P._empty("al_nocloud")  # a night or space sky: no far clouds from polish
 
 
 def _night_sky(scene, moon: float = 0.4) -> None:
-    W.sky(scene, "#1b2448", "#05081a", sun=moon, sun_dir=(55, 140))
+    W.sky(scene, "#0b1130", "#02040c", sun=moon, sun_dir=(55, 140))
     for ob in [o for o in bpy.data.objects if o.type == "LIGHT" and o.data.type == "SUN"]:
         ob.data.color = (0.6, 0.7, 1.0)
 
@@ -87,6 +88,7 @@ def _street(scene, era: int, f0: int, f1: int, fps: int, opts: dict) -> dict:
     night = bool(opts.get("night"))
     if night:
         _night_sky(scene)
+        scene.view_settings.exposure = -2.0  # polish lifts the ambient light: keep the night dark
     elif era == 1:  # the first days without power: an ordinary, quiet sky
         W.sky(scene, "#dfe6ec", "#7fa6cc", sun=2.8, sun_dir=(40, -50))
     elif era == 2:
@@ -386,8 +388,8 @@ VIEWS = {  # camera from -> to, at the start and the end of the shot, and the le
     "signs": (((-70, -4, 3), (60, 8, 8)), ((-50, -4, 3.4), (80, 8, 8)), 24),
     "you": (((-9, -3.5, 2.2), (40, 1, 3)), ((-7, -3.0, 2.0), (40, 1, 3)), 24),
     "antenna": (((-32, -2, 47), (-15, -18, 44)), ((-30, -3, 46), (-15, -18, 44)), 26),
-    "crack": (((5.5, -10.2, 1.3), (8, -7.5, 0)), ((6, -9.8, 1.0), (8, -7.5, 0)), 30),
-    "car": (((-12, -7.5, 1.8), (-2, -4.6, 0.8)), ((-10.5, -7.2, 1.6), (-2, -4.6, 0.8)), 26),
+    "crack": (((4.6, 2.2, 1.4), (8, -1.2, 0)), ((5.2, 1.9, 1.1), (8, -1.2, 0)), 30),
+    "car": (((-14, -1.5, 1.5), (-2, -4.6, 0.8)), ((-12.5, -1.8, 1.4), (-2, -4.6, 0.8)), 26),
     "far": (((-260, -230, 90), (40, 0, 10)), ((-235, -215, 80), (40, 0, 10)), 26),
     "busy": (((-30, -6, 1.7), (40, 2, 3)), ((-26, -5.6, 1.7), (44, 2, 3)), 22),
 }
@@ -433,12 +435,12 @@ def _street_stage(scene, ctx, params: dict) -> None:
             dr = _deer(f"al_deer{k}", (8 + k * 4, -2 + k * 1.8, 0), math.pi * 0.95, s=1.0 - 0.15 * (k == 2))
             _walk_on(dr, f0, f1, (14 + k * 4, -2 + k * 1.8, 0), (4 + k * 4, -1.5 + k * 1.8, 0), bob=0.04, period=10)
     if view == "crack":  # a close look at a crack in the asphalt; in spring, little plants push through
-        crack = [((8 + i * 0.25, -7.5 + math.sin(i * 1.3) * 0.25, 0.004), (0.3, 0.12, 0.01)) for i in range(-12, 12)]
-        P._mesh_object("al_crack", [(P.mat("al_crackm", "#1a1a1a", 1.0), crack)])
+        crack = [((8 + i * 0.25, -1.2 + math.sin(i * 1.3) * 0.25, 0.0), (0.3, 0.12, 0.015)) for i in range(-12, 12)]
+        P._mesh_object("al_crack_line", [(P.mat("al_crackm", "#1a1a1a", 1.0), crack)])
         if params.get("sprout"):
             blob = P.ball_mesh("al_leafblob", 1.0, 1.0, subdivisions=1)
             for i in range(-8, 9, 3):
-                sp = P._empty(f"al_sprout{i}", (8 + i * 0.25, -7.5 + math.sin(i * 1.3) * 0.25, 0))
+                sp = P._empty(f"al_sprout{i}", (8 + i * 0.25, -1.2 + math.sin(i * 1.3) * 0.25, 0))
                 P.instance(
                     f"al_stem{i}", blob, P.mat("al_stem", "#4caf50", 0.8), (0, 0, 0.12), (0.015, 0.015, 0.12), parent=sp
                 )
@@ -689,7 +691,7 @@ def _fair_stage(scene, ctx, params: dict) -> None:
         you = _hero(tuple(spot), 0.0, f0)
         you.set_yaw(f0, math.atan2(hub.y - spot.y, hub.x - spot.x) - math.pi / 2, turn_frames=0)
         you.raise_arm(f0 + 10, f0 + 22, "R", hold=60)
-        _camera(scene, (spot.x - 6, spot.y - 14, 2.4), (hub.x, hub.y, hub.z * 0.7), 22, f0, f1, 0.12)
+        _camera(scene, (spot.x - 12, spot.y - 22, 6.0), (hub.x, hub.y, hub.z * 0.7), 22, f0, f1, 0.1)
 
 
 def _beach_stage(scene, ctx) -> None:
@@ -792,7 +794,7 @@ def _subway_stage(scene, ctx, params: dict) -> None:
             (P.mat("al_tstripe", "#e8452e", 0.5), [((x, 0.07, 1.4), (16, 0.05, 0.3)) for x in range(10, 90, 17)]),
         ],
     )
-    water = P._mesh_object("al_water", [(P.mat("al_twater", "#2c5a6a", 0.05, metal=0.2), [((0, 0, 0), (L, 10, 0.05))])])
+    water = P._mesh_object("al_water", [(P.mat("al_twater", "#4a90a8", 0.05, metal=0.2), [((0, 0, 0), (L, 10, 0.05))])])
     level0, level1 = (0.05, 0.25) if not params.get("water") else (0.3, 1.6)
     key(water, "location", f0, (0, 0, level0))
     key(water, "location", f1, (0, 0, level1))
@@ -1024,7 +1026,7 @@ def _port_stage(scene, ctx) -> None:
     P._mesh_object("al_algae", [(P.mat("al_alga", "#3e7a3a", 1.0), algae)])
     _wild(rng, -80, 40, -60, -10, 200, 30)
     mark = pts["landmark"]
-    _camera(scene, (mark.x - 60, mark.y - 70, 10), (mark.x, mark.y + 20, 8), 26, f0, f1, 0.06)
+    _camera(scene, (mark.x - 90, mark.y - 110, 32), (mark.x, mark.y + 20, 6), 26, f0, f1, 0.06)
 
 
 def _houses_stage(scene, ctx) -> None:
@@ -1187,8 +1189,8 @@ def _moon_stage(scene, ctx) -> None:
     for k in range(26):  # a trail of boot prints
         x = -2 + k * 0.6
         y = 2 + math.sin(k * 0.4) * 0.6 + (0.18 if k % 2 else -0.18)
-        steps.append(((x, y, 0.0), (0.32, 0.14, 0.02)))
-    P._mesh_object("al_prints", [(P.mat("al_print", "#5d5d5b", 1.0), steps)])
+        steps.append(((x, y, 0.0), (0.26, 0.11, 0.012)))
+    P._mesh_object("al_prints_shadow", [(P.mat("al_print", "#7c7c7a", 1.0), steps)])
     gold = P.mat("al_gold", "#d9a441", 0.4, metal=0.6)
     P._mesh_object(
         "al_lander",

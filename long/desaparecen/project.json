@@ -1,1 +1,4 @@
-{"render": false, "note": "true when the alone.py scenes pass the local stills check"}
+{
+  "render": true,
+  "note": "all 22 alone.py stages checked with local stills (Dec 16)"
+}
