@@ -1,4 +1,5 @@
 # ruff: noqa  (a hand-written script table: long lines read better)
+# fmt: off
 """Writes script.json: the long video '¿Qué pasaría si todo el mundo desapareciera menos tú?' (Dec 16).
 Each line: chapter, narration (Spanish, true facts only), the 3D scene (module 'alone', stage + params), claims."""
 import json
