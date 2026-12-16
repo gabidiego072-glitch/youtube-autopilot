@@ -102,6 +102,7 @@ function hand(e, A, shape, f) {
     ${shape === 'open' ? `<path d="M-6 22 v8 M2 23 v9 M10 21 v7" stroke="${K}" stroke-width="3" stroke-linecap="round"/>` : ''}</g>`;
 }
 
+// style.hat(f,t): svg in head coords (centre 0,0, radius ~125), drawn over the face; style.chest(neck,hip,f,t): svg on the torso.
 // st: {x,y,s,face,sx,pose,fx,look,talk,vis,blink,t,squash,style,hands:{l,r},ik:{l,r},hold:{l,r} (svg fn), sweat,blush,shades,drool,shadow,hairLag}
 function draw(st) {
   const f = st.face || 1, P = st.pose, s = st.s, SY = st.style || {}, SHIRT = SY.shirt || '#ff8a1f';
@@ -142,7 +143,7 @@ function draw(st) {
   const handsSvg = arms.map((a, i) => hand(a.e, a.A, H[i ? 'r' : 'l'] || 'mitt', f)).join('');
   const head = face(hc, (P.torso + P.head) * f, st, f, id);
   const shadow = st.shadow ? `<ellipse cx="0" cy="4" rx="${95 + (st.lift || 0) * -0.2}" ry="16" fill="#000" opacity="${0.16 * Math.max(0.2, 1 - (st.lift || 0) / 300)}"/>` : '';
-  const body = shadow + legs.map(l => l.svg).join('') + shoes + shirt + tie + head + scarf + arms.map(a => a.svg).join('') + sleeves + handsSvg;
+  const body = shadow + legs.map(l => l.svg).join('') + shoes + shirt + tie + (SY.chest ? SY.chest(neck, hip, f, st.t) : '') + head + scarf + arms.map(a => a.svg).join('') + sleeves + handsSvg;
   const tr = `translate(${st.x},${st.y}) scale(${kx},${ky})`;
   return { svg: `<g transform="${tr}">${body}</g>`, lhand: W(arms[0].e), rhand: W(arms[1].e), head: W(hc), hr: 120 * s, mouth: W(add(hc, down((P.torso + P.head) * f), 55)),
     eyes: W([hc[0] + f * 0, hc[1] - 22]) };
@@ -214,7 +215,7 @@ function face(c, tilt, st, f, id) {
   return `<g transform="translate(${c[0]},${c[1]}) rotate(${tilt})">
     <radialGradient id="${hg}" cx="${50 + 14 * f}%" cy="34%" r="70%"><stop offset="0.55" stop-color="#fdfdf8"/><stop offset="1" stop-color="#dcd8cb"/></radialGradient>
     ${hair}<ellipse cx="0" cy="0" rx="128" ry="120" fill="url(#${hg})" stroke="${K}" stroke-width="9"/>${front}${cap}
-    <g transform="translate(${L[0] * 10},${L[1] * 6})">${eye(-44, -1)}${eye(44, 1)}${m}${acc}</g>${sweat}</g>`;
+    <g transform="translate(${L[0] * 10},${L[1] * 6})">${eye(-44, -1)}${eye(44, 1)}${m}${acc}</g>${SY.hat && !st.nocap ? SY.hat(f, t) : ''}${sweat}</g>`;
 }
 
 function capSvg(col, f = 1) {

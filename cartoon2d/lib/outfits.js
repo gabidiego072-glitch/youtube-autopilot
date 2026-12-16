@@ -1,0 +1,90 @@
+// Guest characters by job: style for rig2.draw (shirt, hair, hat, chest...), a prop for the right
+// hand and a suggested Kokoro voice. Use: const O = require('../../lib/outfits.js');
+//   STY.G = O.JOBS.chef.style;  ...after drawing: w += O.JOBS.chef.prop(drawn.G.rhand, face, T)
+const K = '#1b1b1b';
+const S = (x, y, s, inner) => `<g transform="translate(${x},${y}) scale(${s})">${inner}</g>`;
+const JOBS = {
+  firefighter: {
+    voice: ['am_onyx', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#d9442f', hair: 'spikes', stache: 1,
+      hat: f => `<path d="M-142 -36 Q-134 -158 0 -160 Q134 -158 142 -36 Q160 -24 ${-190 * f} -20 Q${-200 * f} -40 -142 -36Z" fill="#e2392c" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M-60 -150 Q0 -165 60 -150" stroke="#ff8a7a" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M-26 -132 h52 l-6 40 l-20 12 l-20 -12z" fill="#ffd23b" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`,
+      chest: (n, h) => `<path d="M${n[0] - 62} ${(n[1] + h[1]) / 2 - 6} H${n[0] + 62} M${n[0] - 58} ${h[1] - 18} H${n[0] + 58}" stroke="#ffe36b" stroke-width="14"/>
+        <path d="M${n[0] - 62} ${(n[1] + h[1]) / 2 - 6} H${n[0] + 62} M${n[0] - 58} ${h[1] - 18} H${n[0] + 58}" stroke="#c7cfd6" stroke-width="5"/>` },
+    prop: p => S(p[0], p[1], 1, `<path d="M-6 0 L70 -14 L74 6 L-4 16Z" fill="#c9962f" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M-6 6 Q-50 40 -40 120" stroke="#3b3b3b" stroke-width="18" fill="none"/><path d="M-6 6 Q-50 40 -40 120" stroke="#d9442f" stroke-width="10" fill="none"/>`),
+  },
+  chef: {
+    voice: ['bm_lewis', 1.0, 'en-gb', 1.0, 1.0],
+    style: { shirt: '#f6f6f2', hair: 'bald', stache: 1,
+      hat: () => `<rect x="-96" y="-168" width="192" height="58" rx="10" fill="#fff" stroke="${K}" stroke-width="7"/>
+        ${[-70, -22, 26, 72].map((x, i) => `<circle cx="${x}" cy="${-214 - (i % 2) * 18}" r="${58 - (i % 3) * 4}" fill="#fff" stroke="${K}" stroke-width="7"/>`).join('')}
+        <rect x="-92" y="-186" width="184" height="50" fill="#fff"/><path d="M-96 -112 H96" stroke="${K}" stroke-width="7"/>`,
+      chest: (n, h) => [0, 1, 2].map(k => `<circle cx="${n[0] - 18}" cy="${n[1] + 26 + k * 34}" r="7" fill="#333"/><circle cx="${n[0] + 18}" cy="${n[1] + 26 + k * 34}" r="7" fill="#333"/>`).join('')
+        + `<path d="M${n[0] - 20} ${n[1] - 4} l20 16 l20 -16" fill="#ff5a6e" stroke="${K}" stroke-width="5"/>` },
+    prop: p => S(p[0], p[1], 1, `<rect x="-4" y="-8" width="70" height="16" rx="7" fill="#7a4a24" stroke="${K}" stroke-width="5"/><ellipse cx="110" cy="0" rx="56" ry="22" fill="#444" stroke="${K}" stroke-width="7"/><ellipse cx="110" cy="-6" rx="40" ry="12" fill="#ffd35a"/><circle cx="110" cy="-8" r="8" fill="#ff9a2a"/>`),
+  },
+  astronaut: {
+    voice: ['af_nova', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#e9eef4', hair: 'pony', hairc: '#2b1a12',
+      hat: () => `<circle r="176" fill="#a8d8ff" opacity=".18" stroke="${K}" stroke-width="9"/>
+        <path d="M-110 -110 A156 156 0 0 1 20 -160" stroke="#fff" stroke-width="16" fill="none" stroke-linecap="round" opacity=".8"/>
+        <path d="M-150 120 Q0 190 150 120" stroke="#9aa6b2" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M-150 120 Q0 190 150 120" stroke="${K}" stroke-width="5" fill="none"/>`,
+      chest: (n, h) => `<rect x="${n[0] - 34}" y="${n[1] + 36}" width="68" height="48" rx="8" fill="#9aa6b2" stroke="${K}" stroke-width="5"/>
+        <circle cx="${n[0] - 14}" cy="${n[1] + 60}" r="7" fill="#ff5a6e"/><circle cx="${n[0] + 12}" cy="${n[1] + 60}" r="7" fill="#5cd16a"/>
+        <rect x="${n[0] + 30}" y="${n[1] + 6}" width="30" height="20" fill="#3f7fe0" stroke="${K}" stroke-width="3"/>` },
+    prop: p => S(p[0], p[1], 1, `<path d="M0 -70 q22 26 22 70 h-44 q0 -44 22 -70z" fill="#fff" stroke="${K}" stroke-width="6"/><circle cx="0" cy="-18" r="9" fill="#7fd0ff" stroke="${K}" stroke-width="4"/><path d="M-22 0 l-14 20 h20z M22 0 l14 20 h-20z" fill="#ff5a6e" stroke="${K}" stroke-width="4"/>`),
+  },
+  vet: {
+    voice: ['af_sarah', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#3bb3a8', hair: 'pony', hairc: '#b5562a',
+      chest: (n, h) => `<path d="M${n[0] - 30} ${n[1] - 6} Q${n[0] - 40} ${n[1] + 70} ${n[0]} ${n[1] + 78} Q${n[0] + 40} ${n[1] + 70} ${n[0] + 30} ${n[1] - 6}" stroke="#444" stroke-width="7" fill="none"/>
+        <circle cx="${n[0]}" cy="${n[1] + 84}" r="14" fill="#c7cfd6" stroke="${K}" stroke-width="5"/>` },
+    prop: p => S(p[0], p[1], 1, `<rect x="-10" y="-60" width="80" height="100" rx="8" fill="#c58b4a" stroke="${K}" stroke-width="6"/><rect x="2" y="-46" width="56" height="74" fill="#fff"/><path d="M10 -30 h40 M10 -16 h40 M10 -2 h30" stroke="#999" stroke-width="5"/><path d="M18 14 q10 -14 20 0 q10 -14 20 0 q-10 14 -20 22 q-10 -8 -20 -22z" fill="#ff7f8f"/>`),
+  },
+  mail_carrier: {
+    voice: ['am_eric', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#3a64b8', hair: 'spikes', cap: '#2a4c94',
+      chest: (n, h, f) => `<path d="M${n[0] - 50 * f} ${n[1]} L${h[0] + 70 * f} ${h[1] - 10}" stroke="#7a4a24" stroke-width="14"/>
+        <rect x="${h[0] + (f > 0 ? 40 : -110)}" y="${h[1] - 40}" width="70" height="62" rx="10" fill="#9a5f2e" stroke="${K}" stroke-width="6"/>` },
+    prop: p => S(p[0], p[1], 1, `<rect x="-6" y="-34" width="84" height="56" rx="6" fill="#fff" stroke="${K}" stroke-width="6"/><path d="M-6 -34 L36 0 L78 -34" stroke="${K}" stroke-width="5" fill="none"/><rect x="56" y="-28" width="14" height="16" fill="#ff5a6e"/>`),
+  },
+  magician: {
+    voice: ['bm_daniel', 1.0, 'en-gb', 0.95, 1.0],
+    style: { shirt: '#3b2a5c', hair: 'spikes', stache: 1,
+      hat: () => `<ellipse cx="0" cy="-112" rx="150" ry="24" fill="#222" stroke="${K}" stroke-width="7"/>
+        <path d="M-90 -116 L-82 -330 H82 L90 -116Z" fill="#222" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+        <rect x="-86" y="-170" width="172" height="28" fill="#d9442f"/><path d="M-60 -300 V-190" stroke="#555" stroke-width="10" stroke-linecap="round"/>`,
+      chest: n => `<path d="M${n[0]} ${n[1] + 8} l-28 -16 v32z M${n[0]} ${n[1] + 8} l28 -16 v32z" fill="#d9442f" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` },
+    prop: (p, f, T = 0) => S(p[0], p[1], 1, `<path d="M0 0 L92 -60" stroke="#222" stroke-width="12" stroke-linecap="round"/><path d="M76 -50 L92 -60" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+      <path transform="translate(104,-68) rotate(${T * 90}) scale(2)" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3Z" fill="#ffe36b" stroke="${K}" stroke-width="1.5"/>`),
+  },
+  scientist: {
+    voice: ['af_kore', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#f4f6f8', hair: 'pony', hairc: '#1b1b1b', glasses: 1,
+      hat: () => `<path d="M-128 -70 Q0 -96 128 -70" stroke="#555" stroke-width="16" fill="none"/>
+        <circle cx="-46" cy="-86" r="32" fill="#bfe8ff" stroke="${K}" stroke-width="7"/><circle cx="46" cy="-86" r="32" fill="#bfe8ff" stroke="${K}" stroke-width="7"/>`,
+      chest: (n, h) => `<path d="M${n[0] - 18} ${n[1]} L${n[0]} ${n[1] + 60} L${n[0] + 18} ${n[1]}" stroke="${K}" stroke-width="5" fill="none"/>
+        <path d="M${n[0]} ${n[1] + 60} V${h[1] + 10}" stroke="${K}" stroke-width="4"/>
+        <rect x="${n[0] + 22}" y="${n[1] + 40}" width="34" height="30" fill="none" stroke="${K}" stroke-width="4"/><path d="M${n[0] + 30} ${n[1] + 42} v-18 M${n[0] + 44} ${n[1] + 42} v-14" stroke="#3f7fe0" stroke-width="6"/>` },
+    prop: (p, f, T = 0) => S(p[0], p[1], 1, `<path d="M-14 -70 h28 v30 l34 64 q6 16 -12 16 h-72 q-18 0 -12 -16 l34 -64z" fill="#e8fff0" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-36 0 h72 l12 24 q4 12 -10 12 h-76 q-14 0 -10 -12z" fill="#5cd16a"/>${[0, 1, 2].map(k => `<circle cx="${-10 + k * 12}" cy="${-10 - ((T * 60 + k * 20) % 70)}" r="${5 + k}" fill="#5cd16a" opacity=".8"/>`).join('')}`),
+  },
+  lifeguard: {
+    voice: ['am_liam', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#e8393b', hair: 'spikes', hairc: '#d9a441',
+      hat: f => `<path d="M-124 -70 Q0 -104 124 -70" stroke="#fff" stroke-width="22" fill="none"/><path d="M${30 * f} -76 Q${150 * f} -86 ${170 * f} -60 Q${100 * f} -52 ${30 * f} -62Z" fill="#fff" stroke="${K}" stroke-width="6"/>`,
+      chest: n => `<path d="M${n[0] - 20} ${n[1]} Q${n[0]} ${n[1] + 50} ${n[0] + 20} ${n[1]}" stroke="#ffe36b" stroke-width="5" fill="none"/><rect x="${n[0] - 10}" y="${n[1] + 34}" width="24" height="14" rx="5" fill="#c7cfd6" stroke="${K}" stroke-width="4"/>
+        <text x="${n[0]}" y="${n[1] + 104}" font-family="Luckiest Guy" font-size="26" text-anchor="middle" fill="#fff">GUARD</text>` },
+    prop: p => S(p[0], p[1], 1, `<g transform="translate(40,10)"><circle r="58" fill="none" stroke="${K}" stroke-width="34"/><circle r="58" fill="none" stroke="#fff" stroke-width="24"/>
+      ${[0, 1, 2, 3].map(k => `<path d="M${Math.cos(k * 1.57) * 58} ${Math.sin(k * 1.57) * 58}" stroke="#e8393b"/>`).join('')}
+      <circle r="58" fill="none" stroke="#e8393b" stroke-width="24" stroke-dasharray="30 61"/></g>`),
+  },
+  zookeeper: {
+    voice: ['am_adam', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#8a9a4a', hair: 'bald', stache: 0, glasses: 0,
+      hat: () => `<ellipse cx="0" cy="-96" rx="176" ry="34" fill="#d8b878" stroke="${K}" stroke-width="7"/><path d="M-100 -100 Q-96 -190 0 -192 Q96 -190 100 -100Z" fill="#d8b878" stroke="${K}" stroke-width="7"/><rect x="-100" y="-128" width="200" height="22" fill="#7a5a2a"/>` },
+    prop: p => S(p[0], p[1], 1, `<path d="M0 0 q40 -60 100 -40 q-50 0 -90 50z" fill="#ffe14a" stroke="${K}" stroke-width="6" stroke-linejoin="round"/><path d="M96 -42 l10 -6" stroke="#6b4a1a" stroke-width="7" stroke-linecap="round"/>`),
+  },
+};
+module.exports = { JOBS };
