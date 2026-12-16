@@ -1,0 +1,3 @@
+While this file exists, the scheduled (daily) run of autopilot-en.yml skips the 3D video:
+the English daily Short is the hand-made 2D cartoon (see cartoon2d/GUIDE.md).
+Manual runs of autopilot-en.yml still make 3D videos. Delete this file to bring the 3D daily video back.

@@ -1,0 +1,111 @@
+# Cartoon2D: the English channel's daily Short
+
+Since Dec 16, 2026, the English channel's daily video is a hand-made 2D cartoon. The reference
+for quality is `episodes/2026-12-15-shadow-mind`. The owner called it "prime" and asked for this
+quality every day, with a **new story each time**. Do not reuse or reskin that story. The
+scheduled 3D run of `autopilot-en.yml` is switched off by the flag file `EN_DAILY_2D`; delete
+that file to bring the 3D daily video back. The Spanish channel keeps the 3D pipeline for now,
+and moves to 2D only if the owner says so.
+
+## The quality bar (every episode)
+
+- **Format:** a "What if…?" premise told as a **little story**, not an explainer. Use 2–3
+  recurring characters (Max, Zoe, plus a grown-up) who talk to each other. Aim for 25–32 s,
+  1080×1920 at 30 fps, and 8–10 shots of 2–5 s.
+- **Hook:** the narrator asks the question in the first 0.3 s, and big Luckiest Guy hook words
+  pop up word by word. Something strange is already moving in frame 1.
+- **Physical comedy:** characters **grab, hold, throw and use objects** with their hands, using
+  IK targets and `holdc`/`offer`/`grabcap`. There is one central visual gag that escalates two or
+  three times (the shadow steals the cone → the cap → everyone's shadow leaves).
+- **Acting:** use overlapping action (`poseLag`) with back-ease overshoot, and talk gestures while
+  speaking. Add blinks, eye darts and look targets, and expressions changing over time
+  (`faceAt`). The lip-sync comes from `amp.json`. Reactions go to the **listener** too.
+- **Camera:** every shot moves. Use slow push-ins, tilts that reveal (up/down), a punch zoom on
+  the punchline, and handheld drift. Add motion blur on fast moves, depth-of-field on close
+  backgrounds, a vignette and a warm grade.
+- **Captions:** in Luckiest Guy, 3 words at a time, with a pop on the current word in the
+  speaker's colour. Keep them at y≈1470, never over faces, and auto-fit to the width.
+- **Sound:** voices from Kokoro (one voice per character, kids pitched up). Write an original
+  score in `audio.py` that follows the mood of each shot: mystery, playful groove, record-stop
+  silence, punchline hit, warm ending button. Put SFX **on the exact frame** of each action
+  (poof, whoosh, thump, slurp, ting). Duck the music under the voices and master to -14 LUFS.
+- **Ending:** a final twist or loop and a question for the comments. Never end on a fade to
+  nothing.
+- **Look:** a painted background plate (wide + blurred close version) behind flat-shaded
+  stick-figure characters with outlines, contact shadows and a radial head volume.
+- **Original:** these are our own characters and story. Never copy another creator's characters,
+  names or bits.
+- **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
+
+## Daily procedure (about 1–2 h)
+
+1. **Pick an idea.** Choose a new "What if…?" with a visual gag that can only be shown, not
+   said. Check `IDEAS.md` and `app/content/planned_topics.json` so it is never repeated, then
+   add it to `IDEAS.md`.
+2. **Write the episode.** Create `episodes/<date>-<slug>/` with:
+   - `lines.json`: `[speaker, text]` per shot. Shot 0 is the narrator's hook question. Keep lines
+     short and rephrase if Kokoro drops repeated words.
+   - `cast.json`: optional, only for new voices.
+   - `film.js`: copy the reference episode's structure (maths, `poseAt`/`poseLag`/`faceAt`,
+     camera, `caption`, `hook`, transitions) and write **new** shots, props and staging.
+     `frame(T)` returns an SVG string. Export `{ frame, TOTAL, SH, VO }`, where
+     `SH[i] = {start, vo, dur}`.
+   - `audio.py`: score + SFX timed to `SH` using `lib/sound.py`.
+3. **Make voices:**
+   ```bash
+   PYTHON=$PWD/.venv/bin/python cartoon2d/lib/make.sh cartoon2d/episodes/<ep> voices
+   ```
+   This writes `vo/` and `amp.json`. Read the durations and set `DUR`/`OFF` so each line fits
+   its shot.
+4. **Check stills** before the full render:
+   ```bash
+   cd cartoon2d/episodes/<ep>
+   node ../../lib/render.js 0.4,2,5,...
+   ```
+   Tile the stills into a sheet and look at it. Fix faces hidden by props, captions over faces,
+   people cut off at the frame edge and props in the wrong hand. Repeat until it is clean.
+5. **Build:**
+   ```bash
+   PYTHON=$PWD/.venv/bin/python cartoon2d/lib/make.sh cartoon2d/episodes/<ep> picture
+   ```
+   This writes `video.mp4` plus `sheet.jpg`. Watch the sheet. The loudness should be about
+   -14 LUFS.
+6. **Publish (private).**
+   - Copy the video to `productions/<slug>/publish/video.mp4` and write `metadata.json`:
+     English title with `#Shorts`, a short description, tags, `category_id` "1",
+     `privacy` "private" and a comment question.
+   - Commit, open a PR, wait for the tests, then merge.
+   - Dispatch `autopilot-en.yml` with `command=publish-file` and
+     `run_id=productions/<slug>/publish`.
+   - Check the run log for `privacy: private` and the Studio link.
+
+**Setup in a fresh container:**
+```bash
+scripts/install_kokoro.sh
+```
+This puts the model in `models/kokoro`, or set `KOKORO_MODEL_DIR`. Playwright, Chromium and
+ffmpeg are needed for rendering, and `.venv` must have `kokoro_onnx`, `soundfile` and `numpy`.
+
+## Toolkit
+
+- **`lib/rig2.js`** draws a jointed character: `draw(st)` → `{svg, lhand, rhand, head, hr, mouth, eyes}`.
+  - Poses: stand talk point point_up hands_head shock explain think dream belly fists shout
+    sheepish cool lean offer shrug wave holdc lick lickL point_down stomp grabcap cheer.
+  - Faces: happy smug dreamy shock worry panic laugh stern angry sheepish grin curious.
+  - Main state fields: `x y s sx pose face look blink talk vis hands{l,r: mitt|open|point|fist}`
+    and `ik{l,r:[x,y]}` (world hand targets).
+  - Optional state fields: `squash lift shadow`.
+  - Style: `shirt hair cap glasses stache tie bow`.
+  - Extras: `blush sweat drool shades browUp`.
+  - Add new poses to `POSES` when a gesture is missing.
+- **`lib/render.js`** renders frames with Playwright (6 pages in parallel) and embeds the fonts.
+  It also writes `timeline.json` for the mixer.
+- **`lib/voices.py`** runs Kokoro, then pitch and tempo per character, trim and loudnorm, and
+  writes `amp.json` for lip-sync.
+- **`lib/sound.py`** has the instruments (marimba, pizz, celesta, steel, pad, groove) and the SFX
+  (whoosh, popfx, thump, slurp, spooky, shimmer, ting, hit, chalk, bell).
+- **`lib/mix.py`** combines voices, ducked music and SFX at -14 LUFS.
+- **`backgrounds/`** holds the painted plates (golden park wide and close, classroom).
+  - For a new place, generate one with an image model: a 9:16 painted cartoon background, no
+    people, plus a blurred close-up version.
+  - If image generation is unavailable, ask the owner for images and give them the prompts.
