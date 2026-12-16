@@ -46,6 +46,15 @@ const POSES = {
   wipe:     { torso: 2, head: 6, la: [-30, -125], ra: [8, -4], ll: [-4, 2], rl: [4, -2], crouch: 0 },
   run:      { torso: 18, head: 4, la: [-70, -60], ra: [70, 60], ll: [-30, 40], rl: [34, 20], crouch: 8 },
   backhand: { torso: -4, head: 8, la: [-8, 4], ra: [-40, -60], ll: [-4, 2], rl: [4, -2], crouch: 0 },
+  // sword & shield (sword in the right hand, shield on the left)
+  guard:    { torso: 6, head: 4, la: [-50, -70], ra: [35, 75], ll: [-18, 8], rl: [20, -4], crouch: 18 },
+  raise:    { torso: -6, head: -4, la: [-50, -70], ra: [185, 30], ll: [-16, 6], rl: [18, -2], crouch: 10 },
+  slash:    { torso: 16, head: 8, la: [-40, -50], ra: [75, -15], ll: [-22, 10], rl: [30, 18], crouch: 22 },
+  thrust:   { torso: 18, head: 6, la: [-30, -30], ra: [92, 0], ll: [-26, 8], rl: [34, 26], crouch: 24 },
+  block:    { torso: -2, head: 6, la: [-70, -60], ra: [128, 72], ll: [-16, 8], rl: [16, -6], crouch: 20 },
+  jump:     { torso: 4, head: -4, la: [-70, -40], ra: [150, 30], ll: [-50, 95], rl: [44, 95], crouch: 0 },
+  bash:     { torso: 18, head: 6, la: [-92, -10], ra: [20, 40], ll: [-24, 8], rl: [30, 20], crouch: 22 },
+  fistbump: { torso: 8, head: 2, la: [-8, 4], ra: [86, 8], ll: [-6, 3], rl: [8, -3], crouch: 0 },
 };
 const FACES = {
   happy:   { eye: 30, lid: 0.05, brow: [6, 10], mouth: 'smile' },
@@ -145,7 +154,7 @@ function draw(st) {
   const shadow = st.shadow ? `<ellipse cx="0" cy="4" rx="${95 + (st.lift || 0) * -0.2}" ry="16" fill="#000" opacity="${0.16 * Math.max(0.2, 1 - (st.lift || 0) / 300)}"/>` : '';
   const body = shadow + legs.map(l => l.svg).join('') + shoes + shirt + tie + (SY.chest ? SY.chest(neck, hip, f, st.t) : '') + head + scarf + arms.map(a => a.svg).join('') + sleeves + handsSvg;
   const tr = `translate(${st.x},${st.y}) scale(${kx},${ky})`;
-  return { svg: `<g transform="${tr}">${body}</g>`, lhand: W(arms[0].e), rhand: W(arms[1].e), head: W(hc), hr: 120 * s, mouth: W(add(hc, down((P.torso + P.head) * f), 55)),
+  return { svg: `<g transform="${tr}">${body}</g>`, lhand: W(arms[0].e), rhand: W(arms[1].e), lelbow: W(arms[0].j), relbow: W(arms[1].j), head: W(hc), hr: 120 * s, mouth: W(add(hc, down((P.torso + P.head) * f), 55)),
     eyes: W([hc[0] + f * 0, hc[1] - 22]) };
 }
 
