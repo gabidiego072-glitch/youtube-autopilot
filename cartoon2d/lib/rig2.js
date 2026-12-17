@@ -102,6 +102,17 @@ function ik(sh, tg, l1, l2) {
 function hand(e, A, shape, f) {
   const r = `translate(${e[0]},${e[1]}) rotate(${-A})`;
   const fill = '#fbfbf7';
+  // Dec 18: thumbs-up and peace sign, drawn upright in world space whatever the arm angle (a fist with the thumb
+  // or two fingers pointing at the sky), turned to the side the character faces.
+  if (shape === 'thumb' || shape === 'peace') {
+    const fing = shape === 'thumb'
+      ? `<rect x="${-6 + 4 * f}" y="-40" width="13" height="34" rx="6.5" fill="${fill}" stroke="${K}" stroke-width="5"/>`
+      : `<rect x="-14" y="-46" width="12" height="38" rx="6" transform="rotate(-12 -8 -10)" fill="${fill}" stroke="${K}" stroke-width="5"/>
+        <rect x="2" y="-46" width="12" height="38" rx="6" transform="rotate(12 8 -10)" fill="${fill}" stroke="${K}" stroke-width="5"/>`;
+    const tuck = shape === 'thumb' ? `<path d="M${-12 * f} 0 h${16 * f} M${-12 * f} 9 h${16 * f} M${-12 * f} 18 h${14 * f}" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/>`
+      : `<ellipse cx="${10 * f}" cy="6" rx="7" ry="9" fill="${fill}" stroke="${K}" stroke-width="4.5"/>`;
+    return `<g transform="translate(${e[0]},${e[1]})">${fing}<rect x="-18" y="-12" width="36" height="36" rx="13" fill="${fill}" stroke="${K}" stroke-width="6"/>${tuck}</g>`;
+  }
   if (shape === 'fist') return `<g transform="${r}"><circle cx="0" cy="8" r="17" fill="${fill}" stroke="${K}" stroke-width="6"/><path d="M${-8 * f} 4 q${8 * f} 8 ${14 * f} 2" stroke="${K}" stroke-width="4" fill="none"/></g>`;
   const thumb = shape === 'open' ? `<ellipse cx="${17 * f}" cy="2" rx="7" ry="11" transform="rotate(${-35 * f} ${17 * f} 2)" fill="${fill}" stroke="${K}" stroke-width="5"/>`
     : `<ellipse cx="${13 * f}" cy="4" rx="6.5" ry="10" transform="rotate(${-20 * f} ${13 * f} 4)" fill="${fill}" stroke="${K}" stroke-width="5"/>`;

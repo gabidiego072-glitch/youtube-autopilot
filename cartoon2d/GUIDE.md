@@ -40,7 +40,8 @@ and moves to 2D only if the owner says so.
   vet, mail carrier, pilot, scientist, lifeguard, farmer, magician, zookeeper, plumber,
   librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
-  - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16).
+  - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16), mail carrier (Dec 17),
+    house painter (Dec 18).
 - **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
   at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
   backlog below (or something better you notice in the stills). Test it with a pose/expression
@@ -67,6 +68,8 @@ and moves to 2D only if the owner says so.
       (`lib/outfits.js`).
     - Dec 17: wink (`st.wink` = 1 for the right eye) and puffed cheeks (`st.puff`), sword poses
       (guard, raise, slash, thrust, block, jump, bash, fistbump) and elbows (`lelbow`, `relbow`).
+    - Dec 18: hand signs `hands: {r: 'thumb'}` (thumbs-up) and `'peace'` (two fingers), drawn upright
+      in world space whatever the arm angle; painter outfit (`O.JOBS.painter`, overalls, cap, roller prop).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
