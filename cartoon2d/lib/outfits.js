@@ -80,6 +80,21 @@ const JOBS = {
       ${[0, 1, 2, 3].map(k => `<path d="M${Math.cos(k * 1.57) * 58} ${Math.sin(k * 1.57) * 58}" stroke="#e8393b"/>`).join('')}
       <circle r="58" fill="none" stroke="#e8393b" stroke-width="24" stroke-dasharray="30 61"/></g>`),
   },
+  // Dec 18: white overalls with paint spots, a painter's cap, a paint roller (rot = roller angle in degrees)
+  painter: {
+    voice: ['bm_fable', 1.0, 'en-gb', 1.0, 1.0],
+    style: { shirt: '#f4f1e8', hair: 'spikes', hairc: '#6b3d1f', stache: 1,
+      hat: f => `<path d="M-120 -64 Q-112 -170 0 -172 Q112 -170 120 -64Z" fill="#f4f1e8" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M${20 * f} -66 Q${150 * f} -74 ${176 * f} -48 Q${100 * f} -40 ${20 * f} -52Z" fill="#f4f1e8" stroke="${K}" stroke-width="6"/>
+        <circle cx="-50" cy="-120" r="11" fill="#5aa9e6"/><circle cx="30" cy="-140" r="8" fill="#ffb04a"/><circle cx="64" cy="-100" r="6" fill="#5cd16a"/>`,
+      chest: (n, h) => `<rect x="${n[0] - 44}" y="${n[1] + 30}" width="88" height="${h[1] - n[1] - 30}" rx="10" fill="#e3ded0" stroke="${K}" stroke-width="5"/>
+        <path d="M${n[0] - 36} ${n[1] + 34} L${n[0] - 50} ${n[1] - 2} M${n[0] + 36} ${n[1] + 34} L${n[0] + 50} ${n[1] - 2}" stroke="${K}" stroke-width="5"/>
+        <rect x="${n[0] - 22}" y="${n[1] + 52}" width="44" height="30" rx="4" fill="none" stroke="${K}" stroke-width="4"/>
+        <circle cx="${n[0] + 26}" cy="${n[1] + 100}" r="9" fill="#5aa9e6"/><circle cx="${n[0] - 30}" cy="${n[1] + 120}" r="6" fill="#ff7f8f"/><circle cx="${n[0] - 8}" cy="${n[1] + 96}" r="5" fill="#5cd16a"/>` },
+    prop: (p, f, T = 0, rot = 0, paint = '#5aa9e6') => `<g transform="translate(${p[0]},${p[1]}) rotate(${rot})"><path d="M0 18 V-150" stroke="#7a4a24" stroke-width="12" stroke-linecap="round"/>
+      <path d="M0 -150 V-176 H-44" stroke="#9aa6b2" stroke-width="8" fill="none" stroke-linejoin="round"/>
+      <rect x="-118" y="-204" width="148" height="56" rx="24" fill="${paint}" stroke="${K}" stroke-width="7"/><path d="M-104 -190 h110" stroke="#fff" stroke-width="6" opacity=".45" stroke-linecap="round"/></g>`,
+  },
   zookeeper: {
     voice: ['am_adam', 1.0, 'en-us', 1.0, 1.0],
     style: { shirt: '#8a9a4a', hair: 'bald', stache: 0, glasses: 0,
