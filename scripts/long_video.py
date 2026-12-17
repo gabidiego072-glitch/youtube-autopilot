@@ -10,6 +10,7 @@ Commands:
   python scripts/long_video.py specs <name>            build specs/ from script.json + durations.json
   python scripts/long_video.py missing <name> [--max N] JSON list of scenes without a rendered clip yet
   python scripts/long_video.py render <name> <NNN> --out DIR [--quality hd]   render one scene to DIR/NNN.mp4
+  python scripts/long_video.py fetch <name> --out DIR   download every rendered scene to DIR/NNN.mp4 (for the edit)
 
 Each rendered scene is kept as an Actions artifact named long-<name>-<NNN>-<hash>: the hash is the spec's own, so a
 changed scene renders again and an unchanged one is never rendered twice. A failed or cancelled run loses nothing:
@@ -24,6 +25,7 @@ import json
 import os
 import subprocess
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -109,6 +111,59 @@ def _has_artifact(artifact: str) -> bool:
     return False
 
 
+def _artifact_zip(artifact: str) -> bytes | None:
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    head = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    req = urllib.request.Request(
+        f"https://api.github.com/repos/{repo}/actions/artifacts?name={artifact}&per_page=1", headers=head
+    )
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        found = [a for a in json.load(resp).get("artifacts", []) if not a.get("expired")]
+    if not found:
+        return None
+
+    class _Stop(urllib.request.HTTPRedirectHandler):  # the zip lives on blob storage: follow it without our token
+        def redirect_request(self, *args, **kwargs):
+            return None
+
+    try:
+        urllib.request.build_opener(_Stop).open(urllib.request.Request(found[0]["archive_download_url"], headers=head))
+        raise OSError("no redirect for the artifact zip")
+    except urllib.error.HTTPError as e:
+        if e.code not in (301, 302, 303, 307, 308):
+            raise
+        location = e.headers["Location"]
+    with urllib.request.urlopen(location, timeout=300) as r:
+        return r.read()
+
+
+def cmd_fetch(name: str, out: Path) -> int:
+    import io
+    import zipfile
+
+    out.mkdir(parents=True, exist_ok=True)
+    missing = []
+    for spec in sorted((project_dir(name) / "specs").glob("*.json")):
+        data = None
+        for attempt in range(4):
+            try:
+                data = _artifact_zip(artifact_name(name, spec))
+                break
+            except OSError:
+                if attempt == 3:
+                    raise
+        if data is None:
+            missing.append(spec.stem)
+            continue
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            (out / f"{spec.stem}.mp4").write_bytes(z.read(f"{spec.stem}.mp4"))
+    if missing:
+        print("scenes not rendered yet:", " ".join(missing), file=sys.stderr)
+        return 1
+    print("all scenes in", out)
+    return 0
+
+
 def cmd_missing(name: str, limit: int) -> int:
     folder = project_dir(name)
     if not json.loads((folder / "project.json").read_text()).get("render"):
@@ -162,7 +217,12 @@ def main() -> int:
     render.add_argument("scene")
     render.add_argument("--out", type=Path, required=True)
     render.add_argument("--quality", default="hd")
+    fetch = sub.add_parser("fetch")
+    fetch.add_argument("name")
+    fetch.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
+    if args.command == "fetch":
+        return cmd_fetch(args.name, args.out)
     if args.command == "specs":
         return cmd_specs(args.name)
     if args.command == "missing":

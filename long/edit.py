@@ -3,7 +3,7 @@
 """Edit a long video from its rendered scenes: slow zooms, chapter cards, a HUD clock, burned captions,
 synthesised music by act, sound effects, narration, loudness to -14 LUFS.
 
-    .venv/bin/python long/edit.py desaparecen CLIPS_DIR        -> long/desaparecen/out/final.mp4
+    .venv/bin/python long/edit.py desaparecen CLIPS_DIR [PUBLISH_DIR]   -> long/desaparecen/out/final.mp4
 
 CLIPS_DIR holds NNN.mp4 (the long-video.yml artifacts). Everything is deterministic: run it again after
 fixing one scene and only the changed segments are re-encoded.
@@ -377,6 +377,17 @@ def main():
     (out / "chapters.txt").write_text("0:00 Intro\n" + "".join(
         f"{int(t // 60)}:{int(t % 60):02d} {c.capitalize()}\n" for t, c in chapters))
     print("final.mp4", round(total, 1), "s")
+    if len(sys.argv) > 3:  # a folder ready for `autopilot.py publish-file`
+        import shutil
+
+        pub = pathlib.Path(sys.argv[3])
+        pub.mkdir(parents=True, exist_ok=True)
+        meta = json.loads((proj / "publish.json").read_text(encoding="utf-8"))
+        meta["description"] = meta["description"].replace("{chapters}", (out / "chapters.txt").read_text())
+        (pub / "metadata.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
+        shutil.copy(out / "final.mp4", pub / "video.mp4")
+        shutil.copy(proj / "thumbnail.png", pub / "thumbnail.png")
+        print("publish folder:", pub)
 
 
 if __name__ == "__main__":

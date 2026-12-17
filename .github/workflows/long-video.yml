@@ -17,6 +17,11 @@ on:
       max:
         description: "Escenas como máximo en esta tanda"
         default: "16"
+      step:
+        description: "render = escenas que faltan; publish = montar el vídeo y subirlo PRIVADO al canal español"
+        type: choice
+        options: [render, publish]
+        default: render
 
 concurrency:
   group: long-video
@@ -32,6 +37,7 @@ env:
 
 jobs:
   plan:
+    if: github.event.inputs.step != 'publish'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -68,3 +74,32 @@ jobs:
           path: out/${{ matrix.scene }}.mp4
           retention-days: 30
           compression-level: 0
+
+  # Started by hand only: edit the finished scenes (long/edit.py: zooms, chapter cards, captions, music, SFX) and
+  # upload the video PRIVATE to the Spanish channel. The edited file is also kept as an artifact.
+  publish:
+    if: github.event.inputs.step == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      YOUTUBE_ALLOW_PUBLIC: "false"
+      YOUTUBE_DEFAULT_PRIVACY: private
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: Download the rendered scenes
+        run: python scripts/long_video.py fetch "$PROJECT" --out clips
+      - name: Edit
+        run: python long/edit.py "$PROJECT" clips publish_long
+      - uses: actions/upload-artifact@v4
+        with:
+          name: long-${{ env.PROJECT }}-final
+          path: publish_long
+          retention-days: 30
+          compression-level: 0
+      - name: Upload PRIVATE to the Spanish channel
+        run: YOUTUBE_PUBLISHING_ENABLED=true python scripts/autopilot.py publish-file publish_long
