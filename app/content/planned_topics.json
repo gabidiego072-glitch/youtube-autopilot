@@ -7538,6 +7538,284 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tu REGADERA hiciera llover en TODO el planeta? 🚿🌍",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si tu regadera hace llover en todo el planeta.",
+    "angle": "En la granja inclinas tu regadera y sale un diluvio: una flor crece más que el granero, las vacas necesitan paraguas, los campos crecen en segundos y sale un arcoíris gigante… pero entonces llueve en TODO el planeta y hasta el desierto se vuelve verde; hook adelantado (objeto cotidiano → escala del planeta), el cambio se ve desde el primer fotograma.",
+    "science_basis": "Las plantas necesitan agua para crecer, y hace unos 6.000 años el Sáhara era verde, con lagos y hierba.",
+    "notes": "Hand-made world (render_engines/custom/watercan.py) and script by Claude (Dec 17, for Dec 18). Idea new on both channels. World: the FARM under a rain sky (Dec 17 ES was the beach at night); visible change in the first frame, planet-scale formula (rule 2c a, e).",
+    "script": {
+      "title_question": "¿Qué pasaría si tu REGADERA hiciera llover en TODO el planeta? 🚿🌍",
+      "hook": "Esto pasa si tu regadera hace llover en todo el planeta.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Pero si la vacías… Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a sunny farm with a red barn, a silo, a windmill, cows and golden fields under a soft grey rain sky, a GIANT green watering can in the sky pouring rain",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "low shots from behind you looking up at the giant can, the rain over the fields, a flower taller than the barn, cows under red umbrellas, a giant rainbow, the Earth from space under a giant can, a desert turning green",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si tu regadera hace llover en todo el planeta.",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si tu regadera hace llover en todo el planeta.",
+          "claims": [
+            {
+              "text": "Las plantas necesitan agua para crecer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "La inclinas un poco… ¡y sale un DILUVIO!",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La inclinas un poco… ¡y sale un DILUVIO!",
+          "claims": [
+            {
+              "text": "La lluvia es agua que cae de las nubes.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "tip",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Riegas una flor… ¡y crece más que el GRANERO!",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Riegas una flor… ¡y crece más que el GRANERO!",
+          "claims": [
+            {
+              "text": "Las plantas necesitan agua para crecer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "flower",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Las vacas tienen que sacar PARAGUAS.",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Las vacas tienen que sacar PARAGUAS.",
+          "claims": [
+            {
+              "text": "Una vaca puede beber más de 50 litros de agua al día.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "cows",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "¡Los campos crecen en SEGUNDOS!",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Los campos crecen en SEGUNDOS!",
+          "claims": [
+            {
+              "text": "Las plantas usan el agua y la luz del sol para fabricar su alimento.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "fields",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y sale un arcoíris GIGANTE.",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y sale un arcoíris GIGANTE.",
+          "claims": [
+            {
+              "text": "El arcoíris aparece cuando la luz del sol atraviesa gotas de agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "rainbow",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pero entonces… ¡llueve en TODO el planeta!",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero entonces… ¡llueve en TODO el planeta!",
+          "claims": [
+            {
+              "text": "Casi tres cuartas partes de la Tierra están cubiertas de agua.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "planet",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡Hasta el DESIERTO se vuelve verde!",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Hasta el DESIERTO se vuelve verde!",
+          "claims": [
+            {
+              "text": "Hace unos 6.000 años, el Sáhara era verde, con lagos y hierba.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "desert",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Pero si la vacías… Y ahora ya sabes…",
+          "visual": "custom watercan",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero si la vacías… Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Las plantas necesitan agua para crecer.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "watercan",
+            "params": {
+              "stage": "again",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
