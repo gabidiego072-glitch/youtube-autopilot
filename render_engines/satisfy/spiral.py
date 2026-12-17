@@ -1,9 +1,8 @@
 """Glass marbles racing down a giant helter-skelter: a spiral slide that winds two and a half times round a wooden
-pole, four times, more each time: 1 marble, 10, 100, then 400. Real rigid-body physics (Bullet): each marble rolls
+pole, three times, more each time: 10 marbles, 100, then 400. Real rigid-body physics (Bullet): each marble rolls
 down the banked track, rides up the outer wall as it speeds up, shoots off the bottom and rolls out over a round
-tray. Every marble takes the colour of how far from the pole it ends up, so the tray finishes as a perfect
-bullseye of coloured rings. The first marble is already rolling in the first frame. Made Dec 16 for "cada día algo
-diferente".
+tray. Every marble takes the colour of how far from the pole it ends up, so the tray finishes in rainbow rings.
+The first marbles are already rolling in the first frame. Made Dec 16-17 for "cada día algo diferente".
 """
 
 from __future__ import annotations
@@ -21,13 +20,13 @@ from render_engines.satisfy.galton import _clear, _mat, _rigid
 
 FPS = 30
 GRAV = 98.1  # same scale as the other kinds
-MARBLES = (1, 10, 100, 400)
-SEGS = (5.0, 6.0, 8.0, 12.0)  # seconds per round
-FEED = (0.0, 1.0, 3.5, 6.5)  # seconds the stream of marbles lasts in each round
+MARBLES = (10, 100, 400)
+SEGS = (6.0, 8.0, 13.0)  # seconds per round
+FEED = (0.8, 3.0, 6.0)  # seconds the stream of marbles lasts in each round
 R = 0.38  # marble radius
 RC, WIDTH = 7.5, 3.4  # the track's centre radius and width
-TOP_Z, BOT_Z, TURNS = 22.0, 3.2, 2.5
-A0 = math.pi / 2  # the track starts at the back
+TOP_Z, BOT_Z, TURNS = 22.0, 3.2, 1.75
+A0 = -math.pi / 2  # the track starts at the front, facing the camera: marbles show from the first frame
 TRAY_R = 16.0
 GAP_X = 70.0
 RINGS = 6
@@ -70,12 +69,14 @@ def _track(cx: float, shell, wood) -> None:
     ob = bpy.data.objects.new(f"spiral{int(cx)}", me)
     bpy.context.scene.collection.objects.link(ob)
     me.materials.append(shell)
-    _rigid(ob, "PASSIVE", "MESH", friction=0.12, bounce=0.15)
+    _rigid(ob, "PASSIVE", "MESH", friction=0.05, bounce=0.15)
     ob.rigid_body.mesh_source = "BASE"
     ob.rigid_body.collision_margin = 0.02
     sol = ob.modifiers.new("shell", "SOLIDIFY")  # only for the picture
     sol.thickness, sol.offset = 0.25, -1.0
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=RC - WIDTH / 2 - 0.2, depth=TOP_Z + 3, location=(cx, 0, (TOP_Z + 3) / 2))
+    bpy.ops.mesh.primitive_cylinder_add(
+        vertices=32, radius=RC - WIDTH / 2 - 0.2, depth=TOP_Z + 3, location=(cx, 0, (TOP_Z + 3) / 2)
+    )
     pole = bpy.context.object
     pole.data.materials.append(wood)
     _rigid(pole, "PASSIVE", "CYLINDER", friction=0.3, bounce=0.2)
@@ -103,7 +104,7 @@ def _track(cx: float, shell, wood) -> None:
 
 
 def _ring_colour(k: int):
-    rgb = colorsys.hsv_to_rgb(k / RINGS * 0.85, 0.85, 0.9)
+    rgb = colorsys.hsv_to_rgb(k / (RINGS - 1) * 0.78, 0.85, 0.9)
     return tuple(c**2.2 for c in rgb)
 
 
@@ -182,11 +183,14 @@ def _sort_rings(st: list[int], mats) -> None:
     for i, _n in enumerate(MARBLES):
         cx = i * GAP_X
         sc.frame_set(st[i + 1] - 2)
+        landed = []
         for ob in [o for o in sc.objects if o.name.startswith(f"ball{i}_")]:
             v = ob.matrix_world.translation - Vector((cx, 0, 0))
-            if v.xy.length > TRAY_R + 0.5 or v.z > 2.0:
-                continue  # one still on the slide or out of the tray keeps its random colour
-            ob.material_slots[0].material = mats[min(RINGS - 1, int(v.xy.length / (TRAY_R / RINGS)))]
+            if v.xy.length <= TRAY_R + 0.5 and v.z <= 2.0:  # one still on the slide keeps its random colour
+                landed.append((v.xy.length, ob))
+        landed.sort(key=lambda d: d[0])
+        for k, (_d, ob) in enumerate(landed):  # as many of each colour: the rings run red to violet outwards
+            ob.material_slots[0].material = mats[k * RINGS // max(1, len(landed))]
 
 
 def impacts(frames: int, fps: int = FPS) -> tuple[list, int]:
@@ -239,18 +243,18 @@ def stage(seed: int = 1, end: int | None = None) -> None:
         f0, f1 = st[i], st[i + 1]
         aim.location = (cx, 0, TOP_Z * 0.5)
         aim.keyframe_insert("location", frame=f0)
-        cam.location = (cx + 3, -58, TOP_Z + 12)
+        cam.location = (cx + 3, -46, TOP_Z + 9)
         cam.keyframe_insert("location", frame=f0)
         aim.location = (cx, 0, TOP_Z * 0.42)  # a slow push in
         aim.keyframe_insert("location", frame=f1 - 1)
         last = i == len(p["rounds"]) - 1
-        cam.location = (cx + 2, -50, TOP_Z + 9)
+        cam.location = (cx + 2, -40, TOP_Z + 6)
         cam.keyframe_insert("location", frame=f1 - 1 - (75 if last else 0))
         if last:  # the end: up over the tray, onto the bullseye of coloured rings
             aim.keyframe_insert("location", frame=f1 - 76)
-            aim.location = (cx, -2.0, 0.5)
+            aim.location = (cx, -9.0, 0.5)
             aim.keyframe_insert("location", frame=f1 - 1)
-            cam.location = (cx + 1, -26, 44.0)
+            cam.location = (cx + 1, -40, 30.0)
             cam.keyframe_insert("location", frame=f1 - 1)
         txt = bpy.data.curves.new(f"label{i}", "FONT")
         txt.body, txt.align_x, txt.size, txt.extrude = label, "CENTER", 1.1, 0.02

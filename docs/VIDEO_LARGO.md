@@ -22,3 +22,11 @@ Sin prisa (usuario, 16 dic: "después, tranqui"), pero AUTOMATIZADO y a prueba d
 - Render en tramos cortos (<2 h por máquina) con reintento automático de los tramos fallidos.
 - El estado del proyecto (qué está hecho, qué falta, enlaces a los runs) se apunta aquí cada día.
 - Nada se sube hasta que el vídeo final pase el QA; se sube en privado.
+
+## Estado (17 dic): SUBIDO EN PRIVADO
+- 56 escenas renderizadas en GitHub (run 49925998643; la 019 repetida por un fallo de apt).
+- Editado y subido por `long-video.yml` step=publish (run 50017274040): vídeo final como artifact
+  `long-desaparecen-final` (30 días), YouTube id `DFUZpPPkStg`, PRIVADO en el canal español.
+- La miniatura no se pudo poner por API (el canal no está verificado por teléfono); se le pasó al
+  usuario `long/desaparecen/thumbnail.png` para subirla a mano en Studio.
+- Siguiente largo: solo cuando el usuario lo pida (reutiliza `scripts/long_video.py` + `long/edit.py`).

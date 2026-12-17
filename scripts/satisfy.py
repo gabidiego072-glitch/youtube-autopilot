@@ -52,6 +52,7 @@ KINDS = (
     "billiards",
     "cradle",
     "scale",
+    "spiral",
 )
 # Dec 3, the owner: "cada día algo diferente". Each new kind gets its own day here, the day after it is made; days
 # not in the calendar take the kinds in turn.
@@ -73,6 +74,7 @@ CALENDAR = {
     "2026-12-14": "billiards",
     "2026-12-15": "cradle",
     "2026-12-16": "scale",
+    "2026-12-17": "spiral",
 }
 
 
@@ -418,6 +420,33 @@ def metadata(plan: dict) -> dict:
                 "oddly satisfying",
                 "dice",
                 "dice tray",
+                "physics",
+                "asmr",
+                "relaxing",
+                "3d animation",
+                "simulation",
+            ],  # fmt: skip
+        }
+    if plan.get("kind") == "spiral":
+        titles = [
+            "10, 100 and 400 marbles down a giant spiral slide 🌀",
+            "400 glass marbles vs a helter-skelter (wait for the rainbow) 🌀",
+            "Marbles racing down a spiral slide 🌀",
+        ]
+        return {
+            "title": titles[seed % len(titles)] + " #satisfying",
+            "description": (
+                "Glass marbles racing down a giant spiral slide round a wooden pole: 10, 100, then 400 of them, "
+                "riding up the wall as they speed up and rolling out over a round tray that ends in "
+                "rainbow rings. Real physics, every marble simulated. 100% 3D, made with code. 🌀\n\n"
+                "#satisfying #oddlysatisfying #asmr #marbles #marblerun #shorts"
+            ),
+            "tags": [
+                "satisfying",
+                "oddly satisfying",
+                "marbles",
+                "marble run",
+                "spiral slide",
                 "physics",
                 "asmr",
                 "relaxing",
