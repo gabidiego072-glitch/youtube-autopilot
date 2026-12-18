@@ -8094,6 +8094,284 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si te escondieras del EJÉRCITO SOVIÉTICO en un pajar? 🌾",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si te escondes del ejército soviético en un pajar.",
+    "angle": "Te escondes en un pajar cortado por la mitad y el ejército te busca: horcas, un perro, un tanque T-34, agua y una bomba… y cada vez mejoras tu escondite (una caja bajo tierra, pimienta, una caña para respirar, un túnel). Nadie sale herido: es un escondite. Mezcla de ideas del dueño (Dec 18).",
+    "science_basis": "El T-34 fue el tanque más fabricado por la Unión Soviética en la Segunda Guerra Mundial, con más de 50.000 unidades.",
+    "notes": "Hand-made world (render_engines/custom/haystack.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open haystack look from the owner's reference; a hide-and-seek story, nobody hurt.",
+    "script": {
+      "title_question": "¿Qué pasaría si te escondieras del EJÉRCITO SOVIÉTICO en un pajar? 🌾",
+      "hook": "Esto pasa si te escondes del ejército soviético en un pajar.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y sales entre los cerdos. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a farm with a red barn; a haystack and the ground below it cut in half so you see the hay, the soil, your wooden box and a tunnel; soldiers in olive greatcoats with red stars, a dog, a T-34 tank",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "front view of the cut-open haystack and soil, top to bottom; the soldiers searching outside; thought-free, clear silhouettes",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si te escondes del ejército soviético en un pajar.",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si te escondes del ejército soviético en un pajar.",
+          "claims": [
+            {
+              "text": "El T-34 fue el tanque más fabricado por la Unión Soviética.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Te buscan clavando horcas en la paja… ¡por poco!",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Te buscan clavando horcas en la paja… ¡por poco!",
+          "claims": [
+            {
+              "text": "Las horcas se usan para mover paja y heno.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "forks",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Así que cavas una caja de madera bajo el pajar.",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Así que cavas una caja de madera bajo el pajar.",
+          "claims": [
+            {
+              "text": "La tierra aísla del frío y del ruido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "box",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Traen un perro… pero le echas PIMIENTA.",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Traen un perro… pero le echas PIMIENTA.",
+          "claims": [
+            {
+              "text": "El olfato de un perro es miles de veces más fino que el nuestro.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "dog",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pasa un tanque T-34 por encima… ¡y la caja aguanta!",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pasa un tanque T-34 por encima… ¡y la caja aguanta!",
+          "claims": [
+            {
+              "text": "Un T-34 pesaba unas 30 toneladas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "tank",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Inundan el pajar… y respiras por una caña hueca.",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Inundan el pajar… y respiras por una caña hueca.",
+          "claims": [
+            {
+              "text": "Las cañas son tallos huecos por dentro.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "flood",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Lanzan una bomba… ¡y cae en un charco!",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Lanzan una bomba… ¡y cae en un charco!",
+          "claims": [
+            {
+              "text": "El agua frena y enfría lo que cae en ella.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "bomb",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Cavas un túnel hasta el granero.",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cavas un túnel hasta el granero.",
+          "claims": [
+            {
+              "text": "Los conejos y los topos también cavan túneles para esconderse.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "tunnel",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Y sales entre los cerdos. Y ahora ya sabes…",
+          "visual": "custom haystack",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y sales entre los cerdos. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Los cerdos son de los animales más listos de la granja.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "haystack",
+            "params": {
+              "stage": "pigs",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
