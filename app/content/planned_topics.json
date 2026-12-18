@@ -8879,7 +8879,7 @@
     "style": "pov",
     "category": "society_and_technology",
     "hook": "Esto pasa si te escondes de un ejército… debajo de tu casa.",
-    "angle": "La casa abierta y el jardín cortado como un hormiguero. Llegan soldados (sin armas, nadie sale herido); levantas la alfombra de la cocina y cavas un túnel bajo el jardín. Te meten humo por un tubo: cuelgas una toalla mojada y el agua lo atrapa. Te echan agua: cavas un pozo más hondo y el agua baja allí. Te escuchan por el suelo: pones colchones en el techo. Se rinden y se van; tú sales lejos, detrás de un arbusto.",
+    "angle": "La casa abierta y el jardín cortado como un hormiguero. Llegan soldados (sin armas, nadie sale herido); levantas la alfombra de la cocina y cavas un túnel bajo el jardín con una pala; para respirar subes un tubo escondido en una maceta; traen un perro, pero echaste pimienta en la alfombra y estornuda. Te meten humo por un tubo: cuelgas una toalla mojada y el agua lo atrapa. Te echan agua: cavas un pozo más hondo y el agua baja allí. Te escuchan por el suelo: pones colchones en el techo. Se rinden y se van; tú sales lejos, detrás de un arbusto.",
     "science_basis": "El agua baja siempre al punto más bajo; lo blando absorbe el sonido; una tela mojada atrapa parte del humo.",
     "notes": "Hand-made world (render_engines/custom/hideout.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house + ant-farm soil (owner's request, like the haystack hide-out): they try something, you answer with physics; no weapons, nobody hurt; story our own.",
     "script": {
@@ -8928,12 +8928,12 @@
         },
         {
           "beat": "setup",
-          "narration": "Levantas la alfombra… y cavas un túnel bajo el jardín.",
+          "narration": "Levantas la alfombra y cavas un túnel bajo el jardín.",
           "visual": "custom hideout",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Levantas la alfombra… y cavas un túnel bajo el jardín.",
+          "consequence": "Levantas la alfombra y cavas un túnel bajo el jardín.",
           "claims": [
             {
               "text": "Los topos cavan túneles de muchos metros en un día.",
@@ -8958,12 +8958,102 @@
         },
         {
           "beat": "escalation",
-          "narration": "Te echan humo por un tubo… y cuelgas una toalla mojada.",
+          "narration": "Para respirar, subes un tubo escondido en una maceta.",
           "visual": "custom hideout",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Te echan humo por un tubo… y cuelgas una toalla mojada.",
+          "consequence": "Para respirar, subes un tubo escondido en una maceta.",
+          "claims": [
+            {
+              "text": "Bajo tierra el aire se gasta: hace falta que entre aire fresco.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "air",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Traen un perro… pero echaste pimienta en la alfombra.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Traen un perro… pero echaste pimienta en la alfombra.",
+          "claims": [
+            {
+              "text": "La pimienta irrita la nariz y hace estornudar.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "dog",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Luego te meten humo por un tubo…",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Luego te meten humo por un tubo…",
+          "claims": [
+            {
+              "text": "El humo sube y se mueve por los huecos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "smoke",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "…y cuelgas una toalla mojada: el agua atrapa el humo.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "…y cuelgas una toalla mojada: el agua atrapa el humo.",
           "claims": [
             {
               "text": "Una tela mojada atrapa parte de las partículas del humo.",
@@ -8979,7 +9069,7 @@
             "event": "none",
             "module": "hideout",
             "params": {
-              "stage": "smoke",
+              "stage": "towel",
               "outlines": false,
               "soft": true,
               "polish": false
@@ -9017,7 +9107,7 @@
           }
         },
         {
-          "beat": "escalation",
+          "beat": "climax",
           "narration": "Te escuchan por el suelo… y pones colchones en el techo.",
           "visual": "custom hideout",
           "duration_seconds": 2.8,
