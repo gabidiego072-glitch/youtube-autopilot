@@ -512,7 +512,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         you.reach(at(0.25), at(0.35), "R", hold=at(0.6) - at(0.35))
         C._heart("sn_heart", (BOT.x - 0.9, BOT.y - 0.4, 1.6), at(0.45))
         cam = _camera(scene, (-0.6, -4.6, 1.8), (-0.6, 2.0, 0.9), 24, f0, f1, 0.0)
-        key(cam, "location", at(0.6), (-0.6, -4.6, 1.8))
+        key(cam, "location", at(0.6), (-0.6, -3.8, 1.6))  # a slow push in, so the shot never stands still
         key(cam, "location", f1, (0.0, -14.5, 7.8))
     del lcam, rcam, fps
     cam = scene.camera

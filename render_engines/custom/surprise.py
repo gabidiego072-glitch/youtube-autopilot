@@ -373,7 +373,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         mum.reach(f0, f0 + 6, "R", hold=f1 - f0)
         you = S._you((SX, VENT[0] - 0.55, 0), math.radians(-90), f0)
         you.reach(at(0.08), at(0.14), "R", hold=at(0.3) - at(0.14))
-        cam = _camera(scene, (-0.62, 2.35, 0.55), (2.0, 3.5, 0.95), 18, f0, f1, 0.1)
+        cam = _camera(scene, (-0.62, 2.35, 0.55), (2.0, 3.5, 0.95), 18, f0, f1, 0.2)
         C._bubble("sp_b_mum", (2.0, 3.9, 2.25), "♪", at(0.6), "#7b52c9")
         S._dof(cam, mum.root, 3.0)
         del you
