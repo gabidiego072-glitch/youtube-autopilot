@@ -8921,7 +8921,8 @@
               "stage": "hook",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           },
           "cold_open": true
@@ -8952,7 +8953,8 @@
               "stage": "dig",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -8982,7 +8984,8 @@
               "stage": "air",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -9012,7 +9015,8 @@
               "stage": "dog",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -9042,7 +9046,8 @@
               "stage": "smoke",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -9072,7 +9077,8 @@
               "stage": "towel",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -9102,7 +9108,8 @@
               "stage": "flood",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -9132,7 +9139,8 @@
               "stage": "listen",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
             }
           }
         },
@@ -9162,7 +9170,220 @@
               "stage": "escape",
               "outlines": false,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "samples": 16
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "premise": "¿Qué pasaría si escondieras un PERRITO en casa… sin que tus padres se enteren? 🐶",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si escondes un perrito en casa… en secreto.",
+    "angle": "La casa abierta como una maqueta, con desván. Traes un perrito en una caja; bajas la escalera plegable del desván y le montas una casita; huele a perro y un bol de bicarbonato atrapa el olor; deja pelos en el sofá y un globo frotado (electricidad estática) se los lleva; sube tu madre y con una polea escondes la cesta en el tejado. Al final os pillan… y el perrito se queda.",
+    "science_basis": "El bicarbonato neutraliza olores; un globo frotado se carga de electricidad estática; una polea cambia la dirección de la fuerza.",
+    "notes": "Hand-made world (render_engines/custom/puppy.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house with attic (owner's request): every problem answered with physics; story our own.",
+    "script": {
+      "title_question": "¿Qué pasaría si escondieras un PERRITO en casa… sin que tus padres se enteren? 🐶",
+      "hook": "Esto pasa si escondes un perrito en casa… en secreto.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Al final te pillan… ¡y el perrito se queda! Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "3D soft, a two-storey house cut open like a doll's house with an open attic under the roof, a small golden puppy, you in orange, mum in purple, dad in green",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "wide front view of the house, close shots of the attic den, the baking soda bowl, the balloon over the sofa, the pulley in the roof",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si escondes un perrito en casa… en secreto.",
+          "visual": "custom puppy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si escondes un perrito en casa… en secreto.",
+          "claims": [
+            {
+              "text": "Muchos niños piden un perro a sus padres.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "puppy",
+            "params": {
+              "stage": "hook",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Bajas la escalera del desván y le montas una casita.",
+          "visual": "custom puppy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Bajas la escalera del desván y le montas una casita.",
+          "claims": [
+            {
+              "text": "Muchas casas tienen un desván bajo el tejado.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "puppy",
+            "params": {
+              "stage": "attic",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Huele a perro… pero un bol de bicarbonato atrapa el olor.",
+          "visual": "custom puppy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Huele a perro… pero un bol de bicarbonato atrapa el olor.",
+          "claims": [
+            {
+              "text": "El bicarbonato neutraliza muchos malos olores.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "puppy",
+            "params": {
+              "stage": "smell",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Deja pelos en el sofá: frotas un globo y los atrae.",
+          "visual": "custom puppy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Deja pelos en el sofá: frotas un globo y los atrae.",
+          "claims": [
+            {
+              "text": "Un globo frotado se carga de electricidad estática y atrae pelos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "puppy",
+            "params": {
+              "stage": "hair",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Sube tu madre: con una polea, escondes la cesta en el tejado.",
+          "visual": "custom puppy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Sube tu madre: con una polea, escondes la cesta en el tejado.",
+          "claims": [
+            {
+              "text": "Con una polea subes peso tirando de la cuerda hacia abajo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "puppy",
+            "params": {
+              "stage": "pulley",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Al final te pillan… ¡y el perrito se queda! Y ahora ya sabes…",
+          "visual": "custom puppy",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Al final te pillan… ¡y el perrito se queda! Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Muchas familias adoptan perros de protectoras.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "puppy",
+            "params": {
+              "stage": "family",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
             }
           }
         }

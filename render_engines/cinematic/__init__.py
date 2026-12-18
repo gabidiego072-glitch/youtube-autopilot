@@ -32,6 +32,10 @@ def build(spec: dict, ctx: RenderContext, scene, frames_dir: str) -> None:
         from render_engines import custom
 
         custom.run_custom(spec, ctx, scene)
+        wanted = int((spec["custom"].get("params") or {}).get("samples") or 0)
+        if wanted > scene.cycles.samples and ctx.samples >= 4:  # hd/final of a hand-made soft 3D scene: cleaner light
+            scene.cycles.samples = wanted
+            scene.cycles.adaptive_threshold = 0.02
         if spec.get("look") and not (spec["custom"].get("params") or {}).get("soft"):  # soft: plain 3D, no toon
             from render_engines.cinematic import looks
 
