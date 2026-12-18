@@ -7816,6 +7816,284 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si intentaras coger las GALLETAS que esconde tu madre? 🍪",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si intentas coger las galletas que esconde tu madre.",
+    "angle": "Una casa abierta como una maqueta: el bote de galletas brilla en lo más alto del armario. Plan A, una caña de pescar por un agujero del suelo; plan B, una torre de cajas; plan C, esconderte en una caja… y el bote está VACÍO, porque tu madre se las estaba comiendo en el sofá. Estilo nuevo pedido por el dueño (casa en corte, historia en tú).",
+    "science_basis": "Las galletas con pepitas de chocolate se inventaron en Estados Unidos hacia 1938.",
+    "notes": "Hand-made world (render_engines/custom/cookies.py) and script by Claude (Dec 18, extra). Idea new on both channels. New look asked by the owner: a house cut open like a doll's house; story and plans our own.",
+    "script": {
+      "title_question": "¿Qué pasaría si intentaras coger las GALLETAS que esconde tu madre? 🍪",
+      "hook": "Esto pasa si intentas coger las galletas que esconde tu madre.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y al final… te da una. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a two-storey house cut open like a doll's house (kitchen, living room, bedroom, bathroom), a glowing glass cookie jar with a red lid on top of the tallest kitchen cupboard, you in orange, mum in purple",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "wide front view of the whole cut-open house, closer shots into one room at a time, cardboard boxes, a fishing rod through a hole in the floor, thought bubbles",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si intentas coger las galletas que esconde tu madre.",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si intentas coger las galletas que esconde tu madre.",
+          "claims": [
+            {
+              "text": "Las galletas con pepitas de chocolate se inventaron hacia 1938.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "hook",
+              "outlines": true
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Plan A: una caña de pescar por un agujero del suelo.",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Plan A: una caña de pescar por un agujero del suelo.",
+          "claims": [
+            {
+              "text": "Una caña de pescar puede levantar mucho más peso que un bote de galletas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "rod",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "¡Casi lo tienes… pero tu madre oye algo!",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Casi lo tienes… pero tu madre oye algo!",
+          "claims": [
+            {
+              "text": "El oído humano distingue sonidos muy suaves en una casa en silencio.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "almost",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Plan B: una torre de cajas hasta el armario.",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Plan B: una torre de cajas hasta el armario.",
+          "claims": [
+            {
+              "text": "Cuanto más alta y estrecha es una torre, más fácil es que se caiga.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "tower",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "La torre tiembla… ¡y tu madre entra en la cocina!",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "La torre tiembla… ¡y tu madre entra en la cocina!",
+          "claims": [
+            {
+              "text": "Una torre se cae cuando su centro de gravedad sale de su base.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "wobble",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Plan C: te escondes en una caja y avanzas despacito.",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Plan C: te escondes en una caja y avanzas despacito.",
+          "claims": [
+            {
+              "text": "Moverse despacio hace menos ruido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "box",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Por fin abres el bote… ¡y está VACÍO!",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Por fin abres el bote… ¡y está VACÍO!",
+          "claims": [
+            {
+              "text": "Las galletas con pepitas de chocolate se inventaron hacia 1938.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "empty",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Porque tu madre se las estaba comiendo en el sofá.",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Porque tu madre se las estaba comiendo en el sofá.",
+          "claims": [
+            {
+              "text": "Las galletas con pepitas de chocolate se inventaron hacia 1938.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "sofa",
+              "outlines": true
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Y al final… te da una. Y ahora ya sabes…",
+          "visual": "custom cookies",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y al final… te da una. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Compartir comida es una costumbre de todas las culturas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "cookies",
+            "params": {
+              "stage": "share",
+              "outlines": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
