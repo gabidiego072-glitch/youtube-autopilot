@@ -8377,9 +8377,9 @@
     "style": "pov",
     "category": "society_and_technology",
     "hook": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
-    "angle": "La casa abierta como una maqueta, nevando de noche. Plan A, esperar detrás del sofá (y te duermes); plan B, un túnel secreto desde tu cuarto hasta el salón; plan C, una campanita de alarma en la chimenea (es el gato); plan D, un rastro de migas… por fin lo ves bajar, pero tus padres te pillan a TI. Por la mañana, un regalo al final del túnel: ¡Buen intento!",
+    "angle": "La casa abierta como una maqueta, nevando de noche. Plan A, esperar detrás del sofá (y te duermes); plan B, abres un hueco en la pared de tu cuarto: dentro, un pasadizo secreto donde construyes unas escaleras escondidas hasta el salón, con una rejilla para espiar la chimenea; plan C, una campanita de alarma (es el gato)… por fin lo ves bajar, pero tus padres te pillan a TI. Por la mañana, un regalo al pie de tus escaleras: ¡Buen intento!",
     "science_basis": "En muchos países se deja leche y galletas para Papá Noel en Nochebuena.",
-    "notes": "Hand-made world (render_engines/custom/santa.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house look (owner's request): one plan after another; story and plans our own.",
+    "notes": "Hand-made world (render_engines/custom/santa.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house look (owner's request): one plan after another; story and plans our own. Dec 18 rev: owner's reference showed a passage inside the walls (hole, stairs, grate); mechanics kept, story ours.",
     "script": {
       "title_question": "¿Qué pasaría si intentaras PILLAR a Papá Noel en Nochebuena? 🎅",
       "hook": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
@@ -8456,15 +8456,15 @@
         },
         {
           "beat": "escalation",
-          "narration": "Plan B: un túnel secreto desde tu cuarto hasta el salón.",
+          "narration": "Plan B: abres un hueco secreto en la pared de tu cuarto.",
           "visual": "custom santa",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Plan B: un túnel secreto desde tu cuarto hasta el salón.",
+          "consequence": "Plan B: abres un hueco secreto en la pared de tu cuarto.",
           "claims": [
             {
-              "text": "Los topos cavan túneles de muchos metros en un solo día.",
+              "text": "Muchas casas tienen huecos entre las paredes para cables y tubos.",
               "type": "established",
               "source": ""
             }
@@ -8477,7 +8477,7 @@
             "event": "none",
             "module": "santa",
             "params": {
-              "stage": "dig",
+              "stage": "hole",
               "outlines": true,
               "soft": true,
               "polish": false
@@ -8486,15 +8486,15 @@
         },
         {
           "beat": "escalation",
-          "narration": "¡Y bajas por él como por un tobogán!",
+          "narration": "Dentro, construyes unas escaleras escondidas hasta el salón.",
           "visual": "custom santa",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "¡Y bajas por él como por un tobogán!",
+          "consequence": "Dentro, construyes unas escaleras escondidas hasta el salón.",
           "claims": [
             {
-              "text": "Un tobogán funciona gracias a la gravedad.",
+              "text": "Una escalera cómoda tiene peldaños de unos 17 a 19 centímetros de alto.",
               "type": "established",
               "source": ""
             }
@@ -8507,7 +8507,37 @@
             "event": "none",
             "module": "santa",
             "params": {
-              "stage": "slide",
+              "stage": "stairs",
+              "outlines": true,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Abajo, una rejilla para espiar la chimenea.",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Abajo, una rejilla para espiar la chimenea.",
+          "claims": [
+            {
+              "text": "Las rejillas de ventilación dejan pasar el aire entre habitaciones.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "grate",
               "outlines": true,
               "soft": true,
               "polish": false
@@ -8538,36 +8568,6 @@
             "module": "santa",
             "params": {
               "stage": "bell",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "escalation",
-          "narration": "Plan D: un rastro de migas para seguir sus pasos.",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Plan D: un rastro de migas para seguir sus pasos.",
-          "claims": [
-            {
-              "text": "En muchos países se deja leche y galletas para Papá Noel.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "crumbs",
               "outlines": true,
               "soft": true,
               "polish": false
@@ -8636,12 +8636,12 @@
         },
         {
           "beat": "ending",
-          "narration": "Y al final del túnel… un regalo: ¡buen intento! Y ahora ya sabes…",
+          "narration": "Y al pie de tus escaleras… un regalo: ¡buen intento! Y ahora ya sabes…",
           "visual": "custom santa",
           "duration_seconds": 2.8,
           "scale": "street",
           "human_subject": "you",
-          "consequence": "Y al final del túnel… un regalo: ¡buen intento! Y ahora ya sabes…",
+          "consequence": "Y al pie de tus escaleras… un regalo: ¡buen intento! Y ahora ya sabes…",
           "claims": [
             {
               "text": "En muchos países se deja leche y galletas para Papá Noel.",
