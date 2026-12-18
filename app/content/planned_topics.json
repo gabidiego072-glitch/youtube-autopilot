@@ -8874,6 +8874,212 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si tuvieras que ESCONDERTE de un ejército… debajo de tu casa? 🪖",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si te escondes de un ejército… debajo de tu casa.",
+    "angle": "La casa abierta y el jardín cortado como un hormiguero. Llegan soldados (sin armas, nadie sale herido); levantas la alfombra de la cocina y cavas un túnel bajo el jardín. Te meten humo por un tubo: cuelgas una toalla mojada y el agua lo atrapa. Te echan agua: cavas un pozo más hondo y el agua baja allí. Te escuchan por el suelo: pones colchones en el techo. Se rinden y se van; tú sales lejos, detrás de un arbusto.",
+    "science_basis": "El agua baja siempre al punto más bajo; lo blando absorbe el sonido; una tela mojada atrapa parte del humo.",
+    "notes": "Hand-made world (render_engines/custom/hideout.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house + ant-farm soil (owner's request, like the haystack hide-out): they try something, you answer with physics; no weapons, nobody hurt; story our own.",
+    "script": {
+      "title_question": "¿Qué pasaría si tuvieras que ESCONDERTE de un ejército… debajo de tu casa? 🪖",
+      "hook": "Esto pasa si te escondes de un ejército… debajo de tu casa.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Se rinden… y tú sales lejos. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "3D soft, a two-storey house cut open like a doll's house and the garden soil cut open like an ant farm, soldiers in olive uniforms on the lawn above, you in orange in the tunnel below",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "wide front view of house and lawn, cameras riding along the tunnel, side views with the soldiers above and you below",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si te escondes de un ejército… debajo de tu casa.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si te escondes de un ejército… debajo de tu casa.",
+          "claims": [
+            {
+              "text": "Hay casas antiguas con sótanos y túneles escondidos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "hook",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Levantas la alfombra… y cavas un túnel bajo el jardín.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Levantas la alfombra… y cavas un túnel bajo el jardín.",
+          "claims": [
+            {
+              "text": "Los topos cavan túneles de muchos metros en un día.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "dig",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Te echan humo por un tubo… y cuelgas una toalla mojada.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Te echan humo por un tubo… y cuelgas una toalla mojada.",
+          "claims": [
+            {
+              "text": "Una tela mojada atrapa parte de las partículas del humo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "smoke",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Te echan agua… pero cavas un pozo y el agua baja allí.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Te echan agua… pero cavas un pozo y el agua baja allí.",
+          "claims": [
+            {
+              "text": "El agua siempre baja hacia el punto más bajo.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "flood",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Te escuchan por el suelo… y pones colchones en el techo.",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Te escuchan por el suelo… y pones colchones en el techo.",
+          "claims": [
+            {
+              "text": "Los materiales blandos absorben el sonido.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "listen",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Se rinden y se van… y tú sales lejos. Y ahora ya sabes…",
+          "visual": "custom hideout",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Se rinden y se van… y tú sales lejos. Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "Un túnel largo puede salir muy lejos de donde empieza.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "hideout",
+            "params": {
+              "stage": "escape",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",

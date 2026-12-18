@@ -91,6 +91,7 @@ def test_the_ramp_scripts_pass_the_structure_rules_and_use_every_stage():
         ("haystack", "es", 9),
         ("santa", "es", 9),
         ("surprise", "es", 6),
+        ("hideout", "es", 6),
     ],
 )
 def test_the_nov26_scripts_pass_the_structure_rules_and_use_every_stage(module, language, count):
