@@ -183,14 +183,20 @@ function face(c, tilt, st, f, id) {
   if (hs === 'bald') front = `<path d="M-127 -6 q-8 -52 22 -74 q-6 32 4 66z M127 -6 q8 -52 -22 -74 q6 32 -4 66z" fill="#8f8f8f" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M-50 -98 q24 -14 52 -10" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>`;
   const closed = F.closed || 0;
+  const sn = st.sneeze || 0; // 0..1: the build-up (ah... ah...), above 1: the CHOO
   const eye = (cx, side) => {
     const r = F.eye, ry = r * 1.12;
     const b = F.brow, bx1 = cx - side * r * 0.9, bx2 = cx + side * r * 0.9;
     const boost = st.browUp || 0;
     const by1 = -22 - ry - 14 - b[0] - boost, by2 = -22 - ry - 14 - b[1] - boost;
     const brow = `<path d="M${bx1} ${by1} Q${cx} ${Math.min(by1, by2) - 6} ${bx2} ${by2}" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    if (sn > 1) { // the CHOO: eyes squeezed shut into chevrons, brows scrunched down
+      const tip = cx - side * r * 0.55;
+      return `<path d="M${cx + side * r} -46 L${tip} -24 L${cx + side * r} -2" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        + `<path d="M${cx - side * r * 0.9} -78 Q${cx} -66 ${cx + side * r * 0.9} -58" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    }
     if (closed > 0.5 || (st.wink && st.wink * f === side)) return `<path d="M${cx - r} -14 Q${cx} -52 ${cx + r} -14" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/>` + brow;
-    const lid = Math.max(F.lid, blink);
+    const lid = Math.max(F.lid, blink, Math.min(0.62, sn * 0.62));
     const px = cx + L[0] * r * 0.45, py = -22 + L[1] * r * 0.45;
     const clip = `e${id}_${side + 1}`;
     const lidY = -22 - ry + lid * 2 * ry;
@@ -223,6 +229,11 @@ function face(c, tilt, st, f, id) {
     smirk: `<path d="M-26 62 q34 16 54 -16" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
     wobble: `<path d="M-34 68 q11 -12 22 0 q12 12 24 0 q10 -10 20 0" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/>`,
   }[base];
+  if (sn > 0) { // sneeze mouth and a wrinkled nose
+    const nose = `<path d="M-16 18 q8 -8 16 0 q8 -8 16 0" stroke="${K}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${Math.min(1, sn * 1.5)}"/>`;
+    m = nose + (sn <= 1 ? `<ellipse cx="0" cy="${62 + 4 * sn}" rx="${12 + 10 * sn}" ry="${12 + 20 * sn}" fill="#6e1a1f" stroke="${K}" stroke-width="7"/>`
+      : `<path d="M-62 46 Q0 34 62 46 Q50 104 0 106 Q-50 104 -62 46Z" fill="#6e1a1f" stroke="${K}" stroke-width="7" stroke-linejoin="round"/><path d="M-50 47 Q0 38 50 47 v8 Q0 47 -50 55z" fill="#fff"/><ellipse cx="0" cy="88" rx="26" ry="11" fill="#e2626b"/>`);
+  }
   const acc = (SY.glasses && !(st.shades > 0.99) ? `<g fill="none" stroke="${K}" stroke-width="8"><circle cx="-44" cy="-22" r="${F.eye + 12}"/><circle cx="44" cy="-22" r="${F.eye + 12}"/><path d="M-${32 - F.eye} -26 H${32 - F.eye}"/></g>` : '')
     + (SY.stache ? `<path d="M-48 40 q24 -22 48 -6 q24 -16 48 6 q-24 13 -48 0 q-24 13 -48 0z" fill="#707070" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>` : '')
     + (st.shades > 0 ? `<g opacity="${Math.min(1, st.shades)}"><path d="M-96 -44 H96 L90 -32 Q84 6 52 8 Q16 8 10 -26 H-10 Q-16 8 -52 8 Q-84 6 -90 -32Z" fill="#111" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
