@@ -8668,6 +8668,212 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si le prepararas una fiesta SORPRESA a tu madre… sin que se entere? 🎉",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si le preparas una fiesta sorpresa a tu madre.",
+    "angle": "La casa abierta como una maqueta. Para que mamá no vea nada, haces un camino secreto: un hueco detrás del póster de tu cuarto (la pared se rompe trozo a trozo), una escalera dentro de la pared construida tabla a tabla, cambias la rejilla de ventilación por una con mirilla para vigilar dónde está mamá, y desde abajo un túnel bajo el jardín, con vigas de madera, hasta la caseta. El día de su cumple abre la caseta… ¡SORPRESA!",
+    "science_basis": "Los túneles de verdad se refuerzan con vigas para que la tierra no se caiga.",
+    "notes": "Hand-made world (render_engines/custom/surprise.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house look (owner's request): you see everything being built (wall breaking, stairs, grate swap, tunnel); story our own.",
+    "script": {
+      "title_question": "¿Qué pasaría si le prepararas una fiesta SORPRESA a tu madre… sin que se entere? 🎉",
+      "hook": "Esto pasa si le preparas una fiesta sorpresa a tu madre.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y mamá ni se lo esperaba. Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "3D soft, a two-storey house cut open like a doll's house, a secret passage inside the walls with stairs, an ant-farm cut of the garden soil with a tunnel to a wooden shed, you in orange, mum in the kitchen",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "wide front view of the cut-open house, close shots of the wall breaking, the stairs built from the side, POV through the vent grate, a long side view of the tunnel",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si le preparas una fiesta sorpresa a tu madre.",
+          "visual": "custom surprise",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si le preparas una fiesta sorpresa a tu madre.",
+          "claims": [
+            {
+              "text": "Una fiesta sorpresa tiene que prepararse sin que la persona lo vea.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "surprise",
+            "params": {
+              "stage": "hook",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Primero, un hueco secreto detrás del póster de tu cuarto.",
+          "visual": "custom surprise",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Primero, un hueco secreto detrás del póster de tu cuarto.",
+          "claims": [
+            {
+              "text": "Muchas paredes interiores son de placas de yeso.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "surprise",
+            "params": {
+              "stage": "wall",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Dentro de la pared, construyes una escalera hasta abajo.",
+          "visual": "custom surprise",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Dentro de la pared, construyes una escalera hasta abajo.",
+          "claims": [
+            {
+              "text": "Una escalera cómoda tiene peldaños de unos 18 centímetros.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "surprise",
+            "params": {
+              "stage": "stairs",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Cambias la rejilla por una con mirilla… para vigilar a mamá.",
+          "visual": "custom surprise",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Cambias la rejilla por una con mirilla… para vigilar a mamá.",
+          "claims": [
+            {
+              "text": "Las rejillas de ventilación dejan pasar el aire entre habitaciones.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "surprise",
+            "params": {
+              "stage": "grate",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Y desde abajo, un túnel hasta la caseta del jardín.",
+          "visual": "custom surprise",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y desde abajo, un túnel hasta la caseta del jardín.",
+          "claims": [
+            {
+              "text": "Los túneles de verdad se refuerzan con vigas para que no se caigan.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "surprise",
+            "params": {
+              "stage": "tunnel",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Su cumple… abre la caseta: ¡SORPRESA! Y ahora ya sabes…",
+          "visual": "custom surprise",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Su cumple… abre la caseta: ¡SORPRESA! Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "A casi todo el mundo le encanta una sorpresa bien guardada.",
+              "type": "estimate",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "surprise",
+            "params": {
+              "stage": "party",
+              "outlines": false,
+              "soft": true,
+              "polish": false
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si las calles fueran RÍOS? 😱",
     "language": "es",
     "style": "pov",
