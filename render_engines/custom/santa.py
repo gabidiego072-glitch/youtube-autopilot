@@ -18,6 +18,7 @@ from mathutils import Vector
 
 from render_engines.cinematic.character import build_character
 from render_engines.core.blender.animation import key
+from render_engines.core.colors import hex_to_linear
 from render_engines.custom import cookies as C
 from render_engines.custom import parts as P
 from render_engines.custom import worlds as W
@@ -141,6 +142,66 @@ def _parents_room() -> None:
     )
 
 
+def _soft() -> None:
+    """The soft 3D look of the owner's reference (no outlines, see cinematic/__init__): a wooden plank floor,
+    skirting boards and warm, brighter rooms."""
+    floor = bpy.data.materials.get("ck_floor")
+    if floor:
+        nt = floor.node_tree
+        bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+        coord, brick = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexBrick")
+        brick.offset = 0.5
+        for name, value in (("Scale", 1.0), ("Mortar Size", 0.006), ("Brick Width", 1.4), ("Row Height", 0.2)):
+            brick.inputs[name].default_value = value
+        brick.inputs["Color1"].default_value = hex_to_linear("#c99462")
+        brick.inputs["Color2"].default_value = hex_to_linear("#b07c4a")
+        brick.inputs["Mortar"].default_value = hex_to_linear("#6e4a2c")
+        nt.links.new(coord.outputs["Object"], brick.inputs["Vector"])
+        nt.links.new(brick.outputs["Color"], bsdf.inputs["Base Color"])
+        bsdf.inputs["Roughness"].default_value = 0.4
+    skirting = _m("skirting", "#ffffff", 0.5)
+    P._mesh_object(
+        "sn_skirting",
+        [
+            (
+                skirting,
+                [((sx * W2 / 2, D - 0.03, z), (W2 - 0.2, 0.06, 0.12)) for sx in (-1, 1) for z in (0.03, UP + 0.03)],
+            )
+        ],
+    )
+    for ob in bpy.data.objects:  # without the toon look's flat glow the rooms need real light
+        if ob.name.startswith("ck_room_light"):
+            ob.data.energy *= 1.2
+        elif ob.name.startswith("ck_fill"):
+            ob.data.energy *= 0.8
+
+
+def _dof(cam, focus, fstop: float = 3.5) -> None:
+    cam.data.dof.use_dof = True
+    cam.data.dof.focus_object = focus
+    cam.data.dof.aperture_fstop = fstop
+
+
+def _clods(tip_at, base: Vector, f_a: int, f_b: int, count: int = 24) -> None:
+    """Dirt flying out of the hole while you dig fast, landing in a pile beside you."""
+    dirt = _m("clod", "#7a5534", 0.95)
+    for k in range(count):
+        f = f_a + (f_b - f_a) * k // count
+        start = tip_at(f)
+        land = base + Vector(((k % 5) * 0.08 - 0.16, (k % 3) * 0.08 - 0.08, 0.05 + 0.02 * (k % 4)))
+        ob = W.spheres(f"sn_clod{k}", dirt, [(0, 0, 0, 0.07, 0.06, 0.05)])
+        mid = start.lerp(land, 0.5) + Vector((0, 0, 0.9))
+        key(ob, "scale", max(1, f - 1), (0.001, 0.001, 0.001))
+        key(ob, "scale", f, (1, 1, 1))
+        key(ob, "location", f, tuple(start))
+        key(ob, "location", f + 4, tuple(mid))
+        key(ob, "location", f + 8, tuple(land))
+    pile = W.cones("sn_pile", dirt, [(0, 0, 0, 0.45, 0.1, 0.35)], 16)
+    pile.location = base
+    key(pile, "scale", f_a, (0.2, 0.2, 0.05))
+    key(pile, "scale", f_b + 8, (1, 1, 1))
+
+
 # ---------------------------------------------------------------- the secret tunnel
 
 
@@ -166,7 +227,7 @@ def _tunnel(grow=None):
             (dirt, [((0.8, 0.35, -length), (0.4, 0.5, length)), ((-0.8, 0.35, -length), (0.4, 0.5, length))]),
         ],
     )
-    root = P._empty("sn_tunnel_root", tuple(TOP + Vector((0, 0, 0.3))))
+    root = P._empty("sn_tunnel_root", tuple(TOP + Vector((0, 0, -0.3))))
     root.rotation_euler = (0, _tunnel_angle(), 0)
     ob.parent = root
     if grow:
@@ -275,6 +336,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     else:
         W.sky(scene, "#fff1d6", "#8fc3ff", sun=2.4, sun_dir=(55, -35))
     _house(night)
+    _soft()
     if stage not in ("hook", "sleep"):
         _tunnel((at(0.1), at(0.85)) if stage == "dig" else None)
 
@@ -292,11 +354,20 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         C._bubble("sn_b_zzz", (SOFA.x + 0.2, SOFA.y - 1.35, 1.05), "Zzz", at(0.45), "#3d6fb6")
         _camera(scene, (-2.9, -4.4, 2.1), (-3.1, 3.0, 1.2), 26, f0, f1, 0.12)
     elif stage == "dig":  # plan B: a secret tunnel from your bedroom down to the living room
-        you = _you((TOP.x + 0.7, TOP.y + 0.2, UP), math.radians(-120), f0)
+        you = _you((TOP.x + 0.85, TOP.y - 0.1, UP), math.radians(115), f0)
         _spade(you)
-        for f in range(at(0.05), at(0.85), 12):
-            you.raise_arm(f, f + 6, "R", hold=2)
-        _camera(scene, (0.4, -6.6, 3.4), (0.2, 2.0, 2.6), 24, f0, f1, 0.06)
+        for f in range(at(0.05), at(0.85), 6):  # fast, like a little machine
+            you.raise_arm(f, f + 3, "R", hold=1)
+        length = (BOT - TOP).length
+
+        def tip(f: int) -> Vector:
+            s = max(0.0, min(1.0, (f - at(0.1)) / max(1, at(0.85) - at(0.1))))
+            return TOP.lerp(BOT, min(s, 0.25)) + Vector((0, 0, 0.15))  # from the hole you see the dirt fly up
+
+        del length
+        _clods(tip, TOP + Vector((1.5, -0.2, 0.0)), at(0.08), at(0.85))
+        cam = _camera(scene, (2.0, -4.4, UP + 1.4), (1.0, 1.8, UP - 0.7), 24, f0, f1, 0.05)
+        _dof(cam, you.root)
     elif stage == "slide":  # down the tunnel, whee!
         you = _you(_on_tunnel(0.0), math.pi, f0)
         tilt = -_tunnel_angle()
@@ -366,3 +437,8 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         key(cam, "location", at(0.6), (-0.6, -4.6, 1.8))
         key(cam, "location", f1, (0.0, -14.5, 7.8))
     del lcam, rcam
+    cam = scene.camera
+    if cam is not None and not cam.data.dof.use_dof:
+        hero = bpy.data.objects.get("hero_root") or bpy.data.objects.get("santa_root")
+        if hero is not None:
+            _dof(cam, hero, 4.0)

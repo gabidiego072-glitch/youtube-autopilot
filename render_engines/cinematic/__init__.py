@@ -32,7 +32,7 @@ def build(spec: dict, ctx: RenderContext, scene, frames_dir: str) -> None:
         from render_engines import custom
 
         custom.run_custom(spec, ctx, scene)
-        if spec.get("look"):
+        if spec.get("look") and not (spec["custom"].get("params") or {}).get("soft"):  # soft: plain 3D, no toon
             from render_engines.cinematic import looks
 
             looks.apply(spec["look"], scene)

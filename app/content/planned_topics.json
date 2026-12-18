@@ -8417,7 +8417,9 @@
             "module": "santa",
             "params": {
               "stage": "hook",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           },
           "cold_open": true
@@ -8446,7 +8448,9 @@
             "module": "santa",
             "params": {
               "stage": "sleep",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8474,7 +8478,9 @@
             "module": "santa",
             "params": {
               "stage": "dig",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8502,7 +8508,9 @@
             "module": "santa",
             "params": {
               "stage": "slide",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8530,7 +8538,9 @@
             "module": "santa",
             "params": {
               "stage": "bell",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8558,7 +8568,9 @@
             "module": "santa",
             "params": {
               "stage": "crumbs",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8586,7 +8598,9 @@
             "module": "santa",
             "params": {
               "stage": "santa",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8614,7 +8628,9 @@
             "module": "santa",
             "params": {
               "stage": "caught",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         },
@@ -8642,7 +8658,9 @@
             "module": "santa",
             "params": {
               "stage": "morning",
-              "outlines": true
+              "outlines": true,
+              "soft": true,
+              "polish": false
             }
           }
         }
