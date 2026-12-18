@@ -95,6 +95,24 @@ const JOBS = {
       <path d="M0 -150 V-176 H-44" stroke="#9aa6b2" stroke-width="8" fill="none" stroke-linejoin="round"/>
       <rect x="-118" y="-204" width="148" height="56" rx="24" fill="${paint}" stroke="${K}" stroke-width="7"/><path d="M-104 -190 h110" stroke="#fff" stroke-width="6" opacity=".45" stroke-linecap="round"/></g>`,
   },
+  barber: {
+    voice: ['bm_george', 1.0, 'en-gb', 0.95, 1.0],
+    // slicked black hair with a side part (drawn as a hat), a big moustache, a striped waistcoat, a bow tie, a comb
+    style: { shirt: '#ffffff', hair: 'bald', stache: 1,
+      hat: f => `<path d="M-126 -30 Q-130 -132 -10 -138 Q118 -140 128 -30 Q110 -84 40 -96 Q-40 -110 -126 -30Z" fill="#1f1a17" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M${-30 * f} -134 Q${-10 * f} -110 ${-40 * f} -96" stroke="#5a4a40" stroke-width="6" fill="none"/>
+        <path d="M${20 * f} -124 q50 -6 84 20" stroke="#fff" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/>`,
+      chest: (n, h) => { const y0 = n[1] + 20, hh = h[1] - y0; let st = '';
+        for (let k = 0; k < 6; k++) st += `<rect x="${n[0] - 46 + k * 16}" y="${y0}" width="8" height="${hh}" fill="#d83a3a" opacity=".85"/>`;
+        return `<rect x="${n[0] - 50}" y="${y0}" width="100" height="${hh}" rx="12" fill="#fff4e6" stroke="${K}" stroke-width="5"/>${st}
+          <path d="M${n[0]} ${y0} L${n[0] - 14} ${y0 + hh} M${n[0]} ${y0} L${n[0] + 14} ${y0 + hh}" stroke="${K}" stroke-width="4"/>
+          <path d="M${n[0] - 26} ${n[1] + 6} L${n[0]} ${n[1] + 18} L${n[0] - 26} ${n[1] + 30}Z M${n[0] + 26} ${n[1] + 6} L${n[0]} ${n[1] + 18} L${n[0] + 26} ${n[1] + 30}Z" fill="#2a5bd7" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="${n[0] + 18}" y="${y0 + 26}" width="22" height="34" fill="#f4f1e8" stroke="${K}" stroke-width="4"/><path d="M${n[0] + 22} ${y0 + 26} v-16 M${n[0] + 29} ${y0 + 26} v-16 M${n[0] + 36} ${y0 + 26} v-16" stroke="${K}" stroke-width="3"/>`; } },
+    // scissors that snip open and shut while `snip` > 0
+    prop: (p, f, T = 0, snip = 0) => { const a = snip ? 14 + 12 * Math.sin(T * 30) : 6;
+      const blade = s => `<g transform="rotate(${s * a})"><path d="M0 0 L88 -6 L90 4Z" fill="#cfd6de" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><circle cx="-22" cy="${s * 14}" r="13" fill="none" stroke="#d83a3a" stroke-width="7"/></g>`;
+      return S(p[0], p[1], 1, `<g transform="scale(${f},1) rotate(-30)">${blade(1)}${blade(-1)}<circle r="5" fill="${K}"/></g>`); },
+  },
   zookeeper: {
     voice: ['am_adam', 1.0, 'en-us', 1.0, 1.0],
     style: { shirt: '#8a9a4a', hair: 'bald', stache: 0, glasses: 0,
