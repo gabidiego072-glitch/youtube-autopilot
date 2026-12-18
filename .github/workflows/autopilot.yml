@@ -53,7 +53,9 @@ on:
         default: short
 
 concurrency:
-  group: autopilot
+  # A test of one topic (input 'topic') uploads nothing and writes nothing to the repo, so it gets its
+  # own group and renders side by side with other tests and the daily queue.
+  group: ${{ github.event.inputs.topic && format('autopilot-topic-{0}', github.run_id) || 'autopilot' }}
   cancel-in-progress: false
 
 permissions:
@@ -120,6 +122,8 @@ jobs:
           # Cloud machines are free and parallel: never fewer than 4 (an old RENDER_SHARDS=1 from the
           # home-PC setup made hand-started videos render on one machine for hours).
           SHARDS=$(( SHARDS < 4 ? 4 : SHARDS ))
+          # Maximum quality (1080p) is slow per scene: use all eight machines so a long video stays under 6 h.
+          if [ "$MODE" = "final" ]; then SHARDS=8; fi
           # Scheduled daily video: light quality, split across four GitHub-hosted machines.
           # Three videos a week: publishable quality (720p), split over eight machines so it takes no longer.
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "push" ]; then MODE=hd; SHARDS=8; fi
