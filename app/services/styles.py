@@ -102,6 +102,8 @@ def next_planned_topic(used_premises: set[str], language: str = "es") -> dict | 
     for topic in planned_topics():
         if base(topic.get("language", "es")) != base(language):
             continue
+        if topic.get("test_only"):  # made only to show the owner (a study of a reference video): never uploaded
+            continue
         if topic.get("premise") and topic["premise"] not in used_premises:
             return topic
     return None

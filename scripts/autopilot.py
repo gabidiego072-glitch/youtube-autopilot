@@ -250,7 +250,9 @@ def daily_done(db, channel_id=None) -> int:
     query = select(PipelineRun).where(PipelineRun.created_at >= start)
     if channel_id is not None:
         query = query.where(PipelineRun.channel_id == channel_id)
-    runs = list(db.scalars(query))
+    # A test of one topic (input 'topic', never uploaded: auto_publish off) is not the daily video (Dec 19: the
+    # hide-out test waiting for approval stopped every retry, and no Spanish video went up that day).
+    runs = [run for run in db.scalars(query) if run.auto_publish or run.status == RunStatus.PUBLISHED]
     for run in runs:
         created = run.created_at if run.created_at.tzinfo else run.created_at.replace(tzinfo=UTC)
         if run.status in (RunStatus.PUBLISHED, RunStatus.WAITING_APPROVAL):
