@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from app.services.language import POV_VOICE, base
@@ -90,9 +91,18 @@ def planned_topics() -> list[dict]:
 
 
 def next_planned_topic(used_premises: set[str], language: str = "es") -> dict | None:
-    """The first planned topic of this language not made yet (topics without 'language' are Spanish)."""
+    """The first planned topic of this language not made yet (topics without 'language' are Spanish).
+
+    FORCE_TOPIC (a test run of one topic, see autopilot.yml): the topic whose premise contains that text."""
+    forced = os.environ.get("FORCE_TOPIC", "").strip().lower()
+    if forced:
+        for topic in planned_topics():
+            if forced in topic.get("premise", "").lower() and base(topic.get("language", "es")) == base(language):
+                return topic
     for topic in planned_topics():
         if base(topic.get("language", "es")) != base(language):
+            continue
+        if topic.get("test_only"):  # made only to show the owner (a study of a reference video): never uploaded
             continue
         if topic.get("premise") and topic["premise"] not in used_premises:
             return topic

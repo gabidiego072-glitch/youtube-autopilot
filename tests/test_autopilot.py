@@ -358,7 +358,11 @@ def test_daily_done_lets_safety_retries_skip_when_todays_video_exists(db):
 
     channel = _channel(db)
     assert cli.daily_done(db) == 1  # nothing today: make a video
-    run = create_run(db, channel)
+    test = create_run(db, channel)  # a test of one topic (never uploaded) waiting for approval
+    test.status = RunStatus.WAITING_APPROVAL
+    db.commit()
+    assert cli.daily_done(db) == 1  # it is not the daily video (Dec 19)
+    run = create_run(db, channel, auto_publish=True)
     run.status = RunStatus.FAILED
     db.commit()
     assert cli.daily_done(db) == 1  # a failed attempt does not count

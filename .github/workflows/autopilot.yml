@@ -43,6 +43,9 @@ on:
         type: choice
         options: [draft, preview, lite, hd, final]
         default: draft
+      topic:
+        description: "Prueba: parte del título de un tema planificado (se hace ese, y NO se sube: queda para aprobar)"
+        default: ""
       format:
         description: "Formato"
         type: choice
@@ -50,7 +53,9 @@ on:
         default: short
 
 concurrency:
-  group: autopilot
+  # A test of one topic (input 'topic') uploads nothing and writes nothing to the repo, so it gets its
+  # own group and renders side by side with other tests and the daily queue.
+  group: ${{ github.event.inputs.topic && format('autopilot-topic-{0}', github.run_id) || 'autopilot' }}
   cancel-in-progress: false
 
 permissions:
@@ -117,6 +122,8 @@ jobs:
           # Cloud machines are free and parallel: never fewer than 4 (an old RENDER_SHARDS=1 from the
           # home-PC setup made hand-started videos render on one machine for hours).
           SHARDS=$(( SHARDS < 4 ? 4 : SHARDS ))
+          # Maximum quality (1080p) is slow per scene: use all eight machines so a long video stays under 6 h.
+          if [ "$MODE" = "final" ]; then SHARDS=8; fi
           # Scheduled daily video: light quality, split across four GitHub-hosted machines.
           # Three videos a week: publishable quality (720p), split over eight machines so it takes no longer.
           if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ github.event_name }}" = "push" ]; then MODE=hd; SHARDS=8; fi
@@ -126,6 +133,9 @@ jobs:
           # Scheduled and hand-started runs publish automatically after QA (the owner authorised
           # autonomous uploads). Privacy remains PRIVATE by default.
           AUTO=""; if [ "${{ github.event_name }}" = "schedule" ] || { [ "${{ github.event_name }}" = "push" ] && [ "${{ contains(github.event.head_commit.message, '[one-shot-video]') }}" = "true" ]; } || [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "${{ vars.AUTO_PUBLISH }}" = "true" ]; then AUTO="--auto-publish"; fi
+          # A test of one planned topic (input 'topic'): that topic, and it stops for approval (no upload).
+          export FORCE_TOPIC="$(echo "${{ github.event.inputs.topic }}" | sed 's/^ *//;s/ *$//')"
+          if [ -n "$FORCE_TOPIC" ]; then AUTO=""; fi
           if [ "$CMD" = "run" ] && [ "${{ github.event_name }}" = "schedule" ] && python scripts/autopilot.py daily-done --channel "$CHANNEL_NAME"; then
             echo "Today's video already exists or is being made: nothing to do."
           elif [ "$CMD" = "run" ]; then
