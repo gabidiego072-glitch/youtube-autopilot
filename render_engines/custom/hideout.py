@@ -23,6 +23,7 @@ from render_engines.core.blender.animation import key, set_interpolation
 from render_engines.custom import cookies as C
 from render_engines.custom import decor as DC
 from render_engines.custom import finish as F
+from render_engines.custom import look as L
 from render_engines.custom import parts as P
 from render_engines.custom import santa as S
 from render_engines.custom import worlds as W
@@ -417,12 +418,6 @@ def _smoke(f_from: int, f_towel: int | None, count: int = 12) -> None:
         key(puff, "scale", f + (20 if stopped else 26), (0.001,) * 3)
 
 
-def _detail_everyone() -> None:
-    for ob in list(bpy.data.objects):
-        if ob.name.endswith("_neck") and ob.type == "EMPTY":
-            F.detail_person(ob.name[: -len("_neck")])
-
-
 def build(spec: dict, ctx, scene, params: dict) -> None:
     stage = params.get("stage", "hook")
     stage = stage if stage in STAGES else "hook"
@@ -432,7 +427,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     def at(fr: float) -> int:
         return f0 + int((f1 - f0) * fr)
 
-    W.sky(scene, "#fff1d6", "#8fc3ff", sun=2.6, sun_dir=(55, -35))
+    L.world(scene, sun=2.6, sun_dir=(55, -35))  # physical sky and a soft warm sun (look.py)
     C._house()
     S._drop("ck_jar")
     _shell()
@@ -657,5 +652,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         d = 5.0 / 2 * 30.0 / 18.0
         cam = _camera(scene, (0, 0.6 - d, 0.12), (0, 0.6, 0), 30, f0, f1, follow=rig)
         S._dof(cam, you.root, 9.0)
-    _detail_everyone()
+    L.everyone()  # eyes with iris and sparkle, a smile, brows, hair strands, fabric clothes, hands, shoes
+    L.polish(scene)  # light paths, a little bloom on the lamps, a soft vignette
     del fps
