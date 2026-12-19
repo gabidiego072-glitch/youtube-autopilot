@@ -137,7 +137,7 @@ def _ground(stage: str, at) -> None:
     reach = _reach(stage)
     dug, digging = [], []  # openings (x0, x1, z0, z1): already open / opened during this shot
     if stage != "hook":
-        shaft, tunnel = (SHAFT[0], SHAFT[1], t0, 0.0), (SHAFT[0], min(reach, 11.2), t0, t1)
+        shaft, tunnel = (SHAFT[0], SHAFT[1], t0, 0.0), (SHAFT[1], min(reach, 11.2), t0, t1)
         (digging if stage == "dig" else dug).extend([shaft, tunnel])
     if stage not in ("hook", "dig"):
         dug.append((POT_X - 0.06, POT_X + 0.06, t1 - 0.01, 0.0))  # the breathing pipe's channel
@@ -246,6 +246,13 @@ def _frames(stage: str) -> None:
         P._bevel(frame, 0.01)
         _light(f"hd_bulb{k}", (x, 0.55, t1 - 0.25), 60)
         W.spheres(f"hd_bulbg{k}", _m("bulb", "#ffd98a", 0.3, emit=6.0), [(x, 0.9, t1 - 0.2, 0.05, 0.05, 0.07)])
+
+
+def _cs_cam(scene, cx: float, cz: float, span: float, f0: int, f1: int, push: float = 0.1, lens: float = 30.0):
+    """A camera square-on to the cut, framing `span` metres of height around (cx, cz): close enough to see what
+    you do (Dec 19, the owner: "que se vea más claro todo lo que hace")."""
+    d = span / 2 * lens / 18.0
+    return _camera(scene, (cx, 0.6 - d, cz + 0.12), (cx, 0.6, cz), lens, f0, f1, push)
 
 
 # ---------------------------------------------------------------- people and props
@@ -455,8 +462,8 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             )
         you = S._you((3.6, 2.4, 0), math.radians(-90), f0)
         you.look_at(at(0.3), (9.0, 1.5, 1.4))
-        C._bubble("hd_b_see", (3.6, 2.3, 1.95), "!", at(0.4), "#f59e0b")
-        cam = _camera(scene, (6.5, -14.0, 2.6), (6.5, 2.0, 1.2), 26, f0, f1, 0.16)
+        C._bubble("hd_b_see", (4.1, 2.3, 1.45), "!", at(0.4), "#f59e0b")  # beside the face, clear of the title
+        cam = _camera(scene, (6.5, -14.0, 2.6), (6.0, 2.0, 1.2), 26, f0, f1, 0.38)
         S._dof(cam, you.root, 9.0)
     elif stage == "dig":  # the rug comes off, you dig down, then along under the garden, with a spade
         key(rug, "location", at(0.04), tuple(rug.location))
@@ -537,8 +544,8 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         you.reach(at(0.44), at(0.5), "R", hold=at(0.7) - at(0.5))
         _towel(at(0.5), f0, f1)
         _smoke(at(0.16), at(0.5))
-        C._bubble("hd_b_huh", (PIPE_X + 0.45, 0.9, 2.3), "?", at(0.8), "#7b52c9")
-        cam = _camera(scene, (PIPE_X - 0.9, -4.3, -0.2), (PIPE_X - 0.9, 0.6, -0.55), 20, f0, f1, 0.12)
+        C._bubble("hd_b_huh", (PIPE_X + 0.05, 0.9, 2.0), "?", at(0.8), "#7b52c9")
+        cam = _cs_cam(scene, PIPE_X - 0.7, -0.15, 5.2, f0, f1)
         S._dof(cam, you.root, 9.0)
     elif stage == "towel":  # close up on the towel: the smoke stops at the wet cloth, drops falling all the time
         _pipe(None)
@@ -581,7 +588,7 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         key(splash, "scale", at(0.86), (1, 1, 1))
         key(splash, "scale", at(0.88), (0.001,) * 3)
         you.raise_arm(at(0.6), at(0.65), "R", hold=at(0.9) - at(0.65))
-        cam = _camera(scene, (PIPE_X + 0.9, -5.2, -0.6), (PIPE_X + 0.9, 0.6, -1.3), 20, f0, f1, 0.12)
+        cam = _cs_cam(scene, PIT[0] + 0.5, -0.6, 6.0, f0, f1)
         S._dof(cam, you.root, 9.0)
     elif stage == "listen":  # they listen at the ground; mattresses on the roof soak the sound up
         _pipe(None)
@@ -614,13 +621,13 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             you.raise_arm(f - 2, f + 3, "R", hold=1)
         _rings("hd_ringB", (10.9, 0.15, t0 + 1.0), at(0.68), stop=0.45)
         C._bubble("hd_b_what", (10.2, 0.9, 1.8), "?", at(0.85), "#7b52c9")
-        cam = _camera(scene, (10.6, -4.3, -0.3), (10.6, 0.6, -0.6), 20, f0, f1, 0.12)
+        cam = _cs_cam(scene, 10.6, -0.35, 5.0, f0, f1)
         S._dof(cam, you.root, 9.0)
     else:  # "escape": they give up and go; you dig on and come out far away, behind a bush
         sold = _soldiers([(9.4, 1.2), (10.6, 1.9), (11.8, 1.3)], f0, math.radians(-90))
         for i, s in enumerate(sold):
             s.walk(at(0.06) + 3 * i, at(0.5), (9.4 + 1.2 * i, 1.2 + 0.4 * (i % 2)), (-0.5 + 1.2 * i, -2.5), fps)
-        C._bubble("hd_b_bye", (10.6, 1.9, 2.3), "?", at(0.04), "#7b52c9")
+        C._bubble("hd_b_bye", (10.6, 1.9, 2.0), "?", at(0.04), "#7b52c9")
         W.spheres(
             "hd_bush",
             F.tex_mat("hd_bush", "#3f8f3a", "#2e6f2b", scale=8.0, rough=0.8, bump=0.3),
@@ -634,7 +641,11 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         set_interpolation(you.root, "LINEAR", "location")
         F.dig_motion(you, at(0.42), at(0.78))
         you.wave(at(0.82), at(0.98))
-        cam = _camera(scene, (12.0, -6.0, 0.2), (12.0, 0.6, -0.6), 20, f0, f1, 0.12)
+        rig = P._empty("hd_pan", (11.6, 0, -0.3))  # the camera keeps up with you as you dig out
+        key(rig, "location", at(0.42), (11.6, 0, -0.3))
+        key(rig, "location", at(0.8), (13.3, 0, -0.3))
+        d = 5.0 / 2 * 30.0 / 18.0
+        cam = _camera(scene, (0, 0.6 - d, 0.12), (0, 0.6, 0), 30, f0, f1, follow=rig)
         S._dof(cam, you.root, 9.0)
     _detail_everyone()
     del fps
