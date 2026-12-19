@@ -21,6 +21,7 @@ from mathutils import Vector
 from render_engines.cinematic.character import build_character
 from render_engines.core.blender.animation import key, set_interpolation
 from render_engines.custom import cookies as C
+from render_engines.custom import decor as DC
 from render_engines.custom import finish as F
 from render_engines.custom import parts as P
 from render_engines.custom import santa as S
@@ -439,6 +440,15 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     _ground(stage, at)
     _frames(stage)
     _pot(stage, at)
+    # Dec 19, the owner: "añade más elementos a la casa": furniture and life in every room, a garden behind the
+    # cut, and things buried in the soil face (never in front of any opening of any stage).
+    DC.house()
+    DC.garden(6.4, 22.0, skip_x=((6.8, 8.4), (9.0, 12.0), (13.0, 15.0)))
+    tz0, tz1 = TUN_Z
+    avoid = [(SHAFT[0], SHAFT[1], tz0, 0.0), (SHAFT[0], EXIT[0], tz0, tz1), (EXIT[0], EXIT[1], tz0, 0.0),
+             (POT_X - 0.06, POT_X + 0.06, tz1, 0.0), (PIT[0], PIT[1], PIT[2], tz0)]  # fmt: skip
+    DC.underground(-16.0, 20.0, -4.5, -0.25, FRONT[0], avoid, roots_x=((6.3, 20.0), (-16.0, -6.3)), frames=(f0, f1),
+                   focus=(2.5, 15.5))  # fmt: skip
     for ob in bpy.data.objects:
         if ob.name.startswith(("ck_kitchen", "ck_living", "ck_bedroom", "ck_hall")) and ob.type == "MESH":
             P._bevel(ob, 0.012)
