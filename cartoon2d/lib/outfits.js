@@ -113,6 +113,29 @@ const JOBS = {
       const blade = s => `<g transform="rotate(${s * a})"><path d="M0 0 L88 -6 L90 4Z" fill="#cfd6de" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><circle cx="-22" cy="${s * 14}" r="13" fill="none" stroke="#d83a3a" stroke-width="7"/></g>`;
       return S(p[0], p[1], 1, `<g transform="scale(${f},1) rotate(-30)">${blade(1)}${blade(-1)}<circle r="5" fill="${K}"/></g>`); },
   },
+  // Dec 20: a PE coach. Afro hair (rig2 'afro') under a red sweatband, a blue tracksuit with a zip and white
+  // stripes, a whistle on a lanyard, a clipboard in the right hand. make({band:false, whistle:false}) leaves pieces
+  // off (the episode's robot takes them); the loose pieces are drawn with band(), whistle(), stopwatch(), clipboard().
+  coach: (() => {
+    const band = () => `<path d="M-156 -112 Q0 -170 156 -112 L152 -80 Q0 -136 -152 -80Z" fill="#e8393b" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M-150 -98 Q0 -152 150 -98" stroke="#fff" stroke-width="7" fill="none"/>`;
+    const whistle = (x = 0, y = 0, s = 1, r = 0) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><rect x="-26" y="-14" width="40" height="28" rx="13" fill="#d7dde4" stroke="${K}" stroke-width="5"/>
+      <rect x="8" y="-14" width="28" height="13" rx="4" fill="#d7dde4" stroke="${K}" stroke-width="5"/><circle cx="-8" cy="0" r="5" fill="${K}"/><circle cx="-30" cy="-12" r="7" fill="none" stroke="${K}" stroke-width="4"/></g>`;
+    const stopwatch = (x = 0, y = 0, s = 1, r = 0, T = 0) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><rect x="-8" y="-46" width="16" height="12" rx="3" fill="#9aa6b2" stroke="${K}" stroke-width="4"/>
+      <circle r="34" fill="#ffd23b" stroke="${K}" stroke-width="6"/><circle r="24" fill="#fff" stroke="${K}" stroke-width="3"/>
+      <path d="M0 0 L${Math.sin(T * 6) * 18} ${-Math.cos(T * 6) * 18}" stroke="#e8393b" stroke-width="4" stroke-linecap="round"/><circle r="3" fill="${K}"/></g>`;
+    const clipboard = (x = 0, y = 0, s = 1, r = 0) => `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})"><rect x="-40" y="-54" width="80" height="104" rx="8" fill="#b87a3e" stroke="${K}" stroke-width="6"/>
+      <rect x="-30" y="-40" width="60" height="80" fill="#fff"/><path d="M-20 -24 h40 M-20 -10 h40 M-20 4 h26 M-20 18 h34" stroke="#8a9aaa" stroke-width="4"/>
+      <rect x="-18" y="-62" width="36" height="16" rx="5" fill="#9aa6b2" stroke="${K}" stroke-width="5"/></g>`;
+    const make = (o = {}) => ({ shirt: '#2f6fd6', hair: 'afro', hairc: '#2a1a10',
+      hat: o.band === false ? undefined : band,
+      chest: (n, h) => `<path d="M${n[0]} ${n[1] + 4} V${h[1] + 6}" stroke="#fff" stroke-width="6"/><path d="M${n[0]} ${n[1] + 4} V${h[1] + 6}" stroke="${K}" stroke-width="2" stroke-dasharray="4 5"/>
+        <rect x="${n[0] - 7}" y="${n[1] + 40}" width="14" height="22" rx="4" fill="#d7dde4" stroke="${K}" stroke-width="3"/>
+        <path d="M${n[0] - 50} ${n[1] + 20} L${h[0] - 52} ${h[1]} M${n[0] + 50} ${n[1] + 20} L${h[0] + 52} ${h[1]}" stroke="#fff" stroke-width="9" opacity=".9"/>
+        ${o.whistle === false ? '' : `<path d="M${n[0] - 30} ${n[1] - 2} L${n[0] - 4} ${n[1] + 66} M${n[0] + 30} ${n[1] - 2} L${n[0] + 4} ${n[1] + 66}" stroke="#e8393b" stroke-width="5"/>${whistle(n[0] + 4, n[1] + 80, 0.9, 20)}`}` });
+    return { voice: ['af_sarah', 1.05, 'en-us', 0.97, 1.0], make, style: make(), band, whistle, stopwatch, clipboard,
+      prop: (p, f) => clipboard(p[0] + 20 * f, p[1] - 30, 1, 10 * f) };
+  })(),
   zookeeper: {
     voice: ['am_adam', 1.0, 'en-us', 1.0, 1.0],
     style: { shirt: '#8a9a4a', hair: 'bald', stache: 0, glasses: 0,

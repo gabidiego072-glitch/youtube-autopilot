@@ -158,7 +158,10 @@ function draw(st) {
   const sleeves = arms.map((a, i) => { const sh = shoulder(i ? 1 : -1); const m = [sh[0] + (a.j[0] - sh[0]) * 0.45, sh[1] + (a.j[1] - sh[1]) * 0.45];
     const c = (i ? 1 : -1) === backX ? shade(SHIRT, 0.86) : SHIRT;
     return `<path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${c}" stroke-width="28" stroke-linecap="round"/>`; }).join('');
-  const shoes = legs.map(l => `<g transform="translate(${l.e[0]},${l.e[1]})"><path d="M${-18 * f} -6 h${44 * f} q${10 * f} 0 ${10 * f} 10 v4 h${-56 * f} q0 -14 2 -14z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/></g>`).join('');
+  // st.bare = 0 | 1: that foot has lost its shoe (a sock)
+  const shoes = legs.map((l, i) => `<g transform="translate(${l.e[0]},${l.e[1]})">${st.bare === i
+    ? `<path d="M${-12 * f} -8 h${30 * f} q${12 * f} 0 ${12 * f} 9 v3 h${-44 * f} q0 -12 2 -12z" fill="#f2efe4" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${-12 * f} -2 h${8 * f}" stroke="#ff7f8f" stroke-width="5"/>`
+    : `<path d="M${-18 * f} -6 h${44 * f} q${10 * f} 0 ${10 * f} 10 v4 h${-56 * f} q0 -14 2 -14z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`}</g>`).join('');
   const H = st.hands || {};
   const handsSvg = arms.map((a, i) => hand(a.e, a.A, H[i ? 'r' : 'l'] || 'mitt', f)).join('');
   const head = face(hc, (P.torso + P.head) * f, st, f, id);
@@ -179,9 +182,47 @@ function face(c, tilt, st, f, id) {
     hair = `<path d="M${-92 * f} -70 q${-80 * f} 10 ${-70 * f + w} 110 q${-40 * f} -30 ${-20 * f} -110z" fill="${SY.hairc || '#3a2418'}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`;
     front = `<path d="M-121 -40 Q-110 -126 0 -125 Q110 -126 121 -40 Q60 -100 -10 -78 Q-70 -100 -121 -40z" fill="${SY.hairc || '#3a2418'}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
       <path d="M-40 -110 q30 -10 60 -4" stroke="#6b4a36" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <path d="M${-70 * f} -112 l-26 -22 l4 36z M${-70 * f} -112 l26 -22 l-4 36z" fill="#ff4f8b" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`; }
+      ${st.nobow ? '' : `<path d="M${-70 * f} -112 l-26 -22 l4 36z M${-70 * f} -112 l26 -22 l-4 36z" fill="#ff4f8b" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`}`; }
+  // Dec 20: volume hair styles for guests (afro, bun, curly, bob) and a beard. They follow through: `hairBob`
+  // (-1..1, e.g. from a jump or a jog) squashes and stretches the volume, `hairLag` sways it, and it breathes a little.
+  if (hs === 'afro' || hs === 'bun' || hs === 'curly' || hs === 'bob') {
+    const HC = SY.hairc || '#2b1d14', HL = shade(HC, 2.2), bob = (st.hairBob || 0) + Math.sin(t * 3.1) * 0.02;
+    const vol = (svg, ay = 40) => `<g transform="translate(0,${ay}) skewX(${lag * 0.35}) scale(${1 - bob * 0.07},${1 + bob * 0.1}) translate(0,${-ay})">${svg}</g>`;
+    // a cloud of bumps along an elliptic arc: thick dark circles first, the fills on top, so it reads as one outlined mass
+    const cloud = (cx, cy, rx, ry, n, r, a0, a1, fillMid = true) => {
+      const P = [...Array(n)].map((_, k) => { const a = rad(a0 + (a1 - a0) * k / (n - 1)); return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry, r * (0.88 + 0.12 * ((k * 5) % 3))]; });
+      return `<g stroke="${K}" stroke-width="16">${P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${K}"/>`).join('')}</g>
+        ${P.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="${HC}"/>`).join('')}${fillMid ? `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${HC}"/>` : ''}`; };
+    const curlMarks = pts => pts.map(([x, y, a]) => `<path transform="translate(${x},${y}) rotate(${a})" d="M-9 4 q0 -12 10 -11 q9 2 6 10" stroke="${HL}" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`).join('');
+    // the fringe over the forehead: a scalloped lower edge (curls hanging down) or a straight cut
+    const fringe = (y0, bumps, depth) => { let d = `M-125 -26 Q-122 -134 0 -136 Q122 -134 125 -26 Q116 ${y0 + 20} 100 ${y0}`; const step = 200 / bumps;
+      for (let k = 0; k < bumps; k++) { const xa = 100 - k * step; d += ` Q${xa - step / 2} ${y0 + depth} ${xa - step} ${y0}`; }
+      return `<path d="${d} Q-116 ${y0 + 20} -125 -26Z" fill="${HC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>`; };
+    if (hs === 'afro') {
+      hair = vol(cloud(0, -46, 150, 136, 13, 50, -205, 25) + curlMarks([[-120, -40, -30], [-80, -150, 10], [10, -178, 0], [96, -150, 30], [140, -46, 70], [-40, -120, 0], [60, -110, 20]]));
+      front = vol(fringe(-98, 6, 16));
+    }
+    if (hs === 'bun') {
+      const sway = Math.sin(t * 2.6) * 3 + lag * 0.6;
+      hair = vol(`<circle cx="${sway}" cy="-158" r="50" fill="${HC}" stroke="${K}" stroke-width="8"/><path d="M${sway - 30} -170 q24 -18 50 -2" stroke="${HL}" stroke-width="6" fill="none" stroke-linecap="round"/>`, -110);
+      front = `<path d="M-121 -40 Q-110 -128 0 -128 Q110 -128 121 -40 Q70 -110 0 -104 Q-70 -110 -121 -40z" fill="${HC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M-30 -122 q30 -8 64 0" stroke="${HL}" stroke-width="6" fill="none" stroke-linecap="round" opacity=".8"/>
+        <ellipse cx="${sway * 0.5}" cy="-118" rx="30" ry="10" fill="${SY.band || '#ff4f8b'}" stroke="${K}" stroke-width="5"/>`;
+    }
+    if (hs === 'curly') {
+      hair = vol(cloud(0, -10, 128, 112, 7, 34, -210, 30, false));
+      front = vol(cloud(0, -24, 112, 104, 9, 30, -168, -12, false) + curlMarks([[-90, -82, -20], [-40, -122, 0], [20, -128, 10], [78, -96, 30]]));
+    }
+    if (hs === 'bob') {
+      hair = vol(`<path d="M-142 -30 Q-152 -156 0 -158 Q152 -156 142 -30 L150 72 Q128 92 100 76 L-100 76 Q-128 92 -150 72Z" fill="${HC}" stroke="${K}" stroke-width="8" stroke-linejoin="round"/>`);
+      front = `<path d="M-127 -20 Q-124 -140 0 -142 Q124 -140 127 -20 Q120 -84 102 -96 Q50 -88 0 -96 Q-50 -88 -102 -96 Q-120 -84 -127 -20Z" fill="${HC}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M-50 -128 q40 -12 90 -2" stroke="${HL}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>`;
+    }
+  }
   if (hs === 'bald') front = `<path d="M-127 -6 q-8 -52 22 -74 q-6 32 4 66z M127 -6 q8 -52 -22 -74 q6 32 -4 66z" fill="#8f8f8f" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M-50 -98 q24 -14 52 -10" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>`;
+  if (SY.beard) front += `<path d="M-126 -6 Q-128 112 0 140 Q128 112 126 -6 Q116 40 92 52 Q70 104 0 106 Q-70 104 -92 52 Q-116 40 -126 -6Z" fill="${SY.beard}" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M-60 118 q16 8 30 6 M30 124 q18 -2 32 -10" stroke="${shade(SY.beard, 1.8)}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
   const closed = F.closed || 0;
   const sn = st.sneeze || 0; // 0..1: the build-up (ah... ah...), above 1: the CHOO
   const eye = (cx, side) => {

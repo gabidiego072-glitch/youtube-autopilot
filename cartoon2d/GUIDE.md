@@ -24,7 +24,8 @@ and moves to 2D only if the owner says so.
   the punchline, and handheld drift. Add motion blur on fast moves, depth-of-field on close
   backgrounds, a vignette and a warm grade.
 - **Captions:** in Luckiest Guy, 3 words at a time, with a pop on the current word in the
-  speaker's colour. Keep them at y≈1470, never over faces, and auto-fit to the width.
+  speaker's colour. Keep them at the top (y≈330 since Dec 17; y≈1470 covered short or low
+  faces), never over faces, and auto-fit to the width.
 - **Sound:** voices from Kokoro (one voice per character, kids pitched up). Write an original
   score in `audio.py` that follows the mood of each shot: mystery, playful groove, record-stop
   silence, punchline hit, warm ending button. Put SFX **on the exact frame** of each action
@@ -41,7 +42,7 @@ and moves to 2D only if the owner says so.
   librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
   - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16), mail carrier (Dec 17),
-    house painter (Dec 18), barber (Dec 19).
+    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20).
 - **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
   at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
   backlog below (or something better you notice in the stills). Test it with a pose/expression
@@ -52,8 +53,8 @@ and moves to 2D only if the owner says so.
       pinch, thumbs-up, peace, open palm facing the camera.
     - A 3/4 head turn, a body turn and a profile walk, plus a proper run cycle with lean and
       squash-and-stretch on the foot plants.
-    - Body types and heights per character (tall, short, round), different shoes, and more hair
-      styles (curly, bun, afro, bob, beard) for guests.
+    - Body types and heights per character (tall, short, round) and different shoes. (Hair
+      styles done Dec 20; still to do: long straight hair, braids, a moustache.)
     - Richer faces: more mouth shapes per sound, eye highlights, squint, a wink, tears, puffed
       cheeks, tongue-out, sleepy lids, angry vein, a sparkle grin.
     - Secondary motion: hair, scarf, clothes and props follow through and settle; anticipation
@@ -74,6 +75,13 @@ and moves to 2D only if the owner says so.
       and above 1 (the CHOO: eyes squeezed into chevrons, scrunched brows, a wide-open mouth); pair it with
       `sneezePose` in the episode (head back, then a snap forward). New guest outfit `JOBS.barber` (slick hair
       drawn as a hat so `nocap` makes him bald, striped waistcoat, bow tie, comb; snipping scissors prop).
+    - Dec 20: volume hair styles for guests `hair: 'afro' | 'bun' | 'curly' | 'bob'` (`style.hairc` colour,
+      `style.band` for the bun band) and a beard (`style.beard` colour). The hair follows through: `hairBob`
+      (-1..1) squashes and stretches it on jumps and landings, `hairLag` sways it, and it breathes a little.
+      Also `nobow` (Zoe without her bow) and `bare: 0|1` (that foot in a sock, the shoe off). New guest outfit
+      `JOBS.coach` (afro, red sweatband, blue tracksuit, whistle on a lanyard; clipboard and stopwatch props;
+      `make({band, whistle})` leaves pieces off). Tested on a pose/face sheet: Max and Zoe on-model.
+      New background `backgrounds/school_field_*` (school sports field).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
