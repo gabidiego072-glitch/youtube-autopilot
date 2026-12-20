@@ -13,6 +13,7 @@ import re
 from app.content.profile import CHANNEL_CONCEPT
 from app.core.errors import ProviderError
 from app.services.ai.base import AIProvider
+from app.services.audio.synth import SFX
 from app.services.scenes.objects import design_object
 from app.services.scenes.recipes import (
     BUILDERS,
@@ -432,7 +433,16 @@ def assemble(
         )
         takes[recipe] = takes.get(recipe, 0) + 1
         if recipe == "custom":  # the hand-written scene module and its parameters, from the script's shot
-            spec["custom"] = {"module": pick.get("module", ""), "params": dict(pick.get("params") or {})}
+            params = dict(pick.get("params") or {})
+            spec["custom"] = {"module": pick.get("module", ""), "params": params}
+            d = spec[
+                "duration_seconds"
+            ]  # sounds the script asks for (Dec 20: sounds, not text bubbles), at shares of d
+            spec["sfx"] = [
+                {"type": e["type"], "at": round(float(e["at"]) * d, 3)}
+                for e in params.pop("sfx", [])
+                if isinstance(e, dict) and e.get("type") in SFX and 0 <= float(e.get("at", -1)) < 1
+            ]
         spec["pick"] = dict(pick)
         if not spec.get("look"):  # the illustrated look of the reference videos, unless the story asks for x-ray
             spec["look"] = "toon"  # what the director chose, to plan this scene again if it fails the check

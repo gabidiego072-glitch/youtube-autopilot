@@ -42,7 +42,13 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.6
+                }
+              ]
             }
           },
           "cold_open": true
@@ -68,7 +74,17 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.08
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.3
+                }
+              ]
             }
           }
         },
@@ -99,7 +115,33 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "whoosh",
+                  "at": 0.08
+                },
+                {
+                  "type": "pop",
+                  "at": 0.35
+                },
+                {
+                  "type": "pop",
+                  "at": 0.47
+                },
+                {
+                  "type": "pop",
+                  "at": 0.59
+                },
+                {
+                  "type": "pop",
+                  "at": 0.71
+                },
+                {
+                  "type": "chime",
+                  "at": 0.78
+                }
+              ]
             }
           }
         },
@@ -130,7 +172,17 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "heartbeat",
+                  "at": 0.12
+                },
+                {
+                  "type": "swish",
+                  "at": 0.45
+                }
+              ]
             }
           }
         },
@@ -161,7 +213,25 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "click",
+                  "at": 0.05
+                },
+                {
+                  "type": "click",
+                  "at": 0.2
+                },
+                {
+                  "type": "swish",
+                  "at": 0.55
+                },
+                {
+                  "type": "chime",
+                  "at": 0.8
+                }
+              ]
             }
           }
         },
@@ -192,7 +262,21 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "creak",
+                  "at": 0.18
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.4
+                },
+                {
+                  "type": "creak",
+                  "at": 0.78
+                }
+              ]
             }
           }
         },
@@ -223,7 +307,17 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.48
+                },
+                {
+                  "type": "pop",
+                  "at": 0.56
+                }
+              ]
             }
           }
         },
@@ -254,7 +348,21 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "click",
+                  "at": 0.02
+                },
+                {
+                  "type": "creak",
+                  "at": 0.3
+                },
+                {
+                  "type": "impact",
+                  "at": 0.5
+                }
+              ]
             }
           }
         },
@@ -279,7 +387,13 @@
               "outlines": false,
               "soft": true,
               "polish": false,
-              "samples": 16
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.5
+                }
+              ]
             }
           }
         }

@@ -15,7 +15,6 @@ from mathutils import Vector
 
 from render_engines.cinematic.character import build_character
 from render_engines.core.blender.animation import key, set_interpolation
-from render_engines.custom import cookies as C
 from render_engines.custom import look as L
 from render_engines.custom import parts as P
 from render_engines.custom import real as R
@@ -705,7 +704,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         you = build_character("hero", HERO_COLOURS, (2.2, 1.6, 0.0), facing_deg=150, hat=False, scale=0.78)
         you.set_yaw(at(0.45), math.radians(170), turn_frames=8)
         you.look_at(at(0.45), (WARD[0] + 0.9, RD, 1.2), duration=10)
-        C._bubble("gm_b_idea", (2.2, 1.6, 1.75), "!", at(0.62), "#e91e63")
         dad = build_character("dad", DAD, (door_mid - 1.3, RD + 1.0, 0.0), facing_deg=-90, hat=False)
         dad.walk(f0, at(0.75), (door_mid - 1.3, RD + 1.0, 0), (door_mid + 1.3, RD + 1.0, 0), fps)
         cam = _cam(scene, (2.35, -0.2, 1.45), (2.3, 3.2, 0.62), 17, f0, f1, 0.1, you.neck)
@@ -726,7 +724,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         )  # fmt: skip
         basket.parent = you.root
         basket.location = (0, 0.42, 0.52)
-        C._bubble("gm_b_shh", (door_mid + 0.6, RD + 1.0, 1.7), "...", at(0.35), "#455a64")
         dad = build_character("dad", DAD, (door_mid + 1.0, RD + 1.4, 0.0), facing_deg=-60, hat=False)
         key(dad.neck, "rotation_euler", f0, (math.radians(25), 0, 0))  # reading his phone
         dad.raise_arm(f0, f0 + 2, "R", hold=f1 - f0)
@@ -813,7 +810,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         key(dad.root, "location", at(0.7), (door_mid + 0.05, RD + 0.12, 0))
         key(dad.root, "location", at(0.82), (door_mid + 0.1, RD + 0.6, 0))
         dad.look_at(at(0.35), (RW - 0.55, 2.5, 0.5), duration=10)
-        C._bubble("gm_b_zz", (RW - 0.55, 2.6, 1.15), "zZ", at(0.42), "#3949ab")
         _point("gm_check_wedge", (door_mid, RD + 0.3, 1.6), 60, (1.0, 0.8, 0.55), 0.2)
         cam = _cam(scene, (1.3, 0.2, 1.3), (RW - 1.0, 3.2, 0.62), 20, f0, f1, 0.1)
     elif stage == "cable":  # the cable across the floor would give you away: you run it along the wall
@@ -840,8 +836,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             key(dad.root, "location", at(0.46), (door_mid - 0.05, RD - 0.05, 0))
             key(dad.arms["L"], "rotation_euler", at(0.46), (math.radians(35), 0, math.radians(-25)))
             key(dad.neck, "rotation_euler", at(0.46), (math.radians(6), 0, math.radians(-8)))
-            C._bubble("gm_b_caught", (cx - 0.25, y0 - 0.7, 1.85), "!", at(0.52), "#e53935")
-            C._bubble("gm_b_dad", (door_mid - 0.1, RD - 0.1, 2.25), "?", at(0.56), "#3949ab")
             _point("gm_dad_face", (door_mid - 0.5, RD - 1.0, 1.75), 45, (1.0, 0.9, 0.8), 0.4)
             wide = _cam(scene, (2.35, -0.1, 1.6), (2.3, 3.3, 0.62), 17, f0, at(0.5), 0.06, you.neck)
             close = _cam(
@@ -867,7 +861,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             pads.parent = None
             for k in range(3):
                 _typing(you, f0 + k, f1, 5)
-            C._bubble("gm_b_gg", (cx + 0.45, y0 - 0.75, 2.0), "GG", at(0.55), "#43a047")
             _point("gm_end_fill", (cx + 0.6, y0 - 2.0, 1.8), 30, (0.9, 0.85, 1.0), 0.6)
             cam = _cam(scene, (2.1, 0.2, 1.5), (cx + 0.45, y0 - 0.5, 0.85), 22, f0, f1, 0.14, you.neck, 4.0)
     if stage in ("hook", "sneak", "check", "light", "noise", "cable") and not built:
