@@ -1,5 +1,292 @@
 [
   {
+    "premise": "¿Qué pasaría si te montaras una SALA DE JUEGOS secreta… sin que tu padre te pillara? 🎮",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si escondes una sala de juegos… de tu padre.",
+    "angle": "Tu cuarto por la noche, cortado como una maqueta. Metes la pantalla en el cesto de la ropa; vacías el armario y dentro montas un rincón para jugar con luces LED; la luz sale por debajo de la puerta y pones una toalla; las teclas hacen clic y pones una alfombrilla blanda y cascos; tu padre se asoma pero en la cama hay cojines con tu forma; pasas el cable pegado a la pared (seguro, nunca bajo la alfombra); una noche subes el volumen y tu padre abre la puerta… y en vez de castigarte se sienta a jugar contigo.",
+    "science_basis": "La luz se escapa por las rendijas; lo blando absorbe el sonido.",
+    "notes": "Hand-made world (render_engines/custom/gaming.py) and script by Claude (Dec 20). Idea of the owner (a hide-out story: obstacle, solution, until you are caught); new on both channels; story our own; wholesome ending.",
+    "script": {
+      "title_question": "¿Qué pasaría si te montaras una SALA DE JUEGOS secreta… sin que tu padre te pillara? 🎮",
+      "hook": "Esto pasa si escondes una sala de juegos… de tu padre.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "¿Castigo? No… ¡se sienta a jugar contigo! Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "3D soft, a kid's bedroom at night cut open like a doll's house, a wardrobe turned into a glowing play corner (purple and cyan LEDs), the warm hall behind the door, dad in a brown jumper, you in orange",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "wide front views of the room, close ups on the door gap, the keyboard and your face",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si escondes una sala de juegos… de tu padre.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Esto pasa si escondes una sala de juegos… de tu padre.",
+          "claims": [],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "hook",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Metes la pantalla en casa… escondida en el cesto de la ropa.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Metes la pantalla en casa… escondida en el cesto de la ropa.",
+          "claims": [],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "sneak",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Vacías el armario… y dentro montas tu rincón para jugar.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Vacías el armario… y dentro montas tu rincón para jugar.",
+          "claims": [
+            {
+              "text": "Dentro de un armario grande caben una mesa estrecha y una silla.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "setup",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Pero la luz se ve por debajo de la puerta… así que pones una toalla.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Pero la luz se ve por debajo de la puerta… así que pones una toalla.",
+          "claims": [
+            {
+              "text": "La luz se escapa por cualquier rendija; una tela gruesa la tapa.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "light",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Las teclas hacen clic… y pones una alfombrilla blanda y cascos.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Las teclas hacen clic… y pones una alfombrilla blanda y cascos.",
+          "claims": [
+            {
+              "text": "Lo blando absorbe el sonido de los golpes.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "noise",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Tu padre se asoma… pero en tu cama hay cojines con tu forma.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Tu padre se asoma… pero en tu cama hay cojines con tu forma.",
+          "claims": [
+            {
+              "text": "En la penumbra, unos cojines bajo el edredón parecen una persona dormida.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "check",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "El cable cruzaba el cuarto… así que lo pasas pegado a la pared.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "El cable cruzaba el cuarto… así que lo pasas pegado a la pared.",
+          "claims": [
+            {
+              "text": "Un cable pegado a la pared no se ve y evita tropiezos; nunca debe ir bajo una alfombra.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "cable",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pero una noche se te olvidan los cascos… y tu padre abre la puerta.",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Pero una noche se te olvidan los cascos… y tu padre abre la puerta.",
+          "claims": [
+            {
+              "text": "El sonido de unos altavoces atraviesa una puerta cerrada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "caught",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "¿Castigo? No… ¡se sienta a jugar contigo! Y ahora ya sabes…",
+          "visual": "custom gaming",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "¿Castigo? No… ¡se sienta a jugar contigo! Y ahora ya sabes…",
+          "claims": [],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "gaming",
+            "params": {
+              "stage": "ending",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si tu casa tuviera PATAS GIGANTES? 😱",
     "language": "es",
     "style": "pov",
