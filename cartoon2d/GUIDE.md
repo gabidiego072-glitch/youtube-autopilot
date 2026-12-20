@@ -42,7 +42,7 @@ and moves to 2D only if the owner says so.
   librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
   - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16), mail carrier (Dec 17),
-    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20).
+    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20), firefighter (Dec 21).
 - **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
   at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
   backlog below (or something better you notice in the stills). Test it with a pose/expression
@@ -82,6 +82,11 @@ and moves to 2D only if the owner says so.
       `JOBS.coach` (afro, red sweatband, blue tracksuit, whistle on a lanyard; clipboard and stopwatch props;
       `make({band, whistle})` leaves pieces off). Tested on a pose/face sheet: Max and Zoe on-model.
       New background `backgrounds/school_field_*` (school sports field).
+    - Dec 21: eye emotions. `st.sparkle` (0..1+) gives big glossy pupils with two highlights and, above 0.3,
+      twinkling star glints round the eyes (wonder, "Wow! Can I try?"); `st.tears` (0..1) draws tear streams
+      under the eyes that grow with the value (the comic cry, stuck up the tree). Both live in `eye()`.
+      Tested on a pose/face sheet (`episodes/2026-12-21-yoyo-rescue/posesheet.jpg`). First use of
+      `JOBS.firefighter`. New background `backgrounds/firehouse_tree_*` (park, fire station, tall oak).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
