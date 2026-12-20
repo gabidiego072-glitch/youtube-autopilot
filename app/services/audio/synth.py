@@ -63,6 +63,24 @@ SFX = {
         "aevalsrc='(random(0)-0.5)*1.6*exp(-38*mod(t,0.33))+0.6*sin(2*PI*90*t)*exp(-50*mod(t,0.33))':d={d}",
         "lowpass=f=1100,highpass=f=60",
     ),
+    # Keyboard clicks (Dec 20): four sharp taps.
+    "click": (
+        0.8,
+        "aevalsrc='(random(0)-0.5)*1.8*exp(-90*mod(t,0.17))*lt(t,0.68)':d={d}",
+        "highpass=f=1500,lowpass=f=7000",
+    ),
+    # A door creaking open, slowly.
+    "creak": (
+        1.4,
+        "aevalsrc='0.5*sin(2*PI*(170+70*sin(2*PI*2.3*t))*t)*sin(PI*t/{d})+0.25*(random(0)-0.5)*sin(PI*t/{d})':d={d}",
+        "bandpass=f=650:w=1.6,aecho=0.6:0.4:40:0.2",
+    ),
+    # Something switching on: a quick rising blip.
+    "pop": (
+        0.6,
+        "aevalsrc='0.6*sin(2*PI*(420+1500*t)*t)*exp(-13*t)':d={d}",
+        "lowpass=f=4000",
+    ),
     # Soft bell for the ending.
     "chime": (
         2.5,
