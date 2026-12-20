@@ -8820,7 +8820,13 @@
               "stage": "hook",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.35
+                }
+              ]
             }
           },
           "cold_open": true
@@ -8851,7 +8857,13 @@
               "stage": "sleep",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "breath",
+                  "at": 0.4
+                }
+              ]
             }
           }
         },
@@ -8881,7 +8893,25 @@
               "stage": "hole",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "impact",
+                  "at": 0.14
+                },
+                {
+                  "type": "impact",
+                  "at": 0.29
+                },
+                {
+                  "type": "impact",
+                  "at": 0.44
+                },
+                {
+                  "type": "rumble",
+                  "at": 0.5
+                }
+              ]
             }
           }
         },
@@ -8911,7 +8941,25 @@
               "stage": "stairs",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "impact",
+                  "at": 0.15
+                },
+                {
+                  "type": "impact",
+                  "at": 0.35
+                },
+                {
+                  "type": "impact",
+                  "at": 0.55
+                },
+                {
+                  "type": "impact",
+                  "at": 0.75
+                }
+              ]
             }
           }
         },
@@ -8941,7 +8989,17 @@
               "stage": "grate",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.1
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.45
+                }
+              ]
             }
           }
         },
@@ -8971,7 +9029,25 @@
               "stage": "bell",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "whoosh",
+                  "at": 0.35
+                },
+                {
+                  "type": "chime",
+                  "at": 0.5
+                },
+                {
+                  "type": "chime",
+                  "at": 0.62
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.72
+                }
+              ]
             }
           }
         },
@@ -9001,7 +9077,25 @@
               "stage": "santa",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "rumble",
+                  "at": 0.08
+                },
+                {
+                  "type": "impact",
+                  "at": 0.35
+                },
+                {
+                  "type": "steps",
+                  "at": 0.42
+                },
+                {
+                  "type": "chime",
+                  "at": 0.82
+                }
+              ]
             }
           }
         },
@@ -9031,7 +9125,21 @@
               "stage": "caught",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "steps",
+                  "at": 0.08
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.45
+                },
+                {
+                  "type": "impact",
+                  "at": 0.5
+                }
+              ]
             }
           }
         },
@@ -9061,7 +9169,17 @@
               "stage": "morning",
               "outlines": true,
               "soft": true,
-              "polish": false
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.2
+                },
+                {
+                  "type": "whoosh",
+                  "at": 0.6
+                }
+              ]
             }
           }
         }
