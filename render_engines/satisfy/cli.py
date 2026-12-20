@@ -20,7 +20,6 @@ from render_engines.satisfy import funnel as FU  # noqa: E402
 from render_engines.satisfy import galton as G  # noqa: E402
 from render_engines.satisfy import jar as JA  # noqa: E402
 from render_engines.satisfy import liquids as L  # noqa: E402
-from render_engines.satisfy import pour as PO  # noqa: E402
 from render_engines.satisfy import press as PR  # noqa: E402
 from render_engines.satisfy import scale as SC  # noqa: E402
 from render_engines.satisfy import spiral as SP  # noqa: E402
@@ -102,8 +101,8 @@ if cmd == "bake":
         events, end = PR.impacts(900)
         PR.stage(seed, end)
         fps, count, extra = PR.FPS, facts["count"], {"things": facts["things"]}
-    elif kind in ("liquids", "pour"):
-        mod = L if kind == "liquids" else PO
+    elif kind == "liquids":
+        mod = L
         facts = mod.build(seed=seed, frames=900)
         events, end = mod.impacts(900)
         mod.stage(seed, end)
