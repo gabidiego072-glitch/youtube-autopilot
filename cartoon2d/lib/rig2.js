@@ -242,12 +242,19 @@ function face(c, tilt, st, f, id) {
     const clip = `e${id}_${side + 1}`;
     const lidY = -22 - ry + lid * 2 * ry;
     const pupil = F.star ? `<path transform="translate(${px},${py})" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4Z" fill="${K}"/><circle cx="${px}" cy="${py}" r="${r * 0.3}" fill="${K}"/><path transform="translate(${px + 5},${py - 6})" d="M0 -7 L2 -2 L7 0 L2 2 L0 7 L-2 2 L-7 0 L-2 -2Z" fill="#fff"/>`
+      : st.sparkle > 0 ? (() => { const sp = Math.min(1, st.sparkle), pr = r * (0.45 + 0.17 * sp); // sparkle eyes (Dec 21): big glossy pupils, two highlights
+          return `<circle cx="${px}" cy="${py}" r="${pr}" fill="${K}"/><circle cx="${px}" cy="${py + pr * 0.35}" r="${pr * 0.55}" fill="#3a5a8c" opacity="${0.7 * sp}"/>`
+            + `<circle cx="${px + pr * 0.32}" cy="${py - pr * 0.38}" r="${5 + 5 * sp}" fill="#fff"/><circle cx="${px - pr * 0.36}" cy="${py + pr * 0.3}" r="${2.2 + 2.5 * sp}" fill="#fff"/>`; })()
       : `<circle cx="${px}" cy="${py}" r="${r * 0.45}" fill="${K}"/><circle cx="${px + 5}" cy="${py - 6}" r="5" fill="#fff"/><circle cx="${px - 6}" cy="${py + 6}" r="2.2" fill="#fff"/>`;
     return `<clipPath id="${clip}"><ellipse cx="${cx}" cy="-22" rx="${r}" ry="${ry}"/></clipPath>
       <ellipse cx="${cx}" cy="-22" rx="${r}" ry="${ry}" fill="#fff"/>
       <g clip-path="url(#${clip})">${pupil}<rect x="${cx - r - 2}" y="${-22 - ry - 2}" width="${2 * r + 4}" height="${Math.max(0, lidY + ry + 22 + 2)}" fill="#f1efe6"/></g>
       <ellipse cx="${cx}" cy="-22" rx="${r}" ry="${ry}" fill="none" stroke="${K}" stroke-width="7"/>
-      ${lid > 0.08 ? `<path d="M${cx - r} ${lidY} Q${cx} ${lidY - 4} ${cx + r} ${lidY}" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>` : ''}` + brow;
+      ${lid > 0.08 ? `<path d="M${cx - r} ${lidY} Q${cx} ${lidY - 4} ${cx + r} ${lidY}" stroke="${K}" stroke-width="7" fill="none" stroke-linecap="round"/>` : ''}`
+      + (st.sparkle > 0.3 ? [0, 1].map(k => { const tw = 0.6 + 0.4 * Math.sin((t || 0) * 9 + k * 2 + side), sx = cx + side * (r + 8 + k * 14), sy = -22 - ry - 4 + k * 22, sz = (k ? 0.55 : 0.9) * tw * Math.min(1, st.sparkle);
+          return `<path transform="translate(${sx},${sy}) scale(${sz})" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4Z" fill="#fff6b0" stroke="${K}" stroke-width="3"/>`; }).join('') : '')
+      + (st.tears > 0 ? (() => { const u = Math.min(1, st.tears), y0 = -22 + ry * 0.7, len = 40 + 70 * u, w = 9 + 5 * u, wob = Math.sin((t || 0) * 12 + side) * 3; // tears (Dec 21): two little streams
+          return `<path d="M${cx - w / 2} ${y0} Q${cx - w + wob} ${y0 + len * 0.6} ${cx - w / 2 + wob} ${y0 + len} Q${cx + wob} ${y0 + len + 10} ${cx + w / 2 + wob} ${y0 + len} Q${cx + w + wob} ${y0 + len * 0.6} ${cx + w / 2} ${y0}Z" fill="#9fdcff" stroke="${K}" stroke-width="4" opacity="${0.4 + 0.6 * u}"/>`; })() : '') + brow;
   };
   const talk = st.talk || 0, vis = st.vis ?? 0.5;
   let m;
