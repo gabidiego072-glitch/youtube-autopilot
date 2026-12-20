@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 
+import bmesh
 import bpy
 
 from render_engines.custom import finish as F
@@ -366,6 +367,158 @@ def _shoes(prefix: str) -> None:
             ob.parent = hip
 
 
+# ---------------------------------------------------------------- the body (Dec 19: "even better graphics")
+
+
+def _loft(rings, top=None, bottom=None, seg: int = 32):
+    """A soft closed solid through cross-sections, top to bottom: rings = [(z, rx, ry, y_off, power, folds), ...]
+    (power > 2 squares the section off a little, folds = (amplitude, count, phase) for cloth bunching), capped by
+    a single point at z top / bottom (None: the first / last ring's z)."""
+    bm = bmesh.new()
+    loops = []
+    for z, rx, ry, yo, pw, folds in rings:
+        amp, count, phase = folds or (0.0, 0, 0.0)
+        loop = []
+        for k in range(seg):
+            a = 2 * math.pi * k / seg
+            c, s_ = math.cos(a), math.sin(a)
+            e = 2.0 / pw
+            wob = 1.0 + amp * math.sin(count * a + phase + 9.0 * z)
+            x = rx * wob * math.copysign(abs(c) ** e, c)
+            y = ry * wob * math.copysign(abs(s_) ** e, s_) + yo
+            loop.append(bm.verts.new((x, y, z)))
+        loops.append(loop)
+    for la, lb in zip(loops, loops[1:], strict=False):
+        for k in range(seg):
+            bm.faces.new((la[k], la[(k + 1) % seg], lb[(k + 1) % seg], lb[k]))
+    first, last = rings[0], rings[-1]
+    t = bm.verts.new((0.0, first[3], first[0] if top is None else top))
+    b = bm.verts.new((0.0, last[3], last[0] if bottom is None else bottom))
+    for k in range(seg):
+        bm.faces.new((t, loops[0][(k + 1) % seg], loops[0][k]))
+        bm.faces.new((b, loops[-1][k], loops[-1][(k + 1) % seg]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return bm
+
+
+def _reshape(ob, bm, location=None, scale=None) -> None:
+    """Give a body part a new mesh (same object, pivot, materials, modifiers and animation)."""
+    if ob is None or ob.type != "MESH":
+        bm.free()
+        return
+    me = bpy.data.meshes.new(f"{ob.name}_look")
+    bm.to_mesh(me)
+    bm.free()
+    for m in ob.data.materials:
+        me.materials.append(m)
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    ob.data = me
+    if location is not None:
+        ob.location = location
+    if scale is not None:
+        ob.scale = scale
+    if not any(md.type == "SUBSURF" for md in ob.modifiers):
+        md = ob.modifiers.new("smooth", "SUBSURF")
+        md.levels = md.render_levels = 1
+
+
+def _torso_rings():
+    """A sweater/T-shirt body hanging from the neck: sloping shoulders, a little chest, a waist and a hem."""
+    sq, fold = 2.6, (0.012, 7, 0.4)
+    return [
+        (0.0, 0.088, 0.072, 0.0, 2.0, None),
+        (-0.02, 0.13, 0.095, 0.0, 2.2, None),
+        (-0.055, 0.195, 0.118, 0.002, sq, None),
+        (-0.1, 0.232, 0.133, 0.004, sq, None),
+        (-0.16, 0.236, 0.14, 0.008, sq, None),
+        (-0.24, 0.222, 0.142, 0.01, 2.5, None),
+        (-0.32, 0.204, 0.133, 0.006, 2.4, None),
+        (-0.4, 0.19, 0.126, 0.002, 2.3, fold),
+        (-0.47, 0.195, 0.128, 0.0, 2.3, fold),
+        (-0.53, 0.203, 0.133, 0.0, 2.3, (0.008, 9, 1.0)),
+        (-0.56, 0.19, 0.124, 0.0, 2.2, None),
+    ]
+
+
+def _body(prefix: str, uniform: bool) -> None:
+    """Shaped clothes instead of a ball and tubes: a sweater body with shoulders, sleeves that taper to a cuff,
+    forearms with a wrist, trousers with seat, knees, a bit of bagginess and folds at the ankle, a neck that sits in
+    the collar. Every part keeps its object, so walking, digging, sitting and waving move it exactly as before."""
+    obs = bpy.data.objects
+    _reshape(obs.get(f"{prefix}_torso"), _loft(_torso_rings(), top=-0.006, bottom=-0.575))
+    _reshape(
+        obs.get(f"{prefix}_pelvis"),
+        _loft(
+            [
+                (0.14, 0.19, 0.124, 0.0, 2.3, None),
+                (0.06, 0.2, 0.133, -0.004, 2.3, None),
+                (-0.02, 0.197, 0.135, -0.01, 2.3, None),
+                (-0.08, 0.17, 0.118, -0.008, 2.2, None),
+            ],
+            bottom=-0.13,
+        ),
+        location=(0, 0, 0),
+        scale=(1, 1, 1),
+    )
+    neck = obs.get(f"{prefix}_neck_m")
+    if neck is not None:
+        _reshape(neck, _loft([(0.11, 0.048, 0.046, 0.0, 2.0, None), (0.0, 0.052, 0.05, 0.0, 2.0, None),
+                              (-0.05, 0.058, 0.055, 0.0, 2.0, None)]), location=(0, 0, 0))  # fmt: skip
+    for side in ("L", "R"):
+        sleeve = [
+            (0.03, 0.045, 0.044, 0.0, 2.0, None),
+            (0.0, 0.06, 0.058, 0.0, 2.0, None),
+            (-0.05, 0.063, 0.06, 0.0, 2.0, None),
+            (-0.13, 0.061, 0.059, 0.0, 2.0, (0.02, 5, 0.3)),
+            (-0.2, 0.062, 0.06, 0.0, 2.0, (0.025, 6, 1.1)),
+            (-0.235, 0.066, 0.063, 0.0, 2.0, None),
+        ]
+        _reshape(obs.get(f"{prefix}_arm_{side}"), _loft(sleeve, top=0.05, bottom=-0.24))
+        forearm = [
+            (-0.23, 0.05, 0.05, 0.0, 2.0, None),
+            (-0.3, 0.053, 0.051, 0.002, 2.0, None),
+            (-0.38, 0.047, 0.044, 0.0, 2.0, None),
+            (-0.46, 0.04, 0.036, 0.0, 2.0, None),
+            (-0.49, 0.039, 0.035, 0.0, 2.0, None),
+        ]
+        _reshape(obs.get(f"{prefix}_forearm_{side}"), _loft(forearm, bottom=-0.5), location=(0, 0, 0))
+        leg = [
+            (0.06, 0.07, 0.07, 0.0, 2.0, None),
+            (0.0, 0.094, 0.1, -0.004, 2.0, None),
+            (-0.09, 0.096, 0.1, 0.0, 2.0, None),
+            (-0.2, 0.089, 0.092, 0.002, 2.0, None),
+            (-0.33, 0.08, 0.083, 0.006, 2.0, (0.02, 5, 0.7)),
+            (-0.46, 0.078, 0.08, 0.0, 2.0, None),
+            (-0.56, 0.081, 0.083, 0.0, 2.0, (0.03, 6, 2.0)),
+            (-0.615, 0.085, 0.087, 0.0, 2.0, (0.02, 7, 0.4)),
+        ]
+        _reshape(obs.get(f"{prefix}_leg_{side}"), _loft(leg, top=0.1, bottom=-0.625))
+        hip = obs.get(f"{prefix}_hip_{side}")
+        if hip is not None:  # a sock between the trouser and the shoe
+            sock = W.cones(f"{prefix}_sock_{side}", _flat("look_sock", hex_to_linear("#f4f1ea"), 0.8),
+                           [(0, 0.01, -0.69, 0.046, 0.05, 0.08)], 20)  # fmt: skip
+            sock.parent = hip
+    torso = obs.get(f"{prefix}_torso")
+    if uniform and torso is not None:  # a soldier's shirt: belt and buckle, chest pockets with flaps, epaulettes
+        body = bpy.data.materials.get(f"{prefix}_body")
+        dark = _flat(f"{prefix}_strap", _shade(_rgb(body), 0.55) if body else hex_to_linear("#2e3a1e"), 0.6)
+        brass = P.mat("look_brass", "#c9a227", 0.35, metal=0.9)
+        _band(f"{prefix}_belt", dark, torso, -0.5, -0.455, 0.2, sy=0.675, sx=1.0)
+        buckle = P._mesh_object(f"{prefix}_buckle", [(brass, [((0, 0.136, -0.5), (0.06, 0.014, 0.05))])])
+        pockets = P._mesh_object(
+            f"{prefix}_pockets",
+            [(body or dark, [((sx * 0.09, 0.132, -0.26), (0.08, 0.016, 0.085)) for sx in (-1, 1)]),
+             (dark, [((sx * 0.09, 0.14, -0.19), (0.086, 0.02, 0.028)) for sx in (-1, 1)]
+                    + [((sx * 0.2, 0.0, -0.095), (0.07, 0.14, 0.016)) for sx in (-1, 1)])],
+        )  # fmt: skip
+        buttons = W.spheres(
+            f"{prefix}_buttons", brass, [(sx * 0.09, 0.152, -0.205, 0.008, 0.006, 0.008) for sx in (-1, 1)]
+        )
+        for ob in (buckle, pockets, buttons):
+            P._bevel(ob, 0.004) if ob is not buttons else None
+            ob.parent = torso
+
+
 # ---------------------------------------------------------------- one person, everyone
 
 
@@ -406,23 +559,27 @@ def person(prefix: str) -> None:
     _fabric(body)
     _fabric(legs, 300.0)
     _fabric(bpy.data.materials.get(f"{prefix}_accent"))
+    uniform = obs.get(f"{prefix}_helmet") is not None
+    _body(prefix, uniform)
     torso = obs.get(f"{prefix}_torso")
     if body is not None and torso is not None:
         trim = _flat(f"{prefix}_trim", _shade(_rgb(body), 0.72), 0.8)
         _fabric(trim, 520.0)
-        _collar(f"{prefix}_collar", trim, torso, -0.012)
-        _band(f"{prefix}_hem", trim, torso, -0.53, -0.5, 0.165, sy=0.68, sx=1.12)
+        collar = _collar(f"{prefix}_collar", trim, torso, -0.004)
+        collar.scale = (1.3, 1.1, 1.15)
+        if not uniform:
+            _band(f"{prefix}_hem", trim, torso, -0.56, -0.525, 0.205, sy=0.66, sx=1.0)
         for side in ("L", "R"):
             shoulder = obs.get(f"{prefix}_shoulder_{side}")
             if shoulder is not None:
-                _band(f"{prefix}_cuff_{side}", trim, shoulder, -0.245, -0.22, 0.069)
+                _band(f"{prefix}_cuff_{side}", trim, shoulder, -0.252, -0.222, 0.069)
     if legs is not None:
         roll = _flat(f"{prefix}_roll", _shade(_rgb(legs), 0.8), 0.85)
         _fabric(roll, 360.0)
         for side in ("L", "R"):
             hip = obs.get(f"{prefix}_hip_{side}")
             if hip is not None:
-                _band(f"{prefix}_rollup_{side}", roll, hip, -0.636, -0.592, 0.087)
+                _band(f"{prefix}_rollup_{side}", roll, hip, -0.642, -0.6, 0.091)
     _hands(prefix, skin)
     _shoes(prefix)
 
@@ -528,3 +685,56 @@ def polish(scene, bloom: float = 0.6, vignette: float = 0.12, saturation: float 
         tree.links.new(dark.outputs["Value"], mul.inputs[2])
         img = mul.outputs["Image"]
     tree.links.new(img, out.inputs["Image"])
+
+
+# ---------------------------------------------------------------- faces that act (Dec 20: "mejora las personitas")
+
+EXPRESSIONS = ("smile", "surprise", "laugh", "worried", "focus")
+
+
+def _open_mouth(prefix: str):
+    ob = bpy.data.objects.get(f"{prefix}_omouth")
+    if ob is None:
+        neck = bpy.data.objects.get(f"{prefix}_neck")
+        if neck is None:
+            return None
+        inside = _flat("look_mouth_inside", hex_to_linear("#4a1414"), 0.5)
+        ob = W.spheres(f"{prefix}_omouth", inside, [(0, 0, 0, 0.021, 0.012, 0.026)])
+        ob.parent = neck
+        ob.location = (0, 0.128, 0.112)
+        ob.scale = (0.001, 0.001, 0.001)
+    return ob
+
+
+def expression(prefix: str, frame: int, kind: str = "smile", hold: int = 0) -> None:
+    """Change a face from `frame` (after look.person ran on it): a smile, a surprised O mouth with raised brows,
+    a big open laugh, a worried look (brows up in the middle, small mouth), a focused look (brows down, lips
+    pressed). hold > 0 goes back to a smile after hold frames."""
+    smile, brow, mouth = (bpy.data.objects.get(f"{prefix}_{n}") for n in ("smile", "brow", "omouth"))
+    mouth = mouth or _open_mouth(prefix)
+    if smile is None or brow is None or mouth is None:
+        return
+    shapes = {  # smile scale, open mouth scale, brow lift (m) and brow tilt (rad)
+        "smile": ((1, 1, 1), (0.001, 0.001, 0.001), 0.0),
+        "surprise": ((0.001, 0.001, 0.001), (1.0, 1.0, 1.1), 0.016),
+        "laugh": ((1.15, 1, 1.1), (1.5, 1.0, 0.75), 0.008),
+        "worried": ((0.55, 1, 0.6), (0.001, 0.001, 0.001), 0.012),
+        "focus": ((0.7, 1, 0.35), (0.001, 0.001, 0.001), -0.008),
+    }
+    s_scale, m_scale, lift = shapes.get(kind, shapes["smile"])
+    base = brow.get("look_z", brow.location.z)
+    brow["look_z"] = base
+    for f, (ss, ms, lz) in ((frame, (s_scale, m_scale, lift)),) + (
+        ((frame + hold, shapes["smile"]),) if hold > 0 else ()
+    ):
+        if f - 3 > 0 and not (smile.animation_data and smile.animation_data.action):
+            for ob, v in ((smile, (1, 1, 1)), (mouth, mouth.scale[:]), (brow, None)):
+                if v is not None:
+                    ob.keyframe_insert("scale", frame=max(1, f - 3))
+            brow.keyframe_insert("location", frame=max(1, f - 3))
+        smile.scale = ss
+        smile.keyframe_insert("scale", frame=f)
+        mouth.scale = ms
+        mouth.keyframe_insert("scale", frame=f)
+        brow.location.z = base + lz
+        brow.keyframe_insert("location", frame=f)

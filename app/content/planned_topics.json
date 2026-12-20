@@ -815,6 +815,460 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si entraras EXCAVANDO en un museo… de noche? 🦖",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si entras a un museo… excavando un túnel.",
+    "angle": "Encuentras el diente que le falta al T-rex del museo de enfrente y, de noche, cavas un túnel desde tu cuarto por debajo de la calle para devolverlo. Esquivas una tubería, sales por el arenero de fósiles, ves los láseres con arena, te escondes de la cámara tras las columnas, vas más lento que un caracol ante el sensor, te haces la estatua ante el vigilante… pones el diente y se encienden las luces: el vigilante te da las gracias.",
+    "science_basis": "El polvo hace visible un láser; una columna tapa la vista de una cámara; un sensor de movimiento reacciona a los cambios rápidos.",
+    "notes": "Hand-made world (render_engines/custom/museum.py) and script by Claude (Dec 20). Idea of the owner (dig into a museum, get past each security system in a different way); story our own; nothing is stolen (you bring a tooth back); wholesome ending.",
+    "script": {
+      "title_question": "¿Qué pasaría si entraras EXCAVANDO en un museo… de noche? 🦖",
+      "hook": "Esto pasa si entras a un museo… excavando un túnel.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "¿Castigo? No… ¡el vigilante te da las gracias! Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "3D soft, cut open like an ant farm at night: your bedroom, the street with a blue water main under it, a museum hall with a T-rex skeleton, red lasers, a camera between marble columns, statues",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "square-on views of the cut underground, 3/4 views inside the museum, close ups on the T-rex's teeth",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si entras a un museo… excavando un túnel.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Esto pasa si entras a un museo… excavando un túnel.",
+          "claims": [],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "hook",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "rumble",
+                  "at": 0.05
+                },
+                {
+                  "type": "chime",
+                  "at": 0.55
+                }
+              ]
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Tienes el diente que le falta al T-rex… así que levantas la alfombra y cavas.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Tienes el diente que le falta al T-rex… así que levantas la alfombra y cavas.",
+          "claims": [],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "dig",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.04
+                },
+                {
+                  "type": "impact",
+                  "at": 0.2
+                },
+                {
+                  "type": "impact",
+                  "at": 0.5
+                },
+                {
+                  "type": "impact",
+                  "at": 0.75
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Una tubería de agua te corta el paso… y cavas por debajo.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Una tubería de agua te corta el paso… y cavas por debajo.",
+          "claims": [
+            {
+              "text": "Bajo las calles pasan tuberías de agua y cables.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "pipe",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "impact",
+                  "at": 0.13
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.3
+                },
+                {
+                  "type": "impact",
+                  "at": 0.55
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Sales en el arenero de los fósiles… sin tocar puertas ni ventanas.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Sales en el arenero de los fósiles… sin tocar puertas ni ventanas.",
+          "claims": [
+            {
+              "text": "Las alarmas de un edificio suelen vigilar puertas y ventanas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "sand",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "rumble",
+                  "at": 0.1
+                },
+                {
+                  "type": "pop",
+                  "at": 0.45
+                },
+                {
+                  "type": "chime",
+                  "at": 0.55
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Hay láseres invisibles… lanzas arena, se ven, y pasas por debajo.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Hay láseres invisibles… lanzas arena, se ven, y pasas por debajo.",
+          "claims": [
+            {
+              "text": "Un rayo láser se ve cuando hay polvo en el aire que refleja su luz.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "lasers",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.1
+                },
+                {
+                  "type": "whoosh",
+                  "at": 0.22
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.45
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Una cámara vigila la sala… y tú esperas tras la columna y corres.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Una cámara vigila la sala… y tú esperas tras la columna y corres.",
+          "claims": [
+            {
+              "text": "Una cámara no ve lo que hay detrás de una columna.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "camera",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "heartbeat",
+                  "at": 0.1
+                },
+                {
+                  "type": "whoosh",
+                  "at": 0.45
+                },
+                {
+                  "type": "breath",
+                  "at": 0.75
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "El sensor nota lo que se mueve rápido… así que vas más lento que un caracol.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "El sensor nota lo que se mueve rápido… así que vas más lento que un caracol.",
+          "claims": [
+            {
+              "text": "Los sensores de movimiento reaccionan a los cambios; si casi no te mueves, casi no cambias nada.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "sensor",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "breath",
+                  "at": 0.2
+                },
+                {
+                  "type": "click",
+                  "at": 0.5
+                },
+                {
+                  "type": "click",
+                  "at": 0.8
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Llega el vigilante con su linterna… y te quedas quieto como una estatua.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Llega el vigilante con su linterna… y te quedas quieto como una estatua.",
+          "claims": [
+            {
+              "text": "En la penumbra, una figura inmóvil en un pedestal parece una estatua más.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "guard",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.08
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.4
+                },
+                {
+                  "type": "breath",
+                  "at": 0.85
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pones el diente en su sitio… y se encienden todas las luces.",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "Pones el diente en su sitio… y se encienden todas las luces.",
+          "claims": [
+            {
+              "text": "Un diente de T-rex podía medir tanto como un plátano.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "caught",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "click",
+                  "at": 0.36
+                },
+                {
+                  "type": "impact",
+                  "at": 0.56
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.62
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "¿Castigo? No… ¡el vigilante te da las gracias! Y ahora ya sabes…",
+          "visual": "custom museum",
+          "duration_seconds": 2.8,
+          "scale": "interior",
+          "human_subject": "you",
+          "consequence": "¿Castigo? No… ¡el vigilante te da las gracias! Y ahora ya sabes…",
+          "claims": [],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "museum",
+            "params": {
+              "stage": "ending",
+              "outlines": false,
+              "soft": true,
+              "polish": false,
+              "samples": 16,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.3
+                },
+                {
+                  "type": "pop",
+                  "at": 0.62
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si tu casa tuviera PATAS GIGANTES? 😱",
     "language": "es",
     "style": "pov",
