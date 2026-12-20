@@ -39,7 +39,6 @@ KINDS = (
     "dominoes",
     "galton",
     "liquids",
-    "pour",
     "crush",
     "press",
     "cans",
@@ -59,7 +58,8 @@ KINDS = (
 CALENDAR = {
     "2026-12-02": "dominoes",
     "2026-12-03": "galton",
-    "2026-12-04": "pour",
+    # Dec 20, the owner: the poured-liquids kind ("pour", Dec 4) is removed from the engine for good; its
+    # hand-animated coils fell far below the quality of the real-physics kinds.
     "2026-12-05": "crush",
     "2026-12-06": "press",
     # Dec 6: "liquids" (balls sinking through hand-animated syrups) would look as fake as the pour the owner
@@ -640,33 +640,6 @@ def metadata(plan: dict) -> dict:
                 "3d animation",
                 "destruction",
                 "blender",
-            ],  # fmt: skip
-        }
-    if plan.get("kind") == "pour":
-        names = plan.get("liquids", ["peanut butter", "honey", "maple syrup", "water"])
-        titles = [
-            f"From {names[0]} to {names[-1]}: pouring 4 liquids, thick to runny 🍯",
-            f"Thickest to runniest: {', '.join(names)} 🍯",
-            f"Watch {names[1]} fold like a rope 🍯 (then {names[-1]})",
-        ]
-        return {
-            "title": titles[seed % len(titles)] + " #satisfying",
-            "description": (
-                f"{', '.join(names).capitalize()}: poured one after another, from the thickest to the runniest. "
-                "Thick ones stack up in coils, runny ones spread flat. 100% 3D, made with code. 🍯\n\n"
-                "#satisfying #oddlysatisfying #asmr #honey #shorts"
-            ),
-            "tags": [
-                "satisfying",
-                "oddly satisfying",
-                "pouring",
-                "honey",
-                "liquid",
-                "viscosity",
-                "asmr",
-                "relaxing",
-                "3d animation",
-                "honey coiling",
             ],  # fmt: skip
         }
     if plan.get("kind") == "liquids":
