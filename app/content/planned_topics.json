@@ -401,6 +401,420 @@
     }
   },
   {
+    "premise": "¿Qué pasaría si intentaras PILLAR a Papá Noel en Nochebuena? 🎅",
+    "language": "es",
+    "style": "pov",
+    "category": "society_and_technology",
+    "hook": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
+    "angle": "La casa abierta como una maqueta, nevando de noche. Plan A, esperar detrás del sofá (y te duermes); plan B, abres un hueco en la pared de tu cuarto: dentro, un pasadizo secreto donde construyes unas escaleras escondidas hasta el salón, con una rejilla para espiar la chimenea; plan C, una campanita de alarma (es el gato)… por fin lo ves bajar, pero tus padres te pillan a TI. Por la mañana, un regalo al pie de tus escaleras: ¡Buen intento!",
+    "science_basis": "En muchos países se deja leche y galletas para Papá Noel en Nochebuena.",
+    "notes": "Hand-made world (render_engines/custom/santa.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house look (owner's request): one plan after another; story and plans our own. Dec 18 rev: owner's reference showed a passage inside the walls (hole, stairs, grate); mechanics kept, story ours.",
+    "script": {
+      "title_question": "¿Qué pasaría si intentaras PILLAR a Papá Noel en Nochebuena? 🎅",
+      "hook": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
+      "ending_type": "surprising_conclusion",
+      "ending_line": "Y al final del túnel… un regalo: ¡buen intento! Y ahora ya sabes…",
+      "visual_bible": {
+        "look": "toon 3D, a two-storey house cut open like a doll's house at night with snow, a fireplace, a Christmas tree with lights, a secret tunnel from the bedroom to the living room, you in orange, Santa in red",
+        "recurring_subjects": [],
+        "palette": "",
+        "camera_language": "wide front view of the whole cut-open snowy house, closer shots into one room at a time, a bell on the mantel, a cat, cookie crumbs, thought bubbles",
+        "companion": {}
+      },
+      "scenes": [
+        {
+          "beat": "hook",
+          "narration": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
+          "claims": [
+            {
+              "text": "En muchos países se deja leche y galletas para Papá Noel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "hook",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.35
+                }
+              ]
+            }
+          },
+          "cold_open": true
+        },
+        {
+          "beat": "setup",
+          "narration": "Plan A: esperarle detrás del sofá… y te quedas dormido.",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Plan A: esperarle detrás del sofá… y te quedas dormido.",
+          "claims": [
+            {
+              "text": "Los niños de 6 a 12 años necesitan unas 9 a 12 horas de sueño.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "sleep",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "breath",
+                  "at": 0.4
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Plan B: abres un hueco secreto en la pared de tu cuarto.",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Plan B: abres un hueco secreto en la pared de tu cuarto.",
+          "claims": [
+            {
+              "text": "Muchas casas tienen huecos entre las paredes para cables y tubos.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "hole",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "impact",
+                  "at": 0.14
+                },
+                {
+                  "type": "impact",
+                  "at": 0.29
+                },
+                {
+                  "type": "impact",
+                  "at": 0.44
+                },
+                {
+                  "type": "rumble",
+                  "at": 0.5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Dentro, construyes unas escaleras escondidas hasta el salón.",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Dentro, construyes unas escaleras escondidas hasta el salón.",
+          "claims": [
+            {
+              "text": "Una escalera cómoda tiene peldaños de unos 17 a 19 centímetros de alto.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "stairs",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "impact",
+                  "at": 0.15
+                },
+                {
+                  "type": "impact",
+                  "at": 0.35
+                },
+                {
+                  "type": "impact",
+                  "at": 0.55
+                },
+                {
+                  "type": "impact",
+                  "at": 0.75
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Abajo, una rejilla para espiar la chimenea.",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Abajo, una rejilla para espiar la chimenea.",
+          "claims": [
+            {
+              "text": "Las rejillas de ventilación dejan pasar el aire entre habitaciones.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "grate",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.1
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.45
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "escalation",
+          "narration": "Plan C: una campanita de alarma… ¡pero es el gato!",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Plan C: una campanita de alarma… ¡pero es el gato!",
+          "claims": [
+            {
+              "text": "Los gatos oyen sonidos mucho más agudos que las personas.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "bell",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "whoosh",
+                  "at": 0.35
+                },
+                {
+                  "type": "chime",
+                  "at": 0.5
+                },
+                {
+                  "type": "chime",
+                  "at": 0.62
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.72
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "¡Por fin lo ves bajar por la chimenea!",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "¡Por fin lo ves bajar por la chimenea!",
+          "claims": [
+            {
+              "text": "En muchos países se deja leche y galletas para Papá Noel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "santa",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "rumble",
+                  "at": 0.08
+                },
+                {
+                  "type": "impact",
+                  "at": 0.35
+                },
+                {
+                  "type": "swish",
+                  "at": 0.42
+                },
+                {
+                  "type": "chime",
+                  "at": 0.82
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "climax",
+          "narration": "Pero tus padres te pillan… ¡a ti!",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Pero tus padres te pillan… ¡a ti!",
+          "claims": [
+            {
+              "text": "En muchos países se deja leche y galletas para Papá Noel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "caught",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "swish",
+                  "at": 0.08
+                },
+                {
+                  "type": "heartbeat",
+                  "at": 0.45
+                },
+                {
+                  "type": "impact",
+                  "at": 0.5
+                }
+              ]
+            }
+          }
+        },
+        {
+          "beat": "ending",
+          "narration": "Y al pie de tus escaleras… un regalo: ¡buen intento! Y ahora ya sabes…",
+          "visual": "custom santa",
+          "duration_seconds": 2.8,
+          "scale": "street",
+          "human_subject": "you",
+          "consequence": "Y al pie de tus escaleras… un regalo: ¡buen intento! Y ahora ya sabes…",
+          "claims": [
+            {
+              "text": "En muchos países se deja leche y galletas para Papá Noel.",
+              "type": "established",
+              "source": ""
+            }
+          ],
+          "hud": "",
+          "speaker": "narrator",
+          "phone": "",
+          "shot": {
+            "recipe": "custom",
+            "event": "none",
+            "module": "santa",
+            "params": {
+              "stage": "morning",
+              "outlines": true,
+              "soft": true,
+              "polish": false,
+              "sfx": [
+                {
+                  "type": "chime",
+                  "at": 0.2
+                },
+                {
+                  "type": "whoosh",
+                  "at": 0.6
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
     "premise": "¿Qué pasaría si tu casa tuviera PATAS GIGANTES? 😱",
     "language": "es",
     "style": "pov",
@@ -8766,302 +9180,6 @@
             "params": {
               "stage": "pigs",
               "outlines": true
-            }
-          }
-        }
-      ]
-    }
-  },
-  {
-    "premise": "¿Qué pasaría si intentaras PILLAR a Papá Noel en Nochebuena? 🎅",
-    "language": "es",
-    "style": "pov",
-    "category": "society_and_technology",
-    "hook": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
-    "angle": "La casa abierta como una maqueta, nevando de noche. Plan A, esperar detrás del sofá (y te duermes); plan B, abres un hueco en la pared de tu cuarto: dentro, un pasadizo secreto donde construyes unas escaleras escondidas hasta el salón, con una rejilla para espiar la chimenea; plan C, una campanita de alarma (es el gato)… por fin lo ves bajar, pero tus padres te pillan a TI. Por la mañana, un regalo al pie de tus escaleras: ¡Buen intento!",
-    "science_basis": "En muchos países se deja leche y galletas para Papá Noel en Nochebuena.",
-    "notes": "Hand-made world (render_engines/custom/santa.py) and script by Claude (Dec 18, extra). Idea new on both channels. Cut-open house look (owner's request): one plan after another; story and plans our own. Dec 18 rev: owner's reference showed a passage inside the walls (hole, stairs, grate); mechanics kept, story ours.",
-    "script": {
-      "title_question": "¿Qué pasaría si intentaras PILLAR a Papá Noel en Nochebuena? 🎅",
-      "hook": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
-      "ending_type": "surprising_conclusion",
-      "ending_line": "Y al final del túnel… un regalo: ¡buen intento! Y ahora ya sabes…",
-      "visual_bible": {
-        "look": "toon 3D, a two-storey house cut open like a doll's house at night with snow, a fireplace, a Christmas tree with lights, a secret tunnel from the bedroom to the living room, you in orange, Santa in red",
-        "recurring_subjects": [],
-        "palette": "",
-        "camera_language": "wide front view of the whole cut-open snowy house, closer shots into one room at a time, a bell on the mantel, a cat, cookie crumbs, thought bubbles",
-        "companion": {}
-      },
-      "scenes": [
-        {
-          "beat": "hook",
-          "narration": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Esto pasa si intentas pillar a Papá Noel en Nochebuena.",
-          "claims": [
-            {
-              "text": "En muchos países se deja leche y galletas para Papá Noel.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "hook",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          },
-          "cold_open": true
-        },
-        {
-          "beat": "setup",
-          "narration": "Plan A: esperarle detrás del sofá… y te quedas dormido.",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Plan A: esperarle detrás del sofá… y te quedas dormido.",
-          "claims": [
-            {
-              "text": "Los niños de 6 a 12 años necesitan unas 9 a 12 horas de sueño.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "sleep",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "escalation",
-          "narration": "Plan B: abres un hueco secreto en la pared de tu cuarto.",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Plan B: abres un hueco secreto en la pared de tu cuarto.",
-          "claims": [
-            {
-              "text": "Muchas casas tienen huecos entre las paredes para cables y tubos.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "hole",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "escalation",
-          "narration": "Dentro, construyes unas escaleras escondidas hasta el salón.",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Dentro, construyes unas escaleras escondidas hasta el salón.",
-          "claims": [
-            {
-              "text": "Una escalera cómoda tiene peldaños de unos 17 a 19 centímetros de alto.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "stairs",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "escalation",
-          "narration": "Abajo, una rejilla para espiar la chimenea.",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Abajo, una rejilla para espiar la chimenea.",
-          "claims": [
-            {
-              "text": "Las rejillas de ventilación dejan pasar el aire entre habitaciones.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "grate",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "escalation",
-          "narration": "Plan C: una campanita de alarma… ¡pero es el gato!",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Plan C: una campanita de alarma… ¡pero es el gato!",
-          "claims": [
-            {
-              "text": "Los gatos oyen sonidos mucho más agudos que las personas.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "bell",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "climax",
-          "narration": "¡Por fin lo ves bajar por la chimenea!",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "¡Por fin lo ves bajar por la chimenea!",
-          "claims": [
-            {
-              "text": "En muchos países se deja leche y galletas para Papá Noel.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "santa",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "climax",
-          "narration": "Pero tus padres te pillan… ¡a ti!",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Pero tus padres te pillan… ¡a ti!",
-          "claims": [
-            {
-              "text": "En muchos países se deja leche y galletas para Papá Noel.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "caught",
-              "outlines": true,
-              "soft": true,
-              "polish": false
-            }
-          }
-        },
-        {
-          "beat": "ending",
-          "narration": "Y al pie de tus escaleras… un regalo: ¡buen intento! Y ahora ya sabes…",
-          "visual": "custom santa",
-          "duration_seconds": 2.8,
-          "scale": "street",
-          "human_subject": "you",
-          "consequence": "Y al pie de tus escaleras… un regalo: ¡buen intento! Y ahora ya sabes…",
-          "claims": [
-            {
-              "text": "En muchos países se deja leche y galletas para Papá Noel.",
-              "type": "established",
-              "source": ""
-            }
-          ],
-          "hud": "",
-          "speaker": "narrator",
-          "phone": "",
-          "shot": {
-            "recipe": "custom",
-            "event": "none",
-            "module": "santa",
-            "params": {
-              "stage": "morning",
-              "outlines": true,
-              "soft": true,
-              "polish": false
             }
           }
         }

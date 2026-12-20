@@ -22,7 +22,9 @@ from render_engines.cinematic.character import build_character
 from render_engines.core.blender.animation import key
 from render_engines.core.colors import hex_to_linear
 from render_engines.custom import cookies as C
+from render_engines.custom import look as L
 from render_engines.custom import parts as P
+from render_engines.custom import real as R
 from render_engines.custom import worlds as W
 from render_engines.custom.ramp import _camera
 
@@ -425,13 +427,11 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
     if stage == "hook":  # the snowy house at night; in your bedroom you look at the chimney: tonight you'll see him
         you = _you((2.4, 2.4, UP), math.radians(-150), f0)
         you.look_at(at(0.2), (FP.x, 3.2, 2 * UP + 2.0), 10)
-        C._bubble("sn_b_hook", (2.4, 2.3, UP + 1.95), "!", at(0.4), "#e53935")
         cam = _camera(scene, (0.0, -14.5, 7.8), (0.0, 2.5, 4.4), 24, f0, f1, 0.12)
         del cam
     elif stage == "sleep":  # plan A: wait behind the sofa... and you fall asleep
         you = _you((SOFA.x, SOFA.y - 1.25, 0), math.pi, f0)
         C._sit(you, f0, 0.0)
-        C._bubble("sn_b_zzz", (SOFA.x + 0.2, SOFA.y - 1.35, 1.05), "Zzz", at(0.45), "#3d6fb6")
         _camera(scene, (-2.9, -4.4, 2.1), (-3.1, 3.0, 1.2), 26, f0, f1, 0.12)
     elif stage == "hole":  # plan B: knock a hole in your bedroom wall... behind it, room for a secret passage
         you = _you((0.75, sum(HOLE_Y) / 2, UP), math.radians(90), f0)
@@ -440,7 +440,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
             you.raise_arm(f, f + 4, "R", hold=2)
         _chunks(at(0.5))
         you.look_at(at(0.6), (SX, 2.5, UP + 0.6), 8)
-        C._bubble("sn_b_hole", (0.75, sum(HOLE_Y) / 2 - 0.2, UP + 1.95), "!", at(0.65), "#43a047")
         cam = _camera(scene, (2.6, -2.6, UP + 1.5), (0.0, 1.4, UP + 0.9), 22, f0, f1, 0.08)
         _dof(cam, you.root, 4.0)
     elif stage == "stairs":  # inside, you build hidden stairs, step by step, down to the living room
@@ -470,8 +469,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         for k, f in enumerate(range(at(0.5), at(0.8), 3)):
             key(bell, "rotation_euler", f, (0, math.radians(18 * (1 if k % 2 else -1)), 0))
         you.look_at(at(0.5), tuple(BELL), 6)
-        C._bubble("sn_b_bell", (SX, (GRATE[0] + GRATE[1]) / 2 - 0.3, 1.45), "!", at(0.52), "#e53935")
-        _text("sn_miau", (BELL.x + 0.1, BELL.y - 0.4, BELL.z + 0.75), "¡MIAU!", 0.32, "#f39c3d", at(0.7))
         del cat
         _camera(scene, (-0.7, -5.4, 2.1), (-2.6, 3.0, 1.2), 24, f0, f1, 0.1)
     elif stage == "santa":  # at last he comes down the chimney... and you see him from the tunnel!
@@ -485,7 +482,6 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         key(gift, "scale", at(0.86), (1, 1, 1))
         you = _you((SX + 0.1, (GRATE[0] + GRATE[1]) / 2, 0.0), math.radians(90), f0)
         C._sit(you, f0, 0.0)
-        C._bubble("sn_b_santa", (SX, (GRATE[0] + GRATE[1]) / 2 - 0.3, 1.45), "!", at(0.45), "#e53935")
         _camera(scene, (-0.7, -6.2, 2.6), (-2.6, 2.8, 1.8), 24, f0, f1, 0.06)
     elif stage == "caught":  # but mum and dad catch YOU in the tunnel
         _presents("sn_new", [(TREE.x - 0.1, TREE.y - 0.95)], ("#43a047",))
@@ -497,20 +493,13 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         dad.set_yaw(f0, math.radians(-90), turn_frames=0)
         mum.walk(at(0.05), at(0.45), (-5.6, 1.6), (-2.0, 1.3), fps)
         dad.walk(at(0.1), at(0.5), (-5.9, 2.3), (-3.0, 2.0), fps)
-        C._bubble("sn_b_mum", (-1.9, 1.2, 2.25), "!", at(0.5), "#e53935")
-        C._bubble("sn_b_dad", (-3.1, 1.9, 2.35), "?", at(0.55))
         you.wave(at(0.6), f1)
         _camera(scene, (-0.7, -5.6, 2.3), (-2.0, 2.6, 1.4), 24, f0, f1, 0.1)
     else:  # "morning": a present at the end of your tunnel: "¡Buen intento!", then the whole house again
         gift = _presents("sn_new", [(BOT.x, BOT.y - 0.1)], ("#43a047",))[0]
         _presents("sn_more", [(TREE.x - 0.1, TREE.y - 0.95)], ("#ff7043",))
-        note = _text(
-            "sn_note", (gift.location.x, gift.location.y - 0.25, 0.75), "¡Buen intento!", 0.16, "#c62828", at(0.15)
-        )
-        del note
         you = _you(BOT + Vector((-0.9, -0.3, 0)), math.radians(-120), f0)
         you.reach(at(0.25), at(0.35), "R", hold=at(0.6) - at(0.35))
-        C._heart("sn_heart", (BOT.x - 0.9, BOT.y - 0.4, 1.6), at(0.45))
         cam = _camera(scene, (-0.6, -4.6, 1.8), (-0.6, 2.0, 0.9), 24, f0, f1, 0.0)
         key(cam, "location", at(0.6), (-0.6, -3.8, 1.6))  # a slow push in, so the shot never stands still
         key(cam, "location", f1, (0.0, -14.5, 7.8))
@@ -520,3 +509,8 @@ def build(spec: dict, ctx, scene, params: dict) -> None:
         hero = bpy.data.objects.get("hero_root") or bpy.data.objects.get("santa_root")
         if hero is not None:
             _dof(cam, hero, 4.0)
+    # Dec 20: the realism pass of the escondite (photographed materials, faces, render polish); sounds, no text
+    L.everyone()
+    R.scans(scene)
+    R.props(scene)
+    L.polish(scene)
