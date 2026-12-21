@@ -114,6 +114,26 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
 - (g) Satisfy: al menos 1 de cada 2 vídeos con cientos de canicas de cristal (siempre un tipo nuevo).
 - (h) Propuesta al dueño: publicar hacia las 10-11 h (hora de España).
 
+## Seguimiento 21 dic 2026 (lunes, channel-report, datos reales de la API)
+
+- **ES** (@que-pasaria-si-2026): 49 suscriptores (igual), 60.945 → 73.472 vistas (+12,5k en la semana). Mejor:
+  "escondieras del EJÉRCITO SOVIÉTICO" (19 dic) **5.773** vistas, el mejor de la semana con diferencia; luego linterna
+  hasta la Luna (2.766, engaged 0,40, se mantiene al 74 % al final) y patito gigante (2.125, engaged 0,49). Peores:
+  regadera (1.097, engaged 0,35) y bola de nieve (1.243, engaged 0,35). El vídeo largo (17 dic) figura con 0 vistas.
+- **EN** (@whatif-b4uwhatif): 14 → 15 suscriptores, 30.537 → 35.075 vistas. El 2D ya rinde igual o mejor que el 3D:
+  sombra 1.244 (engaged 0,48) y tiza 1.207 (**0,54**, el mejor engaged de los tres canales) frente al 3D castillo de
+  arena 1.102 (0,45) y esponja 1.063 (0,51). Estornudos 1.171 y robot 1.134 en su primer día. Boomerang (16 dic) y
+  charcos (17 dic) figuran con solo 6 y 3 vistas: algo pasó con esos dos (se publicaron el mismo día que otro); no se
+  sabe la causa con estos datos.
+- **Satisfy** (@satisfy3dworld): 16 → 19 suscriptores, 41.320 → 50.190 vistas. Mejor: canicas que se ordenan por color
+  (4.004) y el péndulo de Newton (2.829, engaged 0,48, 61 % al final). Peores: tobogán en espiral (1.043, engaged 0,32,
+  solo 23 % al final) y el espiral de dominó (1.114, 0,34). Las torres derribadas llevan 980 en su primer día.
+- **Lo que cambio:** (1) ES: los **escondites** (esconderse de alguien con obstáculos y final pillado) son el
+  formato que mejor funciona: al menos 1 de cada 3 ideas ES. (2) Satisfy: priorizar tipos con un "orden" visible
+  (ordenar, clasificar, contar) y un final claro; evitar las carreras sin desenlace (espiral). (3) EN: seguir en 2D;
+  el gancho de la tiza (algo que cobra vida) dio el mejor engaged: buscar ideas de "algo de niños que cobra vida o
+  copia/obedece". Retención: las caídas mayores siguen entre el 25 % y el 50 % del vídeo en los tres canales.
+
 ## Decisiones del dueño
 
 1. Una sesión semanal para escribir y montar los 7 + 7 guiones de la semana siguiente.

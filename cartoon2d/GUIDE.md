@@ -42,7 +42,7 @@ and moves to 2D only if the owner says so.
   librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
   - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16), mail carrier (Dec 17),
-    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20), firefighter (Dec 21).
+    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20), firefighter (Dec 21), lifeguard (Dec 22).
 - **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
   at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
   backlog below (or something better you notice in the stills). Test it with a pose/expression
@@ -87,6 +87,12 @@ and moves to 2D only if the owner says so.
       under the eyes that grow with the value (the comic cry, stuck up the tree). Both live in `eye()`.
       Tested on a pose/face sheet (`episodes/2026-12-21-yoyo-rescue/posesheet.jpg`). First use of
       `JOBS.firefighter`. New background `backgrounds/firehouse_tree_*` (park, fire station, tall oak).
+    - Dec 22: tongue out. `st.tongue` (0..1) pokes a pink tongue out of the mouth that wags side to side and
+      grows with the value (a raspberry, a silly face); pair it with a 'laugh' or 'grin' mouth and keep the hands
+      off the face (IK them beside the head). Tested on a pose/face sheet
+      (`episodes/2026-12-22-copycat-gulls/posesheet.jpg`). First use of `JOBS.lifeguard`; new animal: the
+      seagull (`gull()` in that episode, with wave/spin/whistle/stomp/point/tongue/dance/fly actions). New
+      background `backgrounds/beach_tower_*` (beach, lifeguard tower, sea).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.

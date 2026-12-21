@@ -286,7 +286,12 @@ function face(c, tilt, st, f, id) {
     + (SY.stache ? `<path d="M-48 40 q24 -22 48 -6 q24 -16 48 6 q-24 13 -48 0 q-24 13 -48 0z" fill="#707070" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>` : '')
     + (st.shades > 0 ? `<g opacity="${Math.min(1, st.shades)}"><path d="M-96 -44 H96 L90 -32 Q84 6 52 8 Q16 8 10 -26 H-10 Q-16 8 -52 8 Q-84 6 -90 -32Z" fill="#111" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
         <path d="M-78 -32 l24 -6 M34 -32 l24 -6" stroke="#9fd3ff" stroke-width="7" stroke-linecap="round"/></g>` : '')
-    + (st.drool ? `<path d="M${22 * f} 66 q4 ${18 + st.drool * 20} 0 ${26 + st.drool * 26} q-8 -4 -4 -12z" fill="#bfe8ff" stroke="${K}" stroke-width="4"/>` : '')
+    // tongue out (Dec 22): st.tongue 0..1 pokes a pink tongue out of the mouth, wagging side to side (a raspberry, a
+    // silly face); pair it with a 'laugh' or 'grin' mouth. Its length grows with the value.
+    + (st.tongue > 0 ? (() => { const u = Math.min(1, st.tongue), len = 22 + 46 * u, w = 26 + 6 * u, wag = Math.sin((t || 0) * 14) * 12 * u, y0 = 58;
+        return `<g transform="rotate(${wag} 0 ${y0})"><path d="M${-w} ${y0} Q${-w} ${y0 + len} 0 ${y0 + len + 6} Q${w} ${y0 + len} ${w} ${y0}Z" fill="#ff6f86" stroke="${K}" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M0 ${y0 + 6} V${y0 + len - 8}" stroke="#d94a64" stroke-width="5" stroke-linecap="round"/><ellipse cx="${-w * 0.4}" cy="${y0 + len * 0.45}" rx="6" ry="9" fill="#fff" opacity=".45"/></g>`; })() : '')
+    + (st.drool ?`<path d="M${22 * f} 66 q4 ${18 + st.drool * 20} 0 ${26 + st.drool * 26} q-8 -4 -4 -12z" fill="#bfe8ff" stroke="${K}" stroke-width="4"/>` : '')
     + (st.blush ? `<ellipse cx="-80" cy="28" rx="24" ry="12" fill="#ff7f8f" opacity="${0.65 * st.blush}"/><ellipse cx="80" cy="28" rx="24" ry="12" fill="#ff7f8f" opacity="${0.65 * st.blush}"/>` : '');
   const cap = SY.cap && !st.nocap ? capSvg(SY.cap, f) : '';
   const sweat = st.sweat ? `<path d="M${104 * f} ${-70 + (t * 60 % 40)} q16 26 0 36 q-16 -10 0 -36z" fill="#7fd0ff" stroke="${K}" stroke-width="5"/>` : '';
