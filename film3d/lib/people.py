@@ -322,12 +322,15 @@ class Person:
                 self._bind(bt, ["hips", "chest"])
         # trousers
         ra, rb = c["legr"]
-        parts = [("ball", (0, 0, z0 - 0.02), (bx * 0.93, by * 0.98, 0.085 if kid else 0.12))]
+        # the seat and each leg are separate pieces, so sitting down makes a crease at the hip and never a stretched web
+        vx = 0.0085 if kid else 0.012
+        seat = K.clay(n + "_seat", [("ball", (0, 0, z0 - 0.015), (bx * 0.93, by * 0.98, 0.085 if kid else 0.125))], tro, voxel=vx, smooth_it=3)
+        self._rigid(seat, "hips")
         for s, _k in SIDES:
-            parts += [("caps", j["hp" + s], j["kn" + s], ra, rb * 1.05), ("caps", j["kn" + s], j["an" + s] + V((0, 0, 0.055)), rb * 1.05, rb * 1.02),
-                      ("ball", j["an" + s] + V((0, 0, 0.05)), (rb * 1.13, rb * 1.13, 0.022))]
-        tr = K.clay(n + "_trousers", parts, tro, voxel=0.0085 if kid else 0.012, smooth_it=5)
-        self._bind(tr, ["hips", *[f"{b}{s}" for s in "LR" for b in ("th", "sn")]])
+            parts = [("caps", j["hp" + s], j["kn" + s], ra, rb * 1.05), ("caps", j["kn" + s], j["an" + s] + V((0, 0, 0.055)), rb * 1.05, rb * 1.02),
+                     ("ball", j["an" + s] + V((0, 0, 0.05)), (rb * 1.13, rb * 1.13, 0.022))]  # fmt: skip
+            leg = K.clay(n + "_leg" + s, parts, tro, voxel=vx, smooth_it=5)
+            self._bind(leg, ["th" + s, "sn" + s])
         # shoes: sole, upper, toe cap, laces
         up, sole = K.mat(n + "_shoe", c["shoes"], 0.5, coat=0.15, bump=(90, 0.08)), K.mat(n + "_sole", c["sole"], 0.55)
         q = 1.0 if kid else 1.32

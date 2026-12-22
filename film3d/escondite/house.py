@@ -460,7 +460,7 @@ def living(m, r):
         m["brass"],
     )
     K.lathe("lamps", [(0.25, 1.38), (0.15, 1.72)], (lx, ly, 0), m["shade"])
-    r["lamp"] = K.point("L_lamp", (lx, ly, 1.52), 45, "#ffae5e", 0.07)
+    r["lamp"] = K.point("L_lamp", (lx, ly, 1.52), 45, "#ffc080", 0.07)
     # side table, clock, pictures, plant
     K.lathe(
         "table",
@@ -577,7 +577,7 @@ def nook(m, r):
         m["brass"],
     )
     K.ball("flame", (0.016, 0.016, 0.034), (lp[0], lp[1], lp[2] + 0.09), K.glow("flame", "#ffb04a", 30), seg=16)
-    r["lantern"] = K.point("L_lantern", (lp[0], lp[1] - 0.02, lp[2] + 0.1), 14, "#ff9a45", 0.03)
+    r["lantern"] = K.point("L_lantern", (lp[0], lp[1] - 0.02, lp[2] + 0.1), 11, "#ffab60", 0.03)
     for i in range(7):
         c = cols[i % 5]
         K.box(
@@ -652,7 +652,7 @@ def nook(m, r):
             o.color = (1, 1, 1, 1)
             r["bulbs"].append(o)
     r["fairy"] = [
-        K.point("L_fairy", p, 11, "#ffb562", 0.12) for p in ((0.45, 0.75, 1.98), (1.35, 1.0, 1.9), (0.9, 2.2, 1.8))
+        K.point("L_fairy", p, 10, "#ffcf9c", 0.12) for p in ((0.45, 0.75, 1.98), (1.35, 1.0, 1.9), (0.9, 2.2, 1.8))
     ]
     periscope(m, r)
 
@@ -667,7 +667,7 @@ def bulb_mat():
         for x in ("ShaderNodeObjectInfo", "ShaderNodeEmission", "ShaderNodeOutputMaterial", "ShaderNodeMath")
     )
     mm.operation = "MULTIPLY"
-    mm.inputs[1].default_value = 16
+    mm.inputs[1].default_value = 12
     nt.links.new(oi.outputs["Color"], mm.inputs[0])
     e.inputs[0].default_value = (*K.lin("#ffc06a"), 1)
     nt.links.new(mm.outputs[0], e.inputs[1])
@@ -1050,9 +1050,9 @@ def dust(m, r):
     rng = random.Random(8)
     me = bpy.data.meshes.new("dust")
     vs, fs = [], []
-    for _ in range(170):
+    for _ in range(80):
         c = V((rng.uniform(-1.5, 1.7), rng.uniform(-0.3, 2.3), rng.uniform(0.2, 2.3)))
-        s = rng.uniform(0.0018, 0.0042)
+        s = rng.uniform(0.0012, 0.0026)
         i = len(vs)
         vs += [c + V(d) * s for d in ((1, 0, 0), (0, 1, 0), (-1, 0, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
         fs += [
@@ -1067,7 +1067,7 @@ def dust(m, r):
         ]
     me.from_pydata([tuple(v) for v in vs], [], fs)
     K.smooth(me)
-    me.materials.append(K.glow("dustm", "#ffd38a", 2.2))
+    me.materials.append(K.glow("dustm", "#ffd9a0", 1.3))
     r["dust"] = K.link(bpy.data.objects.new("dust", me))
 
 
@@ -1078,7 +1078,7 @@ def haze():
     nt = m.node_tree
     nt.nodes.clear()
     v, o = nt.nodes.new("ShaderNodeVolumePrincipled"), nt.nodes.new("ShaderNodeOutputMaterial")
-    v.inputs["Density"].default_value = 0.035
+    v.inputs["Density"].default_value = 0.02
     v.inputs["Anisotropy"].default_value = 0.45
     nt.links.new(v.outputs[0], o.inputs["Volume"])
     K.box("haze", (X1 - X0, 4.4, UP + H), ((X0 + X1) / 2, 0.7, (UP + H) / 2), m, 0.0)
@@ -1122,9 +1122,10 @@ def build(outdoors=True):
     # light rigs; shots.py sets their energy shot by shot
     r["moonL"] = K.area("L_moonliv", (-3.0, 5.2, 3.6), (-1.6, 1.0, 0.2), 0.9, 150, "#9db8ff", spread=60)
     r["moonB"] = K.area("L_moonbed", (-0.6, 5.2, UP + 3.4), (-0.6, 1.0, UP), 0.9, 300, "#7fa6ff", spread=60)
-    r["fillL"] = K.area("L_fillL", (-1.8, -2.4, 1.9), (-1.8, 1.5, 1.0), 2.2, 40, "#ffd2a0", spread=70)
-    r["fillN"] = K.area("L_fillN", (0.95, -2.0, 1.7), (0.95, 1.2, 0.9), 1.4, 18, "#ffbf80", spread=70)
-    r["fillB"] = K.area("L_fillB", (-1.2, -2.4, UP + 1.9), (-1.2, 1.5, UP + 0.9), 2.4, 60, "#ffcf9e", spread=70)
+    r["fillL"] = K.area("L_fillL", (-1.8, -2.4, 1.9), (-1.8, 1.5, 1.0), 2.2, 40, "#ffe4c8", spread=70)
+    r["fillN"] = K.area("L_fillN", (0.95, -2.0, 1.7), (0.95, 1.2, 0.9), 1.4, 13, "#ffe6d0", spread=70)
+    r["coolN"] = K.area("L_coolN", (2.6, -2.2, 2.3), (0.8, 1.2, 0.8), 0.9, 17, "#8fb8ff", spread=70)
+    r["fillB"] = K.area("L_fillB", (-1.2, -2.4, UP + 1.9), (-1.2, 1.5, UP + 0.9), 2.4, 60, "#ffe4c8", spread=70)
     r["ext"] = K.area("L_ext", (-6, -9, 9), (-0.8, 0, 2.5), 6, 260, "#8fb0ff")
     r["gold"] = K.area("L_gold", (0.55, 1.0, 1.5), (-1.4, 1.0, 0.8), 0.7, 0, "#ffb24d")
     return m, r

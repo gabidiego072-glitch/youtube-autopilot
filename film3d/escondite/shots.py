@@ -98,31 +98,38 @@ def off(who):
 # (pos, dir, power), lights {name: factor}, bulbs 0..1, curt, peri, ray 0..1, dust, flakes
 def s0(t, d):  # from the snow into the house: the secret door opens a crack and he hushes us
     u = keys(t, [(0, 0.0), (1.75, 0.80), (d, 1.0)])
-    u = 1 - (1 - K.clamp(t / 2.3)) ** 2.6 if t < 2.3 else 1.0
-    cam = K.mix(V((-0.85, -13.0, 4.0)), V((0.62, -1.95, 1.10)), u) + V((0, -0.06 * max(0, t - 2.3) * -1, 0))
+    u = 1 - (1 - K.clamp(t / 2.5)) ** 2.3
+    cam = K.mix(V((-0.85, -13.0, 4.0)), V((0.62, -1.95, 1.10)), u) + V((-0.04, 0.16, 0)) * max(0, t - 2.2)
     tgt = K.mix(V((-0.85, 0, 3.3)), V((0.42, 1.0, 0.98)), ss(t, 0.0, 2.1))
     door = -38 * K.spring(t, 0.95, 0.9, 0.8)
     a = ss(t, 1.35, 1.8)
     kid = dict(
         root=(0.52, 0.80, 0),
-        yaw=K.mix(-62, -10, a),
+        yaw=K.mix(-62, 7, a),
         lean=6 - 3 * a,
-        head=(2, -8 * a, 5 * a),
+        head=(2, 0, 6 * a),
         look=(K.mix(-0.7, 0.05, a), 0),
         lid=0.2 + blink(t, (1.45, 2.55)),
         brow=(0.55, -0.1),
         squint=0.25 * a,
     )
-    h = K.mix(V((0.27, 0.62, 0.86)), V((0.475, 0.535, 0.775)), a)
+    h = K.mix(V((0.27, 0.62, 0.86)), V((0.535, 0.545, 0.80)), a)
     kid["hands"] = {
         "R": (h, (-0.7, -0.1, -0.7), (0.25 * a, 0.1, 1), (0.9, 0.3, 0)),
         "L": ((0.70, 0.62, 0.62), (0.8, 0.4, -0.4), (-0.6, -0.6, 0.3), None),
     }
     kid["grip"] = {"R": "point"}
+    w = ss(t, 2.55, 2.8)
+    if w > 0:  # and beckons us in
+        c = 0.5 + 0.5 * math.sin((t - 2.6) * 15)
+        curl = K.mix(0.1, K.mix(-1.0, 0.35, c), w)
+        kid["hands"]["R"] = (K.mix(h, V((0.33, 0.50, 0.88 + 0.03 * c)), w), (-0.8, 0.2, -0.6), (0.1, curl, 1), (0.9, 0.3, 0))
+        kid["grip"] = {"R": "open" if w > 0.5 else "point"}
+        kid["crouch"], kid["head"] = 0.02 * c * w, (2 - 5 * c * w, 0, 6 + 6 * w)
     kid["mouth"] = (
         {"o": 0.45 * a, "smile": 1 - 0.45 * a}
         if t < 2.5
-        else {"smirk": ss(t, 2.5, 2.8), "o": 0.45 * (1 - ss(t, 2.5, 2.8)), "smile": 0.55 * (1 - ss(t, 2.5, 2.8))}
+        else {"grin": ss(t, 2.5, 2.8), "o": 0.45 * (1 - ss(t, 2.5, 2.8)), "smile": 0.55 * (1 - ss(t, 2.5, 2.8))}
     )
     pos = V((-2.15 + 0.25 * t * 0.35, 1.0, 0))
     td = V((-0.8 + 0.35 * math.sin(t * 2.2), 0.45, -0.35)).normalized()
@@ -285,9 +292,12 @@ def s4(t, d):  # the red book, and the bookcase swings open in a burst of golden
     hopz = 0.10 * math.sin(math.pi * K.clamp((t - 1.38) / 0.4))
     pos.z = hopz
     w = ss(t, 1.5, 1.8)
+    go = K.clamp((t - 2.35) / 0.85)
+    go = go * go * (3 - 2 * go)
+    pos = K.mix(pos, V((-0.42, 0.86, 0)), go)
     kid = dict(
         root=pos,
-        yaw=K.mix(72, 36, b),
+        yaw=K.mix(K.mix(72, 24, b), 62, ss(t, 2.3, 2.55)),
         lean=6 * (1 - b) - 9 * w,
         head=(-4 - 6 * w, -22 + 26 * w, 0),
         look=(0.15 + 0.5 * w, 0.2),
@@ -309,9 +319,11 @@ def s4(t, d):  # the red book, and the bookcase swings open in a burst of golden
         "R": (rr, (-0.7, 0.3, -0.6), (0.1, -1, 0.1 + 0.9 * w), (0.6, 0, -0.6)),
         "L": (lf, (0.7, 0.3, -0.6), (0, -1, 0.9 * w), None),
     }
+    if go > 0:  # he cannot wait and runs in
+        walk(kid, pos, kid["yaw"], 0.9 * go, 0.26, 0.08, 0)
     kid["grip"] = {"R": "relax" if t < 1.45 else "open", "L": "open" if t > 1.45 else "relax"}
-    cam = K.mix(V((-1.66, -1.02, 1.22)), V((-1.95, -1.35, 1.18)), ss(t, 1.2, d))
-    return dict(cam=(cam, K.mix(V((-0.5, 0.95, 1.05)), V((-0.55, 1.0, 1.04)), b), 30, 3.2, K.mix(V((-0.7, 0.9, 1.0)), V((-1.1, 0.4, 1.0)), b)), kid=kid, dad=off(0), door=door, book=pull * (1 - 0.0 * b), lights=dict(gold=3.2 * ss(t, 1.38, 2.0), lamp=0.6, fillL=0.5, fairy=2.2, lantern=1.6),
+    cam = K.mix(V((-1.50, -1.10, 1.22)), V((-1.18, -1.70, 1.16)), ss(t, 1.1, 2.2))
+    return dict(cam=(cam, K.mix(V((-0.5, 0.95, 1.05)), V((-0.72, 1.0, 1.04)), b), 30, 3.2, K.mix(V((-0.7, 0.9, 1.0)), V((-1.1, 0.4, 1.0)), b)), kid=kid, dad=off(0), door=door, book=pull * (1 - 0.0 * b), lights=dict(gold=3.2 * ss(t, 1.38, 2.0), lamp=0.6, fillL=0.5, fairy=2.2, lantern=1.6),
                 dust=1.6 * b, peri=False)  # fmt: skip
 
 
@@ -526,8 +538,7 @@ def s8(t, d):  # the old photograph
     }
     kid["grip"] = {"L": "open", "R": "open"}
     dad = dict(
-        root=(-0.12, 0.98, 0),
-        yaw=60,
+        root=(0.10, 0.98, 0), yaw=42,
         lean=24,
         head=(-14, -6, 8),
         look=(0.3, -0.35),
@@ -537,13 +548,13 @@ def s8(t, d):  # the old photograph
         squint=0.15,
         crouch=0.06,
     )
-    dad["hands"] = {"L": (V((0.05, 1.42, 1.1)), (0.7, 0.4, -0.4), None, None)}
+    dad["hands"] = {"L": (V((0.32, 1.42, 1.1)), (0.7, 0.4, -0.4), None, None)}
     return dict(
         cam=(V((0.50, -1.62 + 0.1 * q, 1.18)), V((0.44, 1.0, 1.14)), 30, 4.0, (0.9, 1.1, 1.05)),
         kid=kid,
         dad=dad,
         door=-70,
-        lights=dict(gold=0.4, fairy=1.1, fillN=1.2),
+        lights=dict(gold=0.05, fairy=1.1, fillN=1.2),
         dust=0.8,
         peri=False,
     )
@@ -560,7 +571,7 @@ def s9(t, d):  # side by side: it was his, too
         crouch=0.45 - 0.265 + bob,
         lean=-6,
         roll=-5,
-        head=(-6 * l1 + 2, K.mix(-26, 0, sh), 6),
+        head=(-6 * l1 + 2, K.mix(-26, 0, sh), 6 + 4 * math.sin(t * 15) * l1),
         look=(K.mix(-0.7, 0, sh), K.mix(0.35, 0, sh)),
         lid=0.15 + 0.45 * l1 + blink(t, (1.7, 2.6)),
         squint=0.5 * l1 + 0.2,
@@ -592,11 +603,16 @@ def s9(t, d):  # side by side: it was his, too
     lap = db + V((-0.16, -0.36, 0.58))
     lips = db + V((-0.005, -0.255, 0.885))
     dad["hands"] = {
-        "L": (kb + V((0.02, 0.10, 0.62)), (0.6, 0.9, -0.2), (0.8, -0.3, -0.5), (0, -1, -0.3)),
+        "L": (
+            K.mix(kb + V((-0.05 + 0.045 * math.sin(t * 15), 0.0, 1.07 + 0.012 * math.cos(t * 30))), kb + V((0.02, 0.10, 0.62)), ss(t, 1.35, 1.75)),
+            (0.6, 0.9, -0.2),
+            (0.8, -0.3, -0.45),
+            (0, -1, -0.3),
+        ),
         "R": (K.mix(lap, lips, sh), (-0.9, 0.0, -0.6), (0.18 * sh, K.mix(-1, 0.05, sh), sh), (0.9, 0.2, 0)),
     }
     dad["grip"] = {"R": "point" if sh > 0.3 else "relax"}
-    cam = K.mix(V((0.86, -2.0, 1.02)), V((0.80, -1.22, 0.96)), ss(t, 0, d))
+    cam = K.mix(V((0.86, -1.72, 1.0)), V((0.80, -1.22, 0.96)), ss(t, 0, d))
     return dict(
         cam=(cam, V((0.86, 1.2, 0.84)), 32, 3.5, (0.9, 1.05, 0.9)),
         kid=kid,
@@ -694,6 +710,9 @@ def animate(rig, kid, dad, cam, only=None):
                 (0.05 * wob(f / FPS, 5, 0.12), 0.04 * wob(f / FPS, 6, 0.1), 0.05 * wob(f / FPS, 8, 0.09)),
             )
             B.put(r["dust"], "hide_render", f, 0.0 if s.get("dust", 0) > 0.3 else 1.0)
+            hz = bpy.data.objects.get("haze")
+            if hz:  # the mist costs a third of the render: only where a beam of light crosses the air
+                B.put(hz, "hide_render", f, 0.0 if i in (2, 4, 7) else 1.0)
             for j in (0, 1):
                 fl = bpy.data.objects.get(f"flakes{j}")
                 if fl:

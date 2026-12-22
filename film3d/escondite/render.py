@@ -55,7 +55,7 @@ c.motion_blur_position = "START"
 r.image_settings.file_format, r.image_settings.quality = "JPEG", 96
 sc.view_settings.view_transform = "AgX"
 sc.view_settings.look = "AgX - Medium High Contrast"
-sc.view_settings.exposure = 0.38
+sc.view_settings.exposure = 0.24
 # a soft bloom around the lamps
 sc.use_nodes = True
 nt = sc.node_tree
@@ -96,6 +96,9 @@ only = [int(x) for x in opt("--shots", "").split(",") if x] or None
 kid, dad = P.Person(P.KID), P.Person(P.DAD)
 S.animate(rig, kid, dad, cam, only)
 print("ready", round(time.time() - t0, 1), "frames", S.FRAMES, flush=True)
+import math  # noqa: E402
+
+firsts = {a + 1 for a, _n in S.SHOTS} | {S.SHOTS[i][0] + 1 + math.ceil(c * S.FPS - 1e-6) for i, cc in S.CUTS_IN.items() for c in cc}
 spec = opt("--frames", f"1-{S.FRAMES}")
 fr = []
 for part in spec.split(","):
@@ -114,6 +117,7 @@ for f in fr:
     p = OUT / f"{f:04d}.jpg"
     if p.exists():
         continue
+    r.use_motion_blur = f not in firsts  # the blur of a first frame would mix in the shot before
     sc.frame_set(f)
     r.filepath = str(OUT / f"tmp_{f}.jpg")
     t1 = time.time()
