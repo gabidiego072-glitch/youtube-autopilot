@@ -38,7 +38,11 @@ def lit(name, colour, rough=0.25, strength=6.0, coat=0.6, wood=False):
     if wood:
         w = nt.nodes.new("ShaderNodeTexWave")
         tc = nt.nodes.new("ShaderNodeTexCoord")
-        w.inputs["Scale"].default_value, w.inputs["Distortion"].default_value, w.inputs["Detail"].default_value = 9, 7, 3
+        w.inputs["Scale"].default_value, w.inputs["Distortion"].default_value, w.inputs["Detail"].default_value = (
+            9,
+            7,
+            3,
+        )
         w.bands_direction = "Y"
         nt.links.new(tc.outputs["Object"], w.inputs["Vector"])
         mx = nt.nodes.new("ShaderNodeMix")
@@ -65,7 +69,9 @@ def branch(m, seed):
     for k in range(5):
         x = 0.22 + 0.14 * k
         for s in (-1, 1):
-            shoots.append((V((x, 0, 0.1 * x)), V((0.72, s * 0.62, 0.02 + rng.uniform(-0.1, 0.1))).normalized(), 0.46 - 0.055 * k))
+            shoots.append(
+                (V((x, 0, 0.1 * x)), V((0.72, s * 0.62, 0.02 + rng.uniform(-0.1, 0.1))).normalized(), 0.46 - 0.055 * k)
+            )
     for a, d, L in shoots:
         d = d.normalized()
         n = int(105 * L)
@@ -75,7 +81,12 @@ def branch(m, seed):
             q = rng.uniform(0, 6.283)
             o = d.orthogonal().normalized()
             r = Matrix.Rotation(q, 3, d) @ o
-            needle(p, (d * 0.75 + r * 0.8 + V((0, 0, 0.18))).normalized(), rng.uniform(0.085, 0.125) * (1 - 0.35 * u), 0.0058)
+            needle(
+                p,
+                (d * 0.75 + r * 0.8 + V((0, 0, 0.18))).normalized(),
+                rng.uniform(0.085, 0.125) * (1 - 0.35 * u),
+                0.0058,
+            )
         i = len(vs)
         o, e = d.orthogonal().normalized() * 0.010, d.cross(d.orthogonal()).normalized() * 0.010
         vs.extend((a + o, a + e, a - o, a - e, a + d * L + V((0, 0, -0.1 * L))))
@@ -97,7 +108,12 @@ def tree(r):
     g = K.mat("needles", "#1f6a3a", 0.55, sheen=0.2)
     g2 = K.mat("needles2", "#2f8648", 0.55, sheen=0.2)
     bm = [branch(g, 1), branch(g2, 2), branch(g, 3)]
-    K.lathe("trunk", [(0, 0.05), (0.07, 0.05), (0.05, 1.2), (0.015, 2.36), (0, 2.36)], (0, 0, 0), K.scan("bark", "rough_wood", 0.5, tint="#8a5a3a", fallback="#5a3a24"))
+    K.lathe(
+        "trunk",
+        [(0, 0.05), (0.07, 0.05), (0.05, 1.2), (0.015, 2.36), (0, 2.36)],
+        (0, 0, 0),
+        K.scan("bark", "rough_wood", 0.5, tint="#8a5a3a", fallback="#5a3a24"),
+    )
     n = 760
     for i in range(n):
         u = (i + 0.5) / n
@@ -119,7 +135,13 @@ def tree(r):
         z = 0.42 + 1.92 * (1 - (1 - u) ** 0.66)
         a = i * 2.39996
         R = cone_r(z) * 1.03
-        o = K.ball("fairy", (0.0085, 0.0085, 0.012), (R * math.cos(a), R * math.sin(a), z), lit("fl" + warm[i % 8][1:], warm[i % 8], strength=26), seg=10)
+        o = K.ball(
+            "fairy",
+            (0.0085, 0.0085, 0.012),
+            (R * math.cos(a), R * math.sin(a), z),
+            lit("fl" + warm[i % 8][1:], warm[i % 8], strength=26),
+            seg=10,
+        )
         o.color = (0, 0, 0, 1)
         r["bulbs"].append((o, z, a))
     cols = ("#d42a2a", "#e8b23a", "#2a6ad4", "#e8e4dc", "#b43ad4", "#2aa86a")
@@ -132,7 +154,13 @@ def tree(r):
         b = K.mat("glb" + c[1:], c, 0.08, metal=0.75, coat=1.0)
         p = V((R * math.cos(a), R * math.sin(a), z - 0.03))
         K.ball("bauble", q, p, b, seg=28)
-        K.lathe("cap", [(0, 0), (0.008, 0), (0.008, 0.010), (0, 0.012)], p + V((0, 0, q - 0.002)), K.mat("brass", "#d6a04a", 0.25, metal=1.0), seg=12)
+        K.lathe(
+            "cap",
+            [(0, 0), (0.008, 0), (0.008, 0.010), (0, 0.012)],
+            p + V((0, 0, q - 0.002)),
+            K.mat("brass", "#d6a04a", 0.25, metal=1.0),
+            seg=12,
+        )
     star(r)
 
 
@@ -153,7 +181,13 @@ def star(r):
     r["starL"] = K.point("L_star", TOP + V((0, 0, 0.0)), 0, "#ffc860", 0.12)
     r["starL"].visible_glossy = False
     # the little brass cup the ball rests in, on top of the star
-    K.lathe("cup", [(0.0, 0.0), (0.020, 0.003), (0.038, 0.022), (0.042, 0.022), (0.022, -0.004), (0, -0.007)], TOP + V((0, 0, 0.150)), K.mat("brass", "#d6a04a", 0.25, metal=1.0), seg=28)
+    K.lathe(
+        "cup",
+        [(0.0, 0.0), (0.020, 0.003), (0.038, 0.022), (0.042, 0.022), (0.022, -0.004), (0, -0.007)],
+        TOP + V((0, 0, 0.150)),
+        K.mat("brass", "#d6a04a", 0.25, metal=1.0),
+        seg=28,
+    )
 
 
 def rainbow(u):
@@ -177,7 +211,20 @@ def bar(r, t, midi, size, kind, u=0.0):
     for k in (-1, 1):
         K.ball("nail", (0.0085, 0.0085, 0.005), (k * L * 0.36, 0, 0.0005), br, e, seg=14)
     inner = -(math.hypot(x, y) - max(0.05, cone_r(z - 0.12) * 0.8))
-    K.tube("arm", [(L * 0.36, 0, -h), (L * 0.30, 0, -h - 0.035), (0, 0, -h - 0.055), (inner * 0.6, 0, -h - 0.075), (inner, 0, -h - 0.14)], 0.0058, br, e, res=4)
+    K.tube(
+        "arm",
+        [
+            (L * 0.36, 0, -h),
+            (L * 0.30, 0, -h - 0.035),
+            (0, 0, -h - 0.055),
+            (inner * 0.6, 0, -h - 0.075),
+            (inner, 0, -h - 0.14),
+        ],
+        0.0058,
+        br,
+        e,
+        res=4,
+    )
     K.tube("arm2", [(-L * 0.36, 0, -h), (-L * 0.36, 0, -h - 0.058)], 0.0045, br, e, res=3, kind="POLY")
     return e, b
 
@@ -186,7 +233,10 @@ def room(r):
     fl = K.scan("floor", "herringbone_parquet", 1.6, tint="#e8b890", fallback="#8a5a35", rough=0.4, coat=0.15)
     K.box("floor", (11, 11, 0.04), (0, 0, -0.02), fl, 0.0)
     wall = K.scan("wall", "painted_plaster_wall", 2.4, tint="#3f7a78", fallback="#244f54", rough=0.85)
-    white, wood = K.mat("whitep", "#efe6d2", 0.5, coat=0.2), K.scan("oak", "oak_veneer_01", 1.0, tint="#b87a48", fallback="#7a4a28", rough=0.4, coat=0.2)
+    white, wood = (
+        K.mat("whitep", "#efe6d2", 0.5, coat=0.2),
+        K.scan("oak", "oak_veneer_01", 1.0, tint="#b87a48", fallback="#7a4a28", rough=0.4, coat=0.2),
+    )
     S = 3.6
     for i in range(4):
         a = i * math.pi / 2
@@ -208,7 +258,14 @@ def room(r):
                     K.box("wf", (1.24, 0.07, 0.07 if abs(k) > 0.5 else 0.035), (wx, -0.05, 2.02 + k), white, 0.01, e)
                 rng = random.Random(i * 7 + int(wx))
                 for _ in range(26):
-                    K.ball("fl", rng.uniform(0.008, 0.02), (wx + rng.uniform(-0.54, 0.54), -0.04, 2.02 + rng.uniform(-0.84, 0.84)), K.glow("flk", "#e6efff", 2.2), e, seg=8)
+                    K.ball(
+                        "fl",
+                        rng.uniform(0.008, 0.02),
+                        (wx + rng.uniform(-0.54, 0.54), -0.04, 2.02 + rng.uniform(-0.84, 0.84)),
+                        K.glow("flk", "#e6efff", 2.2),
+                        e,
+                        seg=8,
+                    )
         if i == 1:  # the fireplace
             br = K.scan("brick", "brick_4", 1.2, tint="#e8b0a0", fallback="#8a4a35")
             for x in (-0.72, 0.72):
@@ -217,36 +274,100 @@ def room(r):
             K.box("mantel", (2.1, 0.62, 0.09), (0, -0.30, 1.44), wood, 0.02, e)
             K.box("fpb", (1.1, 0.03, 1.1), (0, -0.03, 0.55), K.mat("soot", "#15100e", 0.95), 0.0, e)
             for j, (x, h) in enumerate(((-0.22, 0.34), (-0.08, 0.50), (0.07, 0.42), (0.21, 0.30))):
-                K.lathe("flame", [(0, 0), (0.07, 0.05), (0.085, 0.12), (0.05, 0.26), (0, h)], (x, -0.24, 0.13), K.glow("fire%d" % (j % 2), ("#ff7a1f", "#ffb03a")[j % 2], 10), e, seg=14)
+                K.lathe(
+                    "flame",
+                    [(0, 0), (0.07, 0.05), (0.085, 0.12), (0.05, 0.26), (0, h)],
+                    (x, -0.24, 0.13),
+                    K.glow("fire%d" % (j % 2), ("#ff7a1f", "#ffb03a")[j % 2], 10),
+                    e,
+                    seg=14,
+                )
             for x in (-0.15, 0.12):
-                K.tube("log", [(x - 0.25, -0.2, 0.09), (x + 0.28, -0.3, 0.12)], 0.06, K.scan("bark", "rough_wood", 0.5, tint="#8a5a3a"), e)
+                K.tube(
+                    "log",
+                    [(x - 0.25, -0.2, 0.09), (x + 0.28, -0.3, 0.12)],
+                    0.06,
+                    K.scan("bark", "rough_wood", 0.5, tint="#8a5a3a"),
+                    e,
+                )
             for j, c in enumerate(("#c93a34", "#2f7f86", "#d9a032")):  # knitted stockings
                 x = -0.6 + 0.6 * j
-                K.clay("stock", [("caps", (x, -0.62, 1.38), (x, -0.62, 1.12), 0.065, 0.06), ("caps", (x, -0.62, 1.10), (x + 0.11, -0.62, 1.06), 0.062, 0.05)], K.mat("stk" + c[1:], c, 0.9, sheen=0.5, bump=(60, 0.4)), voxel=0.012, smooth_it=3, parent=e)
+                K.clay(
+                    "stock",
+                    [
+                        ("caps", (x, -0.62, 1.38), (x, -0.62, 1.12), 0.065, 0.06),
+                        ("caps", (x, -0.62, 1.10), (x + 0.11, -0.62, 1.06), 0.062, 0.05),
+                    ],
+                    K.mat("stk" + c[1:], c, 0.9, sheen=0.5, bump=(60, 0.4)),
+                    voxel=0.012,
+                    smooth_it=3,
+                    parent=e,
+                )
                 K.box("cuffs", (0.16, 0.15, 0.07), (x, -0.62, 1.39), white, 0.03, e)
             r["fire"] = K.point("L_fire", e.matrix_basis @ V((0, -0.55, 0.45)), 60, "#ff8a3a", 0.18)
         if i == 3:
             EH.bookcase  # noqa: B018  (the back of the camera most of the time: two pictures are enough)
-            for x, w, h, cs in ((-1.3, 0.8, 0.95, ("#1d3557", "#f1faee", "#e63946", "#e9c46a")), (0.1, 0.6, 0.7, ("#f4a261", "#264653", "#2a9d8f")), (1.3, 0.8, 0.95, ("#2a6f5a", "#f1e2b8", "#e76f51"))):
+            for x, w, h, cs in (
+                (-1.3, 0.8, 0.95, ("#1d3557", "#f1faee", "#e63946", "#e9c46a")),
+                (0.1, 0.6, 0.7, ("#f4a261", "#264653", "#2a9d8f")),
+                (1.3, 0.8, 0.95, ("#2a6f5a", "#f1e2b8", "#e76f51")),
+            ):
                 K.box("fr", (w + 0.1, 0.05, h + 0.1), (x, -0.03, 1.95), wood, 0.015, e)
                 K.box("fm", (w, 0.02, h), (x, -0.06, 1.95), K.mat("pp" + cs[0][1:], cs[0], 0.7), 0.0, e)
                 for j, c in enumerate(cs[1:]):
-                    K.ball("fd", (0.16, 0.004, 0.16), (x + (j - 1) * 0.13, -0.075 - 0.002 * j, 1.95 + 0.12 * (-1) ** j), K.mat("pp" + c[1:], c, 0.7), e, seg=24)
+                    K.ball(
+                        "fd",
+                        (0.16, 0.004, 0.16),
+                        (x + (j - 1) * 0.13, -0.075 - 0.002 * j, 1.95 + 0.12 * (-1) ** j),
+                        K.mat("pp" + c[1:], c, 0.7),
+                        e,
+                        seg=24,
+                    )
         # garlands of warm bulbs: far away they become big soft circles
         for q in range(2):
-            pts = [(-S + 2 * S * k / 26, -0.10, 3.10 - 0.42 * q - 0.16 * abs(math.sin(k / 26 * math.pi * 4))) for k in range(27)]
+            pts = [
+                (-S + 2 * S * k / 26, -0.10, 3.10 - 0.42 * q - 0.16 * abs(math.sin(k / 26 * math.pi * 4)))
+                for k in range(27)
+            ]
             K.tube("gar", pts, 0.005, K.mat("wire", "#1c2a1c", 0.7), e, res=2)
             for p in pts[1:-1]:
-                K.ball("gl", 0.021, V(p) - V((0, 0, 0.02)), K.glow("gl%d" % q, ("#ffb45a", "#ffcf8a")[q], 14), e, seg=10)
+                K.ball(
+                    "gl", 0.021, V(p) - V((0, 0, 0.02)), K.glow("gl%d" % q, ("#ffb45a", "#ffcf8a")[q], 14), e, seg=10
+                )
     K.box("ceil", (2 * S, 2 * S, 0.1), (0, 0, 3.45), K.mat("ceilm", "#17323a", 0.9), 0.0)
-    K.lathe("rug", [(0, 0.012), (1.30, 0.012), (1.34, 0.004)], (0, 0, 0), K.mat("rugr", "#e9dfc8", 0.95, sheen=0.5, bump=(150, 0.4)), seg=72)
-    K.lathe("rug2", [(1.14, 0.017), (1.23, 0.017)], (0, 0, 0), K.mat("rugg", "#a8323a", 0.95, sheen=0.5, bump=(150, 0.4)), seg=72).modifiers.clear()
-    K.lathe("potb", [(0, 0.012), (0.20, 0.012), (0.25, 0.26), (0.27, 0.27), (0.27, 0.31), (0.23, 0.31), (0, 0.29)], (0, 0, 0), K.mat("pot", "#b5862f", 0.3, metal=0.9), seg=48)
+    K.lathe(
+        "rug",
+        [(0, 0.012), (1.30, 0.012), (1.34, 0.004)],
+        (0, 0, 0),
+        K.mat("rugr", "#e9dfc8", 0.95, sheen=0.5, bump=(150, 0.4)),
+        seg=72,
+    )
+    K.lathe(
+        "rug2",
+        [(1.14, 0.017), (1.23, 0.017)],
+        (0, 0, 0),
+        K.mat("rugg", "#a8323a", 0.95, sheen=0.5, bump=(150, 0.4)),
+        seg=72,
+    ).modifiers.clear()
+    K.lathe(
+        "potb",
+        [(0, 0.012), (0.20, 0.012), (0.25, 0.26), (0.27, 0.27), (0.27, 0.31), (0.23, 0.31), (0, 0.29)],
+        (0, 0, 0),
+        K.mat("pot", "#b5862f", 0.3, metal=0.9),
+        seg=48,
+    )
 
 
 def gifts():
     rng = random.Random(12)
-    cols = (("#c4303a", "#f0d9a0"), ("#1f6a6a", "#f0e6d0"), ("#e0a83a", "#a02838"), ("#2f4f9a", "#e8c25a"), ("#efe6d4", "#c4303a"), ("#6a3a8a", "#f0d9a0"))
+    cols = (
+        ("#c4303a", "#f0d9a0"),
+        ("#1f6a6a", "#f0e6d0"),
+        ("#e0a83a", "#a02838"),
+        ("#2f4f9a", "#e8c25a"),
+        ("#efe6d4", "#c4303a"),
+        ("#6a3a8a", "#f0d9a0"),
+    )
     for i in range(13):
         a = i * 2 * math.pi / 13 + rng.uniform(-0.12, 0.12)
         R = rng.uniform(0.52, 0.74)
@@ -261,7 +382,20 @@ def gifts():
         for k in range(6):
             b = k * math.pi / 3
             v = V((math.cos(b), math.sin(b), 0))
-            K.tube("bow", [V((0, 0, h)), v * 0.035 + V((0, 0, h + 0.045)), v * 0.068 + V((0, 0, h + 0.028)), v * 0.04 + V((0, 0, h + 0.006)), V((0, 0, h + 0.004))], 0.0085, rb, e, res=3)
+            K.tube(
+                "bow",
+                [
+                    V((0, 0, h)),
+                    v * 0.035 + V((0, 0, h + 0.045)),
+                    v * 0.068 + V((0, 0, h + 0.028)),
+                    v * 0.04 + V((0, 0, h + 0.006)),
+                    V((0, 0, h + 0.004)),
+                ],
+                0.0085,
+                rb,
+                e,
+                res=3,
+            )
 
 
 def balls(r):
@@ -270,7 +404,11 @@ def balls(r):
     g.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = 0.20
     s = K.mat("silverball", "#e6ecf4", 0.08, metal=1.0, coat=0.5)
     c = K.mat("redball", "#e01f2a", 0.12, metal=0.35, coat=1.0)
-    r["ball"] = [K.ball("bgold", BALL, (0, 0, -9), g, seg=48), K.ball("bsilver", BALL * 0.85, (0, 0, -9), s, seg=40), K.ball("bred", BALL * 1.25, (0, 0, -9), c, seg=40)]
+    r["ball"] = [
+        K.ball("bgold", BALL, (0, 0, -9), g, seg=48),
+        K.ball("bsilver", BALL * 0.85, (0, 0, -9), s, seg=40),
+        K.ball("bred", BALL * 1.25, (0, 0, -9), c, seg=40),
+    ]
 
 
 def spring(r):
@@ -285,7 +423,14 @@ def spring(r):
     k = (H - 0.05) / 0.2864
     r["coil"].scale = (1, 1, k)
     r["coilk"] = k
-    d = r["drum"] = K.lathe("drum", [(0, -0.05), (0.125, -0.05), (0.14, -0.035), (0.14, -0.012), (0.125, 0.0), (0, 0.0)], (0, 0, H), lit("drumm", "#ff2f3a", 0.2, 5), e, seg=48)
+    d = r["drum"] = K.lathe(
+        "drum",
+        [(0, -0.05), (0.125, -0.05), (0.14, -0.035), (0.14, -0.012), (0.125, 0.0), (0, 0.0)],
+        (0, 0, H),
+        lit("drumm", "#ff2f3a", 0.2, 5),
+        e,
+        seg=48,
+    )
     d.color = (0, 0, 0, 1)
     r["padH"] = H
 
@@ -307,7 +452,11 @@ def build():
     tree(r)
     gifts()
     r["bars"] = []
-    for kind, notes, size in (("mel", N.MELODY, (0.19, 0.070, 0.022)), ("sec", N.SECOND, (0.15, 0.060, 0.020)), ("bas", N.BASS, (0.21, 0.105, 0.030))):
+    for kind, notes, size in (
+        ("mel", N.MELODY, (0.19, 0.070, 0.022)),
+        ("sec", N.SECOND, (0.15, 0.060, 0.020)),
+        ("bas", N.BASS, (0.21, 0.105, 0.030)),
+    ):
         for i, (t, mm, lv) in enumerate(notes):
             sz = size if lv >= 0.6 or kind != "mel" else (0.15, 0.058, 0.020)
             r["bars"].append((*bar(r, t, mm, sz, kind, round(i * 1.6 / len(notes), 2)), t, mm))

@@ -327,14 +327,33 @@ class Person:
         seat = K.clay(n + "_seat", [("ball", (0, 0, z0 - 0.015), (bx * 0.93, by * 0.98, 0.085 if kid else 0.125))], tro, voxel=vx, smooth_it=3)
         self._rigid(seat, "hips")
         for s, _k in SIDES:
-            parts = [("caps", j["hp" + s], j["kn" + s], ra, rb * 1.05), ("caps", j["kn" + s], j["an" + s] + V((0, 0, 0.055)), rb * 1.05, rb * 1.02),
+            if c.get("barefoot"):  # shorts and bare legs
+                k0, a0 = j["kn" + s] - V((0, 0, 0.022)), j["an" + s] + V((0, 0, 0.02))
+                km = k0.lerp(a0, 0.45)
+                up = K.clay(n + "_shin" + s, [("caps", k0, km, 0.037, 0.037)], self.skin2(), voxel=0.006, smooth_it=3)
+                low = K.clay(n + "_calf" + s, [("caps", km + V((0, 0, 0.012)), a0, 0.037, 0.030)], self.skin2(), voxel=0.006, smooth_it=3)
+                self._rigid(up, "sn" + s)
+                self._rigid(low, "sn" + s)
+                self.calf = {**getattr(self, "calf", {}), s: low}
+            parts = [("caps", j["hp" + s], j["kn" + s], ra, rb * 1.12), ("ball", j["kn" + s], (rb * 1.24, rb * 1.24, 0.02))] if c.get("barefoot") else [("caps", j["hp" + s], j["kn" + s], ra, rb * 1.05), ("caps", j["kn" + s], j["an" + s] + V((0, 0, 0.055)), rb * 1.05, rb * 1.02),
                      ("ball", j["an" + s] + V((0, 0, 0.05)), (rb * 1.13, rb * 1.13, 0.022))]  # fmt: skip
             leg = K.clay(n + "_leg" + s, parts, tro, voxel=vx, smooth_it=5)
             self._bind(leg, ["th" + s, "sn" + s])
         # shoes: sole, upper, toe cap, laces
         up, sole = K.mat(n + "_shoe", c["shoes"], 0.5, coat=0.15, bump=(90, 0.08)), K.mat(n + "_sole", c["sole"], 0.55)
         q = 1.0 if kid else 1.32
-        for s, _k in SIDES:
+        self.foot = {}
+        for s, k in SIDES if c.get("barefoot") else ():  # bare feet: heel, instep and five round toes
+            a = j["an" + s]
+            x, zb = a.x, a.z - 0.04
+            P = [("caps", (x, 0.012, zb + 0.075), (x, 0.014, zb + 0.035), 0.030, 0.034), ("ball", (x, 0.020, zb + 0.024), (0.034, 0.036, 0.024)),
+                 ("caps", (x, 0.0, zb + 0.034), (x, -0.058, zb + 0.020), 0.030, 0.021), ("ball", (x, -0.062, zb + 0.017), (0.043, 0.030, 0.017))]  # fmt: skip
+            for i, (dx, dy, tr) in enumerate(((-0.030, -0.100, 0.0155), (-0.0085, -0.102, 0.0115), (0.009, -0.097, 0.0108), (0.0245, -0.090, 0.0100), (0.038, -0.079, 0.0094))):
+                P.append(("caps", (x + k * dx * 0.8, -0.066, zb + 0.016), (x + k * dx, dy, zb + tr), tr * 0.95, tr))
+            ft = K.clay(n + "_bare" + s, P, self.skin2(), voxel=0.0036, smooth_it=4)
+            self._rigid(ft, "foot" + s)
+            self.foot[s] = ft
+        for s, _k in () if c.get("barefoot") else SIDES:
             a = j["an" + s]
             x, zb = a.x, a.z - 0.04
             sh = K.clay(n + "_shoe" + s, [("ball", (x, -0.052 * q, zb + 0.036 * q), (0.05 * q, 0.062 * q, 0.034 * q)), ("ball", (x, 0.01, zb + 0.045 * q), (0.045 * q, 0.056 * q, 0.044 * q)),
@@ -661,6 +680,9 @@ class Person:
                 ob = self.hand[(s, q)]
                 B.put(ob, "hide_render", f, 1.0 if hide else 0.0)
                 B.put(ob, "hide_viewport", f, 1.0 if hide else 0.0)
+            if self.foot:
+                for ob in (self.foot[s], self.calf[s]):  # inside a sock
+                    B.put(ob, "hide_render", f, 1.0 if s in P.get("socked", ()) else 0.0)
             hj = H @ (r["hp" + s] - r["hips"])
             ft = (P.get("feet") or {}).get(s)
             if ft is None:

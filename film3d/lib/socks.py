@@ -319,6 +319,7 @@ class Sock:
             x.radius = (0.0075, 0.0075)
         lo.data.materials.append(K.mat("sockdark", "#2a1a16", 0.7))
         self.lip = lo
+        self.facial = [o for o in h.children_recursive if o.type != "EMPTY"]
 
     # ------------------------------------------------ the arms
     def _arms(self):
@@ -372,6 +373,13 @@ class Sock:
         B.put(self.head, "rotation_quaternion", f, self._cont("h", q))
         B.put(self.head, "scale", f, fs)
         B.put(self.head, "location", f, c - q @ V((0, 0, z0 * fs.z)))
+        # worn on a foot it is just a sock, until it opens its eyes
+        fo, ar = P.get("face", 1.0), P.get("arms", 1.0)
+        for ob in self.facial:
+            B.put(ob, "hide_render", f, 0.0 if fo > 0.02 else 1.0)
+        for segs, hand in self.arms.values():
+            for ob in (*segs, hand):
+                B.put(ob, "hide_render", f, 0.0 if ar > 0.02 else 1.0)
         lx, lz = P.get("look", (0, 0))
         lid = P.get("lid", 0.12)
         br = P.get("brow", (0, 0))

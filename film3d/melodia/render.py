@@ -35,12 +35,42 @@ def track(notes, dr, dz, rad, start, t_in, end):
 
 
 pad = V(N.helix(N.JUMP)[0]) + V((0, 0, W.BALL))
-gold = track(N.MELODY, 0, 0, W.BALL, REST + V((0.05, -0.05, 0.0)), 0.0, [(N.JUMP, pad), (N.STAR, REST), (N.END + 1, REST + V((0, 0, 1e-4)))])
+gold = track(
+    N.MELODY,
+    0,
+    0,
+    W.BALL,
+    REST + V((0.05, -0.05, 0.0)),
+    0.0,
+    [(N.JUMP, pad), (N.STAR, REST), (N.END + 1, REST + V((0, 0, 1e-4)))],
+)
 rs, rb = W.BALL * 0.85, W.BALL * 1.25
 s0, b0 = V(N.helix(N.SECOND[0][0] - 0.9, 0.24, 1.0)[0]), V(N.helix(N.BASS[0][0] - 0.9, 0.5, 1.2)[0])
 se, be = N.SECOND[-1][0], N.BASS[-1][0]
-silver = track(N.SECOND, 0.24, -0.05, rs, s0, N.SECOND[0][0] - 0.8, [(se + 0.75, V(N.helix(se + 0.75, 0.45)[0]) * 1 - V((0, 0, 0.33))), (se + 1.2, V(N.helix(se + 1.1, 0.7)[0]) - V((0, 0, 0.34)))])
-red = track(N.BASS, 0.50, -0.12, rb, b0, N.BASS[0][0] - 0.8, [(be + 0.8, V(N.helix(be + 0.8, 0.70)[0]) - V((0, 0, 0.32))), (be + 1.3, V(N.helix(be + 1.2, 0.95)[0]) - V((0, 0, 0.33)))])
+silver = track(
+    N.SECOND,
+    0.24,
+    -0.05,
+    rs,
+    s0,
+    N.SECOND[0][0] - 0.8,
+    [
+        (se + 0.75, V(N.helix(se + 0.75, 0.45)[0]) * 1 - V((0, 0, 0.33))),
+        (se + 1.2, V(N.helix(se + 1.1, 0.7)[0]) - V((0, 0, 0.34))),
+    ],
+)
+red = track(
+    N.BASS,
+    0.50,
+    -0.12,
+    rb,
+    b0,
+    N.BASS[0][0] - 0.8,
+    [
+        (be + 0.8, V(N.helix(be + 0.8, 0.70)[0]) - V((0, 0, 0.32))),
+        (be + 1.3, V(N.helix(be + 1.2, 0.95)[0]) - V((0, 0, 0.33))),
+    ],
+)
 
 
 def at(pts, t):
@@ -48,7 +78,9 @@ def at(pts, t):
         return V(pts[0][1])
     for (ta, a), (tb, b) in zip(pts, pts[1:]):
         if t < tb:
-            return hop(a, b, ta, tb, t, 0.0 if ta >= N.STAR and pts is gold else 3.3 if ta == N.JUMP and pts is gold else G)
+            return hop(
+                a, b, ta, tb, t, 0.0 if ta >= N.STAR and pts is gold else 3.3 if ta == N.JUMP and pts is gold else G
+            )
     return V(pts[-1][1])
 
 
@@ -63,7 +95,16 @@ for f in range(1, FR + 1):
         # it rolls forward as it flies, and flattens a hair when it strikes
         near = min((abs(t - q[0]) for q in pts[1:]), default=9)
         s = ob.scale[2]
-        B.put(ob, "scale", f, (s * (1 + 0.10 * max(0, 1 - near * 24)), s * (1 + 0.10 * max(0, 1 - near * 24)), s * (1 - 0.16 * max(0, 1 - near * 24))))
+        B.put(
+            ob,
+            "scale",
+            f,
+            (
+                s * (1 + 0.10 * max(0, 1 - near * 24)),
+                s * (1 + 0.10 * max(0, 1 - near * 24)),
+                s * (1 - 0.16 * max(0, 1 - near * 24)),
+            ),
+        )
     gp = at(gold, t)
     na = math.atan2(gp.y, gp.x)
     B.put(r["ballL"], "location", f, gp + V((math.cos(na) * 0.12, math.sin(na) * 0.12, 0.13)))
@@ -112,7 +153,12 @@ for f in range(1, FR + 1):
     sv = 0.10 + fin * (0.45 + 1.8 * math.exp(-max(0, t - N.STAR) * 3))
     B.put(r["starm"], "color", f, (sv, sv, sv, 1))
     B.put(r["star"], "rotation_euler", f, (0, 0, ca + math.pi / 2 + 0.25 * math.sin(t * 0.8)))
-    B.put(r["star"], "scale", f, (1 + 0.22 * math.exp(-max(0, t - N.STAR) * 4) * math.sin(max(0, t - N.STAR) * 22) * fin,) * 3)
+    B.put(
+        r["star"],
+        "scale",
+        f,
+        (1 + 0.22 * math.exp(-max(0, t - N.STAR) * 4) * math.sin(max(0, t - N.STAR) * 22) * fin,) * 3,
+    )
     # the drum sinks and shoots back
     q = t - N.JUMP
     dip = -0.085 * math.exp(-((q / 0.055) ** 2)) if q < 0 else -0.085 * math.exp(-q * 6) * math.cos(q * 26)
@@ -126,8 +172,23 @@ for f in range(1, FR + 1):
             B.put(o, "location", f, (0, 0, -9))
         else:
             k = (1 - math.exp(-2.2 * x)) / 2.2
-            B.put(o, "location", f, W.TOP + v * k * 1.2 + V((0.02 * math.sin(x * 5 + i), 0.02 * math.cos(x * 4 + i), -0.22 * x * x)))
-            B.put(o, "scale", f, (max(0.0001, 1 - x / 2.6) * o.dimensions.x / 2 if False else max(0.02, 1 - x / 2.6) * (0.0035 + 0.0055 * ((i * 7) % 10) / 10),) * 3)
+            B.put(
+                o,
+                "location",
+                f,
+                W.TOP + v * k * 1.2 + V((0.02 * math.sin(x * 5 + i), 0.02 * math.cos(x * 4 + i), -0.22 * x * x)),
+            )
+            B.put(
+                o,
+                "scale",
+                f,
+                (
+                    max(0.0001, 1 - x / 2.6) * o.dimensions.x / 2
+                    if False
+                    else max(0.02, 1 - x / 2.6) * (0.0035 + 0.0055 * ((i * 7) % 10) / 10),
+                )
+                * 3,
+            )
 # a bar flashes and sinks when it is struck, and stays softly lit: the song leaves a trail of light
 for e, b, t, _m in r["bars"]:
     f = t * N.FPS + 1
@@ -143,7 +204,16 @@ for i, (o, z, a) in enumerate(r["bulbs"]):
     c = min((best + d / 10 for d in range(-28, 29)), key=lambda q: 1 - math.cos(N.helix(q)[1] - a))
     f = K.clamp(c, N.T0, N.JUMP) * N.FPS + 1
     fe = N.STAR * N.FPS + 1 + (2.4 - z) * 9
-    for ff, v in ((-900, 0.10), (f, 0.10), (f + 3, 1.5), (f + 9, 0.55), (fe, 0.55), (fe + 3, 2.4), (fe + 16, 1.15), (3000, 1.15)):
+    for ff, v in (
+        (-900, 0.10),
+        (f, 0.10),
+        (f + 3, 1.5),
+        (f + 9, 0.55),
+        (fe, 0.55),
+        (fe + 3, 2.4),
+        (fe + 16, 1.15),
+        (3000, 1.15),
+    ):
         B.put(o, "color", ff, (v, v, v, 1))
 B.write()
 print("ready frames", FR, flush=True)
