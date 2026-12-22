@@ -26,11 +26,11 @@ PlayResY: 1920
 WrapStyle: 0
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: C,Inter Black,84,&H00FFFFFF,&H00FFFFFF,&H00180E08,&H80000000,-1,0,0,0,100,100,-1,0,1,7,3,2,90,90,430,1
+Style: C,Inter Black,84,&H00FFFFFF,&H00FFFFFF,&H00180E08,&H80000000,-1,0,0,0,100,100,-1,0,1,7,3,2,90,90,375,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """ + "\n".join(ev) + "\n")
 # a slight sharpen, a vignette; the periscope view gets its round eyepiece
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-start_number", "1", "-i", str(FR / "%04d.jpg"), "-loop", "1", "-i", str(H / "eyepiece.png"), "-i", str(OUT / "mix.wav"), "-filter_complex",
-    "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0,vignette=PI/6.5[v];[v][1:v]overlay=0:0:shortest=1:enable='between(t,%.3f,%.3f)'[w];[w]ass=%s,format=yuv420p[o]" % (*json.loads((H / "eye.json").read_text()), OUT / "cap.ass"),
+    "[0:v]scale=1080:1920:flags=lanczos,unsharp=5:5:0.35:5:5:0,vignette=PI/9,eq=saturation=1.06[v];[v][1:v]overlay=0:0:shortest=1:enable='between(t,%.3f,%.3f)'[w];[w]ass=%s,format=yuv420p[o]" % (*json.loads((H / "eye.json").read_text()), OUT / "cap.ass"),
     "-map", "[o]", "-map", "2:a", "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-profile:v", "high", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", str(OUT / "video.mp4")], check=True)
