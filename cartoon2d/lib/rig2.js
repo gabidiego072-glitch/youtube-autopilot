@@ -236,6 +236,10 @@ function face(c, tilt, st, f, id) {
       return `<path d="M${cx + side * r} -46 L${tip} -24 L${cx + side * r} -2" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
         + `<path d="M${cx - side * r * 0.9} -78 Q${cx} -66 ${cx + side * r * 0.9} -58" stroke="${K}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
     }
+    if (st.dizzy > 0.5) { // dizzy (Dec 23): spiral eyes that keep turning (after a spin, a fall, a pop)
+      const rot = ((t || 0) * 420 * side) % 360, sp = Array.from({ length: 22 }, (_, k) => { const a = k * 0.62, rr = 3 + k * (r * 0.9 / 22); return `${k ? 'L' : 'M'}${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`; }).join(' ');
+      return `<ellipse cx="${cx}" cy="-22" rx="${r}" ry="${ry}" fill="#fff" stroke="${K}" stroke-width="7"/><path transform="translate(${cx},-22) rotate(${rot})" d="${sp}" stroke="${K}" stroke-width="6" fill="none" stroke-linecap="round"/>` + brow;
+    }
     if (closed > 0.5 || (st.wink && st.wink * f === side)) return `<path d="M${cx - r} -14 Q${cx} -52 ${cx + r} -14" stroke="${K}" stroke-width="8" fill="none" stroke-linecap="round"/>` + brow;
     const lid = Math.max(F.lid, blink, Math.min(0.62, sn * 0.62));
     const px = cx + L[0] * r * 0.45, py = -22 + L[1] * r * 0.45;
@@ -299,7 +303,9 @@ function face(c, tilt, st, f, id) {
   return `<g transform="translate(${c[0]},${c[1]}) rotate(${tilt})">
     <radialGradient id="${hg}" cx="${50 + 14 * f}%" cy="34%" r="70%"><stop offset="0.55" stop-color="#fdfdf8"/><stop offset="1" stop-color="#dcd8cb"/></radialGradient>
     ${hair}${st.puff > 0 ? [-1, 1].map(sd => `<ellipse cx="${sd * (92 + 20 * st.puff)}" cy="34" rx="${16 + 26 * st.puff}" ry="${14 + 22 * st.puff}" fill="#ebe7dc" stroke="${K}" stroke-width="9"/>`).join('') : ''}<ellipse cx="0" cy="0" rx="128" ry="120" fill="url(#${hg})" stroke="${K}" stroke-width="9"/>${st.puff > 0 ? [-1, 1].map(sd => `<ellipse cx="${sd * (92 + 20 * st.puff)}" cy="34" rx="${16 + 26 * st.puff}" ry="${14 + 22 * st.puff}" fill="#ebe7dc"/><ellipse cx="${sd * (96 + 20 * st.puff)}" cy="42" rx="${12 + 10 * st.puff}" ry="${6 + 5 * st.puff}" fill="#ff7f8f" opacity="${0.55 * st.puff}"/>`).join('') : ''}${front}${cap}
-    <g transform="translate(${L[0] * 10},${L[1] * 6})">${eye(-44, -1)}${eye(44, 1)}${st.puff > 0.5 ? `<ellipse cx="0" cy="60" rx="12" ry="9" fill="#6e1a1f" stroke="${K}" stroke-width="6"/>` : m}${acc}</g>${SY.hat && !st.nocap ? SY.hat(f, t) : ''}${sweat}</g>`;
+    <g transform="translate(${L[0] * 10},${L[1] * 6})">${eye(-44, -1)}${eye(44, 1)}${st.puff > 0.5 ? `<ellipse cx="0" cy="60" rx="12" ry="9" fill="#6e1a1f" stroke="${K}" stroke-width="6"/>` : m}${acc}</g>${SY.hat && !st.nocap ? SY.hat(f, t) : ''}${sweat}${st.dizzy > 0 ? (() => { const u = Math.min(1, st.dizzy); // three stars circle the head (Dec 23)
+      return [0, 1, 2].map(k => { const a = (t || 0) * 5 + k * 2.094, x = Math.cos(a) * 150, y = -150 + Math.sin(a) * 34, sz = (0.8 + 0.25 * Math.sin(a)) * u;
+        return `<path transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${(sz * 1.6).toFixed(2)}) rotate(${(t || 0) * 200 + k * 40})" d="M0 -16 L4 -4 L16 0 L4 4 L0 16 L-4 4 L-16 0 L-4 -4Z" fill="#ffe36b" stroke="${K}" stroke-width="3" opacity="${Math.sin(a) < -0.2 ? 0.75 : 1}"/>`; }).join(''); })() : ''}</g>`;
 }
 
 function capSvg(col, f = 1) {
