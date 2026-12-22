@@ -217,7 +217,7 @@ def s2(t, d):  # behind the curtain: two shoes stick out, and the torch finds th
         root=base,
         yaw=0,
         mouth="smile",
-        feet={"L": (base + V((0.085, -0.075, 0)), -wig("L", 0)), "R": (base + V((-0.085, -0.075, 0)), -wig("R", 2.2))},
+        feet={"L": (base + V((0.085, -0.115, 0)), -wig("L", 0)), "R": (base + V((-0.085, -0.115, 0)), -wig("R", 2.2))},
         hands={s: (base + V((k * 0.15, 0.05, 0.5)), None) for s, k in (("L", 1), ("R", -1))},
     )
     pos = V((-2.62 + 0.22 * ss(t, 0, 1.0), 1.12, 0))
@@ -604,8 +604,8 @@ def s9(t, d):  # side by side: it was his, too
     lips = db + V((-0.005, -0.255, 0.885))
     dad["hands"] = {
         "L": (
-            K.mix(kb + V((-0.05 + 0.045 * math.sin(t * 15), 0.0, 1.07 + 0.012 * math.cos(t * 30))), kb + V((0.02, 0.10, 0.62)), ss(t, 1.35, 1.75)),
-            (0.6, 0.9, -0.2),
+            K.mix(kb + V((-0.05 + 0.045 * math.sin(t * 15), -0.17, 1.17 + 0.012 * math.cos(t * 30))), kb + V((0.02, 0.10, 0.62)), ss(t, 1.35, 1.75)),
+            (0.3, 0.5, -1.0),
             (0.8, -0.3, -0.45),
             (0, -1, -0.3),
         ),

@@ -119,7 +119,8 @@ def box(name, size, loc, material, bevel=0.012, parent=None, rot=(0, 0, 0), seg=
         bmesh.ops.bevel(bm, geom=bm.edges[:], offset=b, segments=seg, profile=0.6, affect="EDGES")
     bm.to_mesh(me)
     bm.free()
-    smooth(me)
+    if b > 0:  # a sharp box stays flat: smooth normals would bend its reflections
+        smooth(me)
     me.materials.append(material)
     ob = bpy.data.objects.new(name, me)
     ob.location, ob.rotation_euler = loc, rot

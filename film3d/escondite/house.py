@@ -37,7 +37,7 @@ PHOTO = V((1.2, 2.53, 1.2))
 def M():
     """The palette of materials."""
     m = {}
-    m["floor"] = K.scan("floor", "herringbone_parquet", 1.5, tint="#ffd9b5", fallback="#8a5a35", rough=0.45, coat=0.25)
+    m["floor"] = K.scan("floor", "herringbone_parquet", 1.5, tint="#ffd9b5", fallback="#8a5a35", rough=0.55, coat=0.05)
     m["floor2"] = K.scan("floor2", "wood_floor", 1.6, tint="#ffdcb8", fallback="#a9764a")
     m["oak"] = K.scan("oak", "oak_veneer_01", 1.1, tint="#c98a55", fallback="#7a4a28", rough=0.4, coat=0.2)
     m["dark"] = K.scan("darkwood", "ash_veneer", 0.9, tint="#8a5030", fallback="#4a2c1a", rough=0.4, coat=0.25)
@@ -407,7 +407,7 @@ def curtain(m, name, xa, xb, folds, z0, z1, y, mat, bulge=None):
         amp = 0.045 * (0.55 + 0.45 * (1 - v))
         yy = y + amp * math.sin(u * folds * 6.283) + 0.012 * math.sin(u * 23 + v * 4)
         yy -= (
-            b * 0.48 * math.exp(-(((x - bulge) / 0.36) ** 4)) * math.exp(-(((v - 0.40) / 0.35) ** 4))
+            b * 0.415 * math.exp(-(((x - bulge) / 0.36) ** 4)) * math.exp(-(((v - 0.40) / (0.35 if v > 0.4 else 0.62)) ** 4))
             if bulge is not None
             else 0
         )
@@ -499,8 +499,8 @@ def living(m, r):
     picture(m, -3.2, 1.98, 0.36, 0.3, D - 0.02, ("#6a994e", "#f2e8cf", "#bc4749"), 3)
     cu = K.mat("curt", "#b8352a", 0.8, sheen=0.12, bump=(70, 0.15))
     K.tube("rod", [(-3.02, D - 0.12, 2.2), (-1.3, D - 0.12, 2.2)], 0.016, m["brass"], kind="POLY")
-    curtain(m, "curtL", -3.0, -2.62, 4, 0.12, 2.2, D - 0.13, cu)
-    r["curt"] = curtain(m, "curtR", -2.18, -1.36, 7, 0.12, 2.2, D - 0.14, cu, bulge=-1.78)
+    curtain(m, "curtL", -3.0, -2.62, 4, 0.12, 2.2, D - 0.20, cu)
+    r["curt"] = curtain(m, "curtR", -2.18, -1.36, 7, 0.12, 2.2, D - 0.205, cu, bulge=-1.78)
     # on top of the bookcases: a box, a globe, a small plant (they hide the periscope's head)
     K.box("hat", (0.24, 0.34, 0.17), (-0.18, 2.35, 2.14), K.mat("hatb", "#e3d3b0", 0.8), 0.02)
     K.ball("globe", 0.09, (-0.2, 1.85, 2.2), K.mat("globe", "#3f8fb0", 0.3, coat=0.6))
@@ -1121,6 +1121,7 @@ def build(outdoors=True):
         outside(m)
     # light rigs; shots.py sets their energy shot by shot
     r["moonL"] = K.area("L_moonliv", (-3.0, 5.2, 3.6), (-1.6, 1.0, 0.2), 0.9, 150, "#9db8ff", spread=60)
+    r["moonL"].visible_glossy = False  # its mirror image burned a white patch on the parquet
     r["moonB"] = K.area("L_moonbed", (-0.6, 5.2, UP + 3.4), (-0.6, 1.0, UP), 0.9, 300, "#7fa6ff", spread=60)
     r["fillL"] = K.area("L_fillL", (-1.8, -2.4, 1.9), (-1.8, 1.5, 1.0), 2.2, 40, "#ffe4c8", spread=70)
     r["fillN"] = K.area("L_fillN", (0.95, -2.0, 1.7), (0.95, 1.2, 0.9), 1.4, 13, "#ffe6d0", spread=70)

@@ -29,7 +29,8 @@ jobs:
       - name: Render this shard's frames
         run: |
           FILM=$(jq -r .film film3d/render.json); SCALE=$(jq -r .scale film3d/render.json); SAMPLES=$(jq -r .samples film3d/render.json)
-          "$BLENDER_BINARY" -b --python-exit-code 3 --python "film3d/$FILM/render.py" -- frames --shard ${{ matrix.shard }}/20 --scale "$SCALE" --samples "$SAMPLES" | grep -E "^frame|^ready|rror|File"
+          FRAMES=$(jq -r '.frames // empty' film3d/render.json)  # only some frames, e.g. "1-220,277-353"
+          "$BLENDER_BINARY" -b --python-exit-code 3 --python "film3d/$FILM/render.py" -- frames --shard ${{ matrix.shard }}/20 --scale "$SCALE" --samples "$SAMPLES" ${FRAMES:+--frames "$FRAMES"} | grep -E "^frame|^ready|rror|File"
           ls frames | wc -l
       - uses: actions/upload-artifact@v4
         if: always()
