@@ -360,6 +360,7 @@ def youtube_command(args, settings) -> int:
                 privacy=PrivacyStatus(meta.get("privacy", "private")),
                 thumbnail_path=thumb,
                 comment=meta.get("comment"),
+                language=meta.get("language", "es"),
             )
         )
         print(json.dumps(result.__dict__, ensure_ascii=False, indent=2))
