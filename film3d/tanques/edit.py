@@ -80,7 +80,7 @@ subprocess.run(
         "-preset",
         "slow",
         "-crf",
-        "17",
+        "20",
         "-profile:v",
         "high",
         "-c:a",
