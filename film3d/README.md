@@ -24,4 +24,5 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Prohibido repetir idea: escondite tras la estantería con periscopio y foto del padre, ya usado (23 dic).
 - Lo que se esculpe (`clay`) va ANTES de llenar la escena: con miles de objetos cada modificador tarda mucho más.
 - Una luz pequeña que sigue a quien mira la cámara (`charL`) salva las caras en decorados oscuros.
+- `batalla/`: fuera de los canales (solo para el chat). Batalla medieval realista en 16:9: `cast/` son seis hombres ya hechos por `make_actors.py` (MPFB2 + recursos CC0), `mocap/` movimiento real (CMU), `puppet.py` los mueve, `score.py` manda en imagen y sonido.
 - Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic); mar de cuentas con ballena (Satisfy, 23 dic); libro pop-up con dragón de papel (Satisfy, 24 dic).
