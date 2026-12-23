@@ -4,8 +4,7 @@
 name: Satisfy3D
 
 on:
-  schedule:
-    - cron: "37 14 * * *"
+  # Dec 23, the owner: no more daily videos from the old engine; the daily one is a film3d/ film (publish-file).
   workflow_dispatch:
     inputs:
       command:
