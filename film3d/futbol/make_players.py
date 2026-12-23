@@ -350,7 +350,22 @@ def boots_low(self, mat, top):
     for q in "LR":
         o = bpy.data.objects[f"boot{q}{self.k}"]
         c = np.array([v.co[:] for v in o.data.vertices])
-        y1 = c[:, 1].max()
+        y0, y1 = c[:, 1].min(), c[:, 1].max()
+        ln = y1 - y0
+        bm = bmesh.new()  # a toe box, not toes
+        for p in c[c[:, 1] < y0 + 0.42 * ln]:
+            bm.verts.new(p)
+        bmesh.ops.convex_hull(bm, input=bm.verts[:])
+        hull = BVHTree.FromBMesh(bm)
+        mid = V(c[(c[:, 1] > y0 + 0.24 * ln) & (c[:, 1] < y0 + 0.34 * ln)].mean(0))
+        for v in o.data.vertices:
+            t = K((y0 + 0.40 * ln - v.co.y) / (0.14 * ln))
+            d = v.co - mid
+            if t > 0 and d.length > 1e-4:
+                h = hull.ray_cast(mid, d.normalized())
+                if h[0] is not None and h[3] > d.length:
+                    v.co = v.co.lerp(h[0], t)
+        bm.free()
         cut(o, [(V((0, y1 - 0.05, 0.083)), V((0, 0.30, 1)))])
 
 
