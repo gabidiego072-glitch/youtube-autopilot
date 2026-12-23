@@ -28,3 +28,5 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic); mar de cuentas con ballena (Satisfy, 23 dic); libro pop-up con dragón de papel (Satisfy, 24 dic).
 
 - 23 dic, el usuario: "quita lo del motor antiguo, ya no me gusta". Español y Satisfy ya no tienen ejecución diaria del motor viejo (ni se lanza a mano): el vídeo de cada día es una película de `film3d/`, que hay que dejar hecha.
+
+- `futbol/`: una foto (no película): dos futbolistas de equipaciones inventadas disputan un balón. `make_players.py` (usa las piezas de `batalla/make_actors.py`), `kit_art.py` (dibujos de las camisetas) y `scene.py` (`pose` simula la tela, `shot` hace la foto). Las mallas de tela sin triángulos casi vacíos: si no, la simulación explota.
