@@ -96,6 +96,13 @@ and moves to 2D only if the owner says so.
     - Dec 23: dizzy face `dizzy: 0..1` (above 0.5 the eyes become turning spirals; three stars circle the head, the
       back one dimmed), for a spin, a fall or a pop; pose sheet in `episodes/2026-12-23-magic-hat/posesheet.jpg`.
       New backgrounds `party_stage_wide/close.jpg` (garden party, puppet stage, bunting).
+    - Dec 24: **characters touch the world.** The rig got leg IK (`legIk`), hands that close around an object
+      (`grip`), things carried between body and arms (`mid`), an arm behind the body (`far`), rounded elbows and
+      knees (`soft: 1`) and a shoe angle (`toe`). `lib/interact.js` has ready actions: walk and push (planted feet,
+      no sliding), sit, swing, climb, bike, pull a rope, toss and catch, high five. Moving test:
+      `episodes/2026-12-24-touch-test` (a test, not an episode; sheet in its `posesheet.jpg`). **Use at least two of
+      these actions in every new episode**, with `soft: 1`, and run `node ../../lib/reach.js` to check that hands
+      and feet really arrive.
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
@@ -161,6 +168,9 @@ ffmpeg are needed for rendering, and `.venv` must have `kokoro_onnx`, `soundfile
   - Style: `shirt hair cap glasses stache tie bow`.
   - Extras: `blush sweat drool shades browUp`.
   - Add new poses to `POSES` when a gesture is missing.
+- **`lib/interact.js`** has physical actions as pure functions of time; spread the result over the actor. `swing`
+  and `bike` return `{ st, back }`: draw `back` (the prop) first, then the character with `st`. `ladder` draws one.
+- **`lib/reach.js`** lists the hands and feet that do not reach their target.
 - **`lib/render.js`** renders frames with Playwright (6 pages in parallel) and embeds the fonts.
   It also writes `timeline.json` for the mixer.
 - **`lib/voices.py`** runs Kokoro, then pitch and tempo per character, trim and loudnorm, and
