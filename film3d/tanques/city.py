@@ -217,11 +217,33 @@ def para(m, name, hat, suit):
     return r
 
 
+def neighbour(m, name, skin, hair, top, trousers, tall=1.0, bun=False):
+    """A simple townsperson with both arms up, for the crowd at the end. Feet at the origin."""
+    r = K.empty(name, FAR)
+    K.clay("nb", [("ball", (0, 0, 0.98), (0.21, 0.17, 0.30)), ("caps", (-0.19, 0, 1.18), (-0.33, -0.05, 1.50), 0.065, 0.055), ("caps", (0.19, 0, 1.18), (0.33, -0.05, 1.50), 0.065, 0.055)], P.cloth_mat(name + "t", top, "knit"), voxel=0.018, smooth_it=4, parent=r)
+    K.clay("nl", [("caps", (-0.09, 0, 0.78), (-0.11, 0, 0.12), 0.095, 0.07), ("caps", (0.09, 0, 0.78), (0.11, 0, 0.12), 0.095, 0.07)], P.cloth_mat(name + "l", trousers, "knit"), voxel=0.018, smooth_it=4, parent=r)
+    sk = P.skin_mat(name + "s", skin, 0.2)
+    K.ball("nh", (0.20, 0.19, 0.205), (0, 0, 1.50), sk, r)
+    K.ball("nn", 0.045, (0, -0.20, 1.48), sk, r, seg=16)
+    hm = P.hair_mat(name + "h", hair)
+    K.clay("nhair", [("ball", (0, 0.05, 1.56), (0.205, 0.185, 0.18)), ("ball", (0, 0.10 if bun else 0.06, 1.80 if bun else 1.60), (0.09, 0.09, 0.08))], hm, voxel=0.014, smooth_it=3, parent=r)
+    K.ball("nmouth", (0.062, 0.02, 0.05), (0, -0.182, 1.395), m["black"], r, seg=16)
+    for k in (-1, 1):
+        K.ball("nhand", 0.062, (k * 0.34, -0.06, 1.57), sk, r, seg=20)
+        K.ball("nshoe", (0.075, 0.13, 0.06), (k * 0.11, -0.04, 0.06), m["black"], r)
+        K.ball("neye", 0.048, (k * 0.07, -0.158, 1.545), K.mat("peyew", "#ffffff", 0.2), r, seg=16)
+        K.ball("npup", 0.023, (k * 0.07, -0.198, 1.542), m["black"], r, seg=12)
+    r.scale = (tall,) * 3
+    return r
+
+
 def warkit(m, r):
     """Planes, parachutes, bombs that go off, wire, sandbags and tank traps."""
     r["planes"] = [plane(m, f"plane{i}") for i in range(3)]
     suit, hat = P.cloth_mat("psuit", GREY["top"], "knit"), K.mat("phat", GUARD["helmet"], 0.4, coat=0.3)
     r["paras"] = [para(m, f"para{i}", hat, suit) for i in range(4)]
+    look = (("#f0bc9c", "#d8b050", "#4a7ac0", "#3a3a50", 1.0, True), ("#8a5a3c", "#1c1412", "#e0a030", "#5a3a2a", 1.06, False), ("#e8a98a", "#e8e4dc", "#7a4a9a", "#4a4a4a", 0.96, True), ("#f0c4a4", "#a04a20", "#3a9a6a", "#2a3a6a", 0.72, False), ("#c88a60", "#2a1a14", "#d85a4a", "#3a4a3a", 1.03, True), ("#eeb18d", "#4a2a18", "#f0e0c0", "#6a4a2a", 0.70, True), ("#a06a44", "#141010", "#4ab0b8", "#4a3a5a", 1.08, False))  # fmt: skip
+    r["crowd"] = [neighbour(m, f"nb{i}", *q) for i, q in enumerate(look)]
     puffm = [K.mat("puffc" + c[1:], c, 0.95, sss=0.1, bump=(12, 0.5)) for c in ("#a89a94", "#7a6e70")]
     r["boom"] = []
     for b in range(3):
@@ -265,7 +287,7 @@ def warkit(m, r):
                 o = K.link(bpy.data.objects.new("sb", bag.data))
                 o.location = (x0 + rng.uniform(-0.02, 0.02) + 0.03 * z * (1 if x0 > 0 else -1), y0 + (i + 0.5 * (z % 2)) * 0.50, 0.19 + 0.155 * z)
                 o.rotation_euler = (rng.uniform(-0.06, 0.06), rng.uniform(-0.05, 0.05), math.pi / 2 + yw + rng.uniform(-0.08, 0.08))
-    for x, y, a in ((-2.55, 11.9, 0.3), (-2.45, 19.5, 1.0), (2.35, 15.6, 0.7), (-2.6, 1.0, 0.5)):
+    for x, y, a in ((-2.5, 15.3, 0.3), (-2.45, 19.5, 1.0), (2.35, 15.6, 0.7), (-2.6, 1.0, 0.5)):
         h = K.empty("hedge", (x, y, 0.50))
         h.rotation_euler = (0.615, 0.785, a)
         for rot in ((0, 0, 0), (math.pi / 2, 0, 0), (0, math.pi / 2, 0)):

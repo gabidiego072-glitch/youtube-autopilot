@@ -172,16 +172,17 @@ def s4(t, d):  # over the roofs; the light sweeps, and he folds himself behind t
 
 
 def s5(t, d):  # a barrel on tiptoe
-    st = K.clamp(t / 0.95) * 0.52 + K.clamp((t - 1.72) / 0.55) * 0.48  # goes, freezes, goes on faster
-    x = K.mix(1.75, -1.55, st)
-    mv = (t < 0.95) or (1.72 < t < 2.27)
+    st = K.clamp(t / 0.95) * 0.55 + K.clamp((t - 1.72) / (d - 1.72)) * 0.45  # goes, freezes, goes on
+    x = K.mix(1.45, -0.85, st)
+    mv = t < 0.95 or t > 1.72
     f = 15 if t < 1 else 26
     up = 0.21 * (1 if mv else 0) + (0.21 * (1 - ss(t, 0.95, 1.02)) if 0.95 <= t < 1.72 else 0)
     if t > 1.60:
         up = 0.21 * ss(t, 1.60, 1.72)
     p = V((x, 10.4, 0))
     a = math.sin(t * f)
-    kid = dict(root=p + V((0, 0, -0.24)), yaw=-90, crouch=0.24 + 0.02 * a, head=(20, 0, 0), feet={"L": (p + V((0.07 * a if mv else 0.03, -0.07, 0.05 * max(0, a) if mv else 0)), 35 if mv else 0), "R": (p + V((-0.07 * a if mv else -0.03, 0.07, 0.05 * max(0, -a) if mv else 0)), 35 if mv else 0)})
+    kid = dict(root=p + V((0, 0, -0.17)), yaw=-90, crouch=0.24 + 0.02 * a, head=(20, 0, 0), feet={"L": (p + V((0.07 * a if mv else 0.03, -0.07, 0.05 * max(0, a) if mv else 0)), 35 if mv else 0), "R": (p + V((-0.07 * a if mv else -0.03, 0.07, 0.05 * max(0, -a) if mv else 0)), 35 if mv else 0)})
+    kid["hands"] = {s: (p + V((0.05, k * 0.13, 0.62)), (k, 0.3, -0.3), None, None) for s, k in SIDES}
     turn = ss(t, 0.80, 0.98) * (1 - ss(t, 1.50, 1.66))
     gp = V((0.62, 12.7, 0))
     guard = dict(root=gp, yaw=K.mix(168, 14, turn), head=(8 * turn, -14 * turn, 7 * turn), look=(-0.3, -0.5), brow=((0.9 * turn, 0.5), (-0.2, 0.7)), lid=0.1 + blink(t, (1.2, 1.32)), mouth={"o": turn, "rest": 1 - turn}, lean=6 * turn)
@@ -201,7 +202,7 @@ def siren(t, d):  # planes over the roofs, parachutes in the searchlights
     kid["grip"] = {"L": "point" if back < 0.5 else "open", "R": "open"}
     pl = []
     for j, (x, dy, z) in enumerate(((-0.4, 0, 9.0), (-4.6, 5.5, 10.4), (4.4, 7.5, 11.0))):
-        y = 33 + dy - 10.5 * t
+        y = 27 + dy - 8.6 * t
         pl.append(((x + 0.25 * math.sin(t * 2 + j), y, z + 0.15 * math.sin(t * 3 + 2 * j)), (0.04, 0.10 * math.sin(t * 1.7 + j), 0), 1.45))
     pa = [((x + 0.35 * math.sin(t * 1.6 + j), y, z - 0.95 * t), (0.10 * math.cos(t * 1.6 + j), 0.16 * math.cos(t * 1.6 + j), 0.5 * j - 0.6), 0.95) for j, (x, y, z) in enumerate(((1.35, 9.2, 5.9), (-1.7, 13.5, 7.4), (2.6, 17.5, 9.6), (0.2, 21.5, 10.4)))]
     cam = K.mix(V((0.42, 0.35, 0.50)), V((0.30, 0.60, 0.46)), ss(t, 0, d))
@@ -260,12 +261,12 @@ def dive(t, d):  # the plane comes down the street, straight at him
         q["grip"] = {"L": "open", "R": "open"}
         kid = q
     k = t - hit
-    py = p.y + 0.2 - 17.0 * k
+    py = p.y + 0.2 - 15.0 * k
     pz = 2.05 + (0.060 * (py - p.y) ** 1.55 if py > p.y else 0.10 * (p.y - py) ** 1.2)
     slope = K.clamp((py - p.y) * 0.030, -0.3, 0.55)
     pl = [((0.05 + 0.02 * py, py, pz), (slope, 0.10 * math.sin(t * 5) * K.clamp((py - 3) / 20), 0), 1.12)] if py > -7 else []
     cam = K.mix(V((0.40, 1.30, 0.55)), V((0.30, 1.05, 0.50)), ss(t, 0, d)) + shake(t, hit - 0.02, 0.06)
-    return dict(cam=(cam, V((0.0, 8.0, 1.95)), 26, 3.8, p + V((0, 0, 0.9))), kid=kid, planes=pl, paraP=(-0.9, 2.2, 1.0), quake=1.0 * (k > -0.1) * math.exp(-1.2 * max(0, k)), blow=max(0.0, k), tanks=[dict(at=(-1.5, 24, 0)), None, None], head=0.7, lights=dict(fill=60, char=9, para=170))  # fmt: skip
+    return dict(cam=(cam, V((0.0, 8.0, 1.95)), 26, 3.8, p + V((0, 0, 0.9))), kid=kid, planes=pl, paraP=(-0.9, py - 4.2, pz + 0.3), quake=1.0 * (k > -0.1) * math.exp(-1.2 * max(0, k)), blow=max(0.0, k), tanks=[dict(at=(-1.5, 24, 0)), None, None], head=0.7, lights=dict(fill=60, char=9, para=420 * (py > 7.5)))  # fmt: skip
 
 
 def parade(t, d):  # left, right, left, right
@@ -373,7 +374,7 @@ def s8(t, d):  # pum
     rec = math.exp(-max(0, u) * 5) * (u > 0)
     tk = dict(at=BT + V((0, 0.35 * rec, 0)), scale=C.BIG, pitch=24 - 26 * ss(u, 0, 0.25) + 14 * ss(u, 1.0, 1.7), bulge=((0.31, 1.40 + 0.75 * ss(t, 0.0, PUM)) if u < 0 else (0.0, 0)), rock=-7 * rec + 2 * math.sin(t * 38) * (u < 0), lid=70)
     cam = K.mix(V((-1.30, 8.35, 1.02)), V((-1.15, 7.95, 1.08)), ss(t, 0.3, 1.0)) + shake(t, PUM, 0.07)
-    return {who: g, **dict(cam=(cam, V((-0.42, 14.2, 1.95)), 25, 3.8, r0 + V((0, 0.8, 0.9))), kid=kid, tanks=[tk, None, None], pum=(u, muzzle(12)), head=0.6, lights=dict(fill=60, char=8, pum=2600 * math.exp(-9 * max(0, u)) * (u > 0)))}
+    return {who: g, **dict(cam=(cam, V((-0.42 + 0.35 * ss(t, 1.5, 2.2), 14.2, 1.95)), 25 + 9 * ss(t, 1.5, 2.2), 3.8, r0 + V((0, 0.8 + 3 * ss(t, 1.5, 2.2), 0.9))), kid=kid, tanks=[tk, None, None], pum=(u, muzzle(12)), head=0.6, lights=dict(fill=60, char=8, pum=2600 * math.exp(-9 * max(0, u)) * (u > 0)))}
 
 
 def s9(t, d):  # the bell; the town wakes; the tanks leave... and the bread shakes in your hands
@@ -420,7 +421,7 @@ def s9(t, d):  # the bell; the town wakes; the tanks leave... and the bread shak
     if u > 2.1:
         tk, white = None, None
     cam = K.mix(V((0.42, -2.15, 0.80)), V((0.42, -1.75, 0.62)), ss(u, 0, 2.2)) + V((math.sin(t * 61), 0, math.cos(t * 77))) * 0.010 * q
-    return dict(folk, cam=(cam, V((0.02, 6.0, 1.75)), 32, 3.4, p0 + V((0, 0.2, 1))), kid=kid, white=white, loaf=(lf, (0, 0, 0.1)), pans=[(pn[0], (1.2, 0, 0.4)), (pn[1], (1.2, 0, 2.7))], tanks=tk, late=1.0, flour=u, quake=q, crates=False, head=0.7, lights=dict(fill=55, char=9))  # fmt: skip
+    return dict(folk, cam=(cam, V((0.02, 6.0, 1.75)), 32, 3.4, p0 + V((0, 0.2, 1))), kid=kid, white=white, loaf=(lf, (0, 0, 0.1)), pans=[(pn[0], (1.2, 0, 0.4)), (pn[1], (1.2, 0, 2.7))], tanks=tk, late=1.0, flour=u, crowd=u, quake=q, crates=False, head=0.7, lights=dict(fill=55, char=9))  # fmt: skip
 
 
 FN = (s0, siren, s1, s2, s3, bombs, wire, s4, dive, parade, s5, s6, s7, s8, s9)
@@ -571,6 +572,12 @@ def animate(r, who, cam, only=None):
             B.put(r["paraL"], "location", f, s.get("paraP", (0.4, 6.0, 1.8)) if L.get("para") else FAR)
             B.put(r["paraL"].data, "energy", f, L.get("para", 0))
             B.put(r["wire"], "location", f, s.get("wire", FAR))
+            cw = s.get("crowd")
+            for j, o in enumerate(r["crowd"]):
+                x0, y0 = ((-2.35, 5.4), (2.45, 6.2), (-2.75, 7.6), (-1.75, 6.6), (2.75, 8.6), (1.85, 7.4), (-2.4, 9.6))[j]
+                up = 0.16 * abs(math.sin((cw or 0) * (7.5 + 0.4 * j) + j))
+                B.put(o, "location", f, V((x0, y0, up)) if cw is not None else FAR)
+                B.put(o, "rotation_euler", f, (0, 0.09 * math.sin((cw or 0) * 7 + j), 0.12 * x0 / 2))
             hm = s.get("khelm")
             B.put(r["khelm"], "location", f, kh + V((0, 0.0, hm[0])) if hm else FAR)
             B.put(r["khelm"], "rotation_quaternion", f, K.Euler((-0.10, hm[1] if hm else 0, 0)).to_quaternion())
