@@ -38,7 +38,14 @@ def camera(exposure=0.24, bloom=0.32, bounces=7, blur=0.45, clip=0.005):
     c.samples = int(opt("--samples", 40))
     c.use_adaptive_sampling, c.adaptive_threshold = True, 0.025
     c.use_denoising, c.denoiser = True, "OPENIMAGEDENOISE"
-    c.max_bounces, c.diffuse_bounces, c.glossy_bounces, c.transmission_bounces, c.volume_bounces, c.transparent_max_bounces = bounces, 3, 4, 4, 0, 6
+    (
+        c.max_bounces,
+        c.diffuse_bounces,
+        c.glossy_bounces,
+        c.transmission_bounces,
+        c.volume_bounces,
+        c.transparent_max_bounces,
+    ) = bounces, 3, 4, 4, 0, 6
     c.sample_clamp_indirect, c.caustics_reflective, c.caustics_refractive = 4.0, False, False
     c.use_light_tree = True
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, int(opt("--scale", 100))
@@ -74,8 +81,9 @@ def aim(B, cam, f, loc, tgt, lens, fstop, focus=None, shake=0.0, fps=24):
     B.put(cam.data, "dof.aperture_fstop", f, fstop)
 
 
-def render(frames, firsts=(1,), shots=None, fps=24):
-    """Renders 1..frames, or --frames / --shard of them, skipping what is already there."""
+def render(frames, firsts=(1,), shots=None, fps=24, before=None):
+    """Renders 1..frames, or --frames / --shard of them, skipping what is already there. before(f): called on every
+    frame just before it is rendered, for things too big to be baked as keys."""
     sc = bpy.context.scene
     out = Path(A[0])
     out.mkdir(parents=True, exist_ok=True)
@@ -99,6 +107,8 @@ def render(frames, firsts=(1,), shots=None, fps=24):
             continue
         sc.render.use_motion_blur = blur and f not in firsts  # the blur of a first frame would mix in the shot before
         sc.frame_set(f)
+        if before:
+            before(f)
         sc.render.filepath = str(out / f"tmp_{f}.jpg")
         t = time.time()
         bpy.ops.render.render(write_still=True)
