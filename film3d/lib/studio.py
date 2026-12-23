@@ -81,12 +81,8 @@ def aim(B, cam, f, loc, tgt, lens, fstop, focus=None, shake=0.0, fps=24):
     B.put(cam.data, "dof.aperture_fstop", f, fstop)
 
 
-def render(frames, firsts=(1,), shots=None, fps=24, before=None):
-    """Renders 1..frames, or --frames / --shard of them, skipping what is already there. before(f): called on every
-    frame just before it is rendered, for things too big to be baked as keys."""
-    sc = bpy.context.scene
-    out = Path(A[0])
-    out.mkdir(parents=True, exist_ok=True)
+def wanted(frames, shots=None, fps=24):
+    """The frames this run has to make."""
     fr = []
     for part in opt("--frames", f"1-{frames}").split(","):
         if ".t" in part:  # shot.seconds, e.g. 4.t1.5
@@ -100,6 +96,16 @@ def render(frames, firsts=(1,), shots=None, fps=24, before=None):
     if "--shard" in A:  # i/n: every n-th frame, so all the shards take about as long
         i, n = map(int, opt("--shard").split("/"))
         fr = fr[i::n]
+    return fr
+
+
+def render(frames, firsts=(1,), shots=None, fps=24, before=None):
+    """Renders 1..frames, or --frames / --shard of them, skipping what is already there. before(f): called on every
+    frame just before it is rendered, for things too big to be baked as keys."""
+    sc = bpy.context.scene
+    out = Path(A[0])
+    out.mkdir(parents=True, exist_ok=True)
+    fr = wanted(frames, shots, fps)
     blur = sc.render.use_motion_blur
     for f in fr:
         p = out / f"{f:04d}.jpg"
