@@ -30,3 +30,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - 23 dic, el usuario: "quita lo del motor antiguo, ya no me gusta". Español y Satisfy ya no tienen ejecución diaria del motor viejo (ni se lanza a mano): el vídeo de cada día es una película de `film3d/`, que hay que dejar hecha.
 
 - `futbol/`: una foto (no película): dos futbolistas de equipaciones inventadas disputan un balón. `make_players.py` (usa las piezas de `batalla/make_actors.py`), `kit_art.py` (dibujos de las camisetas) y `scene.py` (`pose` simula la tela, `shot` hace la foto). Las mallas de tela sin triángulos casi vacíos: si no, la simulación explota.
+
+- `cocina/`: EN. "What if you were the size of an apple?": Max y Zoe en 3D (`lib/stick.py`: muñecos de palo con manos, cara, pelo que se mueve y harina) en una cocina real de 1 unidad = 10 cm. `pack.py` junta los objetos escaneados en `props.blend`; `phys.py` calcula con física real el dominó de galletas, el limón y la cuchara (`phys.npz`). `shots.py` manda en imagen; `audio.py` y `edit.py` leen de ahí PAD, SAY, TIP y TH9. Invitado nuevo: el pastelero gigante. Voces: `cartoon2d/lib/voices.py` dentro de la carpeta.
+- Ya usados (EN, 24 dic): diminutos en la cocina, cuchara catapulta, dominó de galletas, muñecos de tarta; oficio: pastelero.
+- Azulejos de color detrás de los muñecos blancos: con pared blanca las caras se pierden.
