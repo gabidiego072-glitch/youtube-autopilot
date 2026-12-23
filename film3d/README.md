@@ -12,6 +12,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `bunker/`: ES. Cien días en un búnker con un sargento y un ratón; la misma sala cambia con los días (`marks`, latas, dibujos, barba, planta) y la trinchera pasa de guerra a flores (`war`/`peace`). `Soldier` = persona con casco, cinturón, bufanda y barba por longitudes.
 - `tanques/`: ES. Un ejército inventado entra en tu ciudad y te ganas el pan escondiéndote (48 s, 15 escenas). `city.py` = calle, panadería, campanario, tejados, tanques con orugas, aviones, paracaídas, bombas, alambrada y harina.
 - `perlas/`: Satisfy. Un mar de 34 812 cuentas en hilos con delfines y una ballena; `sea.py` (numpy) manda en imagen y sonido.
+- `libro/`: Satisfy. Un libro pop-up en un escritorio: bosque, mar, castillo y un dragón de papel que sale y vuelve; `folio.py` (numpy) manda en imagen y sonido.
 - Subir a mano: Autopilot (ES) o Satisfy con `command=publish-file` y la carpeta de `productions/`.
 - Render: cambiar `film3d/render.json` y subirlo lanza `.github/workflows/film3d.yml` (20 máquinas). Borrador: scale 34, samples 10. Final: scale 100, samples 40.
 - Prueba en local: `blender -b --python film3d/escondite/render.py -- OUT --frames 4.t1.5 --shots 4 --samples 12 --scale 30` (plano.segundo).
@@ -23,4 +24,4 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Prohibido repetir idea: escondite tras la estantería con periscopio y foto del padre, ya usado (23 dic).
 - Lo que se esculpe (`clay`) va ANTES de llenar la escena: con miles de objetos cada modificador tarda mucho más.
 - Una luz pequeña que sigue a quien mira la cámara (`charL`) salva las caras en decorados oscuros.
-- Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic).
+- Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic); mar de cuentas con ballena (Satisfy, 23 dic); libro pop-up con dragón de papel (Satisfy, 24 dic).
