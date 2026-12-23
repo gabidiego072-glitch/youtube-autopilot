@@ -1,0 +1,56 @@
+# film3d (Dec 22): renders a film3d/ film with 20 machines at once. It starts when film3d/render.json changes on a
+# working branch (or by hand) and leaves the frames as one artifact; the sound and the edit are made afterwards.
+name: Film 3D
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["film3d/render.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ytap-assets
+          key: film3d-assets-v1
+      - name: Render this shard's frames
+        run: |
+          FILM=$(jq -r .film film3d/render.json); SCALE=$(jq -r .scale film3d/render.json); SAMPLES=$(jq -r .samples film3d/render.json)
+          FRAMES=$(jq -r '.frames // empty' film3d/render.json)  # only some frames, e.g. "1-220,277-353"
+          "$BLENDER_BINARY" -b --python-exit-code 3 --python "film3d/$FILM/render.py" -- frames --shard ${{ matrix.shard }}/20 --scale "$SCALE" --samples "$SAMPLES" ${FRAMES:+--frames "$FRAMES"} | grep -E "^frame|^ready|rror|File"
+          ls frames | wc -l
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frames-${{ matrix.shard }}
+          path: frames/
+          retention-days: 3
+
+  join:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          path: frames
+          merge-multiple: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-frames
+          path: frames/
+          retention-days: 7

@@ -1,0 +1,23 @@
+# film3d: el estudio 3D bueno (22 dic)
+
+Películas cortas hechas a mano, plano a plano, en vez de con los motores de `render_engines/`.
+
+- `lib/kit.py`: materiales (escaneados de Poly Haven + procedurales), modelado redondeado, `clay()` (esculpir uniendo formas), animación.
+- `lib/people.py`: personajes con cara (iris, párpados, cejas, bocas), ropa y brazos/piernas con IK. `KID`, `DAD`, `BOY`. Uno nuevo = otro diccionario.
+- `escondite/`: la película "el escondite perfecto". `house.py` (decorado), `shots.py` (qué pasa en cada fotograma), `voice.py`, `audio.py`, `edit.py`.
+- `lib/studio.py`: cámara, Cycles, color y bucle de fotogramas para todos los `render.py` nuevos.
+- `lib/socks.py`: calcetines vivos de lana de verdad (punto a punto). `Sock(nombre, color, dibujo...)`.
+- `calcetines/`: la ciudad de los calcetines perdidos. La foto del banco sale de `render.py -- OUT --photo`.
+- `melodia/`: Satisfy. Una bola toca Jingle Bells por una hélice de láminas; `score.py` manda en imagen y sonido. Montaje: `edit.sh`.
+- Subir a mano: Autopilot (ES) o Satisfy con `command=publish-file` y la carpeta de `productions/`.
+- Render: cambiar `film3d/render.json` y subirlo lanza `.github/workflows/film3d.yml` (20 máquinas). Borrador: scale 34, samples 10. Final: scale 100, samples 40.
+- Prueba en local: `blender -b --python film3d/escondite/render.py -- OUT --frames 4.t1.5 --shots 4 --samples 12 --scale 30` (plano.segundo).
+- Montaje: bajar el artefacto `film-frames`, `python audio.py OUT` y `python edit.py FRAMES OUT`.
+
+## Lo aprendido
+- Los personajes cerca y con luz cálida + un toque azul frío: si todo es naranja, se ve plano.
+- La niebla cuesta un tercio del render: solo en planos con un haz de luz.
+- Prohibido repetir idea: escondite tras la estantería con periscopio y foto del padre, ya usado (23 dic).
+- Lo que se esculpe (`clay`) va ANTES de llenar la escena: con miles de objetos cada modificador tarda mucho más.
+- Una luz pequeña que sigue a quien mira la cámara (`charL`) salva las caras en decorados oscuros.
+- Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic).

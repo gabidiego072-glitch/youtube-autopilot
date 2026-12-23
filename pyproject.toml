@@ -11,7 +11,7 @@ addopts = "-q"
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = ["alembic/versions", "cartoon2d"]  # cartoon2d: hand-written per-episode animation scripts
+extend-exclude = ["alembic/versions", "cartoon2d", "film3d"]  # cartoon2d, film3d: hand-written per-episode animation scripts
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
