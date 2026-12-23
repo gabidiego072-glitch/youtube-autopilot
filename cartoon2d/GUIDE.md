@@ -42,7 +42,8 @@ and moves to 2D only if the owner says so.
   librarian, bus driver, dentist, pizza maker. Their job should drive the gag; it is not just a
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
   - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16), mail carrier (Dec 17),
-    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20), firefighter (Dec 21), lifeguard (Dec 22), magician (Dec 23).
+    house painter (Dec 18), barber (Dec 19), PE coach (Dec 20), firefighter (Dec 21), lifeguard (Dec 22), magician (Dec 23),
+    astronaut (Dec 24).
 - **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
   at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
   backlog below (or something better you notice in the stills). Test it with a pose/expression
@@ -103,6 +104,10 @@ and moves to 2D only if the owner says so.
       `episodes/2026-12-24-touch-test` (a test, not an episode; sheet in its `posesheet.jpg`). **Use at least two of
       these actions in every new episode**, with `soft: 1`, and run `node ../../lib/reach.js` to check that hands
       and feet really arrive.
+      First episode that uses them: `episodes/2026-12-24-moon-rope` (pull, push, walk on a rolling ball, sit, swing).
+      It also brings **light from an object**: a multiply layer (`#night`) that is clear around the moon and blue far
+      from it, plus breath puffs, falling snow, `moon()` (squash, poke, five faces) and `star()` with faces. New
+      background `snow_night_*`: the snow park repainted as a night (stars, lit windows, fairy lights).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.

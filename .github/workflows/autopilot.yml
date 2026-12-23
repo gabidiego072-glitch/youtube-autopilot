@@ -18,16 +18,8 @@
 name: Autopilot
 
 on:
-  schedule:
-    # Every day at 04:17 UTC (05:17 in Spain in winter). Three a week (Nov 11-15) still plateaued at ~1,000
-    # views, so back to one a day, as the owner decided. GitHub often starts scheduled runs
-    # hours late, so the first try is early enough for the video to be ready in the morning.
-    - cron: "17 4 * * *"
-    # Safety retries: they only make a video if today's has not been made yet (late start, Gemini failure).
-    - cron: "47 5 * * *"
-    - cron: "17 7 * * *"
-    - cron: "47 9 * * *"
-    - cron: "17 12 * * *"
+  # Dec 23, the owner: no more daily videos from the old 3D engine. The daily Short is a film3d/ film, uploaded with
+  # command=publish-file; "run" by hand still works.
   workflow_dispatch:
     inputs:
       command:
