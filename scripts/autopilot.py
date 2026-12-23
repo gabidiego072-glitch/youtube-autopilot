@@ -131,6 +131,7 @@ def main() -> int:
     market_p = sub.add_parser("market-report", help="the most viewed recent 'what if' Shorts of the market")
     market_p.add_argument("--days", type=int, default=180)  # half a year: the biggest hits, not only this month
     market_p.add_argument("--out", type=Path, default=Path("market_report.json"))
+    market_p.add_argument("--niche", choices=("whatif", "satisfy"), default="whatif")
     args = parser.parse_args()
     settings = get_settings()
 
@@ -296,9 +297,12 @@ def youtube_command(args, settings) -> int:
         return 0
     publisher = YouTubeDataAPIPublisher(settings)
     if args.command == "market-report":
-        from app.services.trends.market import channel_months, market_report
+        from app.services.trends.market import QUERIES, SATISFY_QUERIES, channel_months, market_report
 
-        report = market_report(publisher.api, days=args.days)
+        queries = SATISFY_QUERIES if args.niche == "satisfy" else QUERIES
+        report = market_report(
+            publisher.api, days=args.days, per_query=50 if args.niche == "satisfy" else 25, queries=queries
+        )
         # the 20 channels with the most viewed Shorts of the report: what they really did in the last 30 days
         top_ids: list[str] = []
         for video in report["videos"]:

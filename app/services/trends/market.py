@@ -43,6 +43,27 @@ QUERIES = {
     ),
 }
 
+# Dec 24: the same study for the Satisfy channel (3D physics, no voice, worldwide audience)
+SATISFY_QUERIES = {
+    "en": (
+        "oddly satisfying 3d animation",
+        "satisfying simulation",
+        "blender simulation satisfying",
+        "satisfying marbles",
+        "marble run 3d",
+        "soft body simulation",
+        "jelly simulation satisfying",
+        "satisfying asmr cutting",
+        "glass cutting asmr",
+        "color sorting satisfying",
+        "domino satisfying",
+        "perfect loop satisfying",
+        "satisfying balls",
+        "liquid simulation satisfying",
+        "oddly satisfying",
+    ),
+}
+
 
 def _seconds(iso: str) -> int:
     m = re.fullmatch(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
@@ -52,12 +73,12 @@ def _seconds(iso: str) -> int:
     return d * 86400 + h * 3600 + mi * 60 + s
 
 
-def market_report(api, days: int = 30, per_query: int = 25) -> dict:
+def market_report(api, days: int = 30, per_query: int = 25, queries: dict | None = None) -> dict:
     """{"since", "videos": [...most viewed first], "summary"}; `api` is the publisher's GoogleAPI."""
     since = (datetime.now(UTC) - timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     found: dict[str, dict] = {}
-    for language, queries in QUERIES.items():
-        for query in queries:
+    for language, words in (queries or QUERIES).items():
+        for query in words:
             data = api.json(
                 "GET",
                 SEARCH_URL,

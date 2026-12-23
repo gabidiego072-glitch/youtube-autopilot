@@ -10,7 +10,7 @@ on:
       command:
         description: "Qué hacer"
         type: choice
-        options: [run, channel-report, publish-file]
+        options: [run, channel-report, market-report, publish-file]
         default: run
       folder:
         description: "publish-file: carpeta con metadata.json y video.mp4 (hecho con film3d)"
@@ -46,7 +46,7 @@ env:
 
 jobs:
   report:
-    if: github.event.inputs.command == 'channel-report'
+    if: github.event.inputs.command == 'channel-report' || github.event.inputs.command == 'market-report'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -55,11 +55,16 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -q -r requirements.txt
-      - run: python scripts/autopilot.py channel-report
+      - if: github.event.inputs.command == 'channel-report'
+        run: python scripts/autopilot.py channel-report
+      - if: github.event.inputs.command == 'market-report'  # the most viewed satisfying Shorts of the last weeks
+        run: python scripts/autopilot.py market-report --niche satisfy --days 60
       - uses: actions/upload-artifact@v4
         with:
           name: satisfy-channel-report
-          path: channel_report.json
+          path: |
+            channel_report.json
+            market_report.json
           retention-days: 30
 
   publish:  # Dec 22: a finished video made with the film3d studio, uploaded privately to the Satisfy channel
@@ -78,7 +83,7 @@ jobs:
         run: python scripts/autopilot.py publish-file "$FOLDER"
 
   bake:
-    if: github.event.inputs.command != 'channel-report' && github.event.inputs.command != 'publish-file'
+    if: github.event.inputs.command == 'run'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
