@@ -105,13 +105,13 @@ def bead():
 
 
 me = bpy.data.meshes.new("sea")
-me.from_pydata([(x, y, N.SEA) for x, y in zip(N.XX, N.YY)], [], [])
+me.from_pydata([(x, y, N.SEA) for x, y in zip(N.XX, N.YY, strict=True)], [], [])
 me.attributes.new("next", "FLOAT_VECTOR", "POINT")
 me.attributes.new("col", "FLOAT_COLOR", "POINT")
 me.attributes.new("on", "BOOLEAN", "POINT")
 # the upper part of the threads, still, thinning out before the height the whale reaches
 vs, fs = [], []
-for x, y in zip(N.X[::3], N.Y[::3]):
+for x, y in zip(N.X[::3], N.Y[::3], strict=True):
     i = len(vs)
     vs += [(x - 0.0004, y, H.CEIL), (x + 0.0004, y, H.CEIL), (x + 0.0001, y, 2.75), (x - 0.0001, y, 2.75)]
     fs.append((i, i + 1, i + 2, i + 3))
@@ -123,7 +123,7 @@ K.link(bpy.data.objects.new("threads", tm))
 ng = bpy.data.node_groups.new("beads", "GeometryNodeTree")
 ng.interface.new_socket("Geometry", in_out="INPUT", socket_type="NodeSocketGeometry")
 ng.interface.new_socket("Geometry", in_out="OUTPUT", socket_type="NodeSocketGeometry")
-nn = lambda k: ng.nodes.new(k)
+nn = ng.nodes.new
 gi, go, sp, ip, oi, st = (
     nn("NodeGroupInput"),
     nn("NodeGroupOutput"),

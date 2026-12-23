@@ -67,7 +67,7 @@ def surface(x, y, t):
     h = 0.012 * np.sin(2.1 * x + 1.3 * t) * np.cos(1.7 * y - 0.9 * t)
     for x0, y0, t0, a in landings():
         h = h + ring(x, y, t, x0, y0, t0, a)
-    for k, (dt, a) in enumerate(((0.55, 0.06), (1.1, 0.045))):  # the ball goes on bobbing
+    for dt, a in ((0.55, 0.06), (1.1, 0.045)):  # the ball goes on bobbing
         h = h + ring(x, y, t, *BALL, DROP + dt, a)
     a = 0.20 * ss(t, SWELL - 0.8, SWELL + 2.0) * (1 - 0.45 * ss(t, 5.2, 6.4)) * (1 - ss(t, HUSH - 0.9, HUSH + 0.7))
     if a > 1e-4:
@@ -155,7 +155,9 @@ class Path:
         return np.interp((t - self.t0) / self.fly, self.u, self.s)
 
     def at(self, s):
-        f = lambda v: np.array([np.interp(v, self.s, self.p[:, k]) for k in range(3)])
+        def f(v):
+            return np.array([np.interp(v, self.s, self.p[:, k]) for k in range(3)])
+
         a, b = f(s + 0.02), f(s - 0.02)
         g = a - b
         return f(s), g / max(1e-9, np.linalg.norm(g))
@@ -166,7 +168,7 @@ def animal(kind, path, t, roll=0.0):
     L, prof = BODY[kind]
     h = path.head(t)
     out = []
-    ds, rs = zip(*prof)
+    ds, rs = zip(*prof, strict=True)
 
     def frame(d):
         # the back bends only part of what the arc does: a body, not a rope
@@ -224,7 +226,7 @@ def animal(kind, path, t, roll=0.0):
 
 
 def cut(parts):
-    """Where the thread of each bead goes through an animal: top, bottom, and how much each of them looks up (1) or down."""
+    """Where the thread of each bead goes through an animal: top, bottom, and how much each looks up (1) or down."""
     top, bot = np.full(N, -9.0), np.full(N, 9.0)
     nt, nb = np.zeros(N), np.zeros(N)
     P = np.stack([X, Y, np.zeros(N)], 1)
@@ -325,7 +327,7 @@ SUB = 2
 
 
 def bake(frames):
-    """{frame: (z now, z a frame later, colour)}; the movement is softened over about 0.1 s, as if the threads had weight."""
+    """{frame: (z now, z a frame later, colour)}; softened over about 0.1 s, as if the threads had weight."""
     out, memo = {}, {}
 
     def raw(k):

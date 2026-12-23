@@ -9,6 +9,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `lib/socks.py`: calcetines vivos de lana de verdad (punto a punto). `Sock(nombre, color, dibujo...)`.
 - `calcetines/`: la ciudad de los calcetines perdidos. La foto del banco sale de `render.py -- OUT --photo`.
 - `melodia/`: Satisfy. Una bola toca Jingle Bells por una hélice de láminas; `score.py` manda en imagen y sonido. Montaje: `edit.sh`.
+- `perlas/`: Satisfy. Un mar de 34 812 cuentas en hilos con delfines y una ballena; `sea.py` (numpy) manda en imagen y sonido.
 - Subir a mano: Autopilot (ES) o Satisfy con `command=publish-file` y la carpeta de `productions/`.
 - Render: cambiar `film3d/render.json` y subirlo lanza `.github/workflows/film3d.yml` (20 máquinas). Borrador: scale 34, samples 10. Final: scale 100, samples 40.
 - Prueba en local: `blender -b --python film3d/escondite/render.py -- OUT --frames 4.t1.5 --shots 4 --samples 12 --scale 30` (plano.segundo).
