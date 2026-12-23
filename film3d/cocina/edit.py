@@ -24,7 +24,7 @@ for i, ((who, line), n, p) in enumerate(zip(L, LEN, PAD)):
     for q, (wd, z) in enumerate(zip(words, w)):
         cur.append((wd, x, x + z * k))
         x += z * k
-        if wd[-1] in ".!?" or len(cur) == 3 or sum(len(c[0]) for c in cur) > 13:
+        if wd[-1] in ".!?" or len(cur) == 3 or sum(len(c[0]) for c in cur) + len((words + [""])[q + 1]) > 14:
             groups.append(cur)
             cur = []
     if cur:

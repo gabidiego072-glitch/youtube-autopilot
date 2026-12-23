@@ -43,7 +43,7 @@ and moves to 2D only if the owner says so.
   costume. Never repeat a person or a job; check the "guest" column in `IDEAS.md`.
   - Used so far: ice-cream vendor (Dec 15), Grandpa, who has no job (Dec 16), mail carrier (Dec 17),
     house painter (Dec 18), barber (Dec 19), PE coach (Dec 20), firefighter (Dec 21), lifeguard (Dec 22), magician (Dec 23),
-    astronaut (Dec 24).
+    astronaut (Dec 24), baker (Dec 24, the 3D film).
 - **Characters get better every episode (owner's rule, Dec 16):** each new episode must ship
   at least **one real improvement to the rig or acting**, visible on screen. Pick it from the
   backlog below (or something better you notice in the stills). Test it with a pose/expression
