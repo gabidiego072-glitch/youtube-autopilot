@@ -574,7 +574,7 @@ def animate(r, who, cam, only=None):
             B.put(r["wire"], "location", f, s.get("wire", FAR))
             cw = s.get("crowd")
             for j, o in enumerate(r["crowd"]):
-                x0, y0 = ((-2.35, 5.4), (2.45, 6.2), (-2.75, 7.6), (-1.75, 6.6), (2.75, 8.6), (1.85, 7.4), (-2.4, 9.6))[j]
+                x0, y0 = ((-1.05, 8.5), (1.30, 8.4), (-2.70, 7.6), (-0.95, 6.3), (2.75, 7.0), (1.15, 6.6), (2.15, 8.6))[j]
                 up = 0.16 * abs(math.sin((cw or 0) * (7.5 + 0.4 * j) + j))
                 B.put(o, "location", f, V((x0, y0, up)) if cw is not None else FAR)
                 B.put(o, "rotation_euler", f, (0, 0.09 * math.sin((cw or 0) * 7 + j), 0.12 * x0 / 2))
