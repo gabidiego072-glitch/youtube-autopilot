@@ -80,12 +80,16 @@ function lerpFace(a, b, x) {
     mouth: x < 0.5 ? a.mouth : b.mouth, closed: (a.closed || 0) + ((b.closed || 0) - (a.closed || 0)) * x, star: x < 0.5 ? a.star : b.star };
 }
 
-function limb(p, a1, a2, l1, l2, w) {
+// soft (0..1) rounds the elbow or knee into a bend instead of a sharp corner (Dec 24)
+function limb(p, a1, a2, l1, l2, w, soft = 0) {
   const j = add(p, down(a1), l1), e = add(j, down(a1 + a2), l2);
-  return { j, e, A: a1 + a2, svg: `<path d="M${p[0]} ${p[1]} L${j[0]} ${j[1]} L${e[0]} ${e[1]}" stroke="${K}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` };
+  const ja = add(j, down(a1), -38 * soft), jb = add(j, down(a1 + a2), 38 * soft);
+  const mid = soft ? `L${ja[0]} ${ja[1]} Q${j[0]} ${j[1]} ${jb[0]} ${jb[1]}` : `L${j[0]} ${j[1]}`;
+  return { j, e, A: a1 + a2, svg: `<path d="M${p[0]} ${p[1]} ${mid} L${e[0]} ${e[1]}" stroke="${K}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` };
 }
 // two-bone IK: absolute angles (down-based) that put the hand on target, elbow bent downwards
-function ik(sh, tg, l1, l2) {
+// (kneeDir +1/-1, for legs: the knee bends towards that side instead)
+function ik(sh, tg, l1, l2, kneeDir = 0) {
   const dx = tg[0] - sh[0], dy = tg[1] - sh[1];
   const d = Math.min(l1 + l2 - 0.5, Math.max(20, Math.hypot(dx, dy)));
   const A = deg(Math.atan2(dx, dy));
@@ -95,9 +99,18 @@ function ik(sh, tg, l1, l2) {
   for (const sg of [1, -1]) {
     const a1 = A + sg * al, a2 = -sg * (180 - be);
     const j = add(sh, down(a1), l1);
-    if (!best || j[1] > best.j) best = { a1, a2, j: j[1] };
+    const score = kneeDir ? j[0] * kneeDir : j[1];
+    if (!best || score > best.j) best = { a1, a2, j: score };
   }
   return best;
+}
+// a hand closed around something (Dec 24): palm, then the object, then four fingers on top, so it is really IN the hand.
+// ang: the object's angle in degrees (0 = upright, 90 = a horizontal bar); held: svg centred on the grip, local units.
+function gripHand(e, ang, f, held) {
+  const fill = '#fbfbf7';
+  return `<g transform="translate(${e[0]},${e[1]}) rotate(${ang})"><rect x="-20" y="-23" width="38" height="46" rx="16" fill="${fill}" stroke="${K}" stroke-width="6"/>${held || ''}
+    ${[-15, -5, 5, 15].map((y, k) => `<rect x="${f > 0 ? -13 : -18}" y="${y - 6}" width="${k === 3 ? 27 : 31}" height="12" rx="6" fill="${fill}" stroke="${K}" stroke-width="4"/>`).join('')}
+    <ellipse cx="${-14 * f}" cy="-19" rx="7" ry="11" transform="rotate(${50 * f} ${-14 * f} -19)" fill="${fill}" stroke="${K}" stroke-width="4.5"/></g>`;
 }
 function hand(e, A, shape, f) {
   const r = `translate(${e[0]},${e[1]}) rotate(${-A})`;
@@ -124,6 +137,11 @@ function hand(e, A, shape, f) {
 
 // style.hat(f,t): svg in head coords (centre 0,0, radius ~125), drawn over the face; style.chest(neck,hip,f,t): svg on the torso.
 // st: {x,y,s,face,sx,pose,fx,look,talk,vis,blink,t,squash,style,hands:{l,r},ik:{l,r},hold:{l,r} (svg fn), sweat,blush,shades,drool,shadow,hairLag}
+// Touching the world (Dec 24, all optional; helpers in interact.js):
+//   legIk:{l,r:[x,y]}  world targets for the ankles: feet stay planted, sit, climb or pedal (knees bend forwards)
+//   grip:{l,r:{ang,svg}}  that hand closes around an object (svg, local units) or a bar at angle `ang`
+//   mid: world svg drawn between the body and the arms (a box or a pet carried in the arms, a steering wheel)
+//   far:{l,r:1}  that arm goes behind the body;  soft: 0..1 rounded elbows and knees;  toe:{l,r} shoe angle in degrees
 function draw(st) {
   const f = st.face || 1, P = st.pose, s = st.s, SY = st.style || {}, SHIRT = SY.shirt || '#ff8a1f';
   const sq = st.squash || 0, kx = s * (1 + sq * 0.25) * (st.sx ?? 1), ky = s * (1 - sq * 0.25);
@@ -131,13 +149,15 @@ function draw(st) {
   const W = p => [st.x + p[0] * kx, st.y + p[1] * ky];
   const breath = Math.sin(st.t * 2.2) * 2.5;
   const hip = [0, -165 + P.crouch];
-  const legs = [-1, 1].map(side => { const g = side < 0 ? P.ll : P.rl; return limb([hip[0] + side * 20, hip[1]], g[0] * f, g[1] * f, 84, 84, 24); });
+  const legs = [-1, 1].map(side => { const g = side < 0 ? P.ll : P.rl; const h = [hip[0] + side * 20, hip[1]], T = st.legIk && st.legIk[side < 0 ? 'l' : 'r'];
+    if (T) { const q = ik(h, toL(T), 84, 84, f); return limb(h, q.a1, q.a2, 84, 84, 24, st.soft); }
+    return limb(h, g[0] * f, g[1] * f, 84, 84, 24, st.soft); });
   const neck = add(hip, up(P.torso * f), 150 + breath);
   const shoulder = side => { const v = rot([side * 44, 16], P.torso * f); return [neck[0] + v[0], neck[1] + v[1]]; };
   const arms = [-1, 1].map(side => {
     const key = side < 0 ? 'l' : 'r', g = side < 0 ? P.la : P.ra, sh = shoulder(side);
-    if (st.ik && st.ik[key]) { const q = ik(sh, toL(st.ik[key]), 86, 82); return limb(sh, q.a1, q.a2, 86, 82, 22); }
-    return limb(sh, g[0] * f, g[1] * f, 86, 82, 22);
+    if (st.ik && st.ik[key]) { const q = ik(sh, toL(st.ik[key]), 86, 82); return limb(sh, q.a1, q.a2, 86, 82, 22, st.soft); }
+    return limb(sh, g[0] * f, g[1] * f, 86, 82, 22, st.soft);
   });
   const hc = add(neck, up((P.torso + P.head) * f), 118);
   const sl = shoulder(-1), sr = shoulder(1);
@@ -157,16 +177,21 @@ function draw(st) {
   const tie = SY.tie ? `<path d="M${neck[0]} ${neck[1] + 2} l-12 14 l8 60 l4 10 l4 -10 l8 -60z" fill="${SY.tie}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` : '';
   const sleeves = arms.map((a, i) => { const sh = shoulder(i ? 1 : -1); const m = [sh[0] + (a.j[0] - sh[0]) * 0.45, sh[1] + (a.j[1] - sh[1]) * 0.45];
     const c = (i ? 1 : -1) === backX ? shade(SHIRT, 0.86) : SHIRT;
-    return `<path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${c}" stroke-width="28" stroke-linecap="round"/>`; }).join('');
+    return `<path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${c}" stroke-width="28" stroke-linecap="round"/>`; });
   // st.bare = 0 | 1: that foot has lost its shoe (a sock)
-  const shoes = legs.map((l, i) => `<g transform="translate(${l.e[0]},${l.e[1]})">${st.bare === i
+  const shoes = legs.map((l, i) => `<g transform="translate(${l.e[0]},${l.e[1]})${st.toe ? ` rotate(${(st.toe[i ? 'r' : 'l'] || 0) * f})` : ''}">${st.bare === i
     ? `<path d="M${-12 * f} -8 h${30 * f} q${12 * f} 0 ${12 * f} 9 v3 h${-44 * f} q0 -12 2 -12z" fill="#f2efe4" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${-12 * f} -2 h${8 * f}" stroke="#ff7f8f" stroke-width="5"/>`
     : `<path d="M${-18 * f} -6 h${44 * f} q${10 * f} 0 ${10 * f} 10 v4 h${-56 * f} q0 -14 2 -14z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`}</g>`).join('');
   const H = st.hands || {};
-  const handsSvg = arms.map((a, i) => hand(a.e, a.A, H[i ? 'r' : 'l'] || 'mitt', f)).join('');
+  const handsSvg = arms.map((a, i) => { const k = i ? 'r' : 'l', g = st.grip && st.grip[k];
+    return g ? gripHand(a.e, g.ang || 0, f, g.svg) : hand(a.e, a.A, H[k] || 'mitt', f); });
+  const far = [0, 1].map(i => !!(st.far && st.far[i ? 'r' : 'l']));
+  const near = list => list.filter((_, i) => !far[i]).join('');
+  const farArms = [0, 1].map(i => far[i] ? arms[i].svg + sleeves[i] + handsSvg[i] : '').join('');
+  const mid = st.mid ? `<g transform="scale(${1 / kx},${1 / ky}) translate(${-st.x},${-st.y})">${st.mid}</g>` : '';
   const head = face(hc, (P.torso + P.head) * f, st, f, id);
   const shadow = st.shadow ? `<ellipse cx="0" cy="4" rx="${95 + (st.lift || 0) * -0.2}" ry="16" fill="#000" opacity="${0.16 * Math.max(0.2, 1 - (st.lift || 0) / 300)}"/>` : '';
-  const body = shadow + legs.map(l => l.svg).join('') + shoes + shirt + tie + (SY.chest ? SY.chest(neck, hip, f, st.t) : '') + head + scarf + arms.map(a => a.svg).join('') + sleeves + handsSvg;
+  const body = shadow + farArms + legs.map(l => l.svg).join('') + shoes + shirt + tie + (SY.chest ? SY.chest(neck, hip, f, st.t) : '') + head + scarf + mid + near(arms.map(a => a.svg)) + near(sleeves) + near(handsSvg);
   const tr = `translate(${st.x},${st.y}) scale(${kx},${ky})`;
   return { svg: `<g transform="${tr}">${body}</g>`, lhand: W(arms[0].e), rhand: W(arms[1].e), lelbow: W(arms[0].j), relbow: W(arms[1].j), head: W(hc), hr: 120 * s, mouth: W(add(hc, down((P.torso + P.head) * f), 55)),
     eyes: W([hc[0] + f * 0, hc[1] - 22]) };
