@@ -190,7 +190,7 @@ def s_face(f, t):
     c, s = math.cos(q.turn), math.sin(q.turn)
     fw = V((c * fw.x - s * fw.y, s * fw.x + c * fw.y, 0.05)).normalized()
     side = V((-fw.y, fw.x, 0))
-    view(f, h + fw * (0.86 - 0.16 * t / 3) + side * (0.34 - 0.10 * t / 3) + V((0, 0, 0.0)), h + V((0, 0, -0.012)) - side * 0.05, 62, 2.0, h + V((0, 0, 0.01)), 0.003)
+    view(f, h + fw * (1.04 - 0.20 * t / 3) + side * (0.34 - 0.10 * t / 3) + V((0, 0, 0.0)), h + V((0, 0, -0.022)) - side * 0.07, 62, 2.0, h + V((0, 0, 0.01)), 0.003)
     breath(f, t, h + V((0, 0, -0.065)) + fw * 0.01, fw, (0.25, 1.75), 0.085)
     for i in range(9):
         a = act(reds[i], f, ONE if i % 2 else TWO, 7.7 + 0.1 * t + 0.03 * i if i % 2 else 17.8 + 0.05 * t, (-2.6 + 0.72 * i + 0.2 * (i % 2), 1.7 + 0.75 * (i % 3)), 6 * math.sin(i), t0=7.7 if i % 2 else 17.8)
@@ -231,7 +231,7 @@ def s_yell(f, t):
     flag(0, f, t, (-1.6, 3.0, 0))
     flag(2, f, t, (1.9, 3.8, 0))
     h = q("Head")
-    view(f, (0.75 - 0.12 * t, -2.35 + 0.16 * t, 0.85), (-0.12, 0.1, 1.62 + 0.24 * up), 24, 3.2, h, 0.012)
+    view(f, (0.75 - 0.12 * t, -2.35 + 0.16 * t, 0.85), (-0.10, 0.1, 1.66 + 0.16 * up), 30, 3.2, h, 0.012)
 
 
 def runner(m, f, t, i, x, y, face, sp=1.0, v=1.0, point=None):
@@ -260,18 +260,18 @@ def s_charge(f, t):
     flag(2, f, t, (-2.2, 17.5 - 3.3 * t, 0), 0, -0.15)
     h = w("Head")
     yc = h.y - 3.1 + 0.25 * t
-    view(f, (0.55 - 0.2 * t, yc, 0.42 + 0.05 * math.sin(9 * t)), (0.05, h.y, 1.30), 25, 3.5, h, 0.030)
+    view(f, (0.55 - 0.2 * t, yc, 0.60 + 0.05 * math.sin(9 * t)), (0.05, h.y, 1.16), 24, 3.5, h, 0.030)
 
 
 def s_side(f, t):
     """Both armies, from the side: the gap closes."""
     for i, m in enumerate(reds[:14]):
-        runner(m, f, t, i, -6.3 - 1.15 * (i // 2) + 0.3 * math.sin(i), -0.6 + 1.5 * (i % 2) + 0.35 * math.sin(5 * i), 90, 1.1, point=guard(0.6))
+        runner(m, f, t, i, -5.8 - 1.15 * (i // 2) + 0.3 * math.sin(i), -0.6 + 1.5 * (i % 2) + 0.35 * math.sin(5 * i), 90, 1.1, point=guard(0.6))
     for i, m in enumerate(blues[:14]):
-        runner(m, f, t, i + 2, 6.3 + 1.15 * (i // 2) + 0.3 * math.sin(2 * i), -0.4 + 1.5 * (i % 2) + 0.35 * math.sin(4 * i), -90, 1.1, point=guard(0.6))
-    flag(0, f, t, (-9 + 3.4 * t, 2.6, 0), 0)
-    flag(1, f, t, (9 - 3.4 * t, 2.8, 0), 0)
-    view(f, (0.3, -6.6 + 0.5 * t, 0.75), (0, 1.0, 1.15), 25, 4.0, (0, 0, 1.2), 0.016)
+        runner(m, f, t, i + 2, 5.8 + 1.15 * (i // 2) + 0.3 * math.sin(2 * i), -0.4 + 1.5 * (i % 2) + 0.35 * math.sin(4 * i), -90, 1.1, point=guard(0.6))
+    flag(0, f, t, (-8.6 + 4.2 * t, 2.6, 0), 0)
+    flag(1, f, t, (8.6 - 4.2 * t, 2.8, 0), 0)
+    view(f, (0.3, -8.2 + 0.7 * t, 0.70), (0, 1.0, 1.25), 24, 4.0, (0, 0, 1.2), 0.016)
 
 
 def s_clash(f, t):
@@ -285,7 +285,7 @@ def s_clash(f, t):
         s = u if u < hit else hit + 0.05 * (1 - math.exp(-(u - hit) / 0.05))
         if (m, "go") not in _yaw:
             _yaw[(m, "go")] = float(np.linalg.norm((m.solve(k, ph + hit * 1.15, loop=True)[1] - m.solve(k, ph, loop=True)[1])[:2]))
-        x0 = _yaw[(m, "go")] + 0.52 + 0.10 * (1 - math.exp(-max(0, u - hit) / 0.12)) * (u > hit)
+        x0 = _yaw[(m, "go")] + 0.62 + 0.10 * (1 - math.exp(-max(0, u - hit) / 0.12)) * (u > hit)
         # shield up and forward: the left arm bends in front of the chest
         ex = {"LeftArm": P.axis((0, 0, 1), math.radians(-38)) @ P.axis((1, 0, 0), math.radians(-46)), } if False else None
         q = act(m, f, k, ph + s * 1.15, (x * x0, 0.10 * x), face, t0=ph, loop=True, extra=ex, point={**guard(1.0), **raised(0.75)})
@@ -327,7 +327,7 @@ def pairs(f, t, who, cx=0.0, cy=0.0, r0=3.0, seed=1, arc=(0, 360)):
         r = r0 + q.uniform(0, 1.0) + 2.0 * (i % 2)
         k1, k2 = q.choice((TWO, MIX, ONE)), q.choice((TWO, MIX, ONE))
         o1, o2 = q.uniform(0.3, 4.5), q.uniform(0.3, 4.5)
-        fight(f, t, who[2 * i], who[2 * i + 1], (k1, o1 + t, o1 + 0.5), (k2, o2 + t, o2 + 0.5), q.uniform(1.35, 1.7), q.uniform(0, 6.3), (cx + r * math.cos(a), cy + r * math.sin(a)))
+        fight(f, t, who[2 * i], who[2 * i + 1], (k1, o1 + 1.3 * t, o1 + 0.5), (k2, o2 + 1.3 * t, o2 + 0.5), q.uniform(1.35, 1.7), q.uniform(0, 6.3), (cx + r * math.cos(a), cy + r * math.sin(a)))
 
 
 def mixt(n, skip=0):
@@ -359,15 +359,15 @@ def s_duel3(f, t):
 
 def s_melee(f, t):
     """In the middle of everything."""
-    pairs(f, t + 1, mixt(12), 0, 0.6, 2.9, 11, (-15, 195))
-    fight(f, t, M[3], M[5], (ONE, 2.0 + t, 2.4), (ONE, 4.4 + t, 4.9), 1.45, 0.5, (0.2, 0.3))
-    fight(f, t, M[2], M[4], (ONE, 3.6 + t, 4.0), (MIX, 6.6 + t, 7.0), 1.5, 2.2, (-2.2, 1.6))
+    pairs(f, t + 1, mixt(12), 0, 0.6, 2.4, 11, (-15, 195))
+    fight(f, t, M[3], M[5], (ONE, 1.9 + 1.25 * t, 2.4), (ONE, 4.2 + 1.25 * t, 4.9), 1.45, 0.5, (0.2, 0.3))
+    fight(f, t, M[2], M[4], (ONE, 3.6 + 1.25 * t, 4.0), (MIX, 6.4 + 1.25 * t, 7.0), 1.5, 2.2, (-2.2, 1.6))
     for i in (2, 3, 4, 5):
         mood(M[i], f, anger=1, yell=0.5 + 0.5 * math.sin(5 * t + i))
     flag(0, f, t, (-3.6, 5.4, 0), 0, 0.1)
     flag(1, f, t, (3.9, 6.2, 0), 0, -0.12)
     u = t / 2.6
-    view(f, (3.6 - 3.0 * u, -3.7 + 0.5 * u, 1.62 - 0.35 * u), (0.2 - 0.5 * u, 0.8, 1.2), 26, 3.2, (0, 0.3, 1.3), 0.040)
+    view(f, (3.0 - 2.7 * u, -2.7 + 0.35 * u, 1.62 - 0.30 * u), (0.2 - 0.5 * u, 0.8, 1.28), 25, 3.2, (0, 0.3, 1.3), 0.040)
 
 
 def s_end(f, t):
@@ -415,7 +415,7 @@ def events(name, i):
             for s in (-1, 1):
                 mud.throw(tt, (s * (6.6 + mud.rng.uniform(0, 2) - 3.3 * tt), mud.rng.uniform(-0.6, 0.6), 0.02), 3, 2.6, 0.75, (s * 0.6, 0, 0))
     if name == "clash":
-        mud.throw(T.HIT, (0, -0.1, 1.15), 70, 3.2, 0.42)
+        mud.throw(T.HIT, (0, -0.1, 1.15), 22, 3.2, 0.42)
         mud.throw(T.HIT, (0, -0.2, 0.03), 60, 3.4, 0.7)
         spark.throw(T.HIT, (0, -0.12, 1.3), 26, 2.6, 0.4, life=0.35)
     if name.startswith("duel"):
@@ -483,4 +483,4 @@ def before(f):
 
 
 print("ready frames", T.FRAMES, flush=True)
-ST.render(T.FRAMES, firsts=[a + n for a, n in T.SHOTS], shots=T.SHOTS, fps=T.FPS, before=before)
+ST.render(T.FRAMES, firsts={a + 1 for a, _ in T.SHOTS}, shots=T.SHOTS, fps=T.FPS, before=before)

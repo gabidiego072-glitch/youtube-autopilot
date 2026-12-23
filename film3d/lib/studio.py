@@ -51,7 +51,7 @@ def camera(exposure=0.24, bloom=0.32, bounces=7, blur=0.45, clip=0.005):
     r.resolution_x, r.resolution_y, r.resolution_percentage = 1080, 1920, int(opt("--scale", 100))
     r.use_persistent_data = True
     r.use_motion_blur, r.motion_blur_shutter = blur > 0, blur
-    c.motion_blur_position = "START"
+    r.motion_blur_position = "START"  # (it used to live in Cycles; there it does nothing now)
     r.image_settings.file_format, r.image_settings.quality = "JPEG", 96
     sc.view_settings.view_transform, sc.view_settings.look = "AgX", "AgX - Medium High Contrast"
     sc.view_settings.exposure = exposure

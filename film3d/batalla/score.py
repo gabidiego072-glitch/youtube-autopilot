@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 FPS = 24
-PLAN = (("face", 3.0), ("armies", 3.2), ("yell", 2.4), ("charge", 3.2), ("side", 1.7), ("clash", 2.0), ("duel1", 3.0), ("duel2", 2.2), ("duel3", 1.8), ("melee", 2.6), ("end", 4.6))
+PLAN = (("face", 3.0), ("armies", 3.2), ("yell", 2.4), ("charge", 3.2), ("side", 1.5), ("clash", 1.9), ("duel1", 3.0), ("duel2", 2.2), ("duel3", 1.8), ("melee", 2.6), ("end", 4.6))
 NAMES = [n for n, _ in PLAN]
 SHOTS, _a = [], 0
 for _n, _d in PLAN:
@@ -11,7 +11,7 @@ for _n, _d in PLAN:
     _a += round(_d * FPS)
 FRAMES = _a
 START = {n: a / FPS for n, (a, _) in zip(NAMES, SHOTS)}
-HIT = 0.62  # shields meet (in the clock of the shot, before it slows down)
+HIT = 0.36  # shields meet (in the clock of the shot, before it slows down)
 SEP = 1.75
 D2, D3 = 3.0, 5.2  # the duel goes on from shot to shot
 # the strokes of the duel: when, and who strikes (0 = the red one)
@@ -20,9 +20,9 @@ BLOWS = ((0.95, 0), (2.15, 1), (3.55, 0), (4.75, 1), (6.05, 0))
 
 def slow(t):
     """The clash: normal speed, then almost still, then on."""
-    if t < 0.60:
+    if t < HIT - 0.02:
         return t
-    return 0.60 + 0.16 * (t - 0.60) + 0.10 * max(0.0, t - 1.3) ** 2
+    return HIT - 0.02 + 0.16 * (t - HIT + 0.02) + 0.10 * max(0.0, t - 1.1) ** 2
 
 
 def _s(x):

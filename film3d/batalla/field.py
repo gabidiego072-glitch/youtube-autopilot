@@ -313,11 +313,14 @@ def fog(start=4.0, depth=74.0):
     gl = next(n for n in nt.nodes if n.bl_idname == "CompositorNodeGlare")
     mx, cv = nt.nodes.new("CompositorNodeMixRGB"), nt.nodes.new("CompositorNodeCurveRGB")
     c = cv.mapping.curves[3]
-    c.points[0].location, c.points[1].location = (0, 0), (1, 0.90)
+    c.points[0].location, c.points[1].location = (0, 0), (1, 0.74)
     c.points.new(0.25, 0.40)
-    c.points.new(0.55, 0.72)
+    c.points.new(0.60, 0.74)
     cv.mapping.update()
-    nt.links.new(rl.outputs["Mist"], cv.inputs["Image"])
+    dn = nt.nodes.new("CompositorNodeDenoise")  # the mist comes with grain, most of all around lashes and blurred edges
+    dn.use_hdr = False
+    nt.links.new(rl.outputs["Mist"], dn.inputs["Image"])
+    nt.links.new(dn.outputs[0], cv.inputs["Image"])
     nt.links.new(cv.outputs[0], mx.inputs[0])
     nt.links.new(rl.outputs["Image"], mx.inputs[1])
     nt.links.new(mx.outputs[0], gl.inputs["Image"])
