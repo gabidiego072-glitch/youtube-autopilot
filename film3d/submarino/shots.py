@@ -120,14 +120,14 @@ def s0(t, d):  # water comes in: shut the hatch!
     sarge["hands"] = {"R": (sr + V((-0.46, -0.16, 1.62 + 0.10 * w)), (-0.8, 0.3, -0.6), (-0.6, -0.1, 0.9), None), "L": (sr + V((0.38, -0.28, 1.36 + 0.12 * w)), (0.9, 0.3, -0.6), (0.2, 0.2, 1), None)}
     sarge["grip"] = {"R": "point", "L": "open"}
     sk = V((K.wob(t, 1, 4.5), 0, K.wob(t, 2, 5))) * 0.010 * (t < shut) + shake(t, shut, 0.03)
-    cam = K.mix(V((0.42, -1.00, 0.70)), V((0.30, -0.45, 0.78)), ss(t, 0, d)) + sk
+    cam = K.mix(V((0.38, -0.62, 0.84)), V((0.26, -0.12, 0.92)), ss(t, 0, d)) + sk
     fl = 1.0 if t < shut else max(0.0, 1 - (t - shut) / 0.22)
-    hit = V((0.02, 1.80, 0.12))
+    hit = V((0.05, 1.84, 0.16))
     dr = [(hit, (0, -0.2, 2.6), 1.9, 260, 0.016, -0.8, shut + 0.1, 0.8), (T.HATCH + V((0.25, -0.15, -0.1)), (0.3, -0.6, -1.0), 0.8, 90, 0.013, -0.8, shut, 0.7), (V((-0.3, 1.8, 2.9)), (0, -0.5, 0.2), 1.1, 110, 0.011, -0.8, shut, 0.8),
           (T.HATCH + V((0, 0, -0.25)), (0, 0, 0), 0.25, 22, 0.016, shut, 9, 0.8)]  # fmt: skip
     al = 0.5 + 0.5 * math.cos(t * 9)
-    return dict(set="in", cam=(cam, V((0.10, 1.95, 2.02)) + sk * 0.5, 21, 4.0, V((-0.25, 1.8, 2.6))), you=you, sarge=sarge, mouse=dict(on="sarge", yaw=-20, hat=True, arms=(-2.6, -2.6), bob=0.02 * w), lid=lid, lidw=-aw, fall=fl, flood=0.06 + 0.05 * min(1, t / shut), swell=1.0 if t < shut else 0.4,
-                drops=dr, mist=(hit, fl, 0.75), days=0, air=0.98, alarm=al, table=False, ladder=True, port="fall", lights=dict(key=0.9, bar=0.7, char=8, window=0.8, up=0.35), beard=0)  # fmt: skip
+    return dict(set="in", cam=(cam, V((0.13, 1.95, 1.90)) + sk * 0.5, 21, 4.0, V((-0.25, 1.8, 2.6))), you=you, sarge=sarge, mouse=dict(on="sarge", yaw=-20, hat=True, arms=(-2.6, -2.6), bob=0.02 * w), lid=lid, lidw=-aw, fall=fl, flood=0.15 + 0.05 * min(1, t / shut), swell=1.0 if t < shut else 0.4,
+                drops=dr, mist=(hit + V((0, 0, 0.08)), fl, 0.55), days=0, air=0.98, alarm=al, table=False, ladder=True, port="fall", lights=dict(key=0.9, bar=0.7, char=8, window=0.8, up=0.35), beard=0)  # fmt: skip
 
 
 def sub_at(p, yaw=0, pitch=0, roll=0):
@@ -344,7 +344,7 @@ def octo_top(S, t, dz=0.0, dy=0.0, yaw=180, **k):
 def s7(t, d):  # a giant octopus! and the mouse gives it his cheese
     S = sub_at(SO, 0, 0, 0)
     pop, get, joy = 1.28, 2.18, 2.45
-    oc = octo_top(S, t, pitch=K.mix(4, 20, ss(t, 1.2, 1.6)), roll=5 * math.sin(t * 1.3), lid=0.06 + 0.26 * ss(t, joy, joy + 0.2) + blink(t, (0.75,), 0.12), low=0.02 + 0.80 * ss(t, joy, joy + 0.2), look=(K.mix(0.0, -0.25, ss(t, 1.3, 1.6)), K.mix(-0.45, -0.75, ss(t, 1.3, 1.6))), breathe=math.sin(t * 2.2))
+    oc = octo_top(S, t, dz=0.85 - 0.25 * ss(t, 1.2, 1.7), pitch=K.mix(4, 20, ss(t, 1.2, 1.6)), roll=5 * math.sin(t * 1.3), lid=0.06 + 0.04 * ss(t, joy, joy + 0.2) + blink(t, (0.75,), 0.12), low=0.02 + 0.70 * ss(t, joy, joy + 0.2), look=(K.mix(0.0, -0.25, ss(t, 1.3, 1.6)), K.mix(-0.45, -0.75, ss(t, 1.3, 1.6))), breathe=math.sin(t * 2.2))
     M = K.Matrix.Translation(oc["at"]) @ (K.Matrix.Rotation(math.pi, 3, "Z") @ K.Matrix.Rotation(math.radians(oc["pitch"]), 3, "X") @ K.Matrix.Rotation(math.radians(oc["roll"]), 3, "Y")).to_4x4()
     c0 = S @ (V((T.TUBE.x, W.BOWY + 0.35, T.TUBE.z)))
     rise = max(0, t - pop)
@@ -407,8 +407,8 @@ def s9(t, d):  # day one hundred: 300 metres down... and someone knocks
     ya, sa = V((-0.44, 1.82, 0)), V((0.60, 1.90, 0))
     br = math.sin(t * 4.2) * (1 - fear)
     tr = 0.006 * math.sin(t * 43) * fear
-    you = dict(root=ya, yaw=K.mix(16, 30, up), lean=5 * (1 - fear) - 8 * up, crouch=0.04 + 0.05 * fear, head=(K.mix(10 + 3 * br, -34, up), 8, 4), look=(0.1, K.mix(-0.4, 0.8, up)), lid=K.mix(0.50, 0.02, fear) + blink(t, (0.9,)), wide=fear, brow=(0.3 + 0.7 * fear, -0.8), shrug=0.045 * fear, mouth={"worry": 1 - fear, "eek": fear})
-    sarge = dict(root=sa, yaw=K.mix(-16, -34, up), lean=5 * (1 - fear) - 8 * up, crouch=0.04 + 0.05 * fear, head=(K.mix(10 - 3 * br, -34, up), -10, -4), look=(-0.1, K.mix(-0.4, 0.8, up)), lid=K.mix(0.55, 0.02, fear) + blink(t, (1.3,)), wide=fear, brow=(0.3 + 0.7 * fear, -0.7), shrug=0.045 * fear, mouth={"worry": 1 - fear, "wow": 0.8 * fear, "o": 0.2 * fear})
+    you = dict(root=ya, yaw=K.mix(16, 30, up), lean=5 * (1 - fear) - 8 * up, crouch=0.04 + 0.05 * fear, head=(K.mix(10 + 3 * br, -22, up), 8, 4), look=(0.1, K.mix(-0.4, 0.45, up)), lid=K.mix(0.50, 0.02, fear) + blink(t, (0.9,)), wide=fear, brow=(0.3 + 0.7 * fear, -0.8), shrug=0.045 * fear, mouth={"worry": 1 - fear, "eek": fear})
+    sarge = dict(root=sa, yaw=K.mix(-16, -34, up), lean=5 * (1 - fear) - 8 * up, crouch=0.04 + 0.05 * fear, head=(K.mix(10 - 3 * br, -22, up), -10, -4), look=(-0.1, K.mix(-0.4, 0.45, up)), lid=K.mix(0.55, 0.02, fear) + blink(t, (1.3,)), wide=fear, brow=(0.3 + 0.7 * fear, -0.7), shrug=0.045 * fear, mouth={"worry": 1 - fear, "wow": 0.8 * fear, "o": 0.2 * fear})
     for p, r0, y0 in ((you, ya, 20), (sarge, sa, -22)):
         p["hands"] = {s: (K.mix(rel(r0, y0, k * 0.27, 0.06, 0.80), rel(r0, y0, k * 0.13, 0.30, 1.14) + V((tr, 0, 0)), fear), (k, 0.3, -0.5), (-k * 0.3, 0.2, 1) if fear > 0.5 else None, None) for s, k in SIDES}
         p["grip"] = {"L": "open", "R": "open"} if fear > 0.5 else {}
@@ -416,11 +416,11 @@ def s9(t, d):  # day one hundred: 300 metres down... and someone knocks
     you["hands"]["R"], you["grip"] = (hr, (-0.8, 0.3, -0.3), None, None), {**you["grip"], "R": "grip"}
     st = sum((shake(t, q, 0.013) for q in KNOCK), V((0, 0, 0)))
     e = ss(t, 1.6, 2.5)
-    cam = K.mix(V((0.10, -1.05, 1.12)), V((0.24, -0.62, 0.62)), e) + st
-    tgt = K.mix(V((0.07, 2.2, 1.28)), V((0.02, 1.98, 2.04)), e)
+    cam = K.mix(K.mix(V((0.08, -0.78, 1.14)), V((0.08, -0.60, 1.14)), ss(t, 0, 1.6)), V((0.22, -0.36, 0.72)), e) + st
+    tgt = K.mix(V((0.07, 2.2, 1.24)), V((0.02, 1.98, 1.98)), e)
     dr = [(T.HATCH + V((0, 0, -0.2)), (0, 0, 0), 0.5, 50, 0.011, q, q + 0.12, 0.9) for q in KNOCK] + [(T.HATCH + V((0.1, -0.1, -0.2)), (0, 0, 0), 0.06, 7, 0.016, 2.6, 9, 0.9)]
     return dict(set="in", cam=(cam, tgt, 22, 4.0, K.mix(V((0.0, 1.8, 1.4)), V((0.0, 1.8, 1.9)), e)), you=you, sarge=sarge, mouse=dict(on="sarge", yaw=K.mix(0, -30, up), head=(-20 * up, 0), hat=True, arms=(-0.4 - 2.2 * fear,) * 2, bob=0), lant=(hr + V((0, -0.01, -0.33)), 1.7 + 0.15 * wob(t, 4, 2.4)), lid=1.6 * kn, lidw=-spin, table=False, ladder=False, days=100, air=0.03 + 0.004 * math.sin(t * 20),
-                bulb=0.0, alarm=0.22 + 0.22 * math.cos(t * 5), drops=dr, dust_in=KNOCK[0], day=0.13, see=12, lights=dict(key=0.22, cold=1.3, bar=0.0, char=5.0, window=0.5, hatch=1.0), beard=3)  # fmt: skip
+                bulb=0.0, alarm=0.22 + 0.22 * math.cos(t * 5), drops=dr, dust_in=KNOCK[0], day=0.13, see=12, lights=dict(key=0.22, cold=1.3, bar=0.0, char=7.5, window=0.5, hatch=1.0), beard=3)  # fmt: skip
 
 
 def s10(t, d):  # it is the octopus: it hugs you and takes you up
@@ -428,7 +428,7 @@ def s10(t, d):  # it is the octopus: it hugs you and takes you up
     base_day = dict(set="sea", surf=30.0, prop=30, beard=3, warm=1.0)
     if t < c:  # its face, the tip of an arm on the hatch
         S = sub_at(SO, 0, 0, 0)
-        oc = octo_top(S, t, dz=-0.1, pitch=16, lid=0.22, low=0.72, look=(0, -0.4), roll=6 * math.sin(t * 5))
+        oc = octo_top(S, t, dz=0.55, pitch=16, lid=0.22, low=0.72, look=(0, -0.4), roll=6 * math.sin(t * 5))
         M = mat_of(oc)
         kn = abs(math.sin(t * 9))
         hat = S @ V((T.HATCH.x, 1.6, 4.86))
@@ -474,7 +474,7 @@ def s10(t, d):  # it is the octopus: it hugs you and takes you up
     if tl > 3:  # tilted, they would stick out of it: the light of the window is enough
         you = sarge = None
     e = ss(v, 0.0, T_ * 0.9)
-    cam = SO + V((8.4 + 4.6 * e, 14.6 - 6.6 * e, 0.6 + 0.92 * h + 2.2 * e)) + V((K.wob(t, 1, 5), 0, K.wob(t, 2, 5))) * 0.03 * st
+    cam = SO + V((6.4 + 6.2 * e, 12.0 - 4.2 * e, 1.0 + 0.92 * h + 1.8 * e)) + V((K.wob(t, 1, 5), 0, K.wob(t, 2, 5))) * 0.03 * st
     tgt = V((SO.x + 0.2 - 0.3 * e, SO.y - 0.6 - 1.4 * e, 3.6 + h + 1.3 * e))
     bub = [(lambda q: SO + V((0, -1.0, 0.5 + 23.0 * (np.clip((q - c - go) / T_, 0, 1)) ** 1.55)), 260, 2.0, 0.17, 0.5, c + go, d, 1.6), (SO + V((0, 0, -1)), 70, 3.2, 0.14, 2.2, c + go, c + go + 0.3, 2.5)]
     return dict(base_day, cam=(cam, tgt, 22, 5, S @ V((0, 0, 3.5))), you=you, sarge=sarge, mouse=None, sub=S, lit=0.9, beam=0.35, oct=oc, dust=(SO, c + go, 1.15), bub=bub, day=K.mix(0.36, 1.25, ss(h, 0, 20)), see=K.mix(26, 34, ss(h, 0, 20)), net=3.0, sun=K.mix(0.42, 1.3, ss(h, 0, 20)), rim=1.0, fish=0, white=ss(h, 20.8, 23))
@@ -527,9 +527,9 @@ def s11(t, d):  # saved! ... and a giant wave comes
     wy = K.keys(t, [(0.0, -40.0), (d + 0.2, -10.5)])
     e = ss(t, seen - 0.35, seen + 0.75)
     cam = TOP + K.mix(K.mix(V((-0.9, 8.3, 3.0)), V((-1.0, 8.9, 3.0)), ss(t, 0, seen)), V((-1.5, 12.2, 1.5)), e) + V((0, 0, 0.5 * bob)) + V((K.wob(t, 1, 4), 0, K.wob(t, 2, 4))) * 0.05 * q
-    tgt = TOP + K.mix(V((0.62, 0.8, 3.75)), V((0.5, -4.0, 5.9)), e)
+    tgt = TOP + K.mix(V((0.62, 0.8, 3.75)), V((0.5, -4.0, 5.5)), e)
     white = ss(t, d - 0.24, d - 0.04)
-    return dict(set="top", cam=(cam, tgt, K.mix(29, 22, e), 7, K.mix(yr + V((0, 0, 1.4)), TOP + V((0, -3, 4)), e * 0.4)), you=you, sarge=sarge, mouse=dict(on="you", yaw=K.mix(170, 40, q), hat=True, arms=(-2.6, -2.6), bob=0.03 * abs(wv) * joy), sub=S, xlid=lid, prop=30, lit=0.6, beam=0.0, oct=oc, wave=(wh, wy), see=1e6, net=0.0, day=1.0, shade=q, white=white, splash=(S, t), beard=3)
+    return dict(set="top", cam=(cam, tgt, K.mix(29, 24, e), 7, K.mix(yr + V((0, 0, 1.4)), TOP + V((0, -3, 4)), e * 0.4)), you=you, sarge=sarge, mouse=dict(on="you", yaw=K.mix(170, 40, q), hat=True, arms=(-2.6, -2.6), bob=0.03 * abs(wv) * joy), sub=S, xlid=lid, prop=30, lit=0.6, beam=0.0, oct=oc, wave=(wh, wy), see=1e6, net=0.0, day=1.0, shade=q, white=white, splash=(S, t), beard=3)
 
 
 FN = (s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11)
@@ -760,7 +760,7 @@ def before(r, colls):
         r["floodm"].node_tree.nodes["offset"].inputs["Location"].default_value = (0.4 * t, 0.9 * t, 1.6 * t)
         fl = s.get("fall", 0)
         for o in (r["fall"], r["fall2"]):
-            o.location = T.HATCH + V((0.27, -0.04, 0.10)) if fl > 0 else FAR
+            o.location = T.HATCH + V((0.30, 0.0, 0.10)) if fl > 0 else FAR
             o.scale = (max(0.05, fl) * 0.95, max(0.05, fl) * 0.95, 1)
         val(r["fallm"], "run").default_value = -t * 2.6
         val(r["fallm2"], "run").default_value = -t * 3.4
@@ -813,7 +813,7 @@ def before(r, colls):
             v = 0.6 + 0.8 * ((j * 0.618) % 1)
             rr = 1.2 + 6.2 * q * v
             p = du[0] + V((rr * math.cos(a) * 0.95, rr * math.sin(a) * 1.15 - 0.8, W.BED + 0.25 + (0.4 + 1.6 * ((j * 0.414) % 1)) * q * du[2]))
-            _place(o, p, (0.5 + 1.8 * q) * (0.8 + 0.4 * ((j * 0.29) % 1)) * du[2], 0.60 * min(1, u * 8) * math.exp(-1.7 * u))
+            _place(o, p, (0.5 + 1.8 * q) * (0.8 + 0.4 * ((j * 0.29) % 1)) * du[2], 0.46 * min(1, u * 8) * math.exp(-1.7 * u))
         for j, b in enumerate(r["blast"]):
             u = t - BLASTS[j][0] if s.get("blasts") and j < len(BLASTS) else -1
             p0 = SO + V(BLASTS[j][1]) if u >= 0 else FAR

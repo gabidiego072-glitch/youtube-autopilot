@@ -183,8 +183,8 @@ def wave_mat():
     nt.links.new(sep.outputs["Y"], rp.inputs[0])
     e = rp.color_ramp.elements
     e[0].position, e[0].color = 0.0, (*K.lin("#04263c"), 1)
-    e[1].position, e[1].color = 0.70, (*K.lin("#43d6c4"), 1)
-    e.new(0.40).color = (*K.lin("#0a6480"), 1)
+    e[1].position, e[1].color = 0.78, (*K.lin("#1fc4bd"), 1)
+    e.new(0.42).color = (*K.lin("#07577a"), 1)
     mp.inputs["Scale"].default_value = (90, 5, 1)
     nt.links.new(at.outputs["Vector"], mp.inputs[0])
     nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 1.0, 6
@@ -192,7 +192,7 @@ def wave_mat():
     # streaks everywhere, solid foam towards the lip
     off.operation = "MULTIPLY_ADD"
     q = N("ShaderNodeMapRange")
-    q.inputs["From Min"].default_value, q.inputs["From Max"].default_value, q.inputs["To Min"].default_value, q.inputs["To Max"].default_value = 0.35, 0.70, -0.10, 0.42
+    q.inputs["From Min"].default_value, q.inputs["From Max"].default_value, q.inputs["To Min"].default_value, q.inputs["To Max"].default_value = 0.50, 0.92, -0.10, 0.34
     nt.links.new(sep.outputs["Y"], q.inputs["Value"])
     nt.links.new(nz.outputs["Fac"], off.inputs[0])
     off.inputs[1].default_value = 1.0
@@ -205,7 +205,7 @@ def wave_mat():
     mx.inputs["B"].default_value = (0.95, 0.99, 1, 1)
     nt.links.new(mx.outputs["Result"], b.inputs["Base Color"])
     nt.links.new(rp.outputs[0], b.inputs["Emission Color"])
-    b.inputs["Emission Strength"].default_value = 0.13
+    b.inputs["Emission Strength"].default_value = 0.16
     bp.inputs["Strength"].default_value, bp.inputs["Distance"].default_value = 0.6, 0.35
     nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
     nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
