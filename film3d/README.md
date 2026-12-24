@@ -44,4 +44,4 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Una luz de foco que entra por una ventana pinta un óvalo en la pared de fuera: `only_window` en `casa/room.py` la recorta.
 - Con muchas luces a la vez, `use_light_tree = False`: el árbol de luces de Cycles perdía luz (71 de 85) y daba saltos de brillo entre fotogramas y en la costura del bucle.
 - Antes de renderizar un camino de fichas, comprobar en planta que ninguna pisa un escalón o una pared: tres salían incrustadas en el umbral de la casa.
-- Ya usado (Satisfy, 24 dic): dominó que enciende la luz de la casa dentro de la casa.
+- Ya usado (Satisfy, 24 dic, 2L_VK-kBtXU): dominó que enciende la luz de la casa dentro de la casa.
