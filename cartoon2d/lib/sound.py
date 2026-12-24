@@ -85,3 +85,53 @@ def ting(t, g=0.2):  # glint
     put(fx, t, tone(hz(100), 0.6, ((1, 1), (2.76, 0.5), (5.4, 0.3)), d=0.25), g=g * 0.5); put(fx, t, celesta(96), g=g)
 def hit(t, g=0.45):  # punch-zoom impact
     put(fx, t, tone(55, 0.6, ((1, 1), (2, 0.3)), d=0.15) + bp(noise(0.6), 60, 400) * env(int(0.6 * SR), 0.002, 0.1), g=g)
+
+
+# ---------- more cartoon effects (Dec 25), shared by the episodes
+def slide(t, f0, f1, d=0.5, g=0.12):  # a slide whistle
+    n = int(d * SR); tt = np.arange(n) / SR
+    f = f0 * (f1 / f0) ** (tt / d) * (1 + 0.01 * np.sin(2 * np.pi * 6 * tt))
+    put(fx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / d) ** 0.4, g=g)
+def boing(t, f0=180, f1=420, d=0.5, g=0.3):  # a spring
+    n = int(d * SR); tt = np.arange(n) / SR
+    f = f0 + (f1 - f0) * np.minimum(1, tt / 0.08) + 60 * np.sin(2 * np.pi * 14 * tt) * np.exp(-tt / 0.2)
+    put(fx, t, np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / (d * 0.45)), g=g)
+def crunch(t, g=0.06):  # a step in the snow or the gravel
+    n = int(0.13 * SR); tt = np.arange(n) / SR
+    put(fx, t, bp(noise(0.13), 900, 5200) * (0.4 + 0.6 * np.abs(np.sin(2 * np.pi * 45 * tt))) * np.sin(np.pi * tt / 0.13), g=g)
+def step(t, g=0.10, f=170):  # a shoe on the floor
+    n = int(0.09 * SR); tt = np.arange(n) / SR
+    put(fx, t, np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.018) + 0.5 * bp(noise(0.09), 700, 3500) * np.exp(-tt / 0.010), g=g)
+def jingle(t, g=0.05):  # sleigh bells
+    n = int(0.2 * SR); tt = np.arange(n) / SR
+    put(fx, t, sum(np.sin(2 * np.pi * f * tt) for f in (5120, 6240, 7410, 8650)) * env(n, 0.002, 0.05) / 4 + bp(noise(0.2), 6000, 13000) * env(n, 0.002, 0.03) * 0.5, g=g)
+def bonk(t, g=0.4, f=430):  # a hollow knock on glass or a head
+    n = int(0.6 * SR); tt = np.arange(n) / SR
+    put(fx, t, np.sin(2 * np.pi * f * (1 + 0.25 * np.exp(-tt / 0.02)) * tt) * np.exp(-tt / 0.09) + 0.5 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt / 0.22) + 0.25 * np.sin(2 * np.pi * f * 5.4 * tt) * np.exp(-tt / 0.12), g=g)
+def squeak(t, f0=900, f1=1500, d=0.35, g=0.08):  # rubber on glass
+    n = int(d * SR); tt = np.arange(n) / SR
+    f = f0 + (f1 - f0) * tt / d + 70 * np.sin(2 * np.pi * 23 * tt)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR); put(fx, t, np.tanh(3 * x) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * tt)) * np.sin(np.pi * tt / d) ** 0.6, g=g)
+def rumble(t, d=1.5, g=0.3, lo=35, hi=160):
+    n = int(d * SR); tt = np.arange(n) / SR
+    put(fx, t, bp(noise(d), lo, hi) * (0.7 + 0.3 * np.sin(2 * np.pi * 7 * tt)) * np.minimum(1, tt / 0.15) * np.minimum(1, (d - tt) / 0.25), g=g)
+def wind(t, d=2.0, g=0.12, lo=300, hi=2200):  # gusts
+    n = int(d * SR); tt = np.arange(n) / SR
+    put(fx, t, bp(noise(d), lo, hi) * (0.55 + 0.45 * np.sin(2 * np.pi * 1.3 * tt + 1)) * np.minimum(1, tt / 0.3) * np.minimum(1, (d - tt) / 0.3), g=g)
+def poof(t, g=0.35):  # a cloud appears
+    n = int(0.5 * SR); tt = np.arange(n) / SR
+    put(fx, t, bp(noise(0.5), 200, 3800) * np.exp(-tt / 0.10) * np.minimum(1, tt / 0.01) + 0.5 * np.sin(2 * np.pi * (240 - 200 * tt) * tt) * np.exp(-tt / 0.08), g=g)
+def run_notes(t, notes, dt=0.07, inst=None, g=0.12, pan=(-0.4, 0.4)):  # a fast run up or down
+    for k, m in enumerate(notes): put(mus, t + k * dt, (inst or celesta)(m), pan=pan[0] + (pan[1] - pan[0]) * k / max(1, len(notes) - 1), g=g)
+def beep(t, f=1200, d=0.09, g=0.12):
+    n = int(d * SR); tt = np.arange(n) / SR
+    put(fx, t, np.tanh(2 * np.sin(2 * np.pi * f * tt)) * np.minimum(1, tt / 0.003) * np.minimum(1, (d - tt) / 0.01), g=g)
+def chomp(t, g=0.2):
+    for k in range(2):
+        n = int(0.08 * SR); tt = np.arange(n) / SR; put(fx, t + 0.13 * k, bp(noise(0.08), 500, 4500) * np.exp(-tt / 0.02), g=g)
+def scratch(t, g=0.25):  # the record stops
+    n = int(0.32 * SR); tt = np.arange(n) / SR
+    f = 700 + 900 * np.abs(np.sin(2 * np.pi * 4.6 * tt)); put(fx, t, (np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + bp(noise(0.32), 900, 5000)) * np.sin(np.pi * tt / 0.32), g=g)
+def steps_between(t0, t1, dt=0.28, g=0.09, f=170):
+    t = t0
+    while t < t1: step(t, g * rng.uniform(0.7, 1.1), f * rng.uniform(0.9, 1.1)); t += dt
