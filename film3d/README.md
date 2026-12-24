@@ -14,6 +14,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `perlas/`: Satisfy. Un mar de 34 812 cuentas en hilos con delfines y una ballena; `sea.py` (numpy) manda en imagen y sonido.
 - `libro/`: Satisfy. Un libro pop-up en un escritorio: bosque, mar, castillo y un dragón de papel que sale y vuelve; `folio.py` (numpy) manda en imagen y sonido.
 - `latido/`: Satisfy. Bucle perfecto de 8 s a 60 fps: a un corazón de puzzle siempre le falta una pieza; encaja, late una vez y esa pieza estalla en otro puzzle igual. `cut.py` corta el puzzle una vez (`pieces.json`, `heart.png`; necesita shapely), `score.py` (numpy) es el reloj de imagen y sonido, `audio.py` es circular (lo que suena al final se oye al principio). Pruebas sueltas: `--beats 14.7,0.3,4.6`.
+- `casa/`: Satisfy. Bucle perfecto de 8,53 s a 60 fps: una fila de dominó sale de una casita, cruza un cuarto a oscuras, un ramal cae en el botón de la luz y, al alejarse, el cuarto resulta ser la casita del mismo cuarto. `plan.py` (numpy) es el reloj y la física de contacto entre fichas (`fall.npz`), `room.py` la habitación (muebles CC0 en `props.blend`, hechos con `pack.py`), `audio.py` el sonido.
 - Subir a mano: Autopilot (ES) o Satisfy con `command=publish-file` y la carpeta de `productions/`.
 - Render: cambiar `film3d/render.json` y subirlo lanza `.github/workflows/film3d.yml` (20 máquinas). Borrador: scale 34, samples 10. Final: scale 100, samples 40.
 - Prueba en local: `blender -b --python film3d/escondite/render.py -- OUT --frames 4.t1.5 --shots 4 --samples 12 --scale 30` (plano.segundo).
@@ -38,3 +39,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Bucles infinitos: todo se escala alrededor de un punto fijo con cámara y luces quietas; comprobar que el tiempo 16 coincide con el 0 (`python score.py`) y que nada salta entre fotogramas. Empezar el vídeo en un momento callado, justo antes del clic.
 - Rojos vivos: `Khronos PBR Neutral` en vez de AgX (AgX los deja salmón). Lo plano y brillante refleja oscuro si las luces esperan justo fuera del ángulo de reflejo.
 - Color al montar: los fotogramas JPEG son BT.601 y el vídeo BT.709; sin cambiar la matriz en `scale` los rojos salen anaranjados. Copiar la línea `-vf` de `latido/edit.sh`.
+- `lib/ring.py`: estudio de sonido circular para bucles (instrumentos, salas, mezcla y máster a -14 LUFS). Usarlo en los próximos en vez de copiar `latido/audio.py`.
+- Mundo dentro de sí mismo: la energía de las luces va con la escala al cuadrado; lo que se elige por número de ficha (color, puntos) tiene que repetirse en cada vuelta. Prueba buena: hacer el fotograma 1 y el FINAL+1 y restarlos.
+- Una luz de foco que entra por una ventana pinta un óvalo en la pared de fuera: `only_window` en `casa/room.py` la recorta.
+- Ya usado (Satisfy, 24 dic): dominó que enciende la luz de la casa dentro de la casa.
