@@ -1,0 +1,6 @@
+#!/bin/sh
+# edit.sh FRAMES OUT (OUT has mix.wav from audio.py) -> OUT/video.mp4. One turn of the loop, nothing on top.
+ffmpeg -v error -y -framerate 60 -start_number 1 -i "$1/%04d.jpg" -i "$2/mix.wav" \
+  -vf "scale=1080:1920:flags=lanczos,unsharp=5:5:0.25:5:5:0,vignette=PI/12,format=yuv420p" \
+  -c:v libx264 -preset slow -crf 15 -profile:v high -g 60 -bf 2 -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+  -c:a aac -b:a 320k -movflags +faststart -t 8 "$2/video.mp4"

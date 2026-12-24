@@ -13,6 +13,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `tanques/`: ES. Un ejército inventado entra en tu ciudad y te ganas el pan escondiéndote (48 s, 15 escenas). `city.py` = calle, panadería, campanario, tejados, tanques con orugas, aviones, paracaídas, bombas, alambrada y harina.
 - `perlas/`: Satisfy. Un mar de 34 812 cuentas en hilos con delfines y una ballena; `sea.py` (numpy) manda en imagen y sonido.
 - `libro/`: Satisfy. Un libro pop-up en un escritorio: bosque, mar, castillo y un dragón de papel que sale y vuelve; `folio.py` (numpy) manda en imagen y sonido.
+- `latido/`: Satisfy. Bucle perfecto de 8 s a 60 fps: a un corazón de puzzle siempre le falta una pieza; encaja, late una vez y esa pieza estalla en otro puzzle igual. `cut.py` corta el puzzle una vez (`pieces.json`, `heart.png`; necesita shapely), `score.py` (numpy) es el reloj de imagen y sonido, `audio.py` es circular (lo que suena al final se oye al principio). Pruebas sueltas: `--beats 14.7,0.3,4.6`.
 - Subir a mano: Autopilot (ES) o Satisfy con `command=publish-file` y la carpeta de `productions/`.
 - Render: cambiar `film3d/render.json` y subirlo lanza `.github/workflows/film3d.yml` (20 máquinas). Borrador: scale 34, samples 10. Final: scale 100, samples 40.
 - Prueba en local: `blender -b --python film3d/escondite/render.py -- OUT --frames 4.t1.5 --shots 4 --samples 12 --scale 30` (plano.segundo).
@@ -25,7 +26,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Lo que se esculpe (`clay`) va ANTES de llenar la escena: con miles de objetos cada modificador tarda mucho más.
 - Una luz pequeña que sigue a quien mira la cámara (`charL`) salva las caras en decorados oscuros.
 - `batalla/`: fuera de los canales (solo para el chat). Batalla medieval realista en 16:9: `cast/` son seis hombres ya hechos por `make_actors.py` (MPFB2 + recursos CC0), `mocap/` movimiento real (CMU), `puppet.py` los mueve, `score.py` manda en imagen y sonido.
-- Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic); mar de cuentas con ballena (Satisfy, 23 dic); libro pop-up con dragón de papel (Satisfy, 24 dic).
+- Ya usados: ciudad de calcetines tras una puerta diminuta (24 dic); árbol-xilófono con Jingle Bells (Satisfy, 22 dic); mar de cuentas con ballena (Satisfy, 23 dic); libro pop-up con dragón de papel (Satisfy, 24 dic); corazón de puzzle al que le falta una pieza que es otro puzzle (Satisfy, 24 dic).
 
 - 23 dic, el usuario: "quita lo del motor antiguo, ya no me gusta". Español y Satisfy ya no tienen ejecución diaria del motor viejo (ni se lanza a mano): el vídeo de cada día es una película de `film3d/`, que hay que dejar hecha.
 
@@ -34,3 +35,5 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `cocina/`: EN. "What if you were the size of an apple?": Max y Zoe en 3D (`lib/stick.py`: muñecos de palo con manos, cara, pelo que se mueve y harina) en una cocina real de 1 unidad = 10 cm. `pack.py` junta los objetos escaneados en `props.blend`; `phys.py` calcula con física real el dominó de galletas, el limón y la cuchara (`phys.npz`). `shots.py` manda en imagen; `audio.py` y `edit.py` leen de ahí PAD, SAY, TIP y TH9. Invitado nuevo: el pastelero gigante. Voces: `cartoon2d/lib/voices.py` dentro de la carpeta.
 - Ya usados (EN, 24 dic): diminutos en la cocina, cuchara catapulta, dominó de galletas, muñecos de tarta; oficio: pastelero.
 - Azulejos de color detrás de los muñecos blancos: con pared blanca las caras se pierden.
+- Bucles infinitos: todo se escala alrededor de un punto fijo con cámara y luces quietas; comprobar que el tiempo 16 coincide con el 0 (`python score.py`) y que nada salta entre fotogramas. Empezar el vídeo en un momento callado, justo antes del clic.
+- Rojos vivos: `Khronos PBR Neutral` en vez de AgX (AgX los deja salmón). Lo plano y brillante refleja oscuro si las luces esperan justo fuera del ángulo de reflejo.

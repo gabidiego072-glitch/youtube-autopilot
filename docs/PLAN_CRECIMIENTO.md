@@ -134,6 +134,21 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   el gancho de la tiza (algo que cobra vida) dio el mejor engaged: buscar ideas de "algo de niños que cobra vida o
   copia/obedece". Retención: las caídas mayores siguen entre el 25 % y el 50 % del vídeo en los tres canales.
 
+## Estudio de mercado de Satisfy (24 dic 2026, búsqueda pública de YouTube)
+
+- **Lo que más sube ahora:** bucles perfectos y cortos (5-9 s) que rellenan un hueco: vista de tres cuartos desde
+  arriba, agujero negro en el centro, dos colores (rojo y blanco), chasquidos limpios y título en forma de pregunta.
+  Ejemplos: Oddlume 41 M y 32 M; ladrillos que botan y encajan 4,2 M en un día; mesas de madera en cuñas 3,2 M en
+  14 h; dados de canicas que rellenan el dado que falta 5,1 M en dos semanas. Cada repetición cuenta como visita.
+- **Saturado:** dominós que crecen (cientos de vídeos en ~1.000 visitas; solo unos pocos pasan de un millón).
+- **Hueco libre:** rompecabezas solo hay planos y sencillos (1-90 mil) y corazones en bucle también (26-29 mil).
+- **Canales pequeños** con este formato: 20-50 mil visitas en pocos días es lo normal cuando funciona; la mediana de
+  un canal nuevo es ~5 mil.
+- **Película hecha con esto:** `film3d/latido` (el corazón al que siempre le falta una pieza). Publicar a las 18-19 h
+  de España. Medir a los 3 días: vistas, % que no desliza y duración media (en un bucle debe pasar del 100 %).
+- **Ideas para otros días:** dominó que sale de una casa de muñecas que está en la misma habitación; ciudad dentro de
+  la ciudad; cuadro de diamantes con hueco; paraguas vistos desde arriba.
+
 ## Decisiones del dueño
 
 1. Una sesión semanal para escribir y montar los 7 + 7 guiones de la semana siguiente.

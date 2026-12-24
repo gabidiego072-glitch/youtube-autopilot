@@ -61,17 +61,36 @@ def snap(size=1.0, hard=1.0):
     k = 1 / size
     s = np.zeros(len(t))
     tick = band(noise(d), 2600 * k**0.5, 9000) * np.exp(-t / 0.0022)
-    s += 0.55 * hard * tick / np.abs(tick).max()
+    s += 0.80 * hard * tick / np.abs(tick).max()
     lag = 0.011 * size**0.5  # the seat comes a little after the touch
     u = np.clip(t - lag, 0, None)
     on = t >= lag
-    for f, a, dec in ((760, 1.0, 0.020), (1240, 0.7, 0.014), (2050, 0.5, 0.009), (3350, 0.34, 0.006), (5200, 0.2, 0.004)):
+    for f, a, dec in ((760, 0.9, 0.018), (1240, 0.75, 0.014), (2050, 0.62, 0.010), (3350, 0.48, 0.007), (5200, 0.32, 0.005)):
         f = f * k * rng.uniform(0.975, 1.025)
         s += on * a * 0.62 * np.sin(2 * math.pi * f * u + rng.uniform(0, 0.6)) * np.exp(-u / (dec * size**0.5))
     seat = band(noise(d), 900 * k, 6500) * np.exp(-u / 0.0035) * on
-    s += 0.6 * hard * seat / np.abs(seat).max()
+    s += 0.95 * hard * seat / np.abs(seat).max()
     body = np.sin(2 * math.pi * 205 * k**0.6 * u * (1 + 0.25 * np.exp(-u / 0.012))) * np.exp(-u / (0.030 * size))
-    return s + on * 0.75 * size**0.4 * body
+    return s + on * 0.50 * size**0.4 * body
+
+
+def settle(size=1.0):
+    """After the snap: it rocks twice, fainter, before it is still."""
+    s = np.zeros(int(0.16 * SR))
+    for lag, a in ((0.030, 0.30), (0.054, 0.13)):
+        i, t = int(lag * size * rng.uniform(0.92, 1.08) * SR), clock(0.03)
+        f = 1650 / size * rng.uniform(0.92, 1.1)
+        k = np.sin(2 * math.pi * f * t) * np.exp(-t / 0.0055) + 0.6 * np.sin(2 * math.pi * 2.35 * f * t) * np.exp(-t / 0.003)
+        s[i : i + len(t)] += a * k * np.minimum(1, t / 0.0004)
+    return s
+
+
+def slide(size=1.0):
+    """The knobs going into the sockets, just before the snap."""
+    d = 0.026 * size
+    t = clock(d)
+    s = band(noise(d + 0.02)[: len(t)], 1500, 6500) * (t / d) ** 1.7 * (0.65 + 0.35 * np.sin(2 * math.pi * 210 * t))
+    return s / np.abs(s).max()
 
 
 def tock(size=1.0):
@@ -152,7 +171,7 @@ UP = {  # the notes of each quarter turn
     1: [(69, 73, 78, 81), (71, 74, 79, 83), (74, 79, 83, 86), (69, 74, 78, 81)],
     2: [(62, 69), (67, 71), (71, 74), (69, 76)],
 }
-SIZE, LOUD, SING = (0.80, 1.05, 1.42), (0.62, 0.86, 1.30), (0.085, 0.125, 0.20)
+SIZE, LOUD, SING = (0.80, 1.05, 1.42), (0.60, 0.82, 1.12), (0.085, 0.125, 0.20)
 for i in np.argsort(T.LAND):
     lap, at = int(T.LAP[i]), float(T.LAND[i])
     q = int((at - T.LAPS[lap][0]) // 1)
@@ -160,6 +179,10 @@ for i in np.argsort(T.LAND):
     pan = float(T.C[i, 0] * T.scale(at) / T.N / 3.3) * 0.75
     acc = (1.18 if k == 0 else 1.0) * rng.uniform(0.92, 1.06)
     put("snap", at, snap(SIZE[lap] * rng.uniform(0.95, 1.05), 0.9), LOUD[lap] * acc, pan)
+    if lap:
+        z = SIZE[lap]
+        put("snap", at - 0.026 * z / T.BEAT, slide(z), 0.13 * LOUD[lap] * acc, pan)
+        put("snap", at, settle(z), 0.9 * LOUD[lap] * acc, pan)
     m = UP[lap][q][k]
     put("note", at, bar(m, 1.7), SING[lap] * acc, pan)
     if lap == 2:
@@ -176,6 +199,8 @@ d = t[-1]
 rise = band(noise(d + 0.01)[: len(t)], 350, 5200) * (t / d) ** 2.6
 rise = rise / np.abs(rise).max() + 0.35 * np.sin(2 * math.pi * np.cumsum(hz(69) * 2 ** (t / d * 7 / 12)) / SR) * (t / d) ** 2
 put("air", 14.15, rise * np.minimum(1, (d - t) / 0.03), 0.17)
+put("snap", -0.026 * 2 / T.BEAT, slide(2.0), 0.24)
+put("snap", 0, settle(1.75), 1.8)
 put("snap", 0, snap(1.75, 1.25), 2.3)
 put("snap", 0.004, snap(0.9, 1.0), 1.0)
 put("heart", 0, thud(210, 62, 0.13, 0.9, 2.8), 0.55)
@@ -231,7 +256,7 @@ for j, (k, b) in enumerate(BUS.items()):
     d, lo, hi, w = WET[k]
     b = GAIN[k] * (b + w * room(b, d, lo, hi, 20 + j))
     if k == "snap":  # round the tips, so that the limiter has little to do
-        b = np.tanh(b / 2.4) * 2.4
+        b = np.tanh(b / 1.8) * 1.8
     BUS[k] = b
     mix += b
 
