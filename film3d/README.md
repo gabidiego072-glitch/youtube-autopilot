@@ -42,4 +42,6 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `lib/ring.py`: estudio de sonido circular para bucles (instrumentos, salas, mezcla y máster a -14 LUFS). Usarlo en los próximos en vez de copiar `latido/audio.py`.
 - Mundo dentro de sí mismo: la energía de las luces va con la escala al cuadrado; lo que se elige por número de ficha (color, puntos) tiene que repetirse en cada vuelta. Prueba buena: hacer el fotograma 1 y el FINAL+1 y restarlos.
 - Una luz de foco que entra por una ventana pinta un óvalo en la pared de fuera: `only_window` en `casa/room.py` la recorta.
+- Con muchas luces a la vez, `use_light_tree = False`: el árbol de luces de Cycles perdía luz (71 de 85) y daba saltos de brillo entre fotogramas y en la costura del bucle.
+- Antes de renderizar un camino de fichas, comprobar en planta que ninguna pisa un escalón o una pared: tres salían incrustadas en el umbral de la casa.
 - Ya usado (Satisfy, 24 dic): dominó que enciende la luz de la casa dentro de la casa.

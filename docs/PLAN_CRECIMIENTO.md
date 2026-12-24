@@ -146,8 +146,9 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   un canal nuevo es ~5 mil.
 - **Película hecha con esto:** `film3d/latido` (el corazón al que siempre le falta una pieza; vtB9EUCvAjU, privado). Publicar a las 18-19 h
   de España. Medir a los 3 días: vistas, % que no desliza y duración media (en un bucle debe pasar del 100 %).
-- **Ideas para otros días:** dominó que sale de una casa de muñecas que está en la misma habitación; ciudad dentro de
-  la ciudad; cuadro de diamantes con hueco; paraguas vistos desde arriba.
+- **Segunda película:** `film3d/casa` (24 dic; pendiente de subir): el dominó sale de una casa de muñecas y, al
+  encenderse la luz, el cuarto es la casa de muñecas del mismo cuarto. Mismo horario y mismas medidas a los 3 días.
+- **Ideas para otros días:** ciudad dentro de la ciudad; cuadro de diamantes con hueco; paraguas vistos desde arriba.
 
 ## Decisiones del dueño
 
