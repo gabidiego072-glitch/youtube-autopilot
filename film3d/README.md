@@ -37,3 +37,4 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Azulejos de color detrás de los muñecos blancos: con pared blanca las caras se pierden.
 - Bucles infinitos: todo se escala alrededor de un punto fijo con cámara y luces quietas; comprobar que el tiempo 16 coincide con el 0 (`python score.py`) y que nada salta entre fotogramas. Empezar el vídeo en un momento callado, justo antes del clic.
 - Rojos vivos: `Khronos PBR Neutral` en vez de AgX (AgX los deja salmón). Lo plano y brillante refleja oscuro si las luces esperan justo fuera del ángulo de reflejo.
+- Color al montar: los fotogramas JPEG son BT.601 y el vídeo BT.709; sin cambiar la matriz en `scale` los rojos salen anaranjados. Copiar la línea `-vf` de `latido/edit.sh`.
