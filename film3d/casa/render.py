@@ -38,10 +38,11 @@ def pose(f):
             o[q].update_tag()
         _, press = P.side_lean(wave - n * P.N)
         o["cap"].location = o["cap0"] - Z * 0.24 * P.side()[1][3] * max(0.0, min(1.1, press if wave - n * P.N > P.PRESS else 0.0))
+        far = max(0.0, min(1.0, 3 - n + u, 3 + n - u))  # the biggest and the smallest room come and go little by little
         for li, e, kind in o["lights"]:
-            li.energy = e * k * k * {"moon": 1.0, "lamp": lamp, "string": run}[kind]
-        for ob in o["lamps"]:  # a light that is off, or of a room too small to see, only costs time
-            ob.hide_render = ob.data.energy <= 0 or n < -2
+            li.energy = far * e * k * k * {"moon": 1.0, "lamp": lamp, "string": run}[kind]
+        for ob in o["lamps"]:  # a light that is off only costs time
+            ob.hide_render = ob.data.energy <= 0
     k, a = P.level(0, u)
     turn = K.Quaternion(Z, a)
     idx = list(line)
@@ -71,7 +72,8 @@ sc.view_settings.look = ST.opt("--look", "AgX - Medium High Contrast") if ST.opt
 w = bpy.data.worlds.new("w")
 sc.world = w
 w.use_nodes = True
-w.node_tree.nodes["Background"].inputs[0].default_value = (0.02, 0.03, 0.06, 1)
+w.node_tree.nodes["Background"].inputs[0].default_value = (0, 0, 0, 1)
+sc.cycles.use_light_tree = False  # with it, part of the moonlight is lost and comes back all at once in some frames
 
 if __name__ == "__main__":
     print("ready frames", P.FRAMES, flush=True)

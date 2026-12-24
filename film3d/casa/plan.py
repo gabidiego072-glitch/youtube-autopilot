@@ -15,8 +15,8 @@ FRAMES = STEP * N  # one turn: 8.533 s, 4 bars at 112.5 bpm
 DT = STEP / FPS
 K, TURN = 7.0, math.radians(26)  # how much bigger the next room is, and how the dollhouse is turned in it
 W, D, EAVE, RIDGE, WALL, SLAB = 4.4, 4.4, 3.0, 5.7, 0.12, 0.12  # inside width and depth, heights, wall and base
-START, WAVE0 = -0.14, 28  # where in the turn of the camera the film begins, and the domino of room 0 that falls then
-PRESS, SPLIT, SIDE = 56, 49, 5  # beat when the button goes down; the wide domino that also starts a side line of 5
+START, WAVE0 = -0.10, 28  # where in the turn of the camera the film begins, and the domino of room 0 that falls then
+PRESS, SPLIT, SIDE = 54, 49, 3  # beat when the button goes down; the wide domino that also starts a side line of 3
 
 
 def rot(a):
@@ -65,6 +65,9 @@ SHIFT = 0.57  # the wave leaves the dollhouse this long before the camera leaves
 WD, TH, GAP = 0.50, 0.165, 0.45  # width, thickness and pitch of a domino, over its height
 
 
+REACH = 1.115  # the line reaches this much further, so that it leaves the house head-on, between two dominoes
+
+
 def _b(w):
     return -0.074 * np.sin(2 * (2 * w + 5.285) - 0.093) + 0.011 * np.sin(w + 4.72)
 
@@ -74,7 +77,7 @@ def path(s):
     s = np.asarray(s, float)
     w = 2 * math.pi * s
     psi = AZ - TURN * (s - SHIFT) + math.radians(1.6) * np.sin(w + 3.715) + math.radians(19.9) * np.sin(2 * w + 5.285)
-    r = np.linalg.norm(P0[:2] - C[:2]) * K**s * np.exp(_b(w) - _b(0.0))  # wide lanes and round bends
+    r = REACH * np.linalg.norm(P0[:2] - C[:2]) * K**s * np.exp(_b(w) - _b(0.0))  # wide lanes and round bends
     return np.stack((np.sin(psi) * r, -np.cos(psi) * r), -1)
 
 
@@ -115,7 +118,7 @@ def side():
     res = []
     for i in range(1, SIDE + 1):
         hi = h * Q**i
-        a += math.radians((8, 15, 19, 19, 15)[i - 1])
+        a += math.radians((10, 18, 23)[i - 1])
         p = p + GAP * hi / Q * np.array((math.cos(a), math.sin(a)))
         res.append((p[0], p[1], z, a, hi))
     b = p + 0.60 * hi * np.array((math.cos(a), math.sin(a)))
@@ -194,7 +197,7 @@ def _table():
 
 def table():
     p = Path(__file__).parent / "fall.npz"
-    key = np.array([K, TURN, GAP, TH, WD, SLAB, N, STEP, OFF, _one, SPLIT, BACK])
+    key = np.array([K, TURN, GAP, TH, WD, SLAB, N, STEP, OFF, _one, SPLIT, BACK, REACH])
     if p.exists():
         d = np.load(p)
         if d["key"].shape == key.shape and np.allclose(d["key"], key):
