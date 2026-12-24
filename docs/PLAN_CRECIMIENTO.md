@@ -144,7 +144,7 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
 - **Hueco libre:** rompecabezas solo hay planos y sencillos (1-90 mil) y corazones en bucle también (26-29 mil).
 - **Canales pequeños** con este formato: 20-50 mil visitas en pocos días es lo normal cuando funciona; la mediana de
   un canal nuevo es ~5 mil.
-- **Película hecha con esto:** `film3d/latido` (el corazón al que siempre le falta una pieza). Publicar a las 18-19 h
+- **Película hecha con esto:** `film3d/latido` (el corazón al que siempre le falta una pieza; vtB9EUCvAjU, privado). Publicar a las 18-19 h
   de España. Medir a los 3 días: vistas, % que no desliza y duración media (en un bucle debe pasar del 100 %).
 - **Ideas para otros días:** dominó que sale de una casa de muñecas que está en la misma habitación; ciudad dentro de
   la ciudad; cuadro de diamantes con hueco; paraguas vistos desde arriba.
