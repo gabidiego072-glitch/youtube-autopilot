@@ -98,7 +98,7 @@ subprocess.run(
         "-preset",
         "slow",
         "-crf",
-        "17",
+        "19",
         "-g",
         "60",
         "-color_range",
