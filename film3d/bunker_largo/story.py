@@ -2,10 +2,18 @@
 S(name, act, lines, post): lines = [(pause before, who, text)]; who: n narrator, s sergeant, g girl, b Nilo."""
 
 import json
+import math
 from pathlib import Path
 
 FPS = 24
 SHOTS = []
+
+
+def doubt(t, low=0.35, seed=0.0):
+    """A lamp that does not make up its mind: soft dips, about one a second. (On and off from one frame to the next was
+    a strobe: it hurts the eyes and can harm people with photosensitive epilepsy.)"""
+    q = 0.62 * math.sin(7.3 * t + seed) + 0.38 * math.sin(11.9 * t + 2.1 * seed + 1.0)
+    return 1 - (1 - low) * max(0.0, min(1.0, (q - 0.05) / 0.55)) ** 1.5
 
 
 def S(name, act, lines, post=0.5):

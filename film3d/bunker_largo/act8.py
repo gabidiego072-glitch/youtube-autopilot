@@ -39,7 +39,7 @@ def tremble(t, d, say):  # the best bite of the day
     sk = rumble(t, q, d + 1, 0.022)
     c = mix(V((-0.38, -0.42, 0.92)), V((-0.10, -0.95, 0.96)), ss(t, q - 0.2, q + 1.2)) + sk
     g = mix(V((-0.46, 1.4, 0.84)), V((0.02, 1.5, 0.98)), ss(t, q - 0.2, q + 1.2)) + sk * 0.4
-    fl = 1.0 if t < q + 0.6 else 0.35 + 0.65 * (math.sin(t * 47) * math.sin(t * 31) > -0.2)
+    fl = mix(1.0, doubt(t, 0.40, 1.3), ss(t, q + 0.5, q + 0.8))
     return dict(D75, cam=(c, g, 26, 2.8, mix(rel(ya, 12, 0, 0.2, 0.9), V((0, 1.3, 0.9)), w)), you=you, sarge=sg, t2=(tn, 0.2), t1=(ts, -0.2), spoon=(bs, aim(dr)), bit=(bt, 0.3), food=1, flick=fl, swing=(3 + 17 * w) * math.sin(t * 6), grit=(q + 0.2, 0.0, 1.0), mouse=dict(at=V((0.02, 0.92, 0)), yaw=30 * math.sin(t * 8) * w, hat=True, arms=(-0.4 - 2.2 * w, -0.4 - 2.2 * w)), L=dict(IN, char=6))
 
 
@@ -64,7 +64,7 @@ def fall(t, d, say):  # not like the others
     c = mix(V((0.62, -2.05, 1.16)), V((0.52, -1.80, 1.16)), ss(t, 0, d)) + sk
     dusty = ss(t, hit - 0.05, hit + 0.55)
     bmz = mix(2.9, BM.z, drop**2)
-    fl = (0.35 + 0.65 * (math.sin(t * 47) * math.sin(t * 31) > -0.2)) if t < hit else 0.0
+    fl = doubt(t, 0.40, 2.6) if t < hit else 0.0
     return dict(D75, cam=(c, V((0.0, 1.4, 1.12)) + sk * 0.5, 23, 3.6, V((0.1, 1.2, 1.2))), you=you, sarge=sg, flick=fl, swing=22 * math.sin(t * 7), beam=(V((BM.x, BM.y, bmz)), (0.0, mix(0.25, BR[1], drop), BR[2])) if t > hit - 0.34 else None, rubble=RUB if t > hit + 0.1 else None, debris=t - 0.55, grit=(0.1, 0.1, 1.4),
                 dust=(V((0.3, 1.5, 0.45)), mix(0.3, 1.15, dusty), 0.38 * dusty) if t > hit - 0.05 else None, free=(V((-0.5, -0.7, 1.4)), 16 * (t > hit)), L=dict(IN, char=5 * (t < hit), cold=1.0 + 0.9 * w), beets=3)  # fmt: skip
 

@@ -312,7 +312,7 @@ def act1():  # the title, the run, fifteen tins
     pad(a + 0.1, 3.9, (45, 52, 60), 0.45, 1100, 0.9, 0.8)
     for i in range(46):  # the bulb does not make up its mind
         q = 3.05 * i / 46
-        if math.sin(q * 43) * math.sin(q * 27) < -0.35:
+        if Y.doubt(q, 0.30) < 0.6:
             zap(a + q, 0.10)
     Q.grit(a + 0.1, 1.6, 0.10)
     F(a + 3.1, tick(3400), 0.25)

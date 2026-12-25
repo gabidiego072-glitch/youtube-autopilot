@@ -71,8 +71,7 @@ def slam(t, d, say):  # the door shuts by a hair
 
 
 def dust(t, d, say):  # a lamp that does not make up its mind
-    fl = 1.0 if math.sin(t * 43) * math.sin(t * 27) > -0.35 else 0.18
-    fl = fl if t < 3.1 else 1.0
+    fl = mix(doubt(t, 0.30), 1.0, ss(t, 2.8, 3.1))
     ya, sa = V((-0.52, 1.30, 0)), V((0.56, 1.46, 0))
     up = 1 - ss(t, 2.9, 3.3)
     you = man(ya, 14, t, [(0, "worry"), (3.0, "calm")], 1, base=sit(ya, 14), head=(mix(4, -26, up), mix(-28, 6, up), 3), look=(-0.4 * (1 - up), 0.8 * up))

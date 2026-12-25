@@ -15,6 +15,7 @@ from film3d.bunker.shots import SIDES, ax, pose_mouse, rel, shake, sit, squat
 from film3d.bunker_largo import rooms as RM
 from film3d.escondite.shots import blink, talk, walk
 from film3d.lib import build as BD
+from film3d.bunker_largo.story import doubt  # noqa: F401 (the acts take it from here)
 from film3d.lib import kit as K
 from film3d.lib import studio as ST
 

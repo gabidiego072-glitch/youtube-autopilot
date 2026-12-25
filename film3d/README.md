@@ -63,3 +63,5 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Para medir si se entiende la voz: transcribir la mezcla con faster-whisper frase a frase y comparar con el guion. La mezcla larga deja cada frase 9 dB por encima de lo que tapa.
 - Las transformadas de Fourier de longitud rara pueden tardar muchísimo: `score.smooth(n)` da la siguiente longitud rápida.
 - Un ratón que se inclina hacia atrás mete la cola en el suelo: girar la cola lo mismo en contra.
+- Nada de luces que se encienden y apagan de un fotograma al siguiente: es un estroboscopio (molesta y puede ser peligroso para personas con epilepsia fotosensible). Una bombilla que duda = `story.doubt(t)`, un bajón suave por segundo. Para cazarlo: brillo medio de cada fotograma frente a sus vecinos.
+- Un antebrazo que rodea una tubería la atraviesa: poner el puño por delante y el codo hacia la cámara.
