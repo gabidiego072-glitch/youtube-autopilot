@@ -41,6 +41,8 @@ def bp(x, lo, hi):
     X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); X[(f < lo) | (f > hi)] = 0; return np.fft.irfft(X, len(x))
 
 
+def lp(x, hi): return bp(x, 20, hi)
+def hp(x, lo): return bp(x, lo, 0.46 * SR)
 def whoosh(dur=0.45, lo=300, hi=3000):
     n = int(dur * SR); t = np.arange(n) / SR; x = bp(noise(dur), lo, hi); return x * np.sin(np.pi * t / dur) ** 2
 def shimmer(t0, t1, g=0.08, lo=84):

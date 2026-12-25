@@ -6,8 +6,8 @@ L="$(cd "$(dirname "$0")" && pwd)"; cd "$1"; WHAT="${2:-all}"
 PY="${PYTHON:-python3}"
 if [ "$WHAT" != "picture" ]; then "$PY" "$L/voices.py"; fi
 if [ "$WHAT" != "voices" ]; then
+  "$PY" audio.py            # the episode's own score + sound effects -> music.wav, sfx.wav (first: if it fails, it fails soon)
   rm -rf frames; node "$L/render.js" all
-  "$PY" audio.py            # the episode's own score + sound effects -> music.wav, sfx.wav
   "$PY" "$L/mix.py"
   ffmpeg -v error -y -framerate 30 -i frames/%05d.jpg -i audio.wav -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p \
     -c:a aac -b:a 192k -shortest -movflags +faststart video.mp4
