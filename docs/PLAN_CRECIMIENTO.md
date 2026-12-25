@@ -112,7 +112,7 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
 - (f) Inglés: juguetes y cosas de jugar fuera antes que comida o electrodomésticos; 1 de cada 3 ideas a escala de
   planeta, como en español.
 - (g) Satisfy: al menos 1 de cada 2 vídeos con cientos de canicas de cristal (siempre un tipo nuevo).
-- (h) Propuesta al dueño: publicar hacia las 10-11 h (hora de España).
+- (h) ~~Publicar hacia las 10-11 h~~ (retirada el 25 dic: la hora no se nota en los datos).
 
 ## Seguimiento 21 dic 2026 (lunes, channel-report, datos reales de la API)
 
@@ -133,6 +133,54 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   (ordenar, clasificar, contar) y un final claro; evitar las carreras sin desenlace (espiral). (3) EN: seguir en 2D;
   el gancho de la tiza (algo que cobra vida) dio el mejor engaged: buscar ideas de "algo de niños que cobra vida o
   copia/obedece". Retención: las caídas mayores siguen entre el 25 % y el 50 % del vídeo en los tres canales.
+
+## Estudio 25 dic 2026 (los tres canales, channel-report, datos reales de la API)
+
+| Canal | Suscriptores (21 dic) | Vistas totales (21 dic) | Lo mejor de la semana |
+|---|---|---|---|
+| Español | **81** (49) | **101.143** (73.472) | búnker de 100 días **17.102** en día y medio (récord del canal; 142 me gusta) |
+| Inglés | 16 (15) | 39.080 (35.075) | tamaño de una manzana, en 3D: **1.657** en un día (los 2D, 1.100-1.250) |
+| Satisfy | 20 (19) | 55.498 (50.190) | canicas que se ordenan por color 4.179 |
+
+- **Hito de enero cumplido:** vídeo de más de 10.000 vistas (búnker). Falta el de 100 suscriptores en español: 81.
+- **El español ha despegado con el estudio nuevo** (`film3d/`): +32 suscriptores en 4 días, cuando antes ganaba 1 al día.
+  Los tanques van por 1.399 en diez horas con 33 me gusta: 24 por cada mil vistas, la proporción más alta del canal.
+- **Vídeos que YouTube no enseñó** (públicos más de 24 h y menos de 50 vistas): EN boomerang 9, charcos 7, yoyó 3, luna 2;
+  Satisfy billar 47 y mar de cuentas 0. El español, ninguno. No es por el vídeo: no están marcados «para niños», ni
+  bloqueados, ni repetidos. YouTube tiene en su foro el fallo «[FIXED] YouTube Shorts show 0 views or sudden drop in
+  views» (hilo 482113939), dado por arreglado el 21-22 dic; hay creadores que dicen que sigue el 24-25. **No borrarlos ni
+  volver a subirlos** (cuenta como duplicado). `channel-report` los lista ahora en `stuck`.
+- **Dónde se va la gente.** Con la curva completa segundo a segundo (26 vídeos ES y 22 de Satisfy):
+  - Español: lo que más acompaña a las vistas es aguantar del segundo 3 al 9 (Spearman +0,47, p 0,02; es una pista, se
+    miraron 12 medidas). Los flojos pierden un 20-25 % en dos segundos justo ahí (secador, nevera, casa con patas); los
+    buenos, un 10-13 % (Papá Noel, tapón del mar).
+  - Satisfy: lo que cuenta es que no deslicen al principio (`engaged_ratio` +0,59, p 0,007). La retención de después no
+    separa buenos de malos.
+  - **La hora de publicar no se nota** (ES +0,03; Satisfy +0,28 sin significación). Se retira la propuesta (h) del 14 dic.
+  - Inglés: todos entre 800 y 1.250; no hay diferencias que explicar. Lo único que se ha salido es el 3D.
+
+### Reglas desde el 25 dic
+
+1. **Segundo golpe antes del segundo 5.** La apertura dura 3 s como mucho y en el 3-5 ya hay sitio nuevo y problema nuevo
+   (modelo: búnker, submarino, tren). El castillo y la isla tardan casi 6 s: sirven de comparación esta semana.
+2. **ES: «100 días en…» es la serie del canal.** 4-5 de cada 7, siempre con un compañero gracioso, un misterio (alguien
+   llama, alguien contesta) y un final que da la vuelta. El ratón con casco sale en todos los que pueda: es la mascota.
+3. **EN: 2 de cada 7 en 3D** (mundo en miniatura, con Max y Zoe) y 5 en 2D, dos semanas; comparar vistas y suscriptores.
+4. **Satisfy: el primer fotograma ya se mueve** y se entiende sin leer. La mitad, cosas que se ordenan o encajan (canicas,
+   piezas); nada oscuro o quieto al empezar.
+5. **Un vídeo por canal y día**, a la hora que venga bien.
+
+### Ideas para el 1-7 de enero (ninguna repetida)
+
+| Día | Español (3D) | Inglés | Satisfy (3D) |
+|---|---|---|---|
+| 1 | 100 días escondido en un CENTRO COMERCIAL (el guarda también vive allí) | What if your SNOWMAN moved in? (2D) | canicas de cinco colores que encuentran cada una su tarro |
+| 2 | 100 días en un FARO (alguien contesta a tus luces desde el mar) | What if you were stuck in a VENDING MACHINE? (3D) | piedras que encajan en un muro perfecto (bucle) |
+| 3 | 100 días de POLIZÓN en un barco pirata (toda la tripulación es polizona) | What if your PENCIL wrote by itself? (2D) | bolas magnéticas que montan un planeta |
+| 4 | 100 días en una PIRÁMIDE (la momia solo quiere su manta) | What if rain fell UP? (2D) | paraguas vistos desde arriba que se abren en orden (bucle) |
+| 5 | ¿Y si los REYES MAGOS se pierden y llaman a TU puerta? | What if you shrank inside a PIANO? (3D) | canicas que llenan una copa y dibujan un arcoíris |
+| 6 | 100 días en la ANTÁRTIDA (alguien camina fuera de la base) | What if your BACKPACK ate everything? (2D) | arena cinética cortada en cubos perfectos |
+| 7 | 100 días en un GLOBO que no baja | What if you swapped VOICES with your cat? (2D) | cuadro de diamantes al que le falta una pieza |
 
 ## Estudio de mercado de Satisfy (24 dic 2026, búsqueda pública de YouTube)
 
