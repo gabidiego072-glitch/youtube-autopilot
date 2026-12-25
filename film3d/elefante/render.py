@@ -54,7 +54,7 @@ def paint():
     c = np.tile(lin("#58aeea"), (n, 1))
     mix = lambda c, col, a: c * (1 - a[:, None]) + lin(col) * a[:, None]  # noqa: E731
     c = mix(c, "#4a9adb", ss(skin.lo, 0.1, 1.0) * 0.5)
-    belly = ss(-NR[:, 1], 0.45, 0.95) * (z < 1.25) * (skin.wa < 0.2) * (y > -0.95)
+    belly = ss(-NR[:, 1], 0.45, 0.95) * (1 - ss(z, 1.12, 1.38)) * (1 - ss(ax, 0.40, 0.62)) * (skin.wa < 0.2) * (y > -0.95) * ss(z, 0.10, 0.30)
     c = mix(c, "#a9dcfb", belly * 0.75)
     under = ss(-NR[:, 2], 0.2, 0.9) * (skin.wt > 0.5)
     c = mix(c, "#8accf4", under * 0.7)
@@ -175,12 +175,13 @@ for k in (-1, 1):
     # iris and pupil: slices of slightly larger balls, looking at -y
     for a, rr, mt in ((0.92, 1.006, K.mat("iris", "#6b3b1c", 0.15, coat=1.0)), (0.70, 1.012, black)):
         K.lathe("pup", [(rr * r * math.sin(a * i / 10), rr * r * math.cos(a * i / 10)) for i in range(11)], (0, 0, 0), mt, g, seg=40, rot=(math.pi / 2, 0, 0))
-    K.ball("catch", 0.034, (-0.045, -r * 0.935, 0.062), K.glow("catch", "#ffffff", 3.0), e, seg=16)
-    K.ball("catch", 0.015, (0.050, -r * 0.955, -0.040), K.glow("catch", "#ffffff", 3.0), e, seg=12)
+    glint = K.empty("glint", (0, 0, 0), e)
+    K.ball("catch", 0.034, (-0.045, -r * 0.935, 0.062), K.glow("catch", "#ffffff", 3.0), glint, seg=16)
+    K.ball("catch", 0.015, (0.050, -r * 0.955, -0.040), K.glow("catch", "#ffffff", 3.0), glint, seg=12)
     lm = K.mat("lid", "#58aeea", 0.35, coat=0.7)
     lid = K.empty("lid", (0, 0, 0), e)
     K.lathe("lidm", [(1.055 * r * math.sin(q * math.pi / 28), 1.055 * r * math.cos(q * math.pi / 28)) for q in range(15)], (0, 0, 0), lm, lid, seg=40)
-    eyes.append((e, g, lid))
+    eyes.append((e, g, lid, glint))
     near.append(np.nonzero(np.linalg.norm(R - N.EYE[k], axis=1) < 0.22)[0])
 lidb = lm.node_tree.nodes["Principled BSDF"]
 mouth = K.empty("mouth")
@@ -236,7 +237,7 @@ def glaze(name, a, b, rough=0.12):
     return m
 
 
-BACK = 1.55
+BACK = N.WALL
 tiles("floor", 26, 24, 0.40, Matrix.Translation((0, BACK - 4.8, 0)), glaze("tileF", "#f3ead9", "#fff8ec"))
 tiles("wall", 26, 22, 0.40, Matrix.Translation((0, BACK, 4.4)) @ Matrix.Rotation(math.pi / 2, 4, "X"), glaze("tileW", "#f58f86", "#ffb3a4"))
 K.box("grout", (12, 12, 0.1), (0, BACK - 5, -0.075), K.mat("grout", "#d9cbb8", 0.9), 0.0)
@@ -299,11 +300,13 @@ wb.inputs["Transmission Weight"].default_value, wb.inputs["IOR"].default_value =
 wb.inputs["Emission Color"].default_value, wb.inputs["Emission Strength"].default_value = (0.85, 0.95, 1, 1), 0.10
 WAT.cycles.emission_sampling = "NONE"
 iv, fc = W.ico(2)
+lump = np.array(iv)
+lump = lump * (1 + 0.20 * np.sin(lump[:, 0] * 3.1 + 1) + 0.16 * np.sin(lump[:, 1] * 4.3 + 2.2) + 0.14 * np.sin(lump[:, 2] * 3.7 + lump[:, 0] * 2.6))[:, None]
 iv1, fc1 = W.ico(1)
 streak = W.Swarm("streak", iv1, fc1, 620, WAT)
 drops = W.Swarm("drops", iv1, fc1, 1500, WAT)
-clods = W.Swarm("clods", iv, fc, 900, MUD)
-blobs = W.Swarm("blobs", iv, fc, 1100, MUD)
+clods = W.Swarm("clods", lump, fc, 900, MUD)
+blobs = W.Swarm("blobs", lump, fc, 1100, MUD)
 for s_ in (clods, blobs):
     s_.ob.visible_shadow = True
 g = np.random.default_rng(21)
@@ -320,8 +323,6 @@ cs = g.uniform(0.010, 0.030, len(pick)) * np.where(late, 1.3, 1.0) * (1 + 0.9 * 
 # drops: where the water lands, 45 a frame
 dr = []
 for f_, h_ in w["hits"].items():
-    if h_ is None:
-        continue
     t_ = f_ / N.FPS
     tip, at, *_ = N.jet(t_)
     fw = (at - tip) / np.linalg.norm(at - tip)
@@ -389,11 +390,12 @@ def before(f):
     me.attributes["film"].data.foreach_set("value", film.astype("f4"))
     me.update()
     # eyes
-    for (e, g_, lid), k, nr in zip(eyes, (-1, 1), near, strict=True):
+    for (e, g_, lid, glint), k, nr in zip(eyes, (-1, 1), near, strict=True):
         c, M = N.place(P, N.EYE[k] + np.array([0, 0.045, 0]))
         e.location = c
         e.rotation_quaternion = quat(M)
         g_.rotation_euler = (math.radians(-26 * P["look"][1]), 0, math.radians(30 * P["look"][0]))
+        glint.scale = (max(0.001, 1 - float(ss(P["lid"], 0.35, 0.60))),) * 3
         lid.rotation_euler = (math.radians(K.mix(-42, 84, P["lid"])), 0, 0)
     qe = float(np.clip(np.mean([q[nr].mean() for nr in near]), 0, 1))
     lidb.inputs["Base Color"].default_value = (*(skinlid * (1 - qe) + mudlid * qe), 1)
@@ -427,7 +429,7 @@ def before(f):
     drops.set(y[i], np.stack([sz, sz, sz * (1 + 0.28 * np.linalg.norm(vl, axis=1))], 1), along(vl) if len(i) else None)
     a = t - ct
     y = cp + cv * a[:, None] + 0.5 * N.G * a[:, None] ** 2
-    i = np.nonzero((a > 0) & (a < 1.2) & (y[:, 2] > 0.0) & (y[:, 1] < BACK))[0]
+    i = np.nonzero((a > 0) & (a < 0.95) & (y[:, 2] > 0.0) & (y[:, 1] < BACK))[0]
     vl = cv[i] + N.G * a[i, None]
     sz = cs[i]
     clods.set(y[i], np.stack([sz, sz * 0.85, sz * (1 + 0.16 * np.linalg.norm(vl, axis=1))], 1), along(vl) if len(i) else None)

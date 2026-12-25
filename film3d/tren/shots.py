@@ -76,7 +76,7 @@ def s0(t, d):  # run! ... and here it comes
             you["hands"] = {s_: (K.mix(rel(pos, yaw, k * 0.24, 0.40, 1.30 + 0.05 * math.sin(t * 20 + k)), rail[s_], j), (k * 0.6, 0.6, -0.5), (0, -1, 0.1), (0, 0, -1)) for s_, k in SIDES}
             you["grip"] = {"L": "open" if j < 0.9 else "grip", "R": "open" if j < 0.9 else "grip"}
         cam = K.mix(V((-4.1, -4.1, 1.50)), V((-3.0, -3.9, 1.75)), ss(t, 0, c))
-        return dict(cam=(cam, K.mix(V((-3.95, 0, 1.42)), V((-2.80, 0, 1.80)), ss(t, 0, c)), 30, 3.6, pos + V((0, 0, 1.2))), you=you, s=trk(-70) + v * t, v=v, ref=3, lights=DAY, shk=0.02)
+        return dict(cam=(cam, K.mix(V((-3.95, 0, 1.42)), V((-2.80, 0, 1.80)), ss(t, 0, c)), 32, 3.6, pos + V((0, 0, 1.2))), you=you, s=trk(-70) + v * t, v=v, ref=3, lights=DAY, shk=0.02)
     u = t - c
     v = 13.0
     x = 15.2 - v * u
@@ -191,7 +191,7 @@ def s3(t, d):  # tickets, map, scarf
     mp = ss(t, T2 + 0.03, T2 + 0.36)
     sf = (t >= T3 - 0.02, pull)
     cam = K.mix(V((0.02, -3.00, 2.10)), V((0.00, -2.55, 2.16)), ss(t, 0, d))
-    return dict(cam=(cam, V((-0.02, 0.2, 2.02)), 41, 3.2, V((-0.1, 0.2, 2.2))), you=you, goat=goat, eat=dict(tick=tick, map=(m0, showm, mp), scarf=sf), s=trk(95) + 8 * t, v=8.0, ref=0, open=(0,), lights={**INN, "sdir": (-0.25, -0.62, 0.70), "char": 12, "inl": 22}, shk=0.010)
+    return dict(cam=(cam, V((-0.02, 0.2, 2.02)), 41, 3.2, V((-0.1, 0.2, 2.2))), you=you, goat=goat, eat=dict(tick=tick, map=(m0, showm, mp), scarf=sf), s=trk(172) + 8 * t, v=8.0, ref=0, open=(0,), lights={**INN, "sdir": (-0.25, -0.62, 0.70), "char": 12, "inl": 22}, shk=0.010)
 
 
 def s4(t, d):  # the cow. The same cow
@@ -290,7 +290,7 @@ def s6(t, d):  # another train!
     goat["feet"] = [M @ V((-2.55, -0.20, 2.0)), K.mix(M @ V((-2.55, 0.22, 2.0)), M @ V((-2.40, 0.42 + 0.10 * math.sin(t * 13), 2.62)), wv), None, None]
     cam = V((-1.30, 2.05, 3.05))
     tg = K.mix(G.arc(gap - 3.4, 0.10, 2.05)[0], gp + V((0, 0, 1.30)), zoom)
-    return dict(cam=(cam, tg, K.mix(27, 62, zoom), 5.0, gp + V((0, 0, 1.3))), goat=goat, s=trk(10) + v * t, v=v, at={3: gap, 2: gap + 5.7, 1: gap + 11.4}, lights={**DAY, "sdir": (-0.55, 0.25, 0.70), "char": 0, "fill": 0, "gchar": 26, "key": gp + V((0, 0, 1.4))}, shk=0.014)
+    return dict(cam=(cam, tg, K.mix(27, 62, zoom), 5.0, gp + V((0, 0, 1.3))), goat=goat, s=trk(182) + v * t, v=v, at={3: gap, 2: gap + 5.7, 1: gap + 11.4}, lights={**DAY, "sdir": (-0.55, 0.25, 0.70), "char": 0, "fill": 0, "gchar": 26, "key": gp + V((0, 0, 1.4))}, shk=0.014)
 
 
 def throw(t, a, b, t0, dur, h, spin):
@@ -418,7 +418,7 @@ def s9(t, d):  # night, all of a sudden
     dn = ss(u, 0.0, 1.45)
     key = V((1.0, -1.9, 2.3))
     h = K.mix(key + V((2.0, -3.2, 13.0)), key + V((0.10, -1.35, 2.35)), dn)
-    girl = kneel(V((-3.4, -13.2, -0.4)), h, 0, wig=0.12 * math.sin(t * 6))
+    girl = kneel(V((-1.2, -10.6, 6.4)) + (h - key - V((0.10, -1.35, 2.35))) * 0.8, h, 0, wig=0.12 * math.sin(t * 6))
     cam = K.mix(V((7.0, -2.2, 0.80)), V((6.6, -2.3, 0.85)), ss(t, c, d)) + shake(t, c + 1.25, 0.03)
     return dict(cam=(cam, K.mix(V((0.1, -1.9, 5.0)), V((-0.1, -1.7, 3.9)), dn), 22, 5.0, V((0.6, -1, 2.6))), you=you, goat=goat, girl=girl, s=S_END, v=0.0, lights={**L, "sky": 0.20, "sun": 0.9, "sdir": (0.6, -0.35, 0.75), "scol": "#ffc890", "char": 0, "fill": 420, "key": h}, shk=0.006)
 
@@ -475,9 +475,9 @@ def s10(t, d):  # a toy
     _ = p
     goat.update(head=(4, 30 * ss(u, 0.5, 0.7) * (1 - ss(u, 1.3, 1.5)), -6 * j), jaw=0.25 + 0.25 * math.sin(ch), slide=math.cos(ch), look=(0.2, 0), lid=0.36 + 0.5 * blink(t, (c2 + 1.5,), 0.14), ears=(0.5 * j, 0.5 * j))
     girl = kneel(V((-2.8, -14.5, -13.2)), V((1.5, -8, 1.0)), 0, crouch=0.0, lean=16, head=(-2, 0, 7), look=(-0.05, 0.05), mouth={"smile": 0.4, "grin": 0.6}, brow=(0.6, 0), lid=0.08 + blink(t, (c2 + 0.55, c2 + 2.0)))
-    s = S_END + 2.4 * go * go
+    s = S_END + 1.5 * go * go
     cam = K.mix(V((-1.52, 5.00, 2.62)), V((-1.60, 4.50, 2.60)), ss(t, c2, d))
-    return dict(cam=(cam, V((-1.62, 1.1, 2.50)), 33, 5.5, V((-1.6, 1.3, 2.6))), you=you, goat=goat, girl=girl if go < 0.6 or True else None, s=s, v=4.8 * go, dist=2.4 * go * go, girlback=go, keyturn=tw * (1 - ss(t, START - 0.3, START)), lights={**L, "sdir": (0.45, 0.55, 0.70), "char": 14, "inl": 8, "inlat": V((-1.6, 0, 2.98))}, shk=0.006 + 0.01 * (go > 0))
+    return dict(cam=(cam, V((-1.62, 1.1, 2.50)), 33, 5.5, V((-1.6, 1.3, 2.6))), you=you, goat=goat, girl=girl if go < 0.6 or True else None, s=s, v=3.0 * go, dist=1.5 * go * go, girlback=go, keyturn=tw * (1 - ss(t, START - 0.3, START)), lights={**L, "sdir": (0.45, 0.55, 0.70), "char": 14, "inl": 8, "inlat": V((-1.6, 0, 2.98))}, shk=0.006 + 0.01 * (go > 0))
 
 
 FN = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10]
@@ -530,7 +530,7 @@ def animate(r, who, cam, only=None):
             for q, o in enumerate(r["steam"]):
                 age = (t + 3.7 * i + q * T / 16) % T
                 e = age / T
-                on = i not in (1, 3, 4, 9) and sv > 0.4 and not (i == 5 and t > CUTS_IN[5][0])
+                on = i not in (1, 3, 4, 9, 10) and sv > 0.4 and not (i == 5 and t > CUTS_IN[5][0])
                 back, _ = G.arc(-sv * age * 0.92 + AT["loco"] - ref + 1.85, 0.25 * math.sin(q * 2.4) * e, ch.z + (1.7 if sv > 3 else 3.2) * (1 - math.exp(-2.4 * e)))
                 sz = (0.24 + 0.95 * e) * ss(e, 0, 0.08) * (1 - ss(e, 0.80, 1.0)) + 0.001
                 B.put(o, "location", f, back if on else FAR)
@@ -539,10 +539,13 @@ def animate(r, who, cam, only=None):
             for o in r["tender"]["root"].children_recursive:
                 if o.type == "MESH" and i == 2:
                     vis(o, f, not s.get("tender_open"))
+            known = i > 9 or i == 9 and t >= CUTS_IN[9][0]  # until then it is just a country
             for o in r["room"] + r["late"]:
-                vis(o, f, i >= 9)
+                vis(o, f, known)
             for o in r["round"]:
-                vis(o, f, i < 9)
+                vis(o, f, not known)
+            for o in r["treesout"]:
+                vis(o, f, i != 4)
             # who
             st = s.get("you") or away
             you.pose(B, f, st)

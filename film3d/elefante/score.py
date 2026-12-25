@@ -9,6 +9,7 @@ FPS, LOOP = 30, 14.8
 FRAMES = round(FPS * LOOP)
 # when things happen
 ON, OFF = 0.06, 8.10  # the water
+WALL = 1.55
 SHAKE = (8.20, 8.95)
 SUCK = (11.00, 11.95)
 SPRAY = (12.42, 13.45)
@@ -38,8 +39,8 @@ def bump(t, a, w):
 # rest pose: it sits looking at -y with its trunk straight out
 A0, TL = np.array([0.0, -0.62, 1.84]), 1.72  # root of the trunk, its length
 HEAD = np.array([0.0, 0.02, 1.52])
-SH = {k: np.array([k * 0.50, -0.26, 1.24]) for k in (-1, 1)}
-HA = {k: np.array([k * 0.64, -0.80, 0.90]) for k in (-1, 1)}
+SH = {k: np.array([k * 0.52, -0.26, 1.25]) for k in (-1, 1)}
+HA = {k: np.array([k * 0.78, -0.92, 1.06]) for k in (-1, 1)}
 FO = {k: np.array([k * 0.60, -0.86, 0.32]) for k in (-1, 1)}
 EYE = {k: np.array([k * 0.285, -0.745, 2.03]) for k in (-1, 1)}
 
@@ -99,7 +100,7 @@ class Skin:
             d = HA[k] - SH[k]
             u = ((R - SH[k]) @ d) / (d @ d)
             q = np.linalg.norm(R - (SH[k] + np.clip(u, 0, 1.4)[:, None] * d), axis=1)
-            self.wa = np.maximum(self.wa, ss(u, 0.10, 0.50) * (q < 0.30) * (np.sign(x) == k) * (z > 0.66))
+            self.wa = np.maximum(self.wa, ss(u, 0.18, 0.66) * (1 - ss(q, 0.25, 0.36) * (u < 0.8)) * (q < 0.42) * (np.sign(x) == k) * (z > 0.72))
         self.wa *= self.we < 0.01
         self.wh = ss(z, 1.28, 1.62) * (1 - self.wa)
         self.wh = np.where(self.we > 0, np.maximum(self.wh, self.we), self.wh)
@@ -293,8 +294,8 @@ def state(t):
         puff=float(keys(t, [(0, 0), (11.3, 0), (12.1, 1.0), (12.42, 1.15), (13.45, 0), (LOOP, 0)])),
         ear=ear,
         lag=lag,
-        arm=[float(keys(t, [(0, -6), (4.95, -6), (5.2, 44), (6.4, 44), (6.75, 0), (9.05, 0), (9.25, 62), (9.95, 58), (10.3, 0), (13.5, 0), (14.2, -6), (LOOP, -6)])) + 9 * math.sin(t * 19 + q) * tick + 10 * math.sin((t - 9.2) * w * 2.6 + q * 3) * wv for q in (0, 1)],
-        out=[float(keys(t, [(0, -4), (4.95, -4), (5.2, 30), (6.4, 30), (6.75, 0), (9.05, 0), (9.25, 26), (9.95, 24), (10.3, 0), (LOOP, -4)]))] * 2,
+        arm=[float(keys(t, [(0, -26), (4.95, -26), (5.2, 26), (6.4, 26), (6.75, -20), (9.05, -20), (9.25, 44), (9.95, 40), (10.3, -20), (13.5, -20), (14.2, -26), (LOOP, -26)])) + 9 * math.sin(t * 19 + q) * tick + 10 * math.sin((t - 9.2) * w * 2.6 + q * 3) * wv for q in (0, 1)],
+        out=[float(keys(t, [(0, -12), (4.95, -12), (5.2, 20), (6.4, 20), (6.75, -8), (9.05, -8), (9.25, 18), (9.95, 16), (10.3, -8), (LOOP, -12)]))] * 2,
         foot=[10 * math.sin(t * 21) * toes * (1 if t < 7.2 else 0.4), 10 * math.sin(t * 21 + 1) * toes * (0.4 if t < 7.2 else 1)],
         sq=0.012 * math.sin(t * 2.6) - 0.03 * bump(t, 1.16, 0.12) + 0.030 * math.sin(t * 15) * tick + 0.05 * bump(t, 12.42, 0.10) - 0.05 * bump(t, 12.25, 0.16) + 0.012 * math.sin(t * 60) * spr + 0.05 * bump(t, 13.62, 0.10),
         sway=0.10 * shw * sh + 0.035 * math.sin(t * 15) * tick,
@@ -389,7 +390,12 @@ def wash(skin, log=print):
                 far = np.full(24, np.inf)
                 np.minimum.at(far, np.clip(((a[on_] / h + 1) * 12).astype(int), 0, 23), dist[on_])
                 rays[f] = far
-                hits[f] = X[g0.choice(on_, 40)] if len(on_) > 5 else None
+                if len(on_) > 5:
+                    hits[f] = X[g0.choice(on_, 45)]
+                else:  # it misses, and splashes on the tiles
+                    d = fw + ax * (g0.uniform(-1, 1, 45) * h / L)[:, None]
+                    e = np.minimum((WALL - tip2[1]) / d[:, 1], np.where(d[:, 2] < -1e-3, -tip2[2] / np.minimum(d[:, 2], -1e-3), 1e9))
+                    hits[f] = tip2 + d * e[:, None] * 0.995
     left = Tc == np.inf
     log("washed", round(1 - left.mean(), 3), flush=True)
     X = skin.pose(state(SHAKE[0]), skin.th)

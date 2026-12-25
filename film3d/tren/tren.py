@@ -342,7 +342,8 @@ def country(m, r):
         if any((p - s).length < 2.6 for s in spots) or abs((dg - TUNNEL + 180) % 360 - 180) < 26 and rr > 11:
             continue
         spots.append(p)
-        copy(tr[rnd.choice((0, 0, 1, 1, 2))], w, p, (0, 0, rnd.uniform(0, 6)), rnd.uniform(0.85, 1.35))
+        o = copy(tr[rnd.choice((0, 0, 1, 1, 2))], w, p, (0, 0, rnd.uniform(0, 6)), rnd.uniform(0.85, 1.35))
+        r.setdefault("treesout" if rr > 16 else "treesin", []).append(o)
     # houses made of blocks
     cols = ("cream", "yellow", "blue", "orange", "red")
     for i, (rr, dg, s) in enumerate(((9.6, 12, 1.0), (10.6, 70, 1.1), (7.0, 100, 1.4), (9.8, 205, 1.05), (10.4, 262, 1.15), (6.4, 300, 1.35), (10.2, 330, 0.95))):
