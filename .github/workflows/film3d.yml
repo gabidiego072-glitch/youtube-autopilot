@@ -36,8 +36,9 @@ jobs:
         shell: bash  # with pipefail: a film that crashes is a red job, not an empty green one
         run: |
           FILM=$(jq -r .film film3d/render.json); SCALE=$(jq -r .scale film3d/render.json); SAMPLES=$(jq -r .samples film3d/render.json)
-          FRAMES=$(jq -r '.frames // empty' film3d/render.json)  # only some frames, e.g. "1-220,277-353"
           for ACT in $(jq -r '.acts // "all"' film3d/render.json | tr ',' ' '); do  # a long film: "acts": "0,1" -> frames/a0, frames/a1
+            # only some frames, e.g. "1-220,277-353", or by act: {"4": "372-772"} (the other acts are done whole)
+            FRAMES=$(jq -r --arg a "$ACT" '.frames | if type == "object" then .[$a] else . end // empty' film3d/render.json)
             OUT=frames; WHICH=(); [ "$ACT" = all ] || { OUT="frames/a$ACT"; WHICH=(--act "$ACT"); }
             "$BLENDER_BINARY" -b --python-exit-code 3 --python "film3d/$FILM/render.py" -- "$OUT" "${WHICH[@]}" --shard ${{ matrix.shard }}/20 --scale "$SCALE" --samples "$SAMPLES" ${FRAMES:+--frames "$FRAMES"} | grep -E "^frame|^ready|rror|File"
             ls "$OUT" | wc -l
