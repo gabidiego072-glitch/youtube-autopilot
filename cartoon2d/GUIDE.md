@@ -157,7 +157,7 @@ and moves to 2D only if the owner says so.
    -14 LUFS.
 6. **Publish (private).**
    - Copy the video to `productions/<slug>/publish/video.mp4` and write `metadata.json`:
-     English title with `#Shorts`, a short description, tags, `category_id` "1",
+     English title with `#Shorts`, a short description, tags, `category_id` "1", `language` "en",
      `privacy` "private" and a comment question.
    - Commit, open a PR, wait for the tests, then merge.
    - Dispatch `autopilot-en.yml` with `command=publish-file` and

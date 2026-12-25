@@ -55,6 +55,7 @@ permissions:
   actions: read  # download the work files of an earlier run (approve/resume)
 
 env:
+  CHANNEL_LANGUAGE: es
   ENVIRONMENT: staging
   DATABASE_URL: ${{ secrets.DATABASE_URL }}
   AI_PROVIDER: ${{ vars.AI_PROVIDER || 'gemini' }}

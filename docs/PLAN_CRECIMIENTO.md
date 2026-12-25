@@ -150,6 +150,11 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   bloqueados, ni repetidos. YouTube tiene en su foro el fallo «[FIXED] YouTube Shorts show 0 views or sudden drop in
   views» (hilo 482113939), dado por arreglado el 21-22 dic; hay creadores que dicen que sigue el 24-25. **No borrarlos ni
   volver a subirlos** (cuenta como duplicado). `channel-report` los lista ahora en `stuck`.
+- **Fallo nuestro, corregido el 25 dic:** los 18 vídeos en inglés subidos con `publish-file` desde el 16 de diciembre
+  llevan el idioma en español (título y audio): la herramienta ponía «es» si el `metadata.json` no decía nada. Ya no puede
+  pasar (idioma obligatorio, con prueba). Los que están subidos hay que cambiarlos a mano en Studio: el permiso de ese
+  canal no deja editar vídeos. No se sabe si influye en los que están a cero: 7 con la misma etiqueta tuvieron vistas
+  normales, y los dos de Satisfy a cero la llevan bien. También hubo uno a cero en noviembre (rascacielos, 3 vistas).
 - **Dónde se va la gente.** Con la curva completa segundo a segundo (26 vídeos ES y 22 de Satisfy):
   - Español: lo que más acompaña a las vistas es aguantar del segundo 3 al 9 (Spearman +0,47, p 0,02; es una pista, se
     miraron 12 medidas). Los flojos pierden un 20-25 % en dos segundos justo ahí (secador, nevera, casa con patas); los
@@ -157,7 +162,8 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   - Satisfy: lo que cuenta es que no deslicen al principio (`engaged_ratio` +0,59, p 0,007). La retención de después no
     separa buenos de malos.
   - **La hora de publicar no se nota** (ES +0,03; Satisfy +0,28 sin significación). Se retira la propuesta (h) del 14 dic.
-  - Inglés: todos entre 800 y 1.250; no hay diferencias que explicar. Lo único que se ha salido es el 3D.
+  - Inglés (24 vídeos): casi todos entre 800 y 1.350, y ninguna medida de retención los separa. Hay una pista de que los
+    publicados antes van algo mejor (hora -0,50, p 0,015), pero son diferencias de 200 vistas. Lo que se ha salido es el 3D.
 - **Comentarios: solo 5 en los 50 vídeos del español**, con más de 100.000 vistas, y ninguno en los del estudio nuevo
   (búnker, 17.135 vistas y 142 me gusta, 0 comentarios). Están abiertos en todos. Puede que YouTube retenga algunos para
   revisión (Studio → Comunidad → Retenidos): hay que mirarlo ahí, la API de este canal no puede. Cada vídeo tiene ya

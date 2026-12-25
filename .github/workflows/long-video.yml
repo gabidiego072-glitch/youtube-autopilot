@@ -39,6 +39,7 @@ permissions:
   actions: read
 
 env:
+  CHANNEL_LANGUAGE: es
   PROJECT: ${{ github.event.inputs.project || 'desaparecen' }}
   GH_TOKEN: ${{ github.token }}
 

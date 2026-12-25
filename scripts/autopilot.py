@@ -18,6 +18,7 @@ A run stops at 'approval' unless it was started with --auto-publish AND YOUTUBE_
 
 import argparse
 import json
+import os
 import sys
 import uuid
 from datetime import UTC, date, datetime, timedelta
@@ -80,6 +81,16 @@ def summary(run: PipelineRun) -> dict:
         ),
         "steps": [{k: s.get(k) for k in ("name", "status", "attempts", "error")} for s in run.steps],
     }
+
+
+def upload_language(meta: dict) -> str:
+    """Language YouTube is told a video is in: the one its metadata says, else the channel's (CHANNEL_LANGUAGE).
+
+    Until Dec 25 it was "es" when the metadata said nothing, and 18 English videos went up marked as Spanish."""
+    language = meta.get("language") or os.environ.get("CHANNEL_LANGUAGE")
+    if not language:
+        raise AutopilotError('metadata.json has no "language" and CHANNEL_LANGUAGE is not set: nothing was uploaded')
+    return language
 
 
 def main() -> int:
@@ -364,7 +375,7 @@ def youtube_command(args, settings) -> int:
                 privacy=PrivacyStatus(meta.get("privacy", "private")),
                 thumbnail_path=thumb,
                 comment=meta.get("comment"),
-                language=meta.get("language", "es"),
+                language=upload_language(meta),
             )
         )
         print(json.dumps(result.__dict__, ensure_ascii=False, indent=2))
