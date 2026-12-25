@@ -153,8 +153,9 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
 - **Fallo nuestro, corregido el 25 dic:** los 18 vídeos en inglés subidos con `publish-file` desde el 16 de diciembre
   llevan el idioma en español (título y audio): la herramienta ponía «es» si el `metadata.json` no decía nada. Ya no puede
   pasar (idioma obligatorio, con prueba). Los que están subidos hay que cambiarlos a mano en Studio: el permiso de ese
-  canal no deja editar vídeos. No se sabe si influye en los que están a cero: 7 con la misma etiqueta tuvieron vistas
-  normales, y los dos de Satisfy a cero la llevan bien. También hubo uno a cero en noviembre (rascacielos, 3 vistas).
+  canal no deja editar vídeos. Puede influir en los que están a cero: 4 de 11 con la etiqueta mala, 1 de 34 con la buena
+  (rascacielos, noviembre). No es seguro: coinciden con las fechas del fallo de YouTube, 7 con la etiqueta mala tuvieron
+  vistas normales y los dos de Satisfy a cero la llevan bien. Comprobarlo con `channel-report` cuando estén cambiados.
 - **Dónde se va la gente.** Con la curva completa segundo a segundo (26 vídeos ES y 22 de Satisfy):
   - Español: lo que más acompaña a las vistas es aguantar del segundo 3 al 9 (Spearman +0,47, p 0,02; es una pista, se
     miraron 12 medidas). Los flojos pierden un 20-25 % en dos segundos justo ahí (secador, nevera, casa con patas); los
