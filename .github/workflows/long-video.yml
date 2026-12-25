@@ -20,8 +20,15 @@ on:
       step:
         description: "render = escenas que faltan; publish = montar el vídeo y subirlo PRIVADO al canal español"
         type: choice
-        options: [render, publish]
+        options: [render, publish, film3d]
         default: render
+      runs:
+        description: "Solo film3d: ids de las tandas de Film 3D con los fotogramas, separados por comas"
+        default: ""
+      upload:
+        description: "Solo film3d: subir PRIVADO al canal español (si no, solo deja el vídeo como artefacto)"
+        type: boolean
+        default: false
 
 concurrency:
   group: long-video
@@ -37,7 +44,7 @@ env:
 
 jobs:
   plan:
-    if: github.event.inputs.step != 'publish'
+    if: github.event.inputs.step != 'publish' && github.event.inputs.step != 'film3d'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -103,3 +110,42 @@ jobs:
           compression-level: 0
       - name: Upload PRIVATE to the Spanish channel
         run: YOUTUBE_PUBLISHING_ENABLED=true python scripts/autopilot.py publish-file publish_long
+
+  # A long film of film3d/ (dispatch it on the branch that has the film): takes the frames that Film 3D left in one or
+  # more runs, makes the sound, edits it and, only if asked, uploads it PRIVATE to the Spanish channel.
+  film3d:
+    if: github.event.inputs.step == 'film3d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      RUNS: ${{ github.event.inputs.runs }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+      YOUTUBE_ALLOW_PUBLIC: "false"
+      YOUTUBE_DEFAULT_PRIVACY: private
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: The frames of every run
+        run: |
+          mkdir -p film/frames film/out
+          for r in ${RUNS//,/ }; do gh run download "$r" --repo "$GITHUB_REPOSITORY" --name film-frames --dir "film/part-$r"; cp -r "film/part-$r/." film/frames/; rm -r "film/part-$r"; done
+          for a in film/frames/*; do echo "$a $(ls "$a" | wc -l)"; done
+      - name: Sound and edit
+        run: |
+          python "film3d/$PROJECT/audio.py" film/out
+          python "film3d/$PROJECT/edit.py" film/frames film/out
+          cp "productions/$PROJECT/publish/metadata.json" film/out/
+          mkdir film/publish && mv film/out/video.mp4 film/out/metadata.json film/publish/
+          ffprobe -v error -show_entries format=duration,size -of compact film/publish/video.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film3d-${{ env.PROJECT }}
+          path: film/publish
+          retention-days: 7
+          compression-level: 0
+      - name: Upload PRIVATE to the Spanish channel
+        if: github.event.inputs.upload == 'true'
+        run: YOUTUBE_PUBLISHING_ENABLED=true python scripts/autopilot.py publish-file film/publish

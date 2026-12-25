@@ -11,6 +11,11 @@ on:
 permissions:
   contents: read
 
+# one film after another: a second push waits for the first (GitHub keeps only one waiting: a third would cancel it)
+concurrency:
+  group: film3d
+  cancel-in-progress: false
+
 jobs:
   render:
     runs-on: ubuntu-latest

@@ -174,7 +174,7 @@ def open_(t, d, say):  # the first... the second...
     if a:
         you, _, ty, _, o = table_two(t, [(0, "joy"), (0.62, "o"), (1.22, "yuck")], "calm", up, 0)
         c, g = V((-0.30, -0.18, 0.92)), V((-0.52, 1.4, 0.86))
-        return dict(ONE, cam=(mix(c, V((-0.32, 0.02, 0.92)), ss(t, 0, 2)), g, 28, 2.6, V((-0.5, 1.15, 0.9))), cuts=(2.05,), you=you, t1=(ty, 0.2), spoon=o["spoon"], bit=(o["tipspoon"] + V((0, 0, 0.012)), 0.3) if t < q + 0.75 else None, beets=15, beard=1, tins=0, plugh=PLUG, hats=dict(you="none"), L=dict(IN, char=6))
+        return dict(ONE, cam=(mix(c, V((-0.32, 0.02, 0.92)), ss(t, 0, 2)), g, 28, 2.6, V((-0.5, 1.15, 0.9))), cuts=(2.05,), you=you, t1=(ty, 0.2), spoon=o["spoon"], bit=(o["tipspoon"] + V((0, 0, 0.012)), 0.3) if t < q + 0.75 else None, beets=15, beard=0, tins=0, plugh=PLUG, hats=dict(you="none"), L=dict(IN, char=6))
     _, sg, _, ts, o = table_two(t, "calm", [(0, "grin"), (2.6, "o"), (3.2, "yuck")], 0, up)
     return dict(ONE, cam=(mix(V((0.20, -0.18, 0.92)), V((0.22, 0.02, 0.92)), ss(t, 2, 4)), V((0.42, 1.4, 0.86)), 28, 2.6, V((0.4, 1.15, 0.9))), cuts=(2.05,), sarge=sg, t1=(ts, -0.2), spoonB=o["spoonB"], bit=(o["tipspoonB"] + V((0, 0, 0.012)), 0.3) if t < q + 0.75 else None, beets=15, tins=0, plugh=PLUG, L=dict(IN, char=6))
 
@@ -188,7 +188,7 @@ def beets(t, d, say):  # one hundred and ninety-eight to go
         p["look"] = (0, 0.02)
     c = mix(V((-0.05, -0.65, 0.88)), V((-0.05, -1.75, 1.10)), ss(t, 0.1, 2.6))
     no = 16 * math.sin(t * 9) * (t < 2.4)
-    return dict(ONE, cam=(c, V((-0.02, 1.5, 0.76)), 25, 3.6, V((0, 1.2, 0.9))), you=you, sarge=sg, t1=(ty, 0.2), t2=None, t3=(ts, -0.2), spoon=o["spoon"], spoonB=o["spoonB"], bit=(o["tipspoon"] + V((0, 0, 0.012)), 0.3) if up > 0.02 and math.cos(t * 2.6 - 0.8) > 0 else None, beets=15, pile=36, tins=0, beard=1, plugh=PLUG, hats=dict(you="none"), mouse=dict(at=V((-0.06, 0.86, 0)), yaw=6, hat=True, head=(0, no), arms=(-1.1, -1.1)), L=dict(IN, char=6))
+    return dict(ONE, cam=(c, V((-0.02, 1.5, 0.76)), 25, 3.6, V((0, 1.2, 0.9))), you=you, sarge=sg, t1=(ty, 0.2), t2=None, t3=(ts, -0.2), spoon=o["spoon"], spoonB=o["spoonB"], bit=(o["tipspoon"] + V((0, 0, 0.012)), 0.3) if up > 0.02 and math.cos(t * 2.6 - 0.8) > 0 else None, beets=15, pile=36, tins=0, beard=0, plugh=PLUG, hats=dict(you="none"), mouse=dict(at=V((-0.06, 0.86, 0)), yaw=6, hat=True, head=(0, no), arms=(-1.1, -1.1)), L=dict(IN, char=6))
 
 
 s_open = open_

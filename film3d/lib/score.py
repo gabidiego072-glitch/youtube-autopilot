@@ -364,10 +364,22 @@ def coo(at, d=0.7, f=(180, 260, 210), g=0.3):
     F(at, bp(np.sin(p) + 0.5 * np.sin(2 * p) + 0.25 * np.sin(3 * p), 90, 1500) * np.sin(np.pi * tt / d) ** 0.6 * (0.8 + 0.2 * np.sin(2 * np.pi * 23 * tt)), g)
 
 
+def smooth(n):
+    """The next length made only of 2, 3 and 5: transforms of any other length can be many times slower."""
+    while True:
+        k = n
+        for p in (2, 3, 5):
+            while k % p == 0:
+                k //= p
+        if k == 1:
+            return n
+        n += 1
+
+
 def reverb(x, d=1.5, wet=0.22):
     n = int(d * SR)
     ir = np.random.default_rng(3).standard_normal((n, 2)) * np.exp(-np.arange(n) / SR / (d / 5))[:, None]
-    L = len(x) + n
+    L = smooth(len(x) + n)
     W = np.fft.irfft(np.fft.rfft(x, L, axis=0) * np.fft.rfft(ir, L, axis=0), L, axis=0)[: len(x)]
     W = np.stack([bp(W[:, c], 250, 6500) for c in (0, 1)], 1)
     return x + W * (wet * np.sqrt((x**2).mean()) / max(1e-9, np.sqrt((W**2).mean())) * 1.6)
@@ -391,7 +403,8 @@ def mixdown(H, OUT, T, at=lambda i: 0.2 if i == 0 else 0.1, music=0.62, noises=0
     lv[w:] = (c[w + 1 :] - c[1:-w]) / w
     lv = np.roll(lv, -w // 2)
     duck = 1 - 0.50 * np.clip(lv / 0.05, 0, 1)
-    duck = np.convolve(duck, np.ones(4000) / 4000, "same")
+    c = np.cumsum(np.concatenate([[0], np.pad(duck, (2000, 1999))]))  # a running mean of 4000 samples
+    duck = (c[4000:] - c[:-4000]) / 4000
     m, f = reverb(mus.copy()), reverb(fx.copy(), 0.9, 0.12)
     rms = lambda x: np.sqrt((x[np.abs(x) > 1e-4] ** 2).mean())
     m *= music * rms(vo) / rms(m)

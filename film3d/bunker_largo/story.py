@@ -111,6 +111,29 @@ S("end", 10, [(0.2, "n", "Y tú… ¿habrías contestado?")], 9.0)
 LINES = [(i, k, q[1], q[2]) for i, s in enumerate(SHOTS) for k, q in enumerate(s["lines"])]
 ACTS = sorted({s["act"] for s in SHOTS})
 
+# the day stamps: shot, second of the shot, the counter goes from... to..., and the name of the chapter
+CARDS = [
+    ("knock", 1.75, 1, 100, "ALGUIEN LLAMA"),
+    ("run", 1.60, 0, 1, "SOLO HAY UNA PUERTA"),
+    ("count", 0.25, 1, 5, "FALTA UNA LATA"),
+    ("drip", 0.25, 5, 14, "LA ÚLTIMA LATA"),
+    ("night", 0.45, 14, 23, "TRES GOLPES"),
+    ("candle", 0.25, 23, 31, "SIN AIRE"),
+    ("order", 0.20, 31, 32, "NI UN GOLPE MÁS"),
+    ("parcel", 0.25, 32, 45, "EL LAZO AZUL"),
+    ("harmonica", 1.05, 45, 52, "LA ARMÓNICA"),
+    ("tremble", 0.25, 52, 75, "EL TECHO"),
+    ("one", 0.25, 75, 76, "UN SOLO BÚNKER"),
+    ("flower", 0.25, 76, 95, "LA FLOR"),
+    ("again", 0.25, 95, 100, "LLAMAN A LA PUERTA"),
+]
+
+
+def ticks(a, b):
+    """The seconds after the stamp starts at which its counter changes, slowing down, and the number shown from then on."""
+    n = min(b - a, 14)
+    return [(0.10 + 0.62 * (i / max(1, n)) ** 1.35, round(a + (b - a) * i / n)) for i in range(n + 1)]
+
 
 def timing():
     """Adds to every shot: n (frames), at (first frame of the film), a (first frame inside its act), say = [(start,
