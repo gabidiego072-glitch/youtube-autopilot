@@ -77,6 +77,7 @@ class ChannelReport:
             "audience": self.audience(start, end),
             "videos": videos,
             "by_publish_slot": by_publish_slot(videos),
+            "stuck": stuck(videos, datetime.now(LOCAL)),
             "daily_channel": self.daily(start, end),
             "can": sorted(scope.rsplit("/", 1)[-1] for scope in granted_scopes(self.api)),  # what the token may do
             "notes": self.notes,
@@ -178,6 +179,7 @@ class ChannelReport:
                         "public_view_count": int(stats.get("viewCount", 0) or 0),
                         "public_likes": int(stats.get("likeCount", 0) or 0),
                         "public_comments": int(stats.get("commentCount", 0) or 0),
+                        "comments_off": "commentCount" not in stats,  # YouTube leaves the count out when they are off
                         "health": self._health(item),
                     }
                 )
@@ -289,6 +291,21 @@ class ChannelReport:
                 metrics="views,subscribersGained,subscribersLost",
                 sort="day",
             )
+
+
+def stuck(videos: list[dict], now: datetime, hours: int = 24, few: int = 50) -> list[dict]:
+    """Public for a day and nearly unseen: YouTube did not show it (in December 2026 it had a fault with new Shorts).
+
+    That is not a bad video, which still gets its first few hundred views. Never delete it or upload it again: wait."""
+    out = []
+    for video in videos:
+        published = datetime.strptime(video["published_local"], "%Y-%m-%d %H:%M").replace(tzinfo=LOCAL)
+        age = (now - published).total_seconds() / 3600
+        if video.get("privacy") == "public" and age >= hours and video["public_view_count"] < few:
+            out.append(
+                {"id": video["id"], "title": video["title"], "views": video["public_view_count"], "hours": round(age)}
+            )
+    return out
 
 
 def by_publish_slot(videos: list[dict]) -> dict:

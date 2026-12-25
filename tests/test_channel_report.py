@@ -1,7 +1,7 @@
-from datetime import date
+from datetime import date, datetime
 
 from app.core.errors import ProviderError
-from app.services.youtube.channel_report import ChannelReport, iso_seconds
+from app.services.youtube.channel_report import LOCAL, ChannelReport, iso_seconds, stuck
 
 
 class FakeAPI:
@@ -77,3 +77,17 @@ def test_report_says_where_the_viewers_are_and_never_guesses_the_rest():
     assert report["audience"]["countries"][0] == {"country": "MX", "views": 700, "avg_pct": 61.2}
     assert "age_gender" not in report["audience"] and any("age/gender" in n for n in report["notes"])
     assert report["channel"]["subscribers"] == 0 and report["channel"]["title"] is None
+
+
+def test_stuck_videos_are_the_ones_youtube_did_not_show():
+    def video(vid, when, views, privacy="public"):
+        return {"id": vid, "title": vid, "published_local": when, "privacy": privacy, "public_view_count": views}
+
+    now = datetime(2026, 12, 25, 21, 0, tzinfo=LOCAL)
+    videos = [
+        video("today", "2026-12-25 14:00", 4),  # too soon to say
+        video("unseen", "2026-12-23 18:00", 2),
+        video("normal", "2026-12-23 09:00", 1302),
+        video("private", "2026-12-20 09:00", 0, "private"),
+    ]
+    assert [v["id"] for v in stuck(videos, now)] == ["unseen"]
