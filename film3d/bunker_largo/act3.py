@@ -150,17 +150,17 @@ def table_two(t, moody, moods, s1, s2):
     ya, sa = V((-0.56, 1.42, 0)), V((0.44, 1.46, 0))
     you = man(ya, 12, t, moody, 1, base=sit(ya, 12))
     sg = man(sa, -12, t, moods, 2, base=sit(sa, -12))
-    ty, ts = rel(ya, 12, 0.10, 0.34, 0.60), rel(sa, -12, -0.10, 0.34, 0.60)
+    ty, ts = rel(ya, 12, 0.10, 0.35, 0.50), rel(sa, -12, -0.10, 0.35, 0.50)
     hand(you, "L", ty + rel(FAR * 0, 12, 0.08, -0.03, 0.05), (0.8, 0.2, -0.5), (-0.4, 1, 0.1), grip="relax")
     hand(sg, "R", ts + rel(FAR * 0, -12, -0.08, -0.03, 0.05), (-0.8, 0.2, -0.5), (0.4, 1, 0.1), grip="relax")
     out = {}
     for p, r0, y0, s, k, up, key, tin_ in ((you, ya, 12, "R", -1, s1, "spoon", ty), (sg, sa, -12, "L", 1, s2, "spoonB", ts)):
         mouth_ = rel(r0, y0, k * 0.01, 0.275, 0.785)
-        low = tin_ + V((0, 0, 0.20))
+        low = tin_ + rel(FAR * 0, y0, k * 0.03, 0.0, 0.17)
         tip = mix(low, mouth_, up)
-        dr = (rel(FAR * 0, y0, -k * 0.75, 0.25, mix(-0.75, 0.10, up))).normalized()
+        dr = (rel(FAR * 0, y0, -k * 0.85, mix(-0.05, 0.25, up), mix(-0.42, 0.10, up))).normalized()
         base_ = tip - dr * 0.19
-        hand(p, s, base_ + V((0, 0, -0.02)), (k, 0.2, -0.4), (-k * 0.5, 0.8, 0.3), grip="grip")
+        hand(p, s, base_ + V((0, 0, -0.02)), (k * 0.8, 0.1, -0.9), (-k * 0.5, 0.8, 0.3), grip="grip")
         out[key] = (base_, aim(dr))
         out["tip" + key] = tip
     return you, sg, ty, ts, out

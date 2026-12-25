@@ -262,6 +262,8 @@ def animate(r, who, cam, shots, only=None):
             for j, o in enumerate(who["you"].beards):
                 vis(o, f, s.get("beard", 0) == j + 1)
             pose_mouse(PB, f, r, s, heads)
+            ln = math.radians((s.get("mouse") or {}).get("lean", 0))
+            put(bpy.data.objects["mtail"], "rotation_euler", f, (max(0.0, -ln), 0, 0))  # leaning back, the tail stays on the floor
             for o in r["conf"]:
                 vis(o, f, bool(s.get("conf")))
             loc, tgt, lens, fst, foc = s["cam"]
@@ -546,10 +548,14 @@ def trench(r, put, vis, f, t, s):
         on = u >= 0
         g = 1 - math.exp(-7 * max(0, u))
         fade = 1 - ss(u, 0.75, 1.7)
-        for o, dr, sz in bm["puffs"]:
-            put(o, "location", f, p0 + dr * (0.25 + 1.15 * g) + V((0, 0, 0.55 * u)) if on and fade > 0.02 else FAR)
-            z = max(1e-3, sz * (0.35 + 0.95 * g) * fade)
-            put(o, "scale", f, (z, z, z))
+        if "soft" in bm:
+            for j, o in enumerate(bm["soft"]):  # a cauliflower of soft balls that grows, climbs and thins out
+                a, e = 2.4 * j + 0.5 * u + q, math.asin(((j * 0.618) % 1) * 1.5 - 0.5)
+                sz = (0.35 + 0.80 * g + 0.15 * max(0, u)) * (0.55 + 0.45 * ((j * 0.414) % 1))
+                put(o, "location", f, p0 + V((math.cos(a) * math.cos(e), 0.7 * math.sin(a) * math.cos(e), 0.95 * math.sin(e))) * sz + V((0, 0, 0.45 + 0.6 * u)) if on and fade > 0.02 else FAR)
+                z = (0.14 + 0.24 * g) * (0.75 + 0.6 * ((j * 0.732) % 1))
+                put(o, "scale", f, (z, z, z))
+            put(bm["soft"][0].data.materials[0].node_tree, 'nodes["power"].inputs[1].default_value', f, 1.5 * fade)
         for j, (o, v) in enumerate(bm["clods"]):
             pz = p0 + V((v.x * u, v.y * u, v.z * u - 4.9 * u * u)) if on else FAR
             put(o, "location", f, pz if pz.z > -0.5 else FAR)

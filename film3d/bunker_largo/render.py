@@ -31,6 +31,7 @@ ST.reset()
 T0 = time.time()
 cam = ST.camera(exposure=0.45, bloom=0.30, bounces=5, clip=0.02)
 sc = bpy.context.scene
+sc.cycles.transparent_max_bounces = 40  # clouds of many soft balls: with fewer the middle turns black
 sc.render.resolution_x, sc.render.resolution_y = 1920, 1080
 sc.view_settings.view_transform = ST.opt("--view", "AgX")
 who = {"you": C.Soldier(C.YOU), "sarge": C.Soldier(C.SARGE)}

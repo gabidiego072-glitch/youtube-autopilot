@@ -110,7 +110,7 @@ def bow(t, d, say):  # a red one
     if t < 2.0:  # the big fingers and the ribbon
         sa = V((0.05, 1.70, 0))
         sg = man(sa, 4, t, [(0, "think")], 2, base=sit(sa, 4), head=(18, 0, 6 * math.sin(t * 3)), look=(0, -0.6))
-        tn = rel(sa, 4, 0, 0.42, 0.56)
+        tn = rel(sa, 4, 0, 0.42, 0.45)
         w = 0.02 * math.sin(t * 14)
         for s, k in SIDES:
             hand(sg, s, tn + V((k * (0.09 + w), 0.01, 0.17 - w)), (k * 0.9, 0.2, -0.3), (-k * 0.6, 0.8, -0.3), grip="grip")

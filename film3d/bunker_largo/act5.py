@@ -148,7 +148,7 @@ def field_two(t):
 
 
 def choice(t, d, say):  # he goes straight to the light
-    x = ss(t, 0.2, d) * 2.3
+    x = 0.75 + ss(t, 0.0, d) * 1.6
     q = HB + V((-0.35 - 0.10 * x, -0.65 - x * 0.75, 0))
     nl = man(q, -8, t, "worry", 5, head=(4, 20 * math.sin(t * 1.4), 0))
     stroll(nl, q, -8, x * 0.78, 0.34, 0.14, 0.4)

@@ -26,12 +26,12 @@ def tremble(t, d, say):  # the best bite of the day
     fall = K.clamp((t - q - 0.55) / 0.3)
     you = man(ya, 12, t, [(0, "smile"), (1.3, "yum"), (q + 0.1, "o"), (q + 0.8, "worry")], 1, base=sit(ya, 12), head=(4 - 16 * w, 0, 0), look=(0, -0.4 * (1 - w) + 0.7 * w))
     sg = man(sa, -14, t, [(0, "yum"), (q + 0.2, "sus"), (q + 1.0, "eek")], 2, base=sit(sa, -14), head=(-14 * w, 0, 0), look=(0, 0.7 * w))
-    tn = rel(ya, 12, 0.10, 0.34, 0.60)
+    tn = rel(ya, 12, 0.10, 0.35, 0.50)
     hand(you, "L", tn + rel(FAR * 0, 12, 0.09, -0.03, 0.05), (0.8, 0.2, -0.5), (-0.4, 1, 0.1), grip="relax")
-    tip = mix(tn + V((0, 0, 0.20)), rel(ya, 12, 0.0, 0.34, 0.80), up) + V((0.006 * math.sin(t * 57) * w, 0, 0.006 * math.sin(t * 66) * w))
-    dr = rel(FAR * 0, 12, 0.62, mix(0.25, -0.30, up), mix(-0.75, 0.55, up)).normalized()
+    tip = mix(tn + V((-0.03, 0, 0.17)), rel(ya, 12, 0.0, 0.34, 0.80), up) + V((0.006 * math.sin(t * 57) * w, 0, 0.006 * math.sin(t * 66) * w))
+    dr = rel(FAR * 0, 12, mix(0.85, 0.62, up), mix(-0.05, -0.30, up), mix(-0.42, 0.55, up)).normalized()
     bs = tip - dr * 0.19
-    hand(you, "R", bs - V((0, 0, 0.02)), (-1, 0.2, -0.4), (0.5, 0.8, 0.3), grip="grip")
+    hand(you, "R", bs - V((0, 0, 0.02)), (-0.8, 0.1, -0.9), (0.5, 0.8, 0.3), grip="grip")
     bt = tip + V((0, 0, 0.012)) if fall <= 0 else V((tip.x + 0.05 * fall, tip.y - 0.05 * fall, mix(tip.z, 0.02, fall**2)))
     ts = rel(sa, -14, 0, 0.36, 0.58)
     for s, k in SIDES:

@@ -303,6 +303,8 @@ def build(m, r, act):
         bedroom(m, r)
     if act in (1, 10):
         R.outside(m, r)
+        for i, b in enumerate(r["boom"]):  # soft smoke instead of the clay clouds of the short film
+            b["soft"] = BD.puffs(f"smoke{i}", "#8d7462", 34)
         E = R.E
         r["outF"] = K.area("outF", E + V((0.4, 1.6, 2.4)), E + V((0, -2.5, 1.0)), 1.6, 0, "#ffe2c0")
         r["outB"] = K.area("outB", E + V((-1.5, -9.0, 3.2)), E + V((0, -3.0, 1.0)), 2.4, 0, "#ffb070")
