@@ -85,14 +85,17 @@ def wall_ring(name, mat, inner, y0, y1, rect=(-2.25, 2.25, -0.02, 3.35), seed=0)
     """The wall with a jagged hole: inner = (centre x, z, half width, half height, jag)."""
     cx, cz, rx, rz, jag = inner
     rng = random.Random(seed)
-    N = 56
+    N = 156
     vs, fs = [], []
     x0, x1, z0, z1 = rect
     ins, outs = [], []
+    M = 13  # corners of broken concrete, joined by straight edges (one per vertex looked like a spiky star)
+    corners = [rng.uniform(-1, 1) for _ in range(M)]
     for i in range(N):
         a = 2 * math.pi * i / N
         c, s = math.cos(a), math.sin(a)
-        q = 1 + jag * rng.uniform(-1, 1)
+        u = i * M / N
+        q = 1 + jag * (corners[int(u)] * (1 - u % 1) + corners[(int(u) + 1) % M] * (u % 1) + rng.uniform(-0.18, 0.18))
         ins.append((cx + rx * c * q, max(z0 + 0.05, cz + rz * s * q)))
         t = min(((x1 if c > 0 else x0) - cx) / c if abs(c) > 1e-6 else 1e9, ((z1 if s > 0 else z0) - cz) / s if abs(s) > 1e-6 else 1e9)
         outs.append((cx + c * t, cz + s * t))
@@ -106,15 +109,28 @@ def wall_ring(name, mat, inner, y0, y1, rect=(-2.25, 2.25, -0.02, 3.35), seed=0)
         for k in range(2):
             fs.append((i * 3 + k, i * 3 + k + 1, j * 3 + k + 1, j * 3 + k))
             fs.append((n + i * 3 + k, n + j * 3 + k, n + j * 3 + k + 1, n + i * 3 + k + 1))
-    mid = len(vs)
-    for i in range(N):  # the broken edge, bulging inside the wall
-        ix, iz = ins[i]
-        d = rng.uniform(0.86, 0.97)
-        vs.append((cx + (ix - cx) * d, (y0 + y1) / 2 + rng.uniform(-0.08, 0.08), cz + (iz - cz) * d))
-    for i in range(N):
-        j = (i + 1) % N
-        fs.append((i * 3, j * 3, mid + j, mid + i))
-        fs.append((mid + i, mid + j, n + j * 3, n + i * 3))
+    # the broken edge: rough concrete, bulging inside the wall in lumps (two faces alone looked like folded paper)
+    K2 = 9
+    lump = [[rng.uniform(-1, 1) for _ in range(26)] for _ in range(4)]
+    rows = [[i * 3 for i in range(N)]]
+    for k in range(1, K2):
+        v = k / K2
+        row = []
+        for i in range(N):
+            ix, iz = ins[i]
+            u = i * 26 / N
+            r0, r1 = lump[int(v * 3)], lump[int(v * 3) + 1]
+            g = lambda r: r[int(u)] * (1 - u % 1) + r[(int(u) + 1) % 26] * (u % 1)  # noqa: E731, B023
+            big = g(r0) * (1 - v * 3 % 1) + g(r1) * (v * 3 % 1)
+            d = 1 - math.sin(math.pi * v) ** 0.7 * (0.055 + 0.045 * big + 0.018 * rng.uniform(-1, 1))
+            row.append(len(vs))
+            vs.append((cx + (ix - cx) * d, y1 + (y0 - y1) * v + rng.uniform(-0.012, 0.012), max(z0 + 0.03, cz + (iz - cz) * d)))
+        rows.append(row)
+    rows.append([n + i * 3 for i in range(N)])
+    for a_, b_ in zip(rows, rows[1:], strict=False):
+        for i in range(N):
+            j = (i + 1) % N
+            fs.append((a_[i], a_[j], b_[j], b_[i]))
     # corners of the rectangle
     ob = BD.mesh(name, vs, fs, mat, smooth=False)
     return ob
@@ -381,11 +397,12 @@ def dress(m, r, pr, rng):
     r["plugh"].location = FAR
     # the mouse's front door, on both sides
     dkm = K.mat("mousehole", "#050403", 1.0)
+    r["mholes"] = []  # they float in the air when the wall is cut open: hidden then
     for y, s in ((WA + 0.004, 1), (WB - 0.004, -1)):
         n = 20
         vs = [(MHOLE.x + 0.115 * math.cos(q), y, 0.0 + 0.17 * math.sin(q) ** 0.75 if 0 < i < n else 0.0) for i, q in enumerate([math.pi * i / n for i in range(n + 1)])]
-        BD.mesh("mhole", vs, [tuple(range(n + 1))], dkm, smooth=False)
-        BD.rocks("mrim", [((MHOLE.x + 0.13 * math.cos(q), y + 0.01 * s, 0.01 + 0.19 * math.sin(q)), rng.uniform(0.025, 0.04), 0.9) for q in [math.pi * i / 9 for i in range(10)]], K.mat("stoneA", "#8c8276", 0.8, bump=(9, 0.5)), seed=3)
+        r["mholes"].append(BD.mesh("mhole", vs, [tuple(range(n + 1))], dkm, smooth=False))
+        r["mholes"].append(BD.rocks("mrim", [((MHOLE.x + 0.13 * math.cos(q), y + 0.01 * s, 0.01 + 0.19 * math.sin(q)), rng.uniform(0.025, 0.04), 0.9) for q in [math.pi * i / 9 for i in range(10)]], K.mat("stoneA", "#8c8276", 0.8, bump=(9, 0.5)), seed=3))
     # ladder and shaft to the surface
     lm = K.mat("ladderm", "#8a8f96", 0.4, metal=0.9, bump=(20, 0.2))
     for k in (-1, 1):

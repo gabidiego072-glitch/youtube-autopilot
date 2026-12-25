@@ -277,6 +277,8 @@ def animate(r, who, cam, shots, only=None):
                     vis(o, f, cut)
             for o in r["cut"]:
                 vis(o, f, cut and o.name.split(".")[0] not in ("cutw", "rim"))
+            for o in r["mholes"]:
+                vis(o, f, not cut)
             for o in r["cutB"]:
                 vis(o, f, cut and bool(s.get("secret")))
             for j, o in enumerate(r["walls"]):
