@@ -275,7 +275,7 @@ def summer():
     # a whale jumps on the right
     def leap(u):
         w = float(np.clip((u + 0.55) / 1.75, 0, 1))
-        return (1.5 * w - 0.75, -3.6 + 7.4 * w * (1 - w) * 2 * 1.02, 0.75 - 1.45 * w, 1, 1, -0.5 * (1 - float(ss(w, 0.02, 0.14) * (1 - ss(w, 0.88, 0.98)))))
+        return (1.5 * w - 0.75, -3.6 + 7.4 * w * (1 - w) * 2 * 1.02, 0.75 - 1.45 * w)
 
     wx, wz = 2.75, -1.6
     g = q.group((wx, wz), leap)
@@ -294,6 +294,7 @@ def summer():
             p1 = p0 + 0.20 * np.array([math.sin(a), 1.1 * math.cos(a)])
             q.thread(p0, p1, 0.50, "#ffffff", g, 0.02 + 0.05 * j, r=0.036)
         q.sequin((wx - 0.72 + math.sin(a) * 1.75, wz + 1.02 + 1.95 * math.cos(a * 0.8)), 0.09, "#dff6ff", 0.48, g, 0.26)
+    q.lift = 0.30  # in front of the whale
     sea(-3.1, 0.62, "#56c3ee", 0.17, 0.85, 3.2, 3.0, "#ffffff")
     for i in range(18):  # drops when it falls
         a = rng.uniform(-1.0, 1.0)
@@ -330,6 +331,7 @@ def summer():
     q.piece(C.box(1.72, 0.20, 0.08), (x, z + 1.08), 1.16, 0.09, "#b093ff", 0.02)
     aa = np.linspace(0.15, math.pi - 0.15, 16)
     q.sew(np.stack([x + 0.76 * np.cos(aa), z + 1.22 + 0.72 * np.sin(aa)], 1), 1.04, "#ffffff", closed=False, sl=0.20, sg=0.005, sr=0.045)
+    q.lift = 0.0
     # seagulls
     for x, z, s in ((1.75, 6.4, 0.8), (2.9, 5.6, 0.55)):
         for k in (-1, 1):

@@ -182,6 +182,7 @@ class Picture:
         self.k = k
         self.P, self.F, self.M, self.C, self.G, self.O, self.A, self.W = [], [], [], [], [], [], [], []
         self.n = 0
+        self.lift = 0.0  # added to the height of what comes next
         self.groups = [None]  # functions of the time: (dx, dz, angle, sx, sz, dh)
         self.pivot = [(0.0, 0.0)]
         self.wave = []  # (first, last, function(x, z, u) -> dz)
@@ -193,7 +194,7 @@ class Picture:
         return len(self.groups) - 1
 
     def add(self, v, f, mat, col, g=0, centre=None, at=-99.0, spin=1.0):
-        v = np.asarray(v, float)
+        v = np.asarray(v, float) + [0, 0, self.lift]
         self.P.append(v)
         self.F += [tuple(i + self.n for i in q) for q in f]
         self.M += [mat] * len(f)

@@ -23,6 +23,8 @@ ST.reset()
 cam = ST.camera(exposure=0.48, bloom=0.16, bounces=6, blur=0.45, clip=0.5)
 cam.data.clip_end = 200
 S = bpy.context.scene
+S.view_settings.view_transform, S.view_settings.look = "Khronos PBR Neutral", "None"
+S.view_settings.exposure = -0.10
 
 
 # ------------------------------------------------------------------ materials that take the colour of each point
@@ -73,7 +75,7 @@ def coloured(name, rough, metal=0.0, coat=0.0, sheen=0.0, glow=0.0, fuzz=0.0, li
         br.inputs["A"].default_value, br.inputs["B"].default_value = rough, 0.32
         L(br.outputs["Result"], b.inputs["Roughness"])
     hs = new("ShaderNodeHueSaturation")
-    hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = 1.22, 1.0
+    hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = 1.06, 1.0
     L(col, hs.inputs["Color"])
     col = hs.outputs[0]
     L(col, b.inputs["Base Color"])
