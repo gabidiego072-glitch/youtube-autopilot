@@ -30,3 +30,15 @@ Sin prisa (usuario, 16 dic: "después, tranqui"), pero AUTOMATIZADO y a prueba d
 - La miniatura no se pudo poner por API (el canal no está verificado por teléfono); se le pasó al
   usuario `long/desaparecen/thumbnail.png` para subirla a mano en Studio.
 - Siguiente largo: solo cuando el usuario lo pida (reutiliza `scripts/long_video.py` + `long/edit.py`).
+
+# Segundo largo (ES): "100 días en un búnker: la película"
+
+Pedido por el usuario el 25 dic ("vale hazlo en paralelo a todo"), como prueba de vídeos largos dentro del canal español
+(no un cuarto canal). Historia nueva, decorados nuevos (dos búnkeres con una pared en medio, nieve, trinchera, prado,
+cuarto), nada reutilizado del Short. Todo en `film3d/bunker_largo/`:
+- `story.py` (84 planos, 93 frases, sellos de "DÍA N"), `act0.py` a `act10.py`, `audio.py`, `edit.py`, `thumb.py`.
+- Render: Film 3D por actos, 1612 x 907, 16 muestras, y montaje a 1920 x 1080.
+- Montaje y subida PRIVADA: `long-video.yml` step=film3d, project=bunker_largo, runs=las tandas del render.
+- La miniatura se sube a mano en Studio (`film3d/bunker_largo/thumbnail.png`).
+- Después: medir 1 o 2 semanas (retención y suscriptores) antes de decidir si se hacen más.
+
