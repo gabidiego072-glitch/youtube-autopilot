@@ -27,7 +27,7 @@ def since_open(t):
 
 def sim_frame(t, k):
     """The simulation frame of picture k at second t of the loop."""
-    return round(((t - START[k]) % LOOP) * FPS)
+    return int(((t - START[k]) % LOOP) * FPS + 1e-4)  # never round(): T0 is half a frame, and x.5 goes up and down in turns
 
 
 def level(u):
