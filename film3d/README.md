@@ -50,3 +50,11 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - `np.sin(np.pi * tt / fin) ** 0.6` da NaN si el último punto pasa de pi por redondeo y deja muda toda la mezcla: usar `np.abs`.
 - Datos del canal ES (24 dic): lo mejor hasta ahora es el búnker de 100 días (8.049 visitas, 122 me gusta). Funciona contar los días, un compañero gracioso y un golpe en la puerta al final.
 - Ya usado (ES, 24 dic): cien días en un submarino, pulpo que llama a la escotilla, queso por el tubo de los torpedos.
+- Ya usados (ES, semana del 25 de diciembre): 27, cien días en la cárcel más segura (Ia-Tc40UI5k); 28, cien días en la luna (2bvdT2U6WaU); 29, asedio en un castillo con una gallina general (YKiiqmtW6-M); 30, isla desierta que resulta ser una tortuga que ronca (`isla/`); 31, tren que no puede parar con una cabra de maquinista, que es de juguete (`tren/`).
+- Ya usados (Satisfy, misma semana): 27, canicas que forman un tigre (Z08q1niWOcI); 28, una roca en el torno que esconde Saturno (YHPVP5avfJA); 29, gato detrás de una pantalla de alfileres (`alfileres/`); 30, bebé elefante bajo el barro con agua a presión (`elefante/`); 31, un año de fieltro detrás de cuatro cremalleras (`cremallera/`).
+- Piezas comunes nuevas: `lib/build.py` (paredes, sillares, tablones), `lib/score.py` (música de película), `lib/cut.py` (montaje con subtítulos de la narración), `lib/loop.sh FOTOGRAMAS SALIDA FPS SEGUNDOS` (montaje de un bucle con su `mix.wav`).
+- Un vídeo se copia a `publish/` cuando ffmpeg ha terminado: comprobar antes que se lee entero (`ffmpeg -v error -xerror -i video.mp4 -f null -`), no solo que el fichero existe.
+- `satisfy.yml` recibe la carpeta en `folder`; `autopilot.yml` y `autopilot-en.yml`, en `run_id`. Con la entrada equivocada GitHub contesta 422 y no se sube nada.
+- `K.ball` lleva su tamaño en la escala del objeto: animar `scale` encima lo deforma; ponerlo dentro de un `K.empty` y animar el vacío. `K.tube` hace curvas, no mallas: para esconder un personaje, esconder todos los hijos que no sean vacíos.
+- En un bucle, la edad de lo que se repite (gotas, anillos, humo) va en módulo de la duración.
+- Tela que se abre (`cremallera/`): cada punto guarda de qué lado de la cremallera está; lo que se mueve pertenece entero a un lado, si no la tela se estira de lado a lado.
