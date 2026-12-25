@@ -61,8 +61,8 @@ def parts():
         p.append(("ball", (k * 0.22, -0.36, 2.26), (0.33, 0.32, 0.31)))
         p.append(("ball", (k * 0.34, -0.50, 1.76), (0.27, 0.27, 0.25)))
         # ears
-        p.append(("ball", (k * 1.02, 0.02, 2.02), (0.60, 0.060, 0.62)))
-        p.append(("ball", (k * 0.90, 0.01, 1.64), (0.40, 0.056, 0.50)))
+        p.append(("ball", (k * 1.02, 0.05, 2.04), (0.60, 0.060, 0.61)))
+        p.append(("ball", (k * 0.92, 0.05, 1.77), (0.38, 0.056, 0.42)))  # clear of the arm: or skin grows between them
         p.append(("ball", (k * 0.62, -0.02, 2.00), (0.24, 0.11, 0.42)))
         # arms
         p.append(("caps", tuple(SH[k]), tuple(HA[k]), 0.225, 0.195))

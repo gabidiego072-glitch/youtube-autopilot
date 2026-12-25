@@ -1,6 +1,7 @@
 """What is under all that mud? blender -b --python film3d/elefante/render.py -- OUT [see film3d/lib/studio.py]"""
 
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -40,6 +41,8 @@ R, NR = np.empty(n * 3, "f4"), np.empty(n * 3, "f4")
 me.vertices.foreach_get("co", R)
 me.vertices.foreach_get("normal", NR)
 R, NR = R.reshape(-1, 3).astype(float), NR.reshape(-1, 3).astype(float)
+if os.environ.get("SKIN"):  # for audio.py
+    np.savez(os.environ["SKIN"], R=R, N=NR)
 skin = N.Skin(R, NR)
 print("elephant", n, round(time.time() - T0, 1), flush=True)
 w = N.wash(skin)

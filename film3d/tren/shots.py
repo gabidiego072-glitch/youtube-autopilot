@@ -380,7 +380,7 @@ def s8(t, d):  # slower... slower... stop
     u = min(t, T)
     dist = v0 * (u - u * u / (2 * T))
     v = max(0.0, v0 * (1 - t / T))
-    base = trk(-20)
+    base = trk(-44)
     if t < c:
         cam = K.mix(V((1.55, -4.35, 1.05)), V((0.95, -3.95, 1.25)), ss(t, 0, c))
         return dict(cam=(cam, V((0.55, -0.9, 1.42)), 31, 3.2, V((0.9, -1.2, 1.6))), s=base + dist, v=v, dist=dist, lights={**DAY, "sdir": (0.25, -0.75, 0.55), "scol": "#ffd9a0"}, shk=0.006)
@@ -397,7 +397,7 @@ def s8(t, d):  # slower... slower... stop
     return dict(cam=(cam, V((-1.58, -1.2, 2.42)), 36, 3.6, V((-1.6, -1.3, 2.6))), you=you, goat=goat, s=base + dist, v=v, dist=dist, lights={**DAY, "sdir": (0.15, -0.75, 0.60), "scol": "#ffd9a0", "char": 13, "inl": 10, "inlat": V((-1.6, 0, 2.98))}, shk=0.004)
 
 
-S_END = trk(-20) + 4.6 * (CUTS_IN[8][0] + STOP) / 2  # where it has stopped
+S_END = trk(-44) + 4.6 * (CUTS_IN[8][0] + STOP) / 2  # where it has stopped
 
 
 def s9(t, d):  # night, all of a sudden
@@ -417,10 +417,11 @@ def s9(t, d):  # night, all of a sudden
     goat.update(head=(-30, 10, 0), look=(0, 0.8), ears=(-0.6, -0.6), lid=0.05, brow=(1, 0), jaw=0.9)
     dn = ss(u, 0.0, 1.45)
     key = V((1.0, -1.9, 2.3))
-    h = K.mix(key + V((2.0, -3.2, 13.0)), key + V((0.10, -1.35, 2.35)), dn)
-    girl = kneel(V((-1.2, -10.6, 6.4)) + (h - key - V((0.10, -1.35, 2.35))) * 0.8, h, 0, wig=0.12 * math.sin(t * 6))
+    e = key + V((0.10, -1.35, 2.35))  # only a hand is seen: the rest of her is out of the picture, on the left
+    h = K.mix(e + V((1.6, -4.0, 9.0)), e, dn)
+    girl = kneel(V((-1.2, -9.25, -7.45)) + (h - e), h, 0, crouch=0.0, lean=0, wig=0.12 * math.sin(t * 6), other=V((-6, -14, 0)))
     cam = K.mix(V((7.0, -2.2, 0.80)), V((6.6, -2.3, 0.85)), ss(t, c, d)) + shake(t, c + 1.25, 0.03)
-    return dict(cam=(cam, K.mix(V((0.1, -1.9, 5.0)), V((-0.1, -1.7, 3.9)), dn), 22, 5.0, V((0.6, -1, 2.6))), you=you, goat=goat, girl=girl, s=S_END, v=0.0, lights={**L, "sky": 0.20, "sun": 0.9, "sdir": (0.6, -0.35, 0.75), "scol": "#ffc890", "char": 0, "fill": 420, "key": h}, shk=0.006)
+    return dict(cam=(cam, K.mix(V((0.1, -1.9, 5.0)), V((-0.1, -1.7, 3.9)), dn), 22, 5.0, V((0.6, -1, 2.6))), you=you, goat=goat, girl=girl, s=S_END, v=0.0, lights={**L, "sky": 0.20, "sun": 0.9, "sdir": (0.6, -0.35, 0.75), "scol": "#ffc890", "char": 0, "fill": 150, "key": h}, shk=0.006)
 
 
 def kneel(at, hand, turn=0.0, crouch=0.24, lean=38, head=(-6, 0, 0), wig=0.0, other=None, **kw):
@@ -546,6 +547,10 @@ def animate(r, who, cam, only=None):
                 vis(o, f, not known)
             for o in r["treesout"]:
                 vis(o, f, i != 4)
+            for o in girl.hroot.children_recursive:
+                if o.type != "EMPTY":
+                    vis(o, f, i == 10)  # in shot 9 only her hand is known
+            vis(r["hills"][0], f, not (i == 10 and t < CUTS_IN[10][0]))  # it was in front of the camera
             # who
             st = s.get("you") or away
             you.pose(B, f, st)
