@@ -255,7 +255,7 @@ R.put("notes", 13.90, R.tock(1.3), 0.35, -0.1)
 R.put("notes", 14.02, R.tock(1.0), 0.35, 0.1)
 
 # ------------------------------------------------------------ mix: a tiled shower
-GAIN = dict(water=0.55, mud=0.85, notes=0.80, band=0.62, drum=0.80, voice=0.85, gag=0.80)
+GAIN = dict(water=1.05, mud=1.15, notes=0.62, band=0.50, drum=0.70, voice=0.85, gag=0.90)
 WET = dict(water=(0.5, 400, 6000, 0.25), mud=(0.7, 300, 6000, 0.40), notes=(1.3, 300, 7000, 0.40), band=(0.7, 200, 5000, 0.22), drum=(0.6, 200, 6000, 0.22), voice=(0.9, 350, 6000, 0.38), gag=(0.8, 300, 5000, 0.30))
 x = R.mix(GAIN, WET, soft=("mud", "gag", "drum"))
 R.master(x, Path(sys.argv[1]), goal=-14.0)

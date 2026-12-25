@@ -93,16 +93,18 @@ class Skin:
         # ears
         self.u = np.clip((ax - 0.60) / 1.02, 0, 1)
         self.we = (ss(ax, 0.58, 0.74) * (y > -0.32) * (z > 1.10)) * (1 - self.wt)
-        self.we = np.where((z < 1.36) & (y < -0.05), 0, self.we)
+        self.we = np.where((z < 1.33) | (z < 1.54) & (y < -0.012), 0, self.we)
         # arms
         self.wa = np.zeros(n)
+        arm = np.zeros(n, bool)
         for k in (-1, 1):
             d = HA[k] - SH[k]
             u = ((R - SH[k]) @ d) / (d @ d)
             q = np.linalg.norm(R - (SH[k] + np.clip(u, 0, 1.4)[:, None] * d), axis=1)
+            arm |= (q < 0.255) & (z < 1.52) & (np.sign(x) == k) & (ax > 0.42)
             self.wa = np.maximum(self.wa, ss(u, 0.18, 0.66) * (1 - ss(q, 0.25, 0.36) * (u < 0.8)) * (q < 0.42) * (np.sign(x) == k) * (z > 0.72))
         self.wa *= self.we < 0.01
-        self.wh = ss(z, 1.28, 1.62) * (1 - self.wa)
+        self.wh = ss(z, 1.28, 1.62) * (1 - self.wa) * ~arm
         self.wh = np.where(self.we > 0, np.maximum(self.wh, self.we), self.wh)
         self.wf = ss(-y, 0.62, 0.95) * (z < 0.80) * (1 - self.wa)
         self.sin = np.random.default_rng(3)
