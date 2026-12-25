@@ -158,6 +158,9 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
     separa buenos de malos.
   - **La hora de publicar no se nota** (ES +0,03; Satisfy +0,28 sin significación). Se retira la propuesta (h) del 14 dic.
   - Inglés: todos entre 800 y 1.250; no hay diferencias que explicar. Lo único que se ha salido es el 3D.
+- **Comentarios: 0 en los 50 vídeos del español** con más de 100.000 vistas, y están abiertos en todos. Lo más probable es
+  que estén retenidos para revisión (Studio → Comunidad → Retenidos); la API de este canal no puede verlo. Cada vídeo
+  tiene ya escrita una pregunta para el primer comentario (`comment` en su `metadata.json`), que no se publica sola.
 
 ### Reglas desde el 25 dic
 
