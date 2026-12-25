@@ -111,6 +111,8 @@ function stage(E) {
     const d = R.draw(o);
     // lit (Dec 31): coloured light from one side ({col, o, dx, dy} = where it comes from): a soft edge of that colour on everything he is made of
     if (st.lit && st.lit.o > 0.02) { const l = st.lit, q = `lit_${who}`; d.svg = `<filter id="${q}" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="${-l.dx}" dy="${-l.dy}" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out"/><feGaussianBlur stdDeviation="${l.soft ?? 7}" result="e"/><feFlood flood-color="${l.col}" flood-opacity="${Math.min(1, l.o)}"/><feComposite in2="e" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="c"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge></filter><g filter="url(#${q})">${d.svg}</g>`; }
+    // behind(d) / wear(d) (Dec 31): things drawn with him, behind or in front (a parachute, a helmet that lands); they turn with his tilt
+    if (typeof st.behind === 'function') d.svg = st.behind(d) + d.svg; if (st.wear) d.svg += st.wear(d);
     // tilt (Dec 25): the whole character turned by some degrees round its feet (or round `pivot`): walls, falls, somersaults
     if (st.tilt) { const p = st.pivot || [o.x, o.y]; d.svg = `<g transform="rotate(${st.tilt} ${p[0]} ${p[1]})">${d.svg}</g>`; }
     // clipY (Dec 25): nothing of him is drawn under that height of the world (somebody coming out of snow, water, a hole)
@@ -136,7 +138,7 @@ function stage(E) {
     for (const who of s.order || ['G', 'Z', 'M']) {
       const a = ch[who]; if (!a) continue; const home = HOME[who] || {}, y = a.y ?? home.y, x = a.x ?? home.x;
       const shadow = a.shadow === false || a.tilt ? '' : a.y === undefined || Math.abs(y - GROUND) < 150 ? blob(x, home.y ?? GROUND, 88 * ((a.s ?? home.s ?? 0.95) / 0.95), E.shadeCol) : '';
-      const d = actor(who, a, T), svg = (a.behind || '') + d.svg + (a.after ? a.after(d) : '');
+      const d = actor(who, a, T), svg = (typeof a.behind === 'string' ? a.behind : '') + d.svg + (a.after ? a.after(d) : '');
       if (a.front === 0) far += shadow + svg; else front += shadow + svg;
     }
     const world = bg + s.back.join('') + far + s.mid.join('') + front + s.fx.join('') + (s.light || '') + s.over.join('');
