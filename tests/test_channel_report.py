@@ -65,6 +65,8 @@ def test_report_uses_only_returned_data():
     newest, oldest = report["videos"]
     assert newest["id"] == "b" and newest["views"] == 28 and newest["engaged_ratio"] is None
     assert oldest["published_local"] == "2026-10-01 18:00" and oldest["hour"] == 18  # Madrid time
+    assert len(newest["retention"]["curve"]) == 100 and newest["retention"]["curve"][-1] == [1.0, 0.5]
+    assert newest["health"]["made_for_kids"] is None and newest["public_likes"] == 0 and report["can"] == []
     assert newest["retention"]["hook"] == 0.95 and newest["traffic"] == {"SHORTS": 9}
     assert report["by_publish_slot"]["hour"][18]["median_views"] == 1200
     assert any("engagedViews" in n for n in report["notes"])

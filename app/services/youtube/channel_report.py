@@ -20,6 +20,7 @@ from statistics import median
 from zoneinfo import ZoneInfo
 
 from app.core.errors import ProviderError
+from app.services.youtube.channel_settings import granted_scopes
 from app.services.youtube.oauth import GoogleAPI
 
 DATA = "https://www.googleapis.com/youtube/v3"
@@ -77,6 +78,7 @@ class ChannelReport:
             "videos": videos,
             "by_publish_slot": by_publish_slot(videos),
             "daily_channel": self.daily(start, end),
+            "can": sorted(scope.rsplit("/", 1)[-1] for scope in granted_scopes(self.api)),  # what the token may do
             "notes": self.notes,
         }
 
@@ -174,10 +176,31 @@ class ChannelReport:
                         "duration_s": iso_seconds(item["contentDetails"].get("duration", "")),
                         "privacy": item["status"].get("privacyStatus"),
                         "public_view_count": int(stats.get("viewCount", 0) or 0),
+                        "public_likes": int(stats.get("likeCount", 0) or 0),
+                        "public_comments": int(stats.get("commentCount", 0) or 0),
+                        "health": self._health(item),
                     }
                 )
         videos.sort(key=lambda v: v["published_local"], reverse=True)
         return videos
+
+    @staticmethod
+    def _health(item: dict) -> dict:
+        """What can keep a public video from being shown: kids flag, a claim in some countries, no language..."""
+        status, content, snippet = item.get("status", {}), item.get("contentDetails", {}), item["snippet"]
+        return {
+            "made_for_kids": status.get("madeForKids"),
+            "upload_status": status.get("uploadStatus"),
+            "synthetic_media": status.get("containsSyntheticMedia"),
+            "region_restriction": content.get("regionRestriction"),
+            "rating": content.get("contentRating") or None,
+            "definition": content.get("definition"),
+            "category": snippet.get("categoryId"),
+            "language": snippet.get("defaultLanguage"),
+            "audio_language": snippet.get("defaultAudioLanguage"),
+            "tags": len(snippet.get("tags") or []),
+            "description_chars": len(snippet.get("description") or ""),
+        }
 
     # --- Analytics API ----------------------------------------------------------------------------
     def _report(self, **params) -> list[dict]:
@@ -231,6 +254,8 @@ class ChannelReport:
                 if at(p).get("relativeRetentionPerformance") is not None
             },
             "hook": round(float(at(0.1)["audienceWatchRatio"]), 3),
+            # the whole curve, to find the second where people leave
+            "curve": [[round(p, 2), round(float(r["audienceWatchRatio"]), 3)] for p, r in curve],
         }
 
     def traffic(self, video_id: str, start: date, end: date) -> dict | None:
