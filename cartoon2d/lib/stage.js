@@ -109,6 +109,8 @@ function stage(E) {
     const o = { t: T, blink: blinkAt(T, seed), style: E.STY[who], talk, vis: 0.5 + 0.5 * Math.sin(T * 21 + seed * 5), browUp: Math.max(0, talk - 0.65) * 30, shadow: 0, soft: 1, ...HOME[who], ...st, look };
     o.pose = st.still ? st.pose : idle(st.pose || POS.stand, T, seed);
     const d = R.draw(o);
+    // lit (Dec 31): coloured light from one side ({col, o, dx, dy} = where it comes from): a soft edge of that colour on everything he is made of
+    if (st.lit && st.lit.o > 0.02) { const l = st.lit, q = `lit_${who}`; d.svg = `<filter id="${q}" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="${-l.dx}" dy="${-l.dy}" result="o"/><feComposite in="SourceAlpha" in2="o" operator="out"/><feGaussianBlur stdDeviation="${l.soft ?? 7}" result="e"/><feFlood flood-color="${l.col}" flood-opacity="${Math.min(1, l.o)}"/><feComposite in2="e" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="c"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge></filter><g filter="url(#${q})">${d.svg}</g>`; }
     // tilt (Dec 25): the whole character turned by some degrees round its feet (or round `pivot`): walls, falls, somersaults
     if (st.tilt) { const p = st.pivot || [o.x, o.y]; d.svg = `<g transform="rotate(${st.tilt} ${p[0]} ${p[1]})">${d.svg}</g>`; }
     // clipY (Dec 25): nothing of him is drawn under that height of the world (somebody coming out of snow, water, a hole)
