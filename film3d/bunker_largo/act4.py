@@ -49,7 +49,7 @@ def listen(t, mood, j, look=(-0.3, 0.1)):
     """You, with your ear against the pipe that goes up."""
     p0 = V((-0.97, -2.27, 0))
     you = man(p0, 84, t, mood, 1, head=(0, -8, -16 * j), look=look, roll=-5 * j)
-    hand(you, "R", V((-0.88, -2.60, 1.78)), (-0.2, 0.3, -0.9), (0, 0, 1), grip="open")
+    hand(you, "R", V((-0.855, -2.63, 1.42)), (0.8, 0.35, -0.6), (0, -0.6, 0.8), grip="grip")
     return p0, you
 
 
