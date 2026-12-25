@@ -27,6 +27,7 @@ from app.core.config import Settings
 from app.core.errors import IntegrationNotConfiguredError, ProviderError, PublishingDisabledError
 from app.models.enums import PrivacyStatus
 from app.services.youtube.base import UploadRequest, UploadResult
+from app.services.youtube.mp4_check import unfinished_mp4
 from app.services.youtube.oauth import GoogleAPI, credentials_from_settings, raise_for_google
 
 logger = logging.getLogger(__name__)
@@ -137,6 +138,8 @@ class YouTubeDataAPIPublisher:
         path = Path(request.video_path)
         if not path.is_file() or path.stat().st_size == 0:
             raise ProviderError(f"Video file not found or empty: {path}")
+        if problem := unfinished_mp4(path):
+            raise ProviderError(f"Not uploaded, the video is not finished: {path} ({problem})")
         body = video_body(request)
         session = self._start_session(body, path.stat().st_size)
         video = self._send_file(session, path)

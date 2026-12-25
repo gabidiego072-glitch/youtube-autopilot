@@ -224,6 +224,23 @@ def test_interrupted_upload_resumes_from_the_byte_the_server_kept(tmp_path):
     assert bytes(fake.received) == video.read_bytes()
 
 
+def test_a_video_that_is_still_being_written_is_never_uploaded(tmp_path):
+    def box(kind, data=b""):
+        return (8 + len(data)).to_bytes(4, "big") + kind + data
+
+    video = tmp_path / "video.mp4"
+    whole = box(b"ftyp", b"isom") + box(b"moov", b"index") + box(b"mdat", b"frames" * 50)
+    # no index yet, as ffmpeg leaves it until the end; and a copy that was cut
+    for broken in (box(b"ftyp", b"isom") + box(b"mdat", b"frames"), whole[:-20]):
+        video.write_bytes(broken)
+        fake = FakeGoogle(len(broken))
+        with pytest.raises(ProviderError, match="not finished"):
+            _publisher(fake).upload(_request(video))
+        assert fake.put_count == 0
+    video.write_bytes(whole)
+    assert _publisher(FakeGoogle(len(whole))).upload(_request(video)).youtube_video_id == "vid123"
+
+
 def test_expired_access_token_is_refreshed_once(tmp_path):
     video = _video(tmp_path, 1000)
     fake = FakeGoogle(1000)
