@@ -178,8 +178,8 @@ function draw(st) {
   const sleeves = arms.map((a, i) => { const sh = shoulder(i ? 1 : -1); const m = [sh[0] + (a.j[0] - sh[0]) * 0.45, sh[1] + (a.j[1] - sh[1]) * 0.45];
     const c = (i ? 1 : -1) === backX ? shade(SHIRT, 0.86) : SHIRT;
     return `<path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${K}" stroke-width="40" stroke-linecap="round"/><path d="M${sh[0]} ${sh[1]} L${m[0]} ${m[1]}" stroke="${c}" stroke-width="28" stroke-linecap="round"/>`; });
-  // st.bare = 0 | 1: that foot has lost its shoe (a sock)
-  const shoes = legs.map((l, i) => `<g transform="translate(${l.e[0]},${l.e[1]})${st.toe ? ` rotate(${(st.toe[i ? 'r' : 'l'] || 0) * f})` : ''}">${st.bare === i
+  // st.bare = 0 | 1: that foot has lost its shoe (a sock);  style.shoe(f, i, st) → svg: other footwear, 0,0 = the ankle, the ground at y 10 (Dec 29)
+  const shoes = legs.map((l, i) => `<g transform="translate(${l.e[0]},${l.e[1]})${st.toe ? ` rotate(${(st.toe[i ? 'r' : 'l'] || 0) * f})` : ''}">${SY.shoe ? SY.shoe(f, i, st) : st.bare === i
     ? `<path d="M${-12 * f} -8 h${30 * f} q${12 * f} 0 ${12 * f} 9 v3 h${-44 * f} q0 -12 2 -12z" fill="#f2efe4" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M${-12 * f} -2 h${8 * f}" stroke="#ff7f8f" stroke-width="5"/>`
     : `<path d="M${-18 * f} -6 h${44 * f} q${10 * f} 0 ${10 * f} 10 v4 h${-56 * f} q0 -14 2 -14z" fill="#fff" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>`}</g>`).join('');
   const H = st.hands || {};
