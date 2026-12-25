@@ -108,6 +108,16 @@ and moves to 2D only if the owner says so.
       It also brings **light from an object**: a multiply layer (`#night`) that is clear around the moon and blue far
       from it, plus breath puffs, falling snow, `moon()` (squash, poke, five faces) and `star()` with faces. New
       background `snow_night_*`: the snow park repainted as a night (stars, lit windows, fairy lights).
+    - Dec 25-31 (seven episodes in one night, each with one new trick):
+      - **`lib/stage.js`** is the shared stage: every episode's `film.js` only describes its scenes (camera,
+        actors, keys) and calls `stage(E)`; copy the newest episode, never an old one. `tilt`, `ghost` and
+        `clipY` of an actor; `cloud()`, `sparkles()`, `lines()`, `confetti()` effects; `lib/make.sh` does voices,
+        sound, render and sheet in one go.
+      - `lib/pets.js`: dog (sit, walk, talk), cat, parrot, hamster in its ball, goldfish.
+      - Echo people: the same rig in one colour (Dec 27). Pause: a colour filter with only the kids in colour (Dec 28).
+      - Sticky shoes `style.shoe`; walls as floors: two frames of reference and a camera that rolls (Dec 29).
+      - A drawing that becomes real: a wipe from the pencil version to the painted one, and a dinosaur made of
+        boxes (Dec 30). Pictures made of sparks, fireworks and `lit` faces (Dec 31).
 - **Original:** these are our own characters and story. Never copy another creator's characters,
   names or bits.
 - **Audience:** the owner is a minor and the audience is general. Keep it kind and safe for kids.
