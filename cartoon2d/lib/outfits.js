@@ -4,6 +4,39 @@
 const K = '#1b1b1b';
 const S = (x, y, s, inner) => `<g transform="translate(${x},${y}) scale(${s})">${inner}</g>`;
 const JOBS = {
+  ranger: { // canyon / park ranger (Dec 27)
+    voice: ['am_onyx', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#c9b27a', hair: 'spikes', stache: 1,
+      hat: () => `<ellipse cx="0" cy="-92" rx="188" ry="26" fill="#8a5a2c" stroke="${K}" stroke-width="8"/><path d="M-92 -98 Q-96 -200 -46 -204 Q0 -182 46 -204 Q96 -200 92 -98 Q0 -78 -92 -98Z" fill="#a56d38" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-92 -112 Q0 -90 92 -112" stroke="#4b2d14" stroke-width="16" fill="none"/>`,
+      chest: (n, h) => `<path d="M${n[0] - 22} ${n[1] - 4} l22 20 l22 -20" fill="#5b7f3a" stroke="${K}" stroke-width="5"/><path d="M${n[0] + 26} ${n[1] + 34} l12 -7 l12 7 l-3 15 l-9 7 l-9 -7z" fill="#ffd23b" stroke="${K}" stroke-width="4"/><path d="M${n[0] - 46} ${n[1] + 40} h30 v26 h-30z" fill="none" stroke="#8f7a45" stroke-width="5"/>` },
+    prop: p => S(p[0], p[1], 1, `<rect x="-10" y="-30" width="50" height="70" rx="8" fill="#333" stroke="${K}" stroke-width="6"/>`),
+  },
+  waiter: { // cafe waiter (Dec 28)
+    voice: ['bm_george', 1.0, 'en-gb', 1.0, 1.0],
+    style: { shirt: '#f6f6f2', hair: 'spikes', hairc: '#2b1a12', stache: 1,
+      chest: (n, h) => `<path d="M${n[0] - 60} ${n[1] + 2} L${n[0] - 12} ${n[1] + 70} L${n[0] - 14} ${h[1] + 6} L${n[0] - 56} ${h[1] + 2}Z M${n[0] + 60} ${n[1] + 2} L${n[0] + 12} ${n[1] + 70} L${n[0] + 14} ${h[1] + 6} L${n[0] + 56} ${h[1] + 2}Z" fill="#26262c"/><path d="M${n[0]} ${n[1] + 10} l-24 -14 v28z M${n[0]} ${n[1] + 10} l24 -14 v28z" fill="#e23b4e" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>` },
+    prop: p => S(p[0], p[1], 1, `<ellipse cx="0" cy="-12" rx="90" ry="16" fill="#c7cfd6" stroke="${K}" stroke-width="6"/>`),
+  },
+  window_cleaner: { // on ropes, with helmet and harness (Dec 29)
+    voice: ['am_eric', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#2f9fd8', hair: 'spikes',
+      hat: f => `<path d="M-134 -44 Q-132 -166 0 -170 Q132 -166 134 -44 Q0 -84 -134 -44Z" fill="#ffd23b" stroke="${K}" stroke-width="8" stroke-linejoin="round"/><path d="M-30 -164 Q-40 -110 -36 -74 M30 -164 Q40 -110 36 -74" stroke="#e0a918" stroke-width="10" fill="none"/><path d="M-124 -40 Q-120 60 -70 104 M124 -40 Q120 60 70 104" stroke="${K}" stroke-width="7" fill="none" opacity=".8"/>`,
+      chest: (n, h) => `<path d="M${n[0] - 40} ${n[1]} L${h[0] - 34} ${h[1]} M${n[0] + 40} ${n[1]} L${h[0] + 34} ${h[1]} M${h[0] - 54} ${h[1] - 14} H${h[0] + 54}" stroke="#e8553c" stroke-width="15" stroke-linecap="round"/><circle cx="${h[0]}" cy="${h[1] - 14}" r="13" fill="#c7cfd6" stroke="${K}" stroke-width="5"/>` },
+    prop: p => S(p[0], p[1], 1, `<path d="M0 30 V-70" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M-52 -74 H52" stroke="${K}" stroke-width="26" stroke-linecap="round"/><path d="M-50 -74 H50" stroke="#ffd23b" stroke-width="13" stroke-linecap="round"/>`),
+  },
+  mover: { // removals: cap, dungarees (Dec 30)
+    voice: ['am_onyx', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#f2efe6', hair: 'spikes', cap: '#2f7fd0', stache: 1,
+      chest: (n, h) => `<path d="M${n[0] - 44} ${n[1] + 54} H${n[0] + 44} L${n[0] + 56} ${h[1] + 6} H${n[0] - 56}Z" fill="#2f7fd0"/><path d="M${n[0] - 44} ${n[1]} V${n[1] + 58} M${n[0] + 44} ${n[1]} V${n[1] + 58}" stroke="#2f7fd0" stroke-width="17"/><circle cx="${n[0] - 40}" cy="${n[1] + 60}" r="7" fill="#ffd23b"/><circle cx="${n[0] + 40}" cy="${n[1] + 60}" r="7" fill="#ffd23b"/>` },
+    prop: p => S(p[0], p[1], 1, `<rect x="-10" y="-60" width="90" height="70" fill="#c58b4a" stroke="${K}" stroke-width="7"/>`),
+  },
+  fireworks: { // fireworks technician: ear defenders, goggles, orange vest (Dec 31)
+    voice: ['am_michael', 1.0, 'en-us', 1.0, 1.0],
+    style: { shirt: '#33405c', hair: 'pony', hairc: '#d9a441',
+      hat: () => `<path d="M-128 -40 Q-124 -164 0 -168 Q124 -164 128 -40" stroke="${K}" stroke-width="30" fill="none"/><path d="M-128 -40 Q-124 -164 0 -168 Q124 -164 128 -40" stroke="#e23b4e" stroke-width="16" fill="none"/><rect x="-156" y="-52" width="52" height="92" rx="24" fill="#e23b4e" stroke="${K}" stroke-width="8"/><rect x="104" y="-52" width="52" height="92" rx="24" fill="#e23b4e" stroke="${K}" stroke-width="8"/>`,
+      chest: (n, h) => `<path d="M${n[0] - 60} ${n[1] + 2} L${n[0] - 16} ${n[1]} L${n[0] - 12} ${h[1] + 6} L${n[0] - 58} ${h[1] + 4}Z M${n[0] + 60} ${n[1] + 2} L${n[0] + 16} ${n[1]} L${n[0] + 12} ${h[1] + 6} L${n[0] + 58} ${h[1] + 4}Z" fill="#ff8a1f"/><path d="M${n[0] - 58} ${(n[1] + h[1]) / 2} H${n[0] - 14} M${n[0] + 14} ${(n[1] + h[1]) / 2} H${n[0] + 58}" stroke="#ffe98a" stroke-width="13"/>` },
+    prop: p => S(p[0], p[1], 1, `<rect x="-20" y="-30" width="60" height="40" rx="8" fill="#e23b4e" stroke="${K}" stroke-width="6"/>`),
+  },
   firefighter: {
     voice: ['am_onyx', 1.0, 'en-us', 1.0, 1.0],
     style: { shirt: '#d9442f', hair: 'spikes', stache: 1,

@@ -113,8 +113,8 @@ function stage(E) {
     if (st.tilt) { const p = st.pivot || [o.x, o.y]; d.svg = `<g transform="rotate(${st.tilt} ${p[0]} ${p[1]})">${d.svg}</g>`; }
     // clipY (Dec 25): nothing of him is drawn under that height of the world (somebody coming out of snow, water, a hole)
     if (st.clipY) d.svg = `<clipPath id="cy_${who}"><rect x="-3000" y="-3000" width="7000" height="${3000 + st.clipY}"/></clipPath><g clip-path="url(#cy_${who})">${d.svg}</g>`;
-    // ghost (Dec 25): a see-through copy in one colour (an echo, a memory)
-    if (st.ghost) d.svg = `<g opacity="${st.ghostO ?? 0.8}" filter="url(#ghost_${st.ghost})">${d.svg}</g>`;
+    // ghost (Dec 25): a see-through copy in one colour (an echo, a memory); the episode defines the filter `ghost_<name>` in E.defs
+    const g = st.ghost ?? HOME[who]?.ghost; if (g) d.svg = `<g opacity="${st.ghostO ?? 0.9}" filter="url(#ghost_${g})">${d.svg}</g>`;
     return d;
   }
   const X = { SH, VO, LINES, TOTAL, GROUND, talkOf, actor };
