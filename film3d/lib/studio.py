@@ -83,6 +83,7 @@ def aim(B, cam, f, loc, tgt, lens, fstop, focus=None, shake=0.0, fps=24):
 
 def wanted(frames, shots=None, fps=24):
     """The frames this run has to make."""
+    assert isinstance(frames, int), "frames is how many there are, not a range"
     fr = []
     for part in opt("--frames", f"1-{frames}").split(","):
         if ".t" in part:  # shot.seconds, e.g. 4.t1.5

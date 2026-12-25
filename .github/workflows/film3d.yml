@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 18  # the account has 20 machines: two are left free for the uploads and the tests
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     steps:
@@ -27,11 +28,15 @@ jobs:
           path: ~/.cache/ytap-assets
           key: film3d-assets-v1
       - name: Render this shard's frames
+        shell: bash  # with pipefail: a film that crashes is a red job, not an empty green one
         run: |
           FILM=$(jq -r .film film3d/render.json); SCALE=$(jq -r .scale film3d/render.json); SAMPLES=$(jq -r .samples film3d/render.json)
           FRAMES=$(jq -r '.frames // empty' film3d/render.json)  # only some frames, e.g. "1-220,277-353"
-          "$BLENDER_BINARY" -b --python-exit-code 3 --python "film3d/$FILM/render.py" -- frames --shard ${{ matrix.shard }}/20 --scale "$SCALE" --samples "$SAMPLES" ${FRAMES:+--frames "$FRAMES"} | grep -E "^frame|^ready|rror|File"
-          ls frames | wc -l
+          for ACT in $(jq -r '.acts // "all"' film3d/render.json | tr ',' ' '); do  # a long film: "acts": "0,1" -> frames/a0, frames/a1
+            OUT=frames; WHICH=(); [ "$ACT" = all ] || { OUT="frames/a$ACT"; WHICH=(--act "$ACT"); }
+            "$BLENDER_BINARY" -b --python-exit-code 3 --python "film3d/$FILM/render.py" -- "$OUT" "${WHICH[@]}" --shard ${{ matrix.shard }}/20 --scale "$SCALE" --samples "$SAMPLES" ${FRAMES:+--frames "$FRAMES"} | grep -E "^frame|^ready|rror|File"
+            ls "$OUT" | wc -l
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

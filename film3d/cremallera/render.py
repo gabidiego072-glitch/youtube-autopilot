@@ -300,4 +300,4 @@ def before(f):
 
 
 print("ready", round(time.time() - T0, 1), "frames", N.FRAMES, flush=True)
-ST.render(range(1, N.FRAMES + 1), firsts=(1,), fps=N.FPS, before=before)
+ST.render(N.FRAMES, firsts=(1,), fps=N.FPS, before=before)
