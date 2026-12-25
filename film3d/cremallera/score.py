@@ -87,11 +87,11 @@ def depth(u):
     return float(keys(u, [(-9, 2.7), (-1.25, 2.7), (-0.42, 1.25), (0.25, 0.0)]))
 
 
-def cloth(k, d, z, h, u, frame=False):
+def cloth(k, d, z, h, u, frame=False, side=None):
     """From the flat picture (d: from the zip, z: height, h: above the cloth) to space."""
     c = openness(k, z, u)
-    a = np.abs(d)
-    sg = np.where(d < 0, -1.0, 1.0)
+    sg = np.where(d < 0, -1.0, 1.0) if side is None else side
+    a = d * sg
     r = 0.50 + 0.035 * np.minimum(c, 8)
     s = np.maximum(0, c - a)
     th = np.minimum(s / r, math.pi)
@@ -110,7 +110,7 @@ def cloth(k, d, z, h, u, frame=False):
 
 def teeth(k):
     """Heights of the teeth of each side."""
-    n = int(24 / PITCH)
+    n = int(28 / PITCH)
     z = (np.arange(n) - n / 2) * PITCH
     return {1: z, -1: z + PITCH / 2}
 

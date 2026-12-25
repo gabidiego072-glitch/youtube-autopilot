@@ -20,7 +20,7 @@ from render_engines.core import assets  # noqa: E402
 V, ss, FAR = K.V, N.ss, K.V((0, 0, -80))
 T0 = time.time()
 ST.reset()
-cam = ST.camera(exposure=0.32, bloom=0.16, bounces=6, blur=0.45, clip=0.5)
+cam = ST.camera(exposure=0.48, bloom=0.16, bounces=6, blur=0.45, clip=0.5)
 cam.data.clip_end = 200
 S = bpy.context.scene
 
@@ -72,6 +72,10 @@ def coloured(name, rough, metal=0.0, coat=0.0, sheen=0.0, glow=0.0, fuzz=0.0, li
         L(ge.outputs["Backfacing"], br.inputs["Factor"])
         br.inputs["A"].default_value, br.inputs["B"].default_value = rough, 0.32
         L(br.outputs["Result"], b.inputs["Roughness"])
+    hs = new("ShaderNodeHueSaturation")
+    hs.inputs["Saturation"].default_value, hs.inputs["Value"].default_value = 1.22, 1.0
+    L(col, hs.inputs["Color"])
+    col = hs.outputs[0]
     L(col, b.inputs["Base Color"])
     if glow:
         L(col, b.inputs["Emission Color"])
@@ -80,7 +84,7 @@ def coloured(name, rough, metal=0.0, coat=0.0, sheen=0.0, glow=0.0, fuzz=0.0, li
     return m
 
 
-LINING = (("#e3a92f", "#fff1c2"), ("#ff6f9f", "#ffe3ec"), ("#ffce3a", "#ffffff"), ("#b8432c", "#ffd9a0"))
+LINING = (("#e39a10", "#fff1c2"), ("#ff5f94", "#ffe3ec"), ("#ffb800", "#ffffff"), ("#b8432c", "#ffd9a0"))
 felt = coloured("feltC", 0.92, sheen=0.55, fuzz=1.0)
 satin = coloured("satinC", 0.38, coat=0.25, sheen=0.2)
 metal = coloured("metalC", 0.20, metal=0.85, coat=0.4)
@@ -215,7 +219,7 @@ B = K.Bake()
 for f in range(1, N.FRAMES + 2):
     t = (f - 1) / N.FPS
     w = 2 * math.pi * t / N.LOOP
-    ST.aim(B, cam, f, (0.55 * math.sin(w), -23.0, 0.35 * math.sin(2 * w)), (0, 0, 0), 43, 5.0, focus=V((0, -0.1, 0)), shake=0.0, fps=N.FPS)
+    ST.aim(B, cam, f, (0.55 * math.sin(w), -23.0, 0.35 * math.sin(2 * w)), (0, 0, 0), 48, 5.0, focus=V((0, -0.1, 0)), shake=0.0, fps=N.FPS)
 B.write()
 
 

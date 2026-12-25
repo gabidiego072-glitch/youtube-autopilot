@@ -47,8 +47,11 @@ def night():
                 q.thread((x - e[0], z - e[1]), (x + e[0], z + e[1]), 0.045, "#fff6d8", r=0.022)
     # the moon
     q.piece(C.disc(1.15), (3.25, 6.9), 0.02, 0.10, "#fff1c4", 0.10, stitch="#e0b95c")
-    for x, z, r in ((2.95, 7.25, 0.24), (3.65, 6.75, 0.17), (3.15, 6.35, 0.13)):
-        q.piece(C.disc(r), (x, z), 0.17, 0.03, "#f3dc9c", 0.02)
+    a = np.linspace(-2.5, -0.64, 9)
+    q.sew(np.stack([3.25 + 0.34 * np.cos(a), 6.78 + 0.32 * np.sin(a)], 1), 0.26, "#8a6a2c", closed=False, sr=0.034, sl=0.14, sg=0.015)
+    for k in (-1, 1):  # it sleeps
+        q.sew(np.stack([3.25 + k * 0.46 + 0.19 * np.cos(a), 7.12 + 0.17 * np.sin(a)], 1), 0.26, "#8a6a2c", closed=False, sr=0.034, sl=0.12, sg=0.01)
+        q.piece(C.disc(0.17, 0.11), (3.25 + k * 0.70, 6.72), 0.20, 0.02, "#ffb9a0")
     # behind: a hill with firs and houses
     q.piece(C.ground(f1), h=0.02, th=0.10, col="#b9c9f2", puff=0.06, stitch="#ffffff", sl=0.22, sg=0.16)
     for x, s in ((-6.1, 1.25), (-2.95, 1.15), (-1.35, 0.85), (1.45, 1.05), (4.85, 1.2), (5.9, 0.95)):
@@ -200,9 +203,11 @@ def spring():
     q.piece(C.ground(f2), h=0.26, th=0.16, col="#5fbf63", puff=0.12, stitch="#d6f7c8", sl=0.24, sg=0.18)
     # a rabbit behind the front hill
     x, z = -3.15, f2(-3.15) - 0.6
-    g = q.group((x, z), lambda u: (0, -1.9 + 1.95 * float(N.pop((u + 0.35) / 0.8)) + 0.10 * abs(math.sin(7.0 * u)) * float(ss(u, 0.2, 0.5)), 0.04 * math.sin(3.5 * u)))
+    up = lambda u: -1.9 + 1.95 * float(N.pop((u + 0.35) / 0.8)) + 0.10 * abs(math.sin(7.0 * u)) * float(ss(u, 0.2, 0.5))  # noqa: E731
+    low = lambda u: -0.42 * float(1 - ss(u, -0.35, 0.0))  # noqa: E731
+    g = q.group((x, z), lambda u: (0, up(u), 0.04 * math.sin(3.5 * u), 1, 1, low(u)))
     for k in (-1, 1):
-        g2 = q.group((x + k * 0.42, z + 2.05), lambda u, k=k: (0, -1.9 + 1.95 * float(N.pop((u + 0.35) / 0.8)) + 0.10 * abs(math.sin(7.0 * u)) * float(ss(u, 0.2, 0.5)), 0.04 * math.sin(3.5 * u) + k * 0.10 * math.sin(7 * u)))
+        g2 = q.group((x + k * 0.42, z + 2.05), lambda u, k=k: (0, up(u), 0.04 * math.sin(3.5 * u) + k * 0.10 * math.sin(7 * u), 1, 1, low(u)))
         q.piece(C.leaf(1.75, 0.34), (x + k * 0.36, z + 1.75), 0.18, 0.05, "#fff4ea", 0.05, g=g2, stitch="#d9b59c", rot=-k * 0.12)
         q.piece(C.leaf(1.25, 0.18), (x + k * 0.38, z + 1.95), 0.27, 0.03, "#ffb3c4", 0.02, g=g2, rot=-k * 0.12)
     q.piece(C.disc(1.10, 0.95), (x, z + 1.15), 0.20, 0.16, "#fff4ea", 0.12, g=g, stitch="#d9b59c")
@@ -241,7 +246,7 @@ def summer():
         q.piece(C.disc(0.22, 0.14), (sun[0] + k * 0.78, sun[1] - 0.18), 0.32, 0.02, "#ff9f6b")
     a = np.linspace(-2.6, -0.54, 9)
     q.sew(np.stack([sun[0] + 0.42 * np.cos(a), sun[1] + 0.05 + 0.42 * np.sin(a)], 1), 0.36, "#5a3413", closed=False, sr=0.036, sl=0.16, sg=0.02)
-    for x, z, s, sp in ((3.3, 7.9, 0.95, -0.25), (4.2, 4.6, 0.7, -0.16)):
+    for x, z, s, sp in ((4.15, 7.9, 0.95, -0.12), (4.4, 4.6, 0.7, -0.16)):
         g = q.group((x, z), lambda u, sp=sp: (sp * u, 0, 0))
         q.piece(C.union(np.array([(0, 0.15, 0.85), (-0.95, -0.05, 0.62), (0.95, 0.0, 0.66), (0.42, 0.45, 0.62)]) * s, -0.42 * s), (x, z), 0.10, 0.15, "#ffffff", 0.12, g=g, stitch="#a9dcee")
     # the sea: four strips that move like waves
@@ -270,9 +275,9 @@ def summer():
     # a whale jumps on the right
     def leap(u):
         w = float(np.clip((u + 0.55) / 1.75, 0, 1))
-        return (1.5 * w - 0.75, -3.6 + 7.4 * w * (1 - w) * 2 * 1.02, 0.75 - 1.45 * w)
+        return (1.5 * w - 0.75, -3.6 + 7.4 * w * (1 - w) * 2 * 1.02, 0.75 - 1.45 * w, 1, 1, -0.5 * (1 - float(ss(w, 0.02, 0.14) * (1 - ss(w, 0.88, 0.98)))))
 
-    wx, wz = 3.1, -1.6
+    wx, wz = 2.75, -1.6
     g = q.group((wx, wz), leap)
     q.piece(C.soft([(-1.75, 0.15), (-1.45, -0.62), (-0.40, -0.98), (0.75, -0.75), (1.55, -0.10), (2.05, 0.30), (1.95, 0.52), (1.30, 0.45), (0.30, 0.78), (-0.95, 0.95)], 8), (wx, wz), 0.42, 0.18, "#34589e", 0.16, g=g, stitch="#a9c4f5")
     q.piece(C.soft([(-1.62, -0.10), (-1.30, -0.62), (-0.40, -0.90), (0.62, -0.68), (0.30, -0.42), (-0.70, -0.38)], 8), (wx, wz), 0.68, 0.05, "#eaf3ff", 0.04, g=g, stitch="#a9c4f5", sl=0.11, sg=0.10, sr=0.018)

@@ -334,8 +334,8 @@ class Picture:
     # -------------------------------------------------------------- all together
     def cloth(self, top, bottom, quilt=0.05, cell=1.15, tape="#333333"):
         """The big cloth, quilted in diamonds, with the strip of the zip."""
-        d1 = np.concatenate([[0.004, 0.05, 0.12, 0.20, 0.30, 0.40, N.TAPE, N.TAPE + 0.02], np.arange(N.TAPE + 0.09, 7.6, 0.085)])
-        z = np.arange(-12.2, 12.21, 0.085)
+        d1 = np.concatenate([[0.004, 0.05, 0.12, 0.20, 0.30, 0.40, N.TAPE, N.TAPE + 0.02], np.arange(N.TAPE + 0.09, 9.2, 0.085)])
+        z = np.arange(-13.6, 13.61, 0.085)
         self.grids = []
         t, b, tp = lin(top), lin(bottom), lin(tape)
         for side in (-1, 1):
@@ -343,7 +343,7 @@ class Picture:
             X = D + N.line(self.k, Z)
             q = np.abs(np.sin(math.pi * (X + Z) / cell / 1.414) * np.sin(math.pi * (X - Z) / cell / 1.414)) ** 0.42
             on = np.abs(D) > N.TAPE + 0.01
-            H = np.where(on, 0.0 + quilt * 2.2 * q - 0.05, 0.035 - 0.05 * (np.abs(D) > N.TAPE - 0.01))
+            H = np.where(on, quilt * 2.2 * q - 0.13, 0.035 - 0.05 * (np.abs(D) > N.TAPE - 0.01))
             w = np.clip((Z + 9) / 18, 0, 1)[..., None]
             C = np.where(on[..., None], (b * (1 - w) + t * w) * (0.80 + 0.20 * q[..., None]), tp * (0.86 + 0.14 * np.sign(np.sin(Z * 2 * math.pi / 0.17 + np.abs(D) * 26)))[..., None])
             ny, nx = D.shape
@@ -360,6 +360,8 @@ class Picture:
         self.moving = np.nonzero(self.G > 0)[0]
         self.popping = np.nonzero(self.A > -50)[0]
         self.side = np.where(self.P[:, 0] - N.line(self.k, self.P[:, 1]) < 0, -1.0, 1.0)
+        n = np.maximum(1, np.bincount(self.G, minlength=len(self.groups)))
+        self.mid = np.stack([np.bincount(self.G, self.P[:, i], len(self.groups)) / n for i in (0, 1)], 1)
 
     def at(self, u):
         """Where every point is at the time u, in space."""
@@ -382,5 +384,10 @@ class Picture:
             P[i, 0] = pv[:, 0] + m[:, 0] + x * c - z * s
             P[i, 1] = pv[:, 1] + m[:, 1] + x * s + z * c
             P[i, 2] += m[:, 5]
+            # what moves is wholly on one side of the zip
+            pv, w = np.array(self.pivot), self.mid - np.array(self.pivot)
+            x = pv[:, 0] + q[:, 0] + w[:, 0] * q[:, 3] * np.cos(q[:, 2]) - w[:, 1] * q[:, 4] * np.sin(q[:, 2])
+            z = pv[:, 1] + q[:, 1] + w[:, 0] * q[:, 3] * np.sin(q[:, 2]) + w[:, 1] * q[:, 4] * np.cos(q[:, 2])
+            self.side[i] = np.where(x < N.line(self.k, z), -1.0, 1.0)[g]
         d = P[:, 0] - N.line(self.k, P[:, 1])
-        return N.cloth(self.k, d, P[:, 1], P[:, 2], u)
+        return N.cloth(self.k, d, P[:, 1], P[:, 2], u, side=self.side)
