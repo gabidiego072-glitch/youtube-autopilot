@@ -334,7 +334,7 @@ class Picture:
     # -------------------------------------------------------------- all together
     def cloth(self, top, bottom, quilt=0.05, cell=1.15, tape="#333333"):
         """The big cloth, quilted in diamonds, with the strip of the zip."""
-        d1 = np.concatenate([[0, 0.05, 0.12, 0.20, 0.30, 0.40, N.TAPE, N.TAPE + 0.02], np.arange(N.TAPE + 0.09, 7.6, 0.085)])
+        d1 = np.concatenate([[0.004, 0.05, 0.12, 0.20, 0.30, 0.40, N.TAPE, N.TAPE + 0.02], np.arange(N.TAPE + 0.09, 7.6, 0.085)])
         z = np.arange(-12.2, 12.21, 0.085)
         self.grids = []
         t, b, tp = lin(top), lin(bottom), lin(tape)

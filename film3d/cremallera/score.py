@@ -16,9 +16,9 @@ ZST, ZEND = 6.9, 11.2
 DIR = (-1, 1, -1, 1)  # down, up, down, up
 GRAB = 0.88
 TAPE = 0.46  # half the width of the strip of the zip
-PITCH = 0.30  # from a tooth to the next one on the same side
+PITCH = 0.42  # from a tooth to the next one on the same side
 RIB = 1.05  # the ribbon between the zip and the beak
-LIFT = 0.42
+PERCH = ((2.85, 1.2), (-2.75, 1.0), (2.5, 2.9), (-2.8, 3.3))  # from where it has a look at each picture
 
 
 def ss(x, a, b):
@@ -139,8 +139,8 @@ def bird(t):
     side = -1.0 if k % 2 else 1.0
     if u < GRAB:
         # it comes in, has a look around, and goes for the ribbon
-        a = np.array([sp[0] + side * 6.8, -2.2, -dr * 4.0])
-        b = np.array([side * 2.75, -2.0, -dr * 3.4])
+        a = np.array([side * 7.6, -2.2, PERCH[k][1] - dr * 3.0])
+        b = np.array([PERCH[k][0], -2.0, PERCH[k][1]])
         q = float(ss(u, -0.60, 0.22))
         p = a * (1 - q) + b * q + np.array([0, 0, 1.1 * math.sin(math.pi * q)])
         w = float(ss(u, 0.42, GRAB))
