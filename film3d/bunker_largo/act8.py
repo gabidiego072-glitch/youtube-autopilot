@@ -29,7 +29,7 @@ def tremble(t, d, say):  # the best bite of the day
     tn = rel(ya, 12, 0.10, 0.34, 0.60)
     hand(you, "L", tn + rel(FAR * 0, 12, 0.09, -0.03, 0.05), (0.8, 0.2, -0.5), (-0.4, 1, 0.1), grip="relax")
     tip = mix(tn + V((0, 0, 0.20)), rel(ya, 12, 0.0, 0.34, 0.80), up) + V((0.006 * math.sin(t * 57) * w, 0, 0.006 * math.sin(t * 66) * w))
-    dr = rel(FAR * 0, 12, 0.75, 0.25, mix(-0.75, 0.10, up)).normalized()
+    dr = rel(FAR * 0, 12, 0.62, mix(0.25, -0.30, up), mix(-0.75, 0.55, up)).normalized()
     bs = tip - dr * 0.19
     hand(you, "R", bs - V((0, 0, 0.02)), (-1, 0.2, -0.4), (0.5, 0.8, 0.3), grip="grip")
     bt = tip + V((0, 0, 0.012)) if fall <= 0 else V((tip.x + 0.05 * fall, tip.y - 0.05 * fall, mix(tip.z, 0.02, fall**2)))
@@ -49,7 +49,7 @@ def fall(t, d, say):  # not like the others
     ya, sa = V((-0.62, 0.72, 0)), mix(V((0.55, 2.02, 0)), SP + V((0, 0.1, 0)), ss(t, 0.5, 1.5))
     push = ss(t, 0.95, 1.25)
     if t < hit:
-        yp = mix(V((0.18, 1.05, 0)), V((-0.72, 0.15, 0)), ss(t, 1.15, 1.75))
+        yp = mix(V((-0.10, 1.10, 0)), V((-0.95, 0.35, 0)), ss(t, 1.15, 1.75))
         you = man(yp, mix(160, 118, push), t, [(0, "eek"), (1.2, "wow")], 1, head=(-14 * (1 - push), 0, 0), roll=-16 * push, look=(0, 0.6 * (1 - push)))
         for s, k in SIDES:
             hand(you, s, rel(yp, you["yaw"], k * 0.42, 0.10, 1.25 + 0.14 * k * push), (k, 0.2, -0.3), (k * 0.4, 0, 1), grip="open")
@@ -57,16 +57,16 @@ def fall(t, d, say):  # not like the others
         for s, k in SIDES:
             hand(sg, s, mix(rel(sa, sg["yaw"], k * 0.32, 0.12, 1.40), rel(sa, sg["yaw"], k * 0.18 - 0.1, 0.50, 1.20), push), (k, 0.2, -0.3), (0, 0.6, 0.8), grip="open")
     else:
-        you = man(V((-0.72, 0.15, 0)), 118, t, "wow", 1, base=sit(V((-0.72, 0.15, 0)), 118))
+        you = man(V((-0.95, 0.35, 0)), 118, t, "wow", 1, base=sit(V((-0.95, 0.35, 0)), 118))
         sg = None
     w = 1 - ss(t, hit + 0.8, d)
     sk = rumble(t, -1, d, 0.030) + shake(t, hit, 0.12) + shake(t, 1.1, 0.05)
-    c = mix(V((-0.45, -1.85, 1.10)), V((-0.40, -1.65, 1.12)), ss(t, 0, d)) + sk
+    c = mix(V((0.62, -2.05, 1.16)), V((0.52, -1.80, 1.16)), ss(t, 0, d)) + sk
     dusty = ss(t, hit - 0.05, hit + 0.55)
     bmz = mix(2.9, BM.z, drop**2)
     fl = (0.35 + 0.65 * (math.sin(t * 47) * math.sin(t * 31) > -0.2)) if t < hit else 0.0
-    return dict(D75, cam=(c, V((0.05, 1.4, 1.12)) + sk * 0.5, 23, 3.6, V((0.1, 1.2, 1.2))), you=you, sarge=sg, flick=fl, swing=22 * math.sin(t * 7), beam=(V((BM.x, BM.y, bmz)), (0.0, mix(0.25, BR[1], drop), BR[2])) if t > hit - 0.34 else None, rubble=RUB if t > hit + 0.1 else None, debris=t - 0.55, grit=(0.1, 0.1, 1.4),
-                dust=(V((0.2, 1.2, 0.9)), mix(0.3, 1.9, dusty), 1.5 * dusty) if t > hit - 0.05 else None, L=dict(IN, char=5 * (t < hit), cold=1.0 + 0.9 * w), beets=3)  # fmt: skip
+    return dict(D75, cam=(c, V((0.0, 1.4, 1.12)) + sk * 0.5, 23, 3.6, V((0.1, 1.2, 1.2))), you=you, sarge=sg, flick=fl, swing=22 * math.sin(t * 7), beam=(V((BM.x, BM.y, bmz)), (0.0, mix(0.25, BR[1], drop), BR[2])) if t > hit - 0.34 else None, rubble=RUB if t > hit + 0.1 else None, debris=t - 0.55, grit=(0.1, 0.1, 1.4),
+                dust=(V((0.3, 1.5, 0.45)), mix(0.3, 1.15, dusty), 0.38 * dusty) if t > hit - 0.05 else None, free=(V((-0.5, -0.7, 1.4)), 16 * (t > hit)), L=dict(IN, char=5 * (t < hit), cold=1.0 + 0.9 * w), beets=3)  # fmt: skip
 
 
 def trapped(t, mood, seed=2, head=(0, 0, 0), look=None, push=0.0, talkat=()):
@@ -80,20 +80,20 @@ def trapped(t, mood, seed=2, head=(0, 0, 0), look=None, push=0.0, talkat=()):
 
 def dark(t, d, say):  # the door is buried, and so are his legs
     on = ss(t, 0.62, 0.72) * (1 if t > 0.85 or t < 0.75 else 0.2)
-    ln = mix(V((-0.42, -0.10, 0.95)), LANT + V((0, 0, 0.0)), ss(t, 3.0, 3.5))
-    p = mix(V((-0.75, -0.42, 0)), V((-0.42, 0.10, 0)), ss(t, 1.6, 2.8))
+    ln = mix(mix(V((-0.78, 0.02, 0.92)), V((-0.42, 0.40, 0.80)), ss(t, 1.6, 2.8)), LANT, ss(t, 3.0, 3.5))
+    p = mix(V((-1.18, -0.30, 0)), V((-0.82, 0.12, 0)), ss(t, 1.6, 2.8))
     dn = ss(t, 2.7, 3.4)
-    you = squat(p, 168, 0.06 + 0.36 * dn, 6 + 16 * dn)
+    you = squat(p, 146, 0.06 + 0.36 * dn, 6 + 16 * dn)
     you.update(face(t, [(0, "eek"), (3.2, "worry")], 1), head=(4 * dn, 10, 0))
     if t < 3.4:
-        hand(you, "L", ln + V((0, 0, 0.29)), (-0.7, -0.2, -0.4), grip="grip")
+        hand(you, "R", ln + V((0, 0, 0.29)), (-0.7, -0.2, -0.4), grip="grip")
     else:
-        hand(you, "L", rel(p, 168, 0.28, 0.36, 0.62), grip="open")
-    hand(you, "R", rel(p, 168, -0.27, 0.30, 0.62 + 0.2 * (1 - dn)), grip="open")
+        hand(you, "R", rel(p, 146, -0.24, 0.40, 0.62), grip="open")
+    hand(you, "L", rel(p, 146, 0.27, 0.24, 0.66 + 0.2 * (1 - dn)), grip="open")
     sg = trapped(t, [(0, "tired"), (3.0, "worry"), (4.6, "smile")], head=(8, -12, 0), look=(-0.4, 0.2), push=ss(t, 3.6, 3.9) * (1 - ss(t, 4.5, 4.7)))
-    c = mix(V((-1.25, -1.75, 1.35)), V((-0.55, -0.92, 1.10)), ss(t, 0.8, 4.2))
+    c = mix(V((-0.20, -2.15, 1.35)), V((0.12, -1.10, 1.08)), ss(t, 0.8, 4.2))
     g = mix(V((0.42, 2.4, 1.15)), V((0.30, 1.5, 0.72)), ss(t, 1.7, 3.6))
-    return dict(FALLEN, cam=(c, g, 24, 3.2, mix(V((0.5, 2.2, 1.0)), SP + V((0, 0, 0.9)), ss(t, 1.8, 3.4))), you=you if t < 3.3 or True else None, sarge=sg, beam=(BM, BR), lant=(ln, 0) if on > 0.05 else None, lantw=1.9 * on, dust=(V((0.3, 1.6, 0.8)), 1.7, 0.9 * (1 - ss(t, 0.0, 2.2))) if t < 2.1 else None, L=dict(DK, char=1.5, charR=7))
+    return dict(FALLEN, cam=(c, g, 24, 3.2, mix(V((0.5, 2.2, 1.0)), SP + V((0, 0, 0.9)), ss(t, 1.8, 3.4))), you=you if t < 3.3 or True else None, sarge=sg, beam=(BM, BR), lant=(ln, 0) if on > 0.05 else None, lantw=1.9 * on, dust=(V((0.3, 1.8, 0.5)), 1.15, 0.5 * (1 - ss(t, 0.0, 1.5))) if t < 1.45 else None, free=(V((-0.15, -0.25, 1.15)), 11), L=dict(DK, char=5, charR=7))
 
 
 def heave(t, at, n=0.75):
@@ -112,32 +112,31 @@ def push(t, d, say):  # it does not move
     for s, k in SIDES:
         hand(you, s, V((-0.26 + 0.17 * -k + tr, BM.y - 0.02, BM.z - 0.12 + tr)), (k, 0.3, -0.4), (0, 1, 0.5), (0, 0, 1), grip="open")
     sg = trapped(t, [(0, "push"), (1.3, "worry"), (1.75, "push"), (2.7, "tired")], head=(-6, 14 * (1 - h), 0), push=h)
-    c = mix(V((0.30, -1.12, 0.86)), V((0.22, -0.92, 0.84)), ss(t, 0, d)) + V((tr, 0, tr))
-    return dict(FALLEN, cam=(c, V((0.05, 1.0, 0.78)), 24, 3.2, V((0.1, 0.8, 0.85))), you=you, sarge=sg, beam=(BM + V((0, 0, tr)), BR), lant=(V((-0.80, -0.05, 0)), 0.3), lantw=1.8, grit=(0.5, 0.2, 1.0) if t > 0.5 else None, L=dict(DK, char=3, charR=6))
+    c = mix(V((0.36, -1.72, 1.06)), V((0.28, -1.48, 1.02)), ss(t, 0, d)) + V((tr, 0, tr))
+    return dict(FALLEN, cam=(c, V((0.02, 1.0, 0.86)), 25, 3.2, V((0.1, 0.8, 0.85))), you=you, sarge=sg, beam=(BM + V((0, 0, tr)), BR), lant=(V((-0.80, -0.05, 0)), 0.3), lantw=1.8, grit=(0.5, 0.2, 1.0) if t > 0.5 else None, free=(V((0.45, -0.5, 1.15)), 11), L=dict(DK, char=7, charR=8))
 
 
 SOS = [2.35, 2.52, 2.69, 3.00, 3.30, 3.60, 3.95, 4.12, 4.29]
 
 
 def sos(t, d, say):  # three short, three long, three short
-    from film3d.bunker_largo.act4 import tapper
+    from film3d.bunker_largo.act4 import RCAM, riser
 
     k = ss(t, 0.1, 1.15)
-    p = mix(V((-0.10, -1.5, 0)), V((-0.42, -2.66, 0)), k)
-    yaw = 6
-    you = man(p, yaw, t, [(0, "worry"), (1.6, "firm")], 1, head=(0, -20 * ss(t, 1.2, 1.5), 0), look=(-0.3, 0))
-    if t < 1.2:
-        stroll(you, p, yaw, 1.2 * k, 0.36, 0.12, 0.3)
-        you["lean"] = 10
-    at = V((-0.95, RM.WA + 0.52, 1.25))
-    sp = tapper(you, "R", at, SOS, t, (0.80, 0.40, 0.30))
-    hand(you, "L", rel(p, yaw, 0.26, 0.12, 0.86), grip="relax")
-    if t < 1.2:
-        h = rel(p, yaw, -0.24, 0.24, 1.0)
-        hand(you, "R", h, grip="grip")
-        sp = (h, aim(V((0.1, -0.3, 1))))
-    c = mix(V((1.05, -2.10, 1.55)), V((0.55, -2.86, 1.50)), ss(t, 0.5, 3.0))
-    return dict(FALLEN, cam=(c, mix(V((-0.35, -2.7, 1.38)), V((-0.72, -2.86, 1.36)), ss(t, 1.2, 3.0)), 25, 2.8, V((-0.55, -2.75, 1.4))), you=you, spoon=sp, blows=SOS, lant=(V((0.35, -2.55, 0)), 0.3), lantw=1.9, L=dict(DK, char=4, charR=5, keyW=16, coldW=100))
+    you, sp = riser(t, [(0, "worry"), (1.6, "firm")], SOS, look=(-0.35, -0.1))
+    if t < 1.35:
+        p = mix(V((-0.05, -0.9, 0)), V((-0.50, -2.12, 0)), k)
+        q = man(p, -14, t, [(0, "worry"), (1.6, "firm")], 1, lean=10 * (1 - k))
+        stroll(q, p, -14, 1.3 * k, 0.36, 0.12, 0.3)
+        w = ss(t, 1.0, 1.35)
+        h = mix(rel(p, -14, -0.24, 0.26, 1.05), you["hands"]["R"][0], w)
+        hand(q, "R", h, grip="grip")
+        hand(q, "L", rel(p, -14, 0.26, 0.12, 0.84), grip="relax")
+        sp = (h, aim(mix(V((0.1, -0.3, 1)), sp[1] @ V((0, 0, 1)), w)))
+        q["yaw"] = -14 + 6 * k
+        you = q
+    c = mix(RCAM[0] + V((0.35, 0.25, 0.05)), RCAM[1], ss(t, 0.3, 2.2))
+    return dict(FALLEN, cam=(c, mix(V((-0.35, -1.9, 1.42)), RCAM[2], ss(t, 0.6, 1.8)), 25, 2.8, mix(V((-0.2, -1.4, 1.5)), V((-0.62, -2.36, 1.55)), ss(t, 0.4, 1.3))), you=you, spoon=sp, blows=SOS, lant=(V((-0.05, -2.85, 0)), 0.3), lantw=1.9, free=(V((0.1, -1.6, 2.0)), 9), L=dict(DK, char=6, charR=7, keyW=34, coldW=130))
 
 
 def silence(t, d, say):  # nobody
@@ -155,14 +154,14 @@ def silence(t, d, say):  # nobody
     lap(you, 0.50, 0.32)
     k = ss(t, 2.55, d)
     c = mix(V((4.6, MIDY + 0.55, 1.05)), V((6.6, MIDY, 1.30)), k)
-    return dict(FALLEN, rubble=None, cam=(c, mix(V((-0.3, MIDY + 0.55, 0.85)), V((0, MIDY, 1.10)), k), 27, 5.0, ya + V((0, 0, 0.8))), cuts=(2.55,), hold=0.0, cut=True, you=you, lant=(V((-0.15, RM.WA + 1.35, 0)), 0.3), lantw=1.7, L=dict(DK, coldB=26, lampB=0.0, front=210, frontlow=22, stove=0.5), flickB=0.0)
+    return dict(FALLEN, rubble=None, cam=(c, mix(V((-0.3, MIDY + 0.55, 0.85)), V((0, MIDY, 1.10)), k), 27, 5.0, ya + V((0, 0, 0.8))), cuts=(2.55,), hold=0.0, cut=True, you=you, lant=(V((-0.15, RM.WA + 1.35, 0)), 0.3), lantw=1.7, L=dict(DK, coldB=26, lampB=0.0, front=300, frontlow=34, stove=0.5), flickB=0.0)
 
 
 HIT = (0.62, 1.95, 3.05)
 
 
 def crack(t, d, say):  # the wall shakes
-    ya = V((0.62, -2.30, 0))
+    ya = V((1.02, -2.20, 0))
     up = ss(t, 0.68, 0.95)
     you = man(ya, mix(150, 28, ss(t, 0.7, 1.2)), t, [(0, "sad"), (0.7, "wow"), (2.2, "eek")], 1, base=sit(ya, mix(150, 28, ss(t, 0.7, 1.2))), head=(14 * (1 - up), -20 * up, 0))
     you["lean"] = -8 * up
@@ -173,9 +172,9 @@ def crack(t, d, say):  # the wall shakes
     n = sum(t >= q for q in HIT)
     last = max([q for q in HIT if t >= q] or [-9])
     dst = math.exp(-(t - last) * 1.4)
-    c = mix(V((0.95, -0.72, 1.05)), V((0.55, -1.12, 1.12)), ss(t, 0.5, d)) + sk
-    return dict(FALLEN, cam=(c, mix(V((0.50, -2.6, 0.82)), HO + V((0.10, 0, 0.16)), ss(t, 0.7, 2.0)) + sk * 0.5, 25, 3.2, HO + V((0, 0, 0.2))), you=you, wall=1 if n >= 2 else 0, dust2=(HO + V((0, 0.14, 0.25)), 0.35 + 0.35 * (1 - dst), 0.9 * dst) if n else None, chunks=None, grit=(HIT[n - 1], 0.1, -2.9) if n else None, lant=(V((-0.45, -2.55, 0)), 0.3), lantw=1.9, breachw=0,
-                L=dict(DK, keyW=20, coldW=100, char=3, breach=14 if n >= 2 else 0))  # fmt: skip
+    c = mix(V((0.55, -0.35, 1.08)), V((0.28, -0.85, 1.14)), ss(t, 0.5, d)) + sk
+    return dict(FALLEN, cam=(c, mix(V((0.72, -2.4, 0.84)), HO + V((0.24, 0, 0.12)), ss(t, 0.7, 2.0)) + sk * 0.5, 25, 3.2, HO + V((0, 0, 0.2))), you=you, wall=1 if n >= 2 else 0, dust2=(HO + V((0, 0.14, 0.25)), 0.35 + 0.35 * (1 - dst), 0.9 * dst) if n else None, chunks=None, grit=(HIT[n - 1], 0.1, -2.9) if n else None, lant=(V((-0.45, -2.55, 0)), 0.3), lantw=1.9, breachw=0,
+                L=dict(DK, keyW=38, coldW=130, char=4, breach=40 if n >= 2 else 0))  # fmt: skip
 
 
 def s_break(t, d, say):  # one, another, ANOTHER
@@ -199,7 +198,7 @@ def s_break(t, d, say):  # one, another, ANOTHER
         hand(nl, "R", HO + V((0.60, -0.18, 0.22)), (0.9, 0.2, -0.3), grip="grip")
     c = mix(V((-0.42, -0.15, 1.18)), V((-0.02, -0.82, 1.24)), ss(t, H3, d)) + sk
     return dict(FALLEN, cam=(c, mix(HO + V((0.18, 0, 0.10)), HO + V((0.06, 0, 0.32)), ss(t, H3, d)) + sk * 0.4, 25, 3.2, mix(HO + V((0, 0, 0.2)), HO + V((0, -0.5, 0.5)), ss(t, 2.7, 3.4))), you=you, nilo=nl, wall=wl, chunks=t - H3 if t >= H3 else None, pick=pk if H1 - 0.05 < t < H3 + 0.3 and wl > 1 else None, dust2=(HO + V((0, 0.10, 0.10)), 0.55 if t < H3 else mix(0.5, 1.3, ss(t, H3, H3 + 0.8)), 1.2 * dst),
-                lant=(V((-0.65, -2.35, 0)), 0.3), lantw=1.8, flickB=1.0, L=dict(DK, keyW=18, coldW=80, char=4, breach=(16, 40, 150)[wl - 1], lampB=1.0, keyB=60, coldB=20, stove=1))  # fmt: skip
+                lant=(V((-0.65, -2.35, 0)), 0.3), lantw=1.8, flickB=1.0, L=dict(DK, keyW=32, coldW=110, char=5, breach=(45, 110, 170)[wl - 1], lampB=1.0, keyB=60, coldB=20, stove=1))  # fmt: skip
 
 
 def lift(t, d, say):  # one... two... and three!
@@ -232,8 +231,8 @@ def lift(t, d, say):  # one... two... and three!
     if out > 0:
         for s, k in SIDES:
             hand(sg, s, rel(r0, 4, k * 0.36, -0.20, 0.07), (k * 0.8, -0.3, 0.2), grip="open")
-    c = mix(V((0.34, -1.75, 0.98)), V((0.34, -1.42, 0.94)), ss(t, 0, d)) + V((tr, 0, tr)) + shake(t, U3, 0.02)
-    return dict(FALLEN, wall=3, cam=(c, V((0.34, 1.0, 0.86)), 23, 3.6, V((0.3, 0.6, 1.0))), you=you, nilo=nl, sarge=sg, beam=(bm, BR), lant=(V((-0.95, -0.35, 0)), 0.3), lantw=2.0, grit=(U3, 0.3, 1.2), mouse=dict(on="nilo", yaw=-170, hat=True, arms=(-2.5 * up, -2.5 * up)), flickB=1.0, L=dict(DK, key=0.12, char=6, charR=4, lampB=1.0))
+    c = mix(V((0.34, -2.35, 1.22)), V((0.34, -2.02, 1.18)), ss(t, 0, d)) + V((tr, 0, tr)) + shake(t, U3, 0.02)
+    return dict(FALLEN, wall=3, cam=(c, V((0.34, 1.0, 1.02)), 25, 3.6, V((0.3, 0.6, 1.0))), you=you, nilo=nl, sarge=sg, beam=(bm, BR), lant=(V((-0.95, -0.35, 0)), 0.3), lantw=2.0, grit=(U3, 0.3, 1.2), mouse=dict(on="nilo", yaw=-170, hat=True, arms=(-2.5 * up, -2.5 * up)), flickB=1.0, free=(V((0.33, 0.0, 2.2)), 20), L=dict(DK, key=0.35, char=9, charR=8, lampB=1.0))
 
 
 def eyes(t, d, say):  # the sergeant and the enemy
@@ -253,7 +252,7 @@ def eyes(t, d, say):  # the sergeant and the enemy
     you = man(V((0.10, 1.45, 0)), 0, t, [(0, "worry"), (5.0, "o"), (5.7, "joy")], 1, head=(0, 12 * math.sin(t * 1.3) * (t < 4.4), 0), look=(0.4 * math.sin(t * 1.3), 0))
     lap(you, 1.05, 0.26, 0.08)
     base = dict(FALLEN, you=you, nilo=nl, sarge=sg, beam=(V((1.25, 2.2, 0.35)), (0.2, 0.35, 1.2)), lant=(V((0.0, -0.45, 0)), 0.3), lantw=2.1, t1=(tn, -0.3) if t > 3.9 else None, cuts=(1.75, 3.05, 4.05), wall=3, flickB=1.0)
-    LL = dict(DK, key=0.16, char=6, charR=4)
+    LL = dict(DK, key=0.35, char=7, charR=5)
     if t < 1.75:
         c = mix(V((0.08, -2.05, 1.12)), V((0.08, -1.85, 1.30)), ss(t, 0, 1.75))
         return dict(base, cam=(c, V((0.08, 0.4, mix(1.05, 1.24, st))), 25, 3.6, V((0.1, 0.3, 1.3))), L=LL)
@@ -263,5 +262,5 @@ def eyes(t, d, say):  # the sergeant and the enemy
     if t < 4.05:
         c = rel(sa, -86, -0.18, 1.18 - 0.10 * (t - 3.05), 1.60)
         return dict(base, nilo=None, you=None, cam=(c, rel(sa, -86, 0, 0, 1.58), 33, 2.2, rel(sa, -86, 0, 0.16, 1.6)), L=LL)
-    c = mix(V((0.10, -1.75, 1.34)), V((0.10, -1.42, 1.36)), ss(t, 4.05, d))
-    return dict(base, cam=(c, V((0.10, 0.5, 1.30)), 26, 3.4, V((0.1, 0.3, 1.3))), L=LL)
+    c = mix(V((0.10, -2.05, 1.38)), V((0.10, -1.72, 1.40)), ss(t, 4.05, d))
+    return dict(base, cam=(c, V((0.10, 0.5, 1.36)), 26, 3.4, V((0.1, 0.3, 1.3))), L=LL)

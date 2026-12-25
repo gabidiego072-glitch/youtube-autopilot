@@ -24,9 +24,9 @@ def noanswer(t, d, say):  # three knocks and nobody
     K0 = (0.45, 0.85, 1.25)
     nl, sb = nilo_pipe(t, [(0, "smile"), (2.4, "worry"), (4.2, "sad")], K0, look=(0.1, 0))
     rs = ss(t, 1.9, 2.4) * (1 - ss(t, 3.4, 4.1))  # your hand goes to the pipe, and comes back
-    p0 = V((-0.42, RM.WA + 0.68, 0))
+    p0 = V((-0.42, RM.WA + 0.78, 0))
     you = man(p0, 26, t, [(0, "o"), (1.7, "sad")], 1, head=(4 + 10 * ss(t, 3.6, 4.2), 0, 0))
-    hand(you, "R", mix(rel(p0, 26, -0.26, 0.10, 0.84), V((-0.82, RM.WA + 0.42, 1.40)), rs), (-0.6, 0.3, -0.7), grip="open" if rs > 0.4 else "relax")
+    hand(you, "R", mix(rel(p0, 26, -0.26, 0.10, 0.84), V((-0.82, RM.WA + 0.52, 1.40)), rs), (-0.6, 0.3, -0.7), grip="open" if rs > 0.4 else "relax")
     hand(you, "L", rel(p0, 26, 0.26, 0.10, 0.84), grip="relax")
     off = ss(t, 4.7, 5.3)
     c = mix(V((4.3, MIDY, 1.50)), V((3.7, MIDY, 1.50)), ss(t, 0, d))

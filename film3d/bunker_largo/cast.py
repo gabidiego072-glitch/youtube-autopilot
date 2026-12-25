@@ -46,7 +46,7 @@ class Girl(P.Person):
         for k in (-1, 1):
             parts += [("caps", (k * 0.94 * R_, 0.0, 0.35 * R_), (k * 0.97 * R_, -0.08 * R_, -0.05 * R_), 0.12 * R_, 0.05 * R_)]
             tail = [V((k * a, 0.12, b)) * R_ for a, b in ((0.98, 0.34), (1.30, 0.42), (1.55, 0.16), (1.58, -0.24), (1.46, -0.62))]
-            for a, b, ra, rb in zip(tail, tail[1:], (0.13, 0.20, 0.23, 0.19), (0.20, 0.23, 0.19, 0.05), strict=True):
+            for a, b, ra, rb in zip(tail[:-1], tail[1:], (0.13, 0.20, 0.23, 0.19), (0.20, 0.23, 0.19, 0.05), strict=True):
                 parts.append(("caps", a, b, ra * R_, rb * R_))
         self._hairmesh(parts, R_, lambda v: v.y < -0.42 * R_ and v.z < 0.42 * R_ and abs(v.x) < 0.9 * R_)
         bow = K.mat("bowm", "#e8302e", 0.6, sheen=0.4)

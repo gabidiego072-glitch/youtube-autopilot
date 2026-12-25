@@ -215,9 +215,9 @@ def helmet(t, d, say):  # two taps
         you = man(p, 62, t, "worry", 1, look=(0.2, 0))
         rest(you)
         c = mix(SNOW + V((1.1, -5.2, 1.25)), SNOW + V((1.1, -4.4, 1.22)), ss(t, 0, 1.55))
-        return dict(F0, cam=(c, SNOW + V((1.02, -0.4, 1.02)), 23, 5.0, SNOW + V((1.0, -0.6, 1.2))), cuts=(1.55,), you=you, nilo=nl, lidA=100, lidB=95, moundA=0, search=SNOW + V((-9, -13, 0)), L=dict(F0["L"], char=4))
+        return dict(F0, cam=(c, SNOW + V((1.30, -0.4, 1.02)), 21, 5.0, SNOW + V((1.0, -0.6, 1.2))), cuts=(1.55,), you=you, nilo=nl, lidA=100, lidB=95, moundA=0, search=SNOW + V((-9, -13, 0)), L=dict(F0["L"], char=4))
     c = mix(q * 0 + HB + V((-1.45, -2.45, 1.42)), HB + V((-1.18, -2.10, 1.46)), ss(t, 1.55, 3.4))
-    return dict(F0, cam=(c, HB + V((-0.36, -0.7, 1.47)), 26, 2.6, HB + V((-0.4, -0.95, 1.5))), cuts=(1.55,), nilo=nl, lidA=100, lidB=mix(95, 0, ss(t, 5.35, 5.6)), moundA=0, search=SNOW + V((-9 + t, -13, 0)), L=dict(F0["L"], char=6))
+    return dict(F0, cam=(c, HB + V((-0.36, -0.7, 1.52)), 25, 2.6, HB + V((-0.4, -0.95, 1.5))), cuts=(1.55,), nilo=nl, lidA=100, lidB=mix(95, 0, ss(t, 5.35, 5.6)), moundA=0, search=SNOW + V((-9 + t, -13, 0)), L=dict(F0["L"], char=6))
 
 
 def itshim(t, d, say):  # and you understand

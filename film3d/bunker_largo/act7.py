@@ -13,7 +13,7 @@ def play(n, r0, yaw, t, sway=1.0):
     z = 1.44 - n.get("crouch", 0) * 0.92
     c = rel(r0, yaw, x, 0.285, z)
     for s, k in SIDES:
-        hand(n, s, c + rel(FAR * 0, yaw, k * 0.085, 0.035, -0.02), (k * 0.8, 0.2, -0.6), (-k * 0.8, -0.2, 0.5), grip="relax")
+        hand(n, s, c + rel(FAR * 0, yaw, k * 0.125, 0.03, -0.045), (k * 0.8, 0.2, -0.6), (-k * 0.8, -0.2, 0.5), grip="relax")
     a = math.radians(yaw)
     return (c, K.Euler((0, 0, a)).to_quaternion())
 
@@ -98,8 +98,8 @@ def dance(t, d, say):  # five minutes later
         cam = (c, V((-0.3, RM.WA + 1.60, 1.08)), 27, 4.0, V((-0.3, RM.WA + 1.6, 1.3)))
         ms = dict(ms, at=V((0.35, RM.WA + 1.62, 0)))
     elif t < C3:
-        c = V((2.35, WBY - 1.35, 1.24)) + V((0.2 * math.sin(t), 0.2 * math.cos(t), 0))
-        cam = (c, V((-0.3, WBY - 1.20, 1.16)), 28, 4.0, V((-0.3, WBY - 1.2, 1.3)))
+        c = V((2.75, WBY - 1.35, 1.36)) + V((0.2 * math.sin(t), 0.2 * math.cos(t), 0))
+        cam = (c, V((-0.3, WBY - 1.20, 1.27)), 27, 4.0, V((-0.3, WBY - 1.2, 1.3)))
     else:
         c = mix(V((7.4, MIDY, 1.45)), V((8.6, MIDY, 1.75)), ss(t, C3, d))
         cam = (c, V((0, MIDY, mix(1.22, 1.5, ss(t, C3, d)))), 27, 7.0, V((-0.3, MIDY + 1, 1.2)))

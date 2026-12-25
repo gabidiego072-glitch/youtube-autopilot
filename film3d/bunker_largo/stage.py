@@ -274,7 +274,7 @@ def animate(r, who, cam, shots, only=None):
                 for o in r["show" + tag]:
                     vis(o, f, cut)
             for o in r["cut"]:
-                vis(o, f, cut)
+                vis(o, f, cut and o.name.split(".")[0] not in ("cutw", "rim"))
             for o in r["cutB"]:
                 vis(o, f, cut and bool(s.get("secret")))
             for j, o in enumerate(r["walls"]):
@@ -289,7 +289,6 @@ def animate(r, who, cam, shots, only=None):
             put(r["pipe"], "location", f, (0, 0, ring(t, s.get("blows", ()))))
             put(r["title"], "location", f, s.get("title") or FAR)
             put(r["titleL"].data, "energy", f, L.get("title", 0))
-            bpy_cutw(vis, r, f, cut, wl)
             # ---- lights
             fl = s.get("flick", 1.0)
             put(r["lamp"].data, "energy", f, base["lamp"] * L.get("lamp", 0) * fl)
@@ -378,8 +377,8 @@ def animate(r, who, cam, shots, only=None):
                 for j, o in enumerate(r[key]):
                     pose(o, f, qs[j] if j < len(qs) else None)
             for j, o in enumerate(r["conf"]):
-                a, h = j * 2.4, 0.03 + 0.16 * ((j * 0.618) % 1)
-                rr = 0.060 if h < 0.12 else 0.048
+                a, h = j * 2.4, 0.03 + 0.10 * ((j * 0.618) % 1) if j % 5 < 3 else 0.205 + 0.045 * ((j * 0.618) % 1)
+                rr = 0.066 if h < 0.18 else 0.075 - 0.9 * (h - 0.205)
                 put(o, "location", f, (rr * math.cos(a), rr * math.sin(a) * 0.95, h))
                 put(o, "rotation_euler", f, (j, 0.8 * j, a))
             # ---- water
@@ -462,13 +461,6 @@ def animate(r, who, cam, shots, only=None):
     return cuts
 
 
-def bpy_cutw(vis, r, f, cut, wl):
-    """The piece of wall that is cut in two only stands in front while the wall is whole."""
-    for o in r["cut"]:
-        if o.name.split(".")[0] in ("cutw", "rim"):
-            vis(o, f, False)
-
-
 def night(r, put, vis, em, f, t, s, pose, PB):
     """The field: lids, searchlight, snow in the air; fireworks and paper; the bedroom window."""
     spring, on = bool(s.get("spring")), bool(s.get("field"))
@@ -476,6 +468,8 @@ def night(r, put, vis, em, f, t, s, pose, PB):
     vis(r["grassground"], f, on and spring)
     for o in r["springs"]:
         vis(o, f, on and spring)
+    for o in r["nights"]:
+        vis(o, f, on)
     for key in "AB":
         put(r["lid" + key], "rotation_euler", f, (-math.radians(s.get("lid" + key, 0)), 0, 0))
         q = max(1e-3, s.get("mound" + key, 1.0) * (0.0 if spring else 1.0))

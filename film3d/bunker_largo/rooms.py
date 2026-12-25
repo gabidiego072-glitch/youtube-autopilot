@@ -168,6 +168,7 @@ def section(m, r):
         g.append(K.box("earth", size, c, e, 0.0))
     g.append(K.box("cutw", (2.24, WA - WB - 0.02, 3.3), (1.10, MID / 2, 1.58), k, 0.0))
     g.append(K.box("rim", (0.10, WA - WB - 0.02, 0.06), (2.2, MID / 2, 3.2), k, 0.0))
+    g.append(K.box("sill", (2.2, WA - WB + 0.02, 0.08), (1.05, MID / 2, -0.041), m["floor"], 0.0))
     # the edge of the iron roof where it was cut
     for a, b in ((WA, 3.2), (MID - 3.2, WB)):
         g.append(K.box("roofedge", (0.10, b - a, 0.07), (0.05, (a + b) / 2, 3.12), m["rust"], 0.01))
@@ -179,7 +180,7 @@ def section(m, r):
     for yy, h in ((-9.2, 2.6), (-4.4, 1.7), (3.2, 2.9), (8.6, 2.0)):
         g.append(K.tube("cuttree", [(-3, yy, 8.9), (-3, yy + 0.08, 9 + h * 0.5), (-3, yy - 0.1, 9 + h)], 0.12, m["black"], radii=[1.3, 1.0, 0.4]))
         g.append(K.tube("cutbr", [(-3, yy + 0.05, 9 + h * 0.55), (-3, yy + 0.5, 9 + h * 0.75), (-3, yy + 0.6, 9 + h * 0.95)], 0.06, m["black"], radii=[1.1, 0.8, 0.3]))
-    r["cutOpen"] = [K.box("openT", (2.26, WA - WB, 1.45), (-1.13, MID / 2, 2.625), m["conc"], 0.0), K.box("openS", (1.65, WA - WB, 1.92), (-1.435, MID / 2, 0.94), m["conc"], 0.0), K.box("openF", (2.24, WA - WB - 0.02, 1.33), (1.10, MID / 2, 2.565), k, 0.0)]
+    r["cutOpen"] = [K.box("openT", (2.26, WA - WB, 1.45), (-1.13, MID / 2, 2.625), m["conc"], 0.0), K.box("openS", (1.65, WA - WB, 1.92), (-1.435, MID / 2, 0.94), m["conc"], 0.0)]
     r["cutOpen"].append(BD.rocks("openrocks", [((0.02 + 0.6 * ((i * 0.37) % 1) - 0.62 * ((i * 0.618) % 1), MID / 2 + 0.5 * (((i * 0.414) % 1) - 0.5), (0.04 if i % 3 else 1.92)), 0.05 + 0.07 * ((i * 0.77) % 1), 0.8) for i in range(26)], m["conc"], seed=8))
     fossils(m, r)
     letters(m, r)
@@ -509,9 +510,9 @@ def loose(m, r, rng):
         r["cards"].append(q)
     # confetti on the mouse
     r["conf"] = []
-    for i in range(22):
+    for i in range(44):
         c = ("#ff4a5a", "#ffc62e", "#3fb6ff", "#5ed65a", "#c06aff")[i % 5]
-        r["conf"].append(K.box("conf", (0.014, 0.011, 0.0012), FAR, K.mat("conf" + c[1:], c, 0.5), 0.0, r["mouse"]["root"]))
+        r["conf"].append(K.box("conf", (0.0135, 0.0105, 0.0012), FAR, K.mat("conf" + c[1:], c, 0.5), 0.0, r["mouse"]["root"]))
 
 
 def water(m, r):

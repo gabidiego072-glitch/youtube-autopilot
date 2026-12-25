@@ -61,18 +61,30 @@ def ear(t, d, say):
     return dict(D23, cam=(c, V((-0.95, -2.42, 1.52)), 27, 2.4, V((-0.75, -2.3, 1.55))), you=you, blows=B0, L=dict(NW, keyW=36, charR=5, char=5))
 
 
+def riser(t, mood, K0, head=(0, 0, 0), look=None, seed=1):
+    """You next to the pipe that goes up, tapping it at the height of your eyes; the camera is by the wall."""
+    p0 = V((-0.50, -2.12, 0))
+    y = man(p0, -8, t, mood, seed, head=head, look=look)
+    sp = tapper(y, "R", V((-0.95, -2.64, 1.50)), K0, t, (0.72, 0.62, 0.15))
+    hand(y, "L", rel(p0, -8, 0.26, 0.12, 0.84), grip="relax")
+    return y, sp
+
+
+RCAM = (V((0.88, -3.18, 1.64)), V((0.66, -3.14, 1.62)), V((-0.66, -2.40, 1.50)))
+
+
 def answer(t, d, say):  # a spoon, three knocks... and three knocks back
     K0, K1 = (1.72, 2.12, 2.52), (4.75, 5.12, 5.50)
     if t < 2.95:
-        you, sp = you_pipe(t, [(0, "smirk"), (1.5, "firm")], K0, look=(0.1, -0.3))
+        you, sp = riser(t, [(0, "smirk"), (1.5, "firm")], K0, look=(-0.35, -0.1))
         p0, yaw = you["root"], you["yaw"]
         if t < 1.3:
             w = ss(t, 0.75, 1.3)
-            h = mix(rel(p0, yaw, -0.12, 0.34, 1.36), you["hands"]["R"][0], w)
+            h = mix(rel(p0, yaw, -0.14, 0.34, 1.30), you["hands"]["R"][0], w)
             sp = (h, aim(mix(V((0.0, 0.0, 1.0)), sp[1] @ V((0, 0, 1)), w)))
             hand(you, "R", h, grip="grip")
-        c = mix(V((1.05, -3.16, 1.60)), V((0.72, -3.12, 1.56)), ss(t, 0, 2.9))
-        return dict(D23, cam=(c, V((-0.62, -2.72, 1.42)), 25, 2.6, V((-0.42, -2.72, 1.5))), cuts=(2.95,), you=you, spoon=sp, blows=K0, L=dict(NW, keyW=42, charR=5, char=6))
+        c = mix(RCAM[0], RCAM[1], ss(t, 0, 2.9))
+        return dict(D23, cam=(c, RCAM[2], 25, 2.6, V((-0.62, -2.36, 1.55))), cuts=(2.95,), you=you, spoon=sp, blows=K0, L=dict(NW, keyW=46, charR=6, char=7))
     j = ss(t, 4.8, 5.0)
     p0, you = listen(t, [(0, "worry"), (4.78, "wow"), (5.6, "joy")], 1 - 0.7 * j, look=(mix(-0.3, 0.1, j), 0.1))
     h = rel(p0, 84, 0.20, 0.30, mix(1.02, 1.20, j))
@@ -89,17 +101,17 @@ WBY = RM.WB
 
 def nilo_pipe(t, mood, K0, seed=5.0, head=(0, 0, 0), look=None, x=-0.42):
     """Nilo by the pipe with his spoon, facing the wall and a little the open side of the doll's house."""
-    p0 = V((x, WBY - 0.68, 0))
+    p0 = V((x, WBY - 0.78, 0))
     n = man(p0, 154, t, mood, seed, head=head, look=look)
-    sp = tapper(n, "L", V((PIPEX, WBY - 0.50, 1.25)), K0, t, (0.80, -0.35, 0.35))
+    sp = tapper(n, "L", V((PIPEX, WBY - 0.60, 1.25)), K0, t, (0.80, -0.35, 0.35))
     hand(n, "R", rel(p0, 154, -0.26, 0.10, 0.84), grip="relax")
     return n, sp
 
 
 def you_pipe(t, mood, K0, head=(0, 0, 0), look=None, x=-0.42):
-    p0 = V((x, RM.WA + 0.68, 0))
+    p0 = V((x, RM.WA + 0.78, 0))
     y = man(p0, 26, t, mood, 1, head=head, look=look)
-    sp = tapper(y, "R", V((PIPEX, RM.WA + 0.50, 1.25)), K0, t, (0.80, 0.35, 0.35))
+    sp = tapper(y, "R", V((PIPEX, RM.WA + 0.60, 1.25)), K0, t, (0.80, 0.35, 0.35))
     hand(y, "L", rel(p0, 26, 0.26, 0.10, 0.84), grip="relax")
     return y, sp
 

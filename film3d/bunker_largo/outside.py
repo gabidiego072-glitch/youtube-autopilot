@@ -134,6 +134,7 @@ def field(m, r):
     r["sky"] = nightsky("skynight", "#16264a", "#0e1a3c", "#050a1e")
     mo = K.lathe("moon", [(0, 0.0), (1.9, 0.0)], SNOW + V((-17, -52, 21)), K.glow("moonm", "#fff2cc", 3.2), rot=(math.pi / 2, 0, 0), seg=48)
     mo.modifiers.clear()
+    r["nights"] = [r["sky"], mo]
     r["moonlight"] = K.link(bpy.data.objects.new("moonlight", bpy.data.lights.new("moonlight", "SUN")))
     r["moonlight"].data.angle, r["moonlight"].data.color, r["moonlight"].data.energy = math.radians(3), K.lin("#a8c4ff"), 0
     r["moonlight"].rotation_euler = V((0.40, 0.66, -0.62)).to_track_quat("-Z", "Y").to_euler()
@@ -258,6 +259,16 @@ def bedroom(m, r):
     vs, fs = flakes(90, (0.96, 0.01, 1.0), 0.010, 3)
     r["winflakes"] = BD.mesh("winflakes", [*vs, *[(a, b, c + 1.0) for a, b, c in vs]], [*fs, *[tuple(a + len(vs) for a in f) for f in fs]], K.glow("winfl", "#dfeaff", 1.6), smooth=False)
     r["winflakes"].visible_shadow = False
+    nt = r["winflakes"].data.materials[0].node_tree  # nothing below or above the glass
+    ge, sp, a, b, mu, tr, mx = (nt.nodes.new(x) for x in ("ShaderNodeNewGeometry", "ShaderNodeSeparateXYZ", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeMath", "ShaderNodeBsdfTransparent", "ShaderNodeMixShader"))
+    a.operation, b.operation, mu.operation = "GREATER_THAN", "LESS_THAN", "MULTIPLY"
+    a.inputs[1].default_value, b.inputs[1].default_value = 1.43, 2.46
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    sh = out.inputs[0].links[0].from_socket
+    ln = nt.links.new
+    ln(ge.outputs["Position"], sp.inputs[0])
+    ln(sp.outputs[2], a.inputs[0]), ln(sp.outputs[2], b.inputs[0]), ln(a.outputs[0], mu.inputs[0]), ln(b.outputs[0], mu.inputs[1])
+    ln(mu.outputs[0], mx.inputs[0]), ln(tr.outputs[0], mx.inputs[1]), ln(sh, mx.inputs[2]), ln(mx.outputs[0], out.inputs[0])
     # the picture: four friends and a mouse, drawn with crayons
     f = K.empty("frame", H + V((2.02, 0.03, 1.72)))
     for size, c in (((0.98, 0.05, 0.07), (0, 0, 0.355)), ((0.98, 0.05, 0.07), (0, 0, -0.355)), ((0.07, 0.05, 0.72), (-0.455, 0, 0)), ((0.07, 0.05, 0.72), (0.455, 0, 0))):
