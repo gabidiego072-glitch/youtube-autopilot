@@ -53,8 +53,8 @@ shots = [(s["a"], s["n"]) for s in SHOTS]
 cuts = SG.animate(r, who, cam, SHOTS, only)
 print("ready frames", lens[ACT], [(s["name"], s["a"], s["n"]) for s in SHOTS], round(time.time() - T0, 1), flush=True)
 # Frames where something jumps from one place to another (a hole opens in the wall, the mouse appears, the snow starts
-# again from the top, a rocket goes back to the ground): without motion blur, or the blur paints the jump.
-SHARP = {2: {573}, 5: {666, 667}, 8: {795, 877, 896}, 10: {833}}.get(ACT, set())
+# again from the top, a rocket or the searchlight goes back to its start): no motion blur, or it paints the jump.
+SHARP = {2: {573}, 5: {572, 666, 667}, 8: {795, 877, 896}, 10: {833}}.get(ACT, set())
 NEAR = {5: {666, 667}}.get(ACT, set())  # a flake falls right in front of the lens
 
 
