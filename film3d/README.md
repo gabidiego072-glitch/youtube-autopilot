@@ -65,4 +65,5 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Las transformadas de Fourier de longitud rara pueden tardar muchísimo: `score.smooth(n)` da la siguiente longitud rápida.
 - Un ratón que se inclina hacia atrás mete la cola en el suelo: girar la cola lo mismo en contra.
 - Nada de luces que se encienden y apagan de un fotograma al siguiente: es un estroboscopio (molesta y puede ser peligroso para personas con epilepsia fotosensible). Una bombilla que duda = `story.doubt(t)`, un bajón suave por segundo. Para cazarlo: brillo medio de cada fotograma frente a sus vecinos.
+- Antes de montar: `lib/glitch.py OUT.jpg CARPETA_DE_FOTOGRAMAS` busca fotogramas sueltos raros (26 dic: en la película larga la pared se ponía negra un fotograma al romperse, más 4 iguales). Vienen de algo que salta de sitio y el desenfoque pinta el salto: ese fotograma, sin desenfoque.
 - Un antebrazo que rodea una tubería la atraviesa: poner el puño por delante y el codo hacia la cámara.
