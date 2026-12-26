@@ -39,6 +39,9 @@ cuarto), nada reutilizado del Short. Todo en `film3d/bunker_largo/`:
 - `story.py` (84 planos, 93 frases, sellos de "DÍA N"), `act0.py` a `act10.py`, `audio.py`, `edit.py`, `thumb.py`.
 - Render: Film 3D por actos, 1612 x 907, 16 muestras, y montaje a 1920 x 1080.
 - Montaje y subida PRIVADA: `long-video.yml` step=film3d, project=bunker_largo, runs=las tandas del render.
+- Subido PRIVADO el 26 dic: `wy_VmTRia6E` (6:49, 1080p, montaje 51888432467, con las tandas 51786486428, 51802330901,
+  51819432741, 51834895329, 51880745034 y 51885230165, en ese orden).
 - La miniatura se sube a mano en Studio (`film3d/bunker_largo/thumbnail.png`).
+- Al publicarlo: ponerlo de «vídeo relacionado» en el Short del búnker (jRBWdTtGw2I) y de vídeo de pantalla final.
 - Después: medir 1 o 2 semanas (retención y suscriptores) antes de decidir si se hacen más.
 
