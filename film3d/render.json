@@ -1,1 +1,1 @@
-{"film": "bunker_largo", "scale": 84, "samples": 16, "shards": 6, "acts": "8", "frames": {"8": "1176-1268"}}
+{"film": "bunker_largo", "scale": 84, "samples": 16, "shards": 2, "acts": "2,5,8,10", "frames": {"2": "573,574", "5": "666,667", "8": "795,877,896", "10": "833,834"}}
