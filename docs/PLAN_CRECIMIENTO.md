@@ -207,7 +207,7 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
   63-73 %; el búnker, el escondite y Papá Noel (30-32 s) pierden un 9-11 % ahí y se ven un 88-96 %. Es una pista: la
   duración sola no separa buenos de malos (-0,14). Luna (39 s) e isla (44 s) lo dirán el lunes que viene.
 - **Inglés:** los dos primeros con el idioma corregido han arrancado normal. Con la etiqueta mala, 5 de 12 se quedaron a
-  cero; con la buena, 1 de 36. Pinta a que influía, pero no está demostrado: coincide con el fallo de YouTube.
+  cero; con la buena, 1 de 35. Pinta a que influía, pero no está demostrado: coincide con el fallo de YouTube.
 - **Satisfy:** 4 de los 5 últimos no salen en el feed (0, 0, 1 y 15 vistas), con todo bien en la API: públicos, procesados, idioma
   «en», sin restricciones y no «para niños». El formato del archivo es igual que el del español, que no tiene ninguno parado.
   Los que se quedaron así a mitad de mes (billar 49, charcos 7, bumerán 9) no han vuelto a moverse. El foro de YouTube sigue
