@@ -193,6 +193,35 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
 | 6 | 100 días en la ANTÁRTIDA (alguien camina fuera de la base) | What if your BACKPACK ate everything? (2D) | arena cinética cortada en cubos perfectos |
 | 7 | 100 días en un GLOBO que no baja | What if you swapped VOICES with your cat? (2D) | cuadro de diamantes al que le falta una pieza |
 
+## Informe del lunes 28 dic 2026 (channel-report de los tres canales)
+
+| Canal | Suscriptores (25 dic) | Vistas totales (25 dic) | Últimos publicados |
+|---|---|---|---|
+| Español | **88** (81) | **110.302** (101.143) | cárcel 4.250 en dos días, luna 1.091 en uno, isla 883 en dos horas |
+| Inglés | 17 (16) | 41.091 (39.080) | perro que habla 1.012 en dos días, pausar el mundo 974 en uno |
+| Satisfy | 20 (20) | 55.701 (55.498) | **casi parado:** casa 0, tigre 1, Saturno 15 en veinte horas |
+
+- **Español:** los cuatro «100 días» publicados han funcionado; el búnker va por 18.751. A 12 del hito de 100 suscriptores.
+  Con 25 vídeos, lo que más acompaña a las vistas sigue siendo aguantar del segundo 3 al 9 (Spearman +0,51, p 0,009).
+- **Los más largos se caen antes:** tanques (49 s) y museo (40 s) pierden un 18-20 % entre el segundo 5 y el 7 y la gente ve un
+  63-73 %; el búnker, el escondite y Papá Noel (30-32 s) pierden un 9-11 % ahí y se ven un 88-96 %. Es una pista: la
+  duración sola no separa buenos de malos (-0,14). Luna (39 s) e isla (44 s) lo dirán el lunes que viene.
+- **Inglés:** los dos primeros con el idioma corregido han arrancado normal. Con la etiqueta mala, 5 de 12 se quedaron a
+  cero; con la buena, 1 de 36. Pinta a que influía, pero no está demostrado: coincide con el fallo de YouTube.
+- **Satisfy:** 4 de los 5 últimos no salen en el feed (0, 0, 1 y 15 vistas), con todo bien en la API: públicos, procesados, idioma
+  «en», sin restricciones y no «para niños». El formato del archivo es igual que el del español, que no tiene ninguno parado.
+  Los que se quedaron así a mitad de mes (billar 49, charcos 7, bumerán 9) no han vuelto a moverse. El foro de YouTube sigue
+  con quejas del mismo fallo el 25 dic aunque lo da por arreglado (hilo 482113939).
+- **Película larga** (`wy_VmTRia6E`): 4 vistas en dos días; la primera, 6 en total. YouTube no enseña vídeos largos a un canal
+  que solo tiene público de Shorts.
+
+### Qué cambia desde el 28 dic
+
+1. **ES: 28-36 s.** Más de 40 s, solo si la historia lo pide.
+2. **Satisfy: no gastar los buenos mientras no se mueva.** Publicar uno solo de prueba y seguir únicamente si pasa de 200 vistas en 24 h.
+   Quedan en privado el libro, el gato, el elefante y las cremalleras.
+3. **Ningún largo más** hasta que uno de los dos arranque; antes, enlazar la película desde el Short del búnker (vídeo relacionado).
+
 ## Estudio de mercado de Satisfy (24 dic 2026, búsqueda pública de YouTube)
 
 - **Lo que más sube ahora:** bucles perfectos y cortos (5-9 s) que rellenan un hueco: vista de tres cuartos desde

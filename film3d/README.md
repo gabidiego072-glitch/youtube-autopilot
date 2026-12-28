@@ -48,7 +48,7 @@ Películas cortas hechas a mano, plano a plano, en vez de con los motores de `re
 - Ya usado (Satisfy, 24 dic, 2L_VK-kBtXU): dominó que enciende la luz de la casa dentro de la casa.
 - Un material con emisión en muchos triángulos necesita `m.cycles.emission_sampling = "NONE"` (`sea.quiet`): si no, Cycles trata cada triángulo como una lámpara y el fotograma no acaba nunca. El Voronoi suave en 4D es unas 4 veces más lento que en 3D con el tiempo como eje z.
 - `np.sin(np.pi * tt / fin) ** 0.6` da NaN si el último punto pasa de pi por redondeo y deja muda toda la mezcla: usar `np.abs`.
-- Reglas de guion por datos (25 dic, `docs/PLAN_CRECIMIENTO.md`): ES, sitio y problema nuevos antes del segundo 5; Satisfy, el primer fotograma ya se mueve. Ideas del 1 al 7 de enero en el mismo documento.
+- Reglas de guion por datos (28 dic, `docs/PLAN_CRECIMIENTO.md`): ES, 28-36 s y sitio y problema nuevos antes del segundo 5; Satisfy, el primer fotograma ya se mueve. Ideas del 1 al 7 de enero en el mismo documento.
 - Datos del canal ES (25 dic): lo mejor hasta ahora es el búnker de 100 días (17.102 visitas en día y medio, 142 me gusta). Funciona contar los días, un compañero gracioso y un golpe en la puerta al final.
 - Ya usado (ES, 24 dic): cien días en un submarino, pulpo que llama a la escotilla, queso por el tubo de los torpedos.
 - Ya usados (ES, semana del 25 de diciembre): 27, cien días en la cárcel más segura (Ia-Tc40UI5k); 28, cien días en la luna (2bvdT2U6WaU); 29, asedio en un castillo con una gallina general (DHVJyQ0iSvo; el YKiiqmtW6-M está roto, se subió a medio escribir); 30, isla desierta que resulta ser una tortuga que ronca (vVVc7QcuMJ0); 31, tren que no puede parar con una cabra de maquinista, que es de juguete (JSBGs-mmjfY).
