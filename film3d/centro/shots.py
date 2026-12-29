@@ -38,7 +38,7 @@ def arm(root, yaw, k, x, y, z, d=(0, -1, 0.2), pole=None):
 
 def s0(t, d):  # who is that among the teddies?
     pas = K.clamp(t / 1.5)
-    gx = K.mix(-1.75, 2.6, K.clamp(t / 2.1))
+    gx = K.mix(-1.02, 2.4, K.clamp(t / 2.0))
     out = ss(t, 1.75, 2.1)
     root = CL + V((-0.02, 0.05, 0.30))
     you = dict(root=root, yaw=0, crouch=0.05, lean=2 + 5 * out, head=(-2, 10 * math.sin(pas * 3) * (1 - out), 4 + 5 * out), look=(K.mix(-0.95, 0.95, ss(t, 0.2, 1.5)) * (1 - out), 0), lid=0.02 + 0.98 * bump(t, 2.75, 0.20) * 0 + blink(t, (1.95,)), wide=1 - out, brow=(1.0 - 0.3 * out, -0.7 + 0.7 * out), mouth={"eek": 1 - out, "grin": out})
@@ -159,7 +159,7 @@ def s4(t, d):  # a hand
         hd = K.mix(BD + V((1.00, 1.0, 0.95)), bk + V((0.16, -0.06, 0.38)), x) + V((0, 0, 0.13 * math.sin(math.pi * x)))
         guard = dict(root=root, yaw=-90, head=(0, 0, 0), hands={"R": (hd, (0, 0.4, 0.8), (0, -0.8, -0.6 + 0.9 * back), None), "L": (root + V((0, 0, 0.7)), None)}, grip={"R": "grip" if t > 1.12 else "open", "L": "relax"})
         cam = K.mix(BD + V((0.62, -1.25, 1.72)), BD + V((0.50, -0.98, 1.66)), ss(t, 0, c))
-        return dict(base, cam=(cam, BD + V((0.07, 1.2, 1.08)), 32, 3.0, bk + V((0, -0.05, 0.25))), you=you, pyj=guard, mouse=dict(at=BD + V((-0.10, 1.36, 0.92)), yaw=10, lean=0, head=(12, 0), arms=(-0.4, -0.4), hat=True), handcorn=hd + V((-0.02, -0.10, -0.03)) if 1.12 < t else None, lights=dict(bedk=70, bedc=80, char=6))
+        return dict(base, cam=(cam, BD + V((0.10, 1.2, 1.04)), 36, 3.0, bk + V((0, -0.05, 0.25))), you=you, pyj=guard, mouse=dict(at=BD + V((-0.10, 1.36, 0.92)), yaw=10, lean=0, head=(12, 0), arms=(-0.4, -0.4), hat=True), handcorn=hd + V((-0.02, -0.10, -0.03)) if 1.12 < t else None, lights=dict(bedk=70, bedc=80, char=6))
     u = t - c
     you = inbed(t)
     g = ss(u, 0.05, 0.25)
