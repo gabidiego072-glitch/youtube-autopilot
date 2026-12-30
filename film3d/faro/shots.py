@@ -131,7 +131,7 @@ def s2(t, d):  # dinner with a view
     sn = ss(t, BITE, BITE + 0.10)
     n = ss(t, BITE + 0.42, BITE + 0.62)
     you = dict(root=root, yaw=yaw, lean=2 + 9 * bump(t, BITE + 0.12, 0.35), crouch=0.05, head=(-3 + 9 * bump(t, BITE + 0.12, 0.35), 34 * n, 0), look=(0.8 * n, 0.3 * n), lid=0.05 + 0.80 * g * (1 - n) * (1 - ss(t, BITE + 0.3, BITE + 0.4)) + blink(t, (0.3,)), wide=n, brow=(0.5 + 0.5 * n, 0.2 - 0.9 * n), mouth={"smile": 1 - g, "wow": g * (1 - sn), "puff": 0.6 * sn * (1 - n), "worry": n})
-    hp = rel(root, yaw, 0, 0.40, 1.20 + 0.32 * g)
+    hp = rel(root, yaw, 0, 0.40, 1.20 + 0.32 * g * (1 - n))
     you["hands"] = {s: (hp + V((k * 0.21, 0.02, -0.03)), (k, 0.4, -0.5), (-k * 0.6, -0.6, 0.2), None) for s, k in SIDES}
     you["grip"] = {"L": "relax", "R": "relax"}
     # the thief: in from the left of the picture, out to the right

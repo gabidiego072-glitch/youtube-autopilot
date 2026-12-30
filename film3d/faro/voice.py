@@ -22,7 +22,7 @@ for i, t in enumerate(json.loads((H / "lines.json").read_text())):
             "-i",
             str(H / "vo/raw.wav"),
             "-af",
-            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5",
+            "silenceremove=start_periods=1:start_threshold=-62dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-16:TP=-1.5",
             "-ar",
             "48000",
             "-ac",
