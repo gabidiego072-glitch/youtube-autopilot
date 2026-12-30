@@ -63,9 +63,9 @@ def gull(at, g=0.3, n=3, pan=0.0):
 a, c = t[0], 1.70
 waves(a, t[1], 0.38)
 F(a, bp(noise(t[1] - a), 3000, 9000), 0.055)
-M(a, horn((38, 45, 50, 53), 0.5), 1.0)
-M(a, timp(26), 0.7)
-splash(a + 0.2, 0.6, 0.8)
+M(a, horn((38, 45, 50, 53), 0.22), 0.7)
+M(a, timp(26), 0.4)
+splash(a + 0.75, 0.4, 0.8)
 shanty(a + 0.05, a + c - 0.1, 0.9)
 for i in range(3):
 
