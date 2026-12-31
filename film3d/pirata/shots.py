@@ -72,9 +72,9 @@ def s0(t, d):  # somebody walks by... and somebody looks at you
         lk = K.keys(t, [(0, 0.9), (0.35, 0.9), (0.55, 0), (1.55, 0), (1.75, -0.9), (2.05, -0.9), (2.2, 0.6)])
         you = rims(inside(0, -0.46 - 0.10 * dn, head=(-2, 16 * lk, 0), look=(0.8 * lk, 0.1), wide=1, lid=0.03 + blink(t, (1.15,)), brow=(1, -0.5), mouth={"eek": 1 - dn, "o": dn}), 0)
         cam = K.mix(H + V((-0.55, -3.55, 1.75)), H + V((-0.15, -2.75, 1.60)), ss(t, 0, c))
-        sh = (K.mix(1.9, -2.6, t / 1.9), 0.55 + 0.10 * abs(math.sin(t * 6.6)), 1.02, 0.25 + 0.15 * math.sin(t * 6.6), 0.86)
+        sh = (K.mix(1.05, -2.1, t / 1.9), 0.55 + 0.10 * abs(math.sin(t * 6.6)), 1.02, 0.25 + 0.15 * math.sin(t * 6.6), 0.86)
         ms = dict(at=BAR[1] + V((-0.05, -0.12, 1.03)), yaw=-35, head=(0, -30 + 60 * ss(t, 0.3, 1.5)), arms=(-0.4 - 1.8 * bump(t, 0.6, 0.5), -0.4 - 1.8 * bump(t, 0.6, 0.5)), hat=True)
-        return dict(cam=(cam, H + V((0.0, 0.3, 1.62)), 28, 4.0, BAR[0] + V((0, 0, 1.2))), you=you, lidon=("you",), mouse=ms, shadow=sh, light=HOLD, lamps=dict(lant=34, moon=60, back=60, char=14, wall=26), gain=2.6, hang=hang(t))
+        return dict(cam=(cam, H + V((0.0, 0.3, 1.50)), 36, 4.0, BAR[0] + V((0, 0, 1.2))), you=you, lidon=("you",), mouse=ms, shadow=sh, light=HOLD, lamps=dict(lant=34, moon=60, back=60, char=30, wall=26), gain=2.6, hang=hang(t))
     u = t - c
     up = K.spring(u, 0.18, 0.45, 0.9)
     seen = ss(u, 0.62, 0.78)
@@ -82,7 +82,7 @@ def s0(t, d):  # somebody walks by... and somebody looks at you
     big = inside(1, -1.10 + 0.52 * up, yaw=-24, head=(0, -44, 0), look=(-0.6, 0), wide=1, lid=0.02 + blink(u, (0.95, 1.22)), brow=(1, 0.2), mouth={"smile": 1})
     cam = K.mix(H + V((0.50, -2.95, 1.62)), H + V((0.52, -2.40, 1.52)), ss(u, 0, d - c))
     ms = dict(at=BAR[0] + V((-0.62, -0.75, 0.0)), yaw=0, arms=(-0.4, -0.4), hat=True)
-    return dict(cam=(cam, H + V((0.55, 0.1, 1.26)), 28, 3.6, BAR[0] + V((0.5, 0, 1.2))), you=you, big=big, lidon=("big",), mouse=ms, light=HOLD, lamps=dict(lant=34, moon=60, back=60, char=8, wall=6), gain=2.6, hang=hang(t))
+    return dict(cam=(cam, H + V((0.60, 0.1, 1.22)), 34, 3.6, BAR[0] + V((0.5, 0, 1.2))), you=you, big=big, lidon=("big",), mouse=ms, light=HOLD, lamps=dict(lant=34, moon=60, back=60, char=24, wall=10), gain=2.6, hang=hang(t))
 
 
 TIP = V((0.90, -5.25, D + 1.03))
@@ -107,7 +107,7 @@ def s1(t, d):  # what would happen
     base = dict(you=you, fins=fins, sword=sw, plank=1, rings=rg, amp=0.55, light=DUSK, lamps=dict(char=9))
     if t < c:
         cam = K.mix(V((4.6, -8.6, D + 1.35)), V((3.9, -8.2, D + 1.75)), ss(t, 0, c))
-        return dict(base, cam=(cam, TIP + V((-0.25, 0.35, 0.30)), 27, 5.0, TIP + V((0, 0, 1.4))), mouse=dict(on="you", yaw=0, arms=(-2.4, -2.4), hat=True))
+        return dict(base, cam=(cam, TIP + V((-0.25, 0.35, -0.35)), 31, 5.0, TIP + V((0, 0, 1.4))), mouse=dict(on="you", yaw=0, arms=(-2.4, -2.4), hat=True))
     u = t - c
     cam = K.mix(TIP + V((-0.15, 0.95, 3.7)), TIP + V((0.0, 0.75, 3.3)), ss(u, 0, d - c))
     return dict(base, cam=(cam + shake(t, 2.30, 0.03), TIP + V((0.05, -0.95, -0.6)), 25, 5.0, TIP + V((0, 0, 1.4))), mouse=dict(on="you", yaw=0, arms=(-2.4, -2.4), hat=True))
@@ -137,7 +137,7 @@ def s2(t, d):  # dinner for one, or two
         cq = None
     cam = K.mix(H + V((0.42, -2.95, 1.70)), H + V((0.40, -2.45, 1.62)), ss(t, 0, d))
     ms = dict(at=BAR[1] + V((-0.62, -0.42, 0)), yaw=0, arms=(-0.4, -0.4), hat=True)
-    return dict(cam=(cam, H + V((0.45, 0.1, 1.36)), 28, 3.4, BAR[0] + V((0.3, -0.1, 1.3))), you=you, big=big, lidon=("big",) if big else (), mouse=ms, cheese=cq, beard=0, light=HOLD, lamps=dict(lant=46, moon=60, back=50, char=9, wall=10), gain=2.6, hang=hang(t))
+    return dict(cam=(cam, H + V((0.55, 0.1, 1.28)), 34, 3.4, BAR[0] + V((0.3, -0.1, 1.3))), you=you, big=big, lidon=("big",) if big else (), mouse=ms, cheese=cq, beard=0, light=HOLD, lamps=dict(lant=46, moon=60, back=50, char=26, wall=14), gain=2.6, hang=hang(t))
 
 
 def s3(t, d):  # the captain
@@ -145,7 +145,7 @@ def s3(t, d):  # the captain
     hk = ss(t, 1.75, 2.10)
     dn = ss(t, 2.55, 2.85)
     k = 1.0 + 0.55 * ss(t, 0.1, 2.6)
-    sh = (0.95 - 0.55 * up, -0.95 + 0.65 * up - 0.10 * hk, k, 0.35 - 0.95 * hk + 0.16 * math.sin(t * 9) * hk, 0.88)
+    sh = (0.95 - 0.80 * up, -0.95 + 0.65 * up - 0.10 * hk, k, 0.35 - 0.95 * hk + 0.16 * math.sin(t * 9) * hk, 0.88)
     no = ss(t, 1.25, 1.50)
     you = rims(inside(0, -0.44 - 0.62 * dn, head=(-4 - 6 * no, 0, 0), look=(0, 0.2 + 0.7 * no), wide=0.3 + 0.7 * no, lid=0.12 * (1 - no) + 0.02 + blink(t, (0.7,)), brow=(0.5 + 0.5 * no, -0.6 * no), mouth={"smile": 1 - no, "eek": no}, beard=1), 0)
     if dn > 0.5:
@@ -154,7 +154,7 @@ def s3(t, d):  # the captain
     tr = 0.004 * math.sin(t * 60) * no
     cam = K.mix(H + V((0.35, -3.15, 1.35)), H + V((0.12, -3.55, 1.25)), ss(t, 0, d))
     ms = dict(on="lid", yaw=0 + 175 * ss(t, 0.95, 1.2) * (1 - ss(t, 1.7, 1.85)), head=(-14 * no, 0), arms=(-0.4 - 2.0 * ss(t, 1.75, 1.9), -0.4 - 2.0 * ss(t, 1.75, 1.9)), hat=True, dx=tr)
-    return dict(cam=(cam, H + V((0.05, 0.4, 1.78)), 26, 5.0, BAR[0] + V((0, 0, 1.2))), you=you, lidon=("you",), mouse=ms, shadow=sh, beard=1, light=HOLD, lamps=dict(lant=22, moon=70, back=40, char=6, wall=60), gain=2.6, hang=hang(t, 9))
+    return dict(cam=(cam, H + V((0.05, 0.4, 1.66)), 33, 5.0, BAR[0] + V((0, 0, 1.2))), you=you, lidon=("you",), mouse=ms, shadow=sh, beard=1, light=HOLD, lamps=dict(lant=22, moon=70, back=40, char=26, wall=60), gain=2.6, hang=hang(t, 9))
 
 
 KN = (0.18, 0.48, 0.78)
@@ -170,11 +170,11 @@ def s4(t, d):  # knock, knock, knock
     you["root"] += V((tr, 0.02, 0))
     you["hands"] = {s: (BAR[0] + V((k * 0.20 + tr, -0.26, 0.97)), (k * 0.5, 0.2, -0.8), (-k * 0.25, 0.1, 1), (0, 1, 0)) for s, k in SIDES}
     you["grip"] = {"L": "grip", "R": "grip"}
-    ld = (BAR[0] + V((0.10 * op, 0, 1.02 + 0.045 * jo + 2.4 * op)), 0.05 * jo, 0.5 * op)
+    ld = (BAR[0] + V((0.10 * op, 0, 1.02 + 0.085 * jo + 2.4 * op)), 0.05 * jo, 0.5 * op)
     cam = K.mix(H + V((0.25, -2.05, 2.25)), H + V((0.06, -1.35, 2.05)), ss(t, OP - 0.2, d))
     x = ss(t, OP + 0.2, OP + 0.55)
     ms = dict(at=BAR[0] + V((-0.70, -0.42, 0)), yaw=30, arms=(-0.4, -0.4), hat=True)
-    return dict(cam=(cam, K.mix(BAR[0] + V((0, 0, 0.88)), BAR[0] + V((0, -0.02, 1.10)), op), 30, 3.2, BAR[0] + V((0, -0.1, 1.05))), you=you, lid0=ld, mouse=ms, beard=1, light=HOLD, lamps=dict(lant=30 - 14 * x, moon=70, back=40, char=2 + 6 * op, wall=10), gain=2.6, hang=hang(t, 9))
+    return dict(cam=(cam, K.mix(BAR[0] + V((0, 0, 0.88)), BAR[0] + V((0, -0.02, 1.10)), op), 37, 3.2, BAR[0] + V((0, -0.1, 1.05))), you=you, lid0=ld, mouse=ms, beard=1, light=HOLD, lamps=dict(lant=30 - 14 * x, moon=70, back=40, char=8 + 12 * op, wall=10), gain=2.6, hang=hang(t, 9))
 
 
 PER = BAR[2] + V((0.12, -0.02, 1.02))
@@ -198,7 +198,7 @@ def s5(t, d):  # behold
     ms = dict(on="lid", yaw=-50, head=(0, 0), arms=(-0.4 - 2 * no, -0.4 - 2 * no), hat=True)
     ms = dict(ms, at=BAR[1] + V((-0.1, -0.1, 1.03)))
     ms.pop("on")
-    return dict(cam=(cam + shake(t, 1.0, 0.02), tg, 28, 3.6, K.mix(H + V((-1, 2, 2)), PER + V((0.3, -0.1, 0.4)), dn)), you=you, lid0=(BAR[0] + V((0.62, -0.50, 0.48)), 1.32, 0.15), parrot=pr, mouse=ms, shadow=sh, beard=1, light=HOLD, lamps=dict(lant=34, moon=60, back=60, char=8, wall=40), gain=2.6, hang=hang(t, 7))
+    return dict(cam=(cam + shake(t, 1.0, 0.02), tg, 28, 3.6, K.mix(H + V((-1, 2, 2)), PER + V((0.3, -0.1, 0.4)), dn)), you=you, lid0=(BAR[0] + V((0.62, -0.50, 0.48)), 1.32, 0.15), parrot=pr, mouse=ms, shadow=sh, beard=1, light=HOLD, lamps=dict(lant=34, moon=60, back=60, char=16, wall=40), gain=2.6, hang=hang(t, 7))
 
 
 POPS = ((1, "big", 0.22), (2, "slim", 0.52), (3, "old", 0.82))
@@ -244,7 +244,7 @@ def s6(t, d):  # surprise
         pr["wing"] = (0.05, 0.05)
     cam = K.mix(H + V((0.05, -3.45, 1.62)), H + V((0.02, -4.05, 1.80)), ss(t, 0, 1.2)) + V((0, 0.30, -0.03)) * ss(t, PT, d)
     ms = dict(at=BAR[0] + V((-0.62, -0.75, 0)), yaw=0, arms=(-2.4 * la - 0.4, -2.4 * la - 0.4), hat=True, bob=0.05 * abs(math.sin(t * 8)) * la)
-    out.update(cam=(cam, H + V((0.02, 0.2, 1.52)), 27, 5.0, BAR[0] + V((0, 0, 1.3))), lidpos=lids, lid0=(BAR[0] + V((0.62, -0.50, 0.48)), 1.32, 0.15), parrot=pr, mouse=ms, beard=2, light=HOLD, lamps=dict(lant=75, moon=60, back=90, char=10, wall=60), gain=2.6, hang=hang(t, 10))
+    out.update(cam=(cam, H + V((0.02, 0.2, 1.50)), 32, 5.0, BAR[0] + V((0, 0, 1.3))), lidpos=lids, lid0=(BAR[0] + V((0.62, -0.50, 0.48)), 1.32, 0.15), parrot=pr, mouse=ms, beard=2, light=HOLD, lamps=dict(lant=75, moon=60, back=90, char=16, wall=60), gain=2.6, hang=hang(t, 10))
     return out
 
 
@@ -279,7 +279,7 @@ def s7(t, d):  # nobody
         mp = WHEEL + V((0.10, 0.70 * math.cos(ang + 1.57), 0.70 * math.sin(ang + 1.57)))
         ms = dict(at=mp, yaw=90, head=(0, 20 * math.sin(t * 6)), arms=(-2.4, -2.4), hat=True)
         pr = dict(at=V((-6.35, -0.02, deck(-6.35) + 1.50)), yaw=90, s=1.0, head=(8, 20 * math.sin(t * 5), 0), beak=0.6 * pn, wing=(0.55 + 0.35 * math.sin(t * 30), 0.55 + 0.35 * math.sin(t * 30)), hat=(0, 0))
-        out.update(cam=(cam, WHEEL + V((-0.5, 0.02, 0.32)), 25, 5.0, WHEEL + V((-0.6, 0, 0.5))), wheel=ang, mouse=ms, parrot=pr, beard=3, amp=0.35, light=DAWN, dock=1, lamps=dict(char=7))
+        out.update(cam=(cam, WHEEL + V((-0.5, 0.02, 0.30)), 30, 5.0, WHEEL + V((-0.6, 0, 0.5))), wheel=ang, mouse=ms, parrot=pr, beard=3, amp=0.35, light=DAWN, dock=1, lamps=dict(char=7))
         return out
     u = t - c
     xs = {"slim": -0.62, "you": 0.10, "big": 0.84, "old": 1.56}
@@ -298,11 +298,11 @@ def s7(t, d):  # nobody
     if x > 0:
         pr["hat"] = (None, (V((0.10 * x, -0.62 * min(x, 0.8), 0.10 * x - 4.2 * x * x)), (-5.0 * x, 1.2 * x, 0)))
     cam = K.mix(V((0.95, -11.4, DOCK_Z + 1.35)), V((-0.7, -12.9, DOCK_Z + 2.1)), ss(u, 0.9, d - c - 0.2))
-    tg = K.mix(V((0.80, -3.0, D + 0.95)), V((0.75, -3.0, D + 1.35)), ss(u, 0.9, d - c - 0.2))
+    tg = K.mix(V((0.78, -3.0, D + 0.62)), V((0.75, -3.0, D + 1.05)), ss(u, 0.9, d - c - 0.2))
     wv = math.sin(u * 13)
     ms = dict(at=W.BOLL + V((0, 0, 0.63)), yaw=-12, head=(0, 8 * wv), arms=(-2.2 - 0.3 * wv, -0.4), hat=True)
     sp = [((2.4, -3.4, 0.2), (0, -0.2, 4.4), (0.8, 0.8, 1.2), 160, 0.035, HATF + 0.95, HATF + 1.1, 1.2)]
-    out.update(cam=(cam, tg, K.mix(33, 27, ss(u, 0.9, d - c - 0.2)), 6.0, K.mix(W.BOLL + V((0, 0, 0.5)), V((0.8, -2, D + 1.4)), ss(u, 0.2, 0.8))), wheel=9, mouse=ms, parrot=pr, dock=1, springs=[(o, v, s, n, z, a, b, lf) for o, v, s, n, z, a, b, lf in sp], beard=3, amp=0.35, light=DAWN, lamps=dict(char=0))
+    out.update(cam=(cam, tg, K.mix(45, 32, ss(u, 0.9, d - c - 0.2)), 6.0, K.mix(W.BOLL + V((0, 0, 0.5)), V((0.8, -2, D + 1.4)), ss(u, 0.2, 0.8))), wheel=9, mouse=ms, parrot=pr, dock=1, springs=[(o, v, s, n, z, a, b, lf) for o, v, s, n, z, a, b, lf in sp], beard=3, amp=0.35, light=DAWN, lamps=dict(char=0))
     return out
 
 
