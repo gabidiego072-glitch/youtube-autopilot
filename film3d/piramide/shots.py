@@ -23,7 +23,7 @@ for _l, _p in zip(LEN, PAD, strict=True):
     SHOTS.append((round(_t * FPS), _n))
     _t += _n / FPS
 FRAMES = sum(n for _, n in SHOTS)
-CUTS_IN = {0: (2.35,), 7: (2.00,)}
+CUTS_IN = {0: (2.35,), 7: (0.62, 1.90)}
 SIDES = (("L", 1), ("R", -1))
 
 DAY = dict(hor="#ffe3b0", zen="#3f8fe0", sky=0.95, cloud="#fff0dc", sun=4.2, sunc="#ffe2b0", sund=(0.55, 0.80, 0.62))
@@ -90,15 +90,15 @@ def s1(t, d):  # the door closes, and that is that
         you["feet"] = {"L": (rel(r0, yw, 0.15, 0.42 + sl, 0), -6), "R": (rel(r0, yw, -0.15, 0.52 + 0.20 * ((cyc + 0.5) % 1) * strain, 0), -6)}
         you["hands"] = {s: (rel(r0, yw, k * 0.43, -0.16, 1.02), (k * 0.7, -0.2, -0.3), (k * 0.2, 0.5, 0.8), (0, 1, 0)) for s, k in SIDES}
         you["grip"] = {"L": "open", "R": "open"}
-    ms = dict(at=V((-0.92, 3.62 - 0.9 * (1 - ss(t, 0.5, 1.0)), 0)), yaw=180, lean=14 * strain, arms=(-1.9, -1.9), bob=0.012 * abs(math.sin(t * 14)) * strain)
+    ms = dict(at=V((0.40, 3.60 - 0.9 * (1 - ss(t, 0.5, 1.0)), 0)), yaw=180, lean=14 * strain, arms=(-1.9, -1.9), bob=0.012 * abs(math.sin(t * 14)) * strain)
     if t > 2.5:
         ms.update(yaw=180 - 150 * ss(t, 2.5, 2.7), lean=0, arms=(-0.4, -0.4))
     dust = (V((0.1, 3.7, 0.15)), 0.4 + 0.6 * ss(t, SLAM, 1.3), 0.6 * ss(t, SLAM - 0.02, SLAM + 0.08) * (1 - ss(t, 0.9, 2.4)))
     sp = [((x, 3.3, 3.4), (0, -0.1, -0.3), (0.5, 0.5, 0.3), 150, 0.016, SLAM, SLAM + 0.5, 1.0) for x in (-0.9, 0.0, 0.8)]
     sp += [((-0.3, 2.9, 0.02), (0, -0.7, 0.9), (0.6, 0.5, 0.5), 60, 0.014, 1.0, 2.4, 0.5)]
     op = 1 - ss(t, 0.1, SLAM)
-    cam = K.mix(V((0.55, -0.75, 1.25)), V((0.42, -0.10, 1.22)), ss(t, 0, d)) + shake(t, SLAM, 0.06)
-    return dict(cam=(cam, V((-0.05, 3.9, 1.28)), 30, 4.0, V((-0.3, 3.4, 1.3))), you=you, door=dr, mouse=ms, dust=dust, springs=sp, light=DAY, tl=(0, 1, 3), ray=0.5 * op, lamps=dict(t=95, hand=0, char=24, fill=10, door=260 * op))
+    cam = K.mix(V((0.50, -0.55, 1.22)), V((0.36, 0.75, 1.12)), ss(t, 0, d)) + shake(t, SLAM, 0.06)
+    return dict(cam=(cam, V((-0.03, 3.9, 1.18)), 30, 4.0, V((-0.3, 3.4, 1.3))), you=you, door=dr, mouse=ms, dust=dust, springs=sp, light=DAY, tl=(0, 1, 3), ray=0.5 * op, lamps=dict(t=95, hand=0, char=24, fill=10, door=260 * op))
 
 
 WR = 2.00
@@ -178,7 +178,7 @@ def s4(t, d):  # the end of the corridor
     mum["grip"] = {"L": "open", "R": "open"}
     cam = K.mix(V((-0.62, -10.1, 1.95)), V((-0.72, -11.15, 2.02)), ss(t, 0, d))
     ms = dict(on="you", yaw=180, arms=(-2.5, -2.5), bob=tr)
-    return dict(cam=(cam, K.mix(V((0.02, -14.2, 1.22)), V((-0.02, -14.2, 1.30)), up), 32, 4.0, END + V((0, 0.2, 1.3))), you=you, mum=mum, cape=dict(who="you", fly=0, sway=0), mouse=ms, light=NIGHT, tl=(8, 9, 7), tail=10 * math.sin(t * 6), lamps=dict(t=85, char=10, fill=16))
+    return dict(cam=(cam, K.mix(V((0.05, -14.2, 1.18)), V((-0.02, -14.2, 1.26)), up), 35, 4.0, END + V((0, 0.2, 1.3))), you=you, mum=mum, cape=dict(who="you", fly=0, sway=0), mouse=ms, light=NIGHT, tl=(8, 9, 7), tail=10 * math.sin(t * 6), lamps=dict(t=85, char=10, fill=16))
 
 
 def s5(t, d):  # oh
@@ -239,16 +239,16 @@ PULL = 0.98
 
 
 def s7(t, d):  # oh, come on
-    c = CUTS_IN[7][0]
+    near, c = CUTS_IN[7]
     if t < c:
-        op = ss(t, PULL, 1.72)
-        dr = -96 * op
+        op = ss(t, PULL, 2.05)
+        dr = -66 * op
         a = math.radians(dr)
         R = W.RING
         ring = V((-W.DW + 0.02 + R.x * math.cos(a) - R.y * math.sin(a), DOOR + 0.20 + R.x * math.sin(a) + R.y * math.cos(a), R.z))
         j = ss(t, 0.52, 0.80)
         st = V((0.62, 3.25, 0))
-        ms = dict(at=K.mix(st, ring + V((0, -0.05, -0.30)), j) + V((0, 0, 0.28 * math.sin(math.pi * j))), yaw=180 + dr * 0.95 * j, arms=(-0.5 - 2.0 * ss(t, 0.45, 0.6),) * 2, lean=-16 * bump(t, 0.95, 0.2))
+        ms = dict(at=K.mix(st, ring + V((0, -0.045, -0.185)), j) + V((0, 0, 0.28 * math.sin(math.pi * j))), yaw=180 - 150 * j + dr * 0.5, arms=(-0.5 - 2.3 * ss(t, 0.45, 0.6),) * 2, head=(6, 8 * math.sin(t * 9)), lean=10 * math.sin(t * 11) * j, bob=0.006 * math.sin(t * 22) * j)
         no = ss(t, 1.15, 1.35)
         p, q = V((-0.74, 1.35, 0)), V((0.80, 1.62, 0))
         you = dict(root=p, yaw=158, lean=6 - 12 * no, head=(-4 * no, 6 - 10 * no, 8 * (1 - no)), look=(0.3, 0), lid=0.1 + blink(t, (0.3,)), wide=no, brow=(0.8, 0), mouth={"rest": 1 - no, "eek": no})
@@ -257,9 +257,14 @@ def s7(t, d):  # oh, come on
         mum = dict(root=q, yaw=196, lean=4 - 8 * no, head=(0, -8, -8 * (1 - no)), look=(0, 0), lid=0.1, wide=no, mouth={"o": 1})
         mum["hands"] = {s: (K.mix(rel(q, 196, k * 0.34, 0.06, 1.02), rel(q, 196, k * 0.42, 0.24, 1.46), no), (k * 0.9, 0.3, 0.1), (-k * 0.5 * (1 - no), -0.2, -0.3 + 1.2 * no), None) for s, k in SIDES}
         mum["grip"] = {"L": "open", "R": "open"}
-        cam = K.mix(V((0.05, -2.10, 1.48)), V((0.02, -1.55, 1.50)), ss(t, 0, c))
+        cam, tg, ln, fo = K.mix(V((0.05, -2.10, 1.48)), V((0.02, -1.55, 1.50)), ss(t, 0, c)), V((0.0, 3.9, 1.26)), 33, V((0.1, 3.4, 1.2))
+        if t >= near:  # only the mouse thinks of it
+            you = mum = None
+            cam = K.mix(V((0.62, 2.92, 0.92)), V((0.70, 1.35, 1.02)), op)
+            tg = ring + V((-0.04 + 0.26 * op, 0, -0.02 + 0.10 * op))
+            fo = ring
         dust = (V((0.2, 3.3, 0.1)), 0.9, 0.35 * ss(t, PULL, 1.2) * (1 - ss(t, 1.5, 2.0)))
-        return dict(cam=(cam, V((0.0, 3.9, 1.26)), 33, 5.0, V((0.1, 3.4, 1.2))), you=you, mum=mum, capem=1, door=dr, mouse=ms, dust=dust, light=DAY, tl=(0, 1, 3), ray=0.85 * op, lamps=dict(t=80, char=8, fill=10, door=420 * op))
+        return dict(cam=(cam, tg, ln, 5.0, fo), you=you, mum=mum, capem=mum is not None, door=dr, mouse=ms, dust=dust, light=DAY, tl=(0, 1, 3), ray=0.85 * op, lamps=dict(t=80, char=8 if t < near else 5, fill=10 if t < near else 5, door=330 * op))
     u = t - c
     lk = ss(u, 0.62, 0.80) * (1 - ss(u, 1.25, 1.40))
     gl = ss(u, 1.02, 1.24)

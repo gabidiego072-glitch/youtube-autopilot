@@ -16,7 +16,7 @@ ST.reset()
 T0 = time.time()
 cam = ST.camera(exposure=0.30, bloom=0.34, bounces=5, clip=0.02)
 cam.data.clip_end = 1500
-bpy.context.scene.cycles.transparent_max_bounces = 12
+bpy.context.scene.cycles.transparent_max_bounces = 48
 who = {"you": W.Explorer(W.YOU), "mum": W.Mummy(W.MUM)}
 for p in who.values():
     p.dress()
