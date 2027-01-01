@@ -222,6 +222,30 @@ conseguir esos vídeos, midiendo cada cambio con datos reales (`channel-report`)
    Quedan en privado el libro, el gato, el elefante y las cremalleras.
 3. **Ningún largo más** hasta que uno de los dos arranque; antes, enlazar la película desde el Short del búnker (vídeo relacionado).
 
+## Estudio del 1 ene 2027 (channel-report de los tres canales)
+
+| Canal | Suscriptores (28 dic) | Vistas totales (28 dic) | Vídeos del 21-27 dic: media / mediana |
+|---|---|---|---|
+| Español | **92** (88) | **116.562** (110.302) | 5.221 / 1.626 |
+| Inglés | 18 (17) | 43.472 (41.091) | 827 / 1.016 |
+| Satisfy | 21 (20) | 56.929 (55.701) | 601 / 555 |
+
+- **Español:** los cinco «100 días» con datos suman 37 suscriptores (búnker 26, isla 6, luna 5) y su mediana es 3.736 vistas.
+  Cuanto más cortos, más se ven: búnker (32 s) 95 %, cárcel (34 s) 93 %, luna (39 s) 87 %, isla (44 s) 74 %, castillo (46 s)
+  64 %. Las vistas no siguen ese orden (isla 3.736, luna 1.107). El submarino (40 s) lleva 8 vistas en 23 h: vigilarlo.
+- **Inglés:** sin relación entre calidad y vistas: casi todo queda en 1.000-1.300, también los que mejor se ven (perro 93 %,
+  pausa 90 %). El mejor reciente es la manzana en 3D (1.668). El eco, parado (12 en 46 h): subido antes del arreglo del idioma,
+  conserva el título marcado como español. Parados (<100): 6 de 17 con el título en «es», 2 de 35 con «en» o sin dato; no es prueba,
+  coincide con las fechas del fallo de YouTube. «Walls» (privado) tiene la misma marca: corregirla en Studio antes de publicar.
+- **Satisfy se ha movido:** cremalleras 1.510 en dos días y gato 862 en 14 h, por encima de la prueba de 200. El elefante (1), el
+  tigre (1), la casa (0) y la ballena (0) no han arrancado. Queda en privado el libro pop-up.
+
+### Qué cambia desde el 1 ene
+
+1. ES: sigue la serie «100 días», a 28-34 s.
+2. EN: menos cantidad y en 3D hasta que uno pase de 2.000.
+3. Satisfy: fuera de pausa, 2-3 por semana, de 13-15 s y con algo escondido que se descubre (lo que tienen en común los dos que arrancaron).
+
 ## Estudio de mercado de Satisfy (24 dic 2026, búsqueda pública de YouTube)
 
 - **Lo que más sube ahora:** bucles perfectos y cortos (5-9 s) que rellenan un hueco: vista de tres cuartos desde
