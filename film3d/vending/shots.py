@@ -233,10 +233,10 @@ def animate(r, who, cam, only=None):
         inn = K.spring(t, 0.0, 0.6, 0.8)
         pr = max([0.0] + [math.exp(-(((t - x) / 0.055) ** 2)) for x in PRESS])
         root = V((0.25, -8.6 + 1.1 * inn, 4.15))
-        pd = V((4.35, -2.4 + 0.45 * pr, 9.6 + 0.45 * math.sin(t * 11)))
-        rest = V((3.2, -3.2, 7.4))
+        pd = V((-1.45 + 0.25 * math.sin(t * 7), -2.9 + 0.75 * pr, 12.75 + 0.40 * math.sin(t * 11)))
+        rest = V((-2.6, -4.4, 8.0))
         hr = rest.lerp(pd, ss(t, 1.05, 1.40))
-        rub = V((-1.1, -5.4, 7.7 + 0.25 * math.sin(t * 7)))
+        rub = V((1.3, -5.4, 7.7 + 0.25 * math.sin(t * 7)))
         worker(f, t, root, up=UP + V((0, 0.16, 0)), hands=(rub, hr), head=(0.10 * math.sin(t * 2.2), 0.12, 0.10 * math.sin(t * 2.6)), face=talk(3, t, "grin", 1.0, look=(0.5 * math.sin(t * 2.7), -0.35), lift=0.8, big=1.10, blink=blink(t, 0.9, 2.3)), palm=(V((1, 0.3, 0.2)), V((0.1, 1, 0.1))))
         show(f, M_, Z_, W_)
         world(f, lambda a, b: (0.0, 0) if t < PRESS[0] else (0.12 * ss(t, PRESS[0], d3) * (1 + (a * 3 + b) % 3), 0.3), hide=hide3, nocoil=((1, 2), (1, 3)), key=(V((0.8, -1.3, B_ + 2.4)), V((0.3, -6.5, B_ + 1.5))), ke=250, lights=dict(front=0.25, strip=1.0))
@@ -378,10 +378,10 @@ def animate(r, who, cam, only=None):
     for i in range(n7):
         f, t = a7 + 1 + i, i / FPS
         inn = K.spring(t, 0.0, 0.55, 0.8)
-        pc = V((0.25 + 0.06 * math.sin(t * 2.2), -3.55, 9.45 + 0.55 * inn + 0.10 * math.sin(t * 3)))
+        pc = V((0.45 + 0.06 * math.sin(t * 2.2), -3.55, 9.45 + 0.55 * inn + 0.10 * math.sin(t * 3)))
         root = V((-1.15, -8.6, 2.0))
         wag = 0.35 * math.sin(t * 12) * ss(t, 0.3, 0.5)
-        worker(f, t, root, up=UP + V((0, 0.14, 0)), hands=(pc + V((0.0, -0.62, -0.42)), V((-2.3 + wag, -5.0, 10.3))), head=(-0.10 + 0.05 * math.sin(t * 5), 0.10, 0.06 * math.sin(t * 4)), face=talk(7, t, "grin", 0.8, look=(-0.35, -0.25), lift=0.7, brow=0.15, big=1.08, blink=blink(t, 0.25, 1.9)), palm=(V((0.15, 1, 0.18)), V((0.15 * math.sin(t * 12), 0.1, 1))), poles={"hL": V((1, -0.2, -0.8)), "hR": V((-1, -0.3, -0.6))})
+        worker(f, t, root, up=UP + V((0, 0.14, 0)), hands=(pc + V((0.0, -0.62, -0.42)), V((-1.9 + wag, -5.0, 10.2))), head=(-0.10 + 0.05 * math.sin(t * 5), 0.10, 0.06 * math.sin(t * 4)), face=talk(7, t, "grin", 0.8, look=(-0.35, -0.25), lift=0.7, brow=0.15, big=1.08, blink=blink(t, 0.25, 1.9)), palm=(V((0.15, 1, 0.18)), V((0.15 * math.sin(t * 12), 0.1, 1))), poles={"hL": V((1, -0.2, -0.8)), "hR": V((-1, -0.3, -0.6))})
         for w, x, s in ((M_, -0.28, 0), (Z_, 0.28, 1)):
             st = stand(pc + V((x, 0.10, 0.02)) + jit(t + s, 0.008), math.radians(168 + 24 * s), w=0.06, dip=0.02)
             h = st["hip"]
