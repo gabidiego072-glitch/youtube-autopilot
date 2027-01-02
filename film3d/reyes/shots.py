@@ -47,10 +47,10 @@ def s0(t, d):  # a knock at the door
     k = tn
     you["hands"] = {"L": (K.mix(rel(p, yw, 0.34, 0.12, 0.98), rel(p, yw, 0.25, 0.14, 1.60), k), (0.9, 0.2, -0.3), (-0.2, -0.1, 1), (-1, 0, 0)), "R": (K.mix(rel(p, yw, -0.34, 0.12, 0.98), rel(p, yw, -0.48, 0.28, 1.30), k), (-0.9, 0.2, -0.3), (-0.5, -0.6, 0.5), (0, 0, 1))}
     you["grip"] = {"L": "open", "R": "open"}
-    s = dict(you=you, door=-104, camel=dict(at=V((-1.12, 4.35, 0.34)), yaw=2, neck=-4 + 3 * math.sin(t * 2.3), head=(4, 10 * math.sin(t * 1.7)), jaw=0.5 + 0.5 * math.cos(t * 14), grind=math.sin(t * 7), blink=0.35 + 0.65 * bump(t, 1.0, 0.1)))
-    for i, (n, x, y) in enumerate((("mel", -1.15, 2.95), ("gas", -1.60, 3.62), ("bal", -0.72, 3.56))):
-        q = V((x, y, -0.04))
+    s = dict(you=you, door=-104, camel=dict(at=V((-1.30, 4.35, 0.52)), yaw=2, neck=-4 + 3 * math.sin(t * 2.3), head=(4, 10 * math.sin(t * 1.7)), jaw=0.5 + 0.5 * math.cos(t * 14), grind=math.sin(t * 7), blink=0.35 + 0.65 * bump(t, 1.0, 0.1)))
+    for i, (n, x, y) in enumerate((("mel", -1.34, 2.85), ("gas", -1.06, 3.50), ("bal", -0.76, 3.0))):
         b = abs(math.sin(t * 5 + i))
+        q = V((x, y, -0.04 + (0.24 + 0.08 * b if i == 1 else 0)))
         s[n] = face(t, i, root=q, yaw=(8, 14, -2)[i], lean=2, roll=2.5 * math.sin(t * 5 + i), crouch=0.02 * b, head=(2, (4, 8, -8)[i], 5 * math.sin(t * 3 + i)), look=(0.25, -0.1), mouth={"grin": 0.6, "laugh": 0.4 + 0.3 * b})
         s[n]["hands"] = {"R": (rel(q, 0, -0.44 - 0.05 * wv, 0.20, 1.58), (-0.9, 0.2, -0.4), (-0.25 * wv, -0.1, 1), (1, -0.3, 0))} if i != 2 else {"L": (rel(q, 0, 0.42 + 0.05 * wv, 0.20, 1.56), (0.9, 0.2, -0.4), (0.25 * wv, -0.1, 1), (-1, -0.3, 0))}
         s[n]["grip"] = {"R": "open", "L": "open" if i == 2 else "relax"}
@@ -256,8 +256,8 @@ def s6(t, d):  # presents fly
             elif k < 0.85:
                 x_ = k / 0.85
                 g.append((K.mix(fr, go, x_) + V((0, 0, 2.4 * x_ * (1 - x_))), (4 * k, 3 * k, 5 * k), 1.0 - 0.35 * x_))
-    c = STR + V((1.35, 6.9, 0.03 * ch * abs(math.sin(t * 8))))
-    camel = dict(at=c, yaw=-14, neck=-2 - 6 * ss(t, LASTG, LASTG + 0.3) * (1 - ch), head=(-10 * (1 - ch), 6 * math.sin(t * 3)), jaw=0.5 + 0.5 * math.cos(t * 12), grind=math.sin(t * 6), blink=0.3)
+    c = STR + V((1.28, 6.2, 0.03 * ch * abs(math.sin(t * 8))))
+    camel = dict(at=c, yaw=-14, neck=36, nyaw=-14, head=(-28, 6 * math.sin(t * 3)), jaw=0.5 + 0.5 * math.cos(t * 12), grind=math.sin(t * 6), blink=0.3)
     p = c + V((0.0, 0.14, 0.98))
     th = bump(t, LASTG + 0.05, 0.34)
     you = face(t, 2, root=p, yaw=-14, lean=-6 * th, head=(-16 * (1 - ch), 0, 0), look=(0, 0.3), wide=0.7, brow=(1, 0), mouth={"grin": 1 - ch, "laugh": ch}, knees=0.9)
@@ -272,9 +272,9 @@ def s6(t, d):  # presents fly
     elif k < 1.0:
         g.append((K.mix(fr, go, k) + V((0, 0, 7.0 * k * (1 - k))), (4 * k, 3 * k, 6 * k), 1.25 - 0.5 * k))
     u = ss(t, 0, d)
-    cam = K.mix(STR + V((0.10, 2.05, 0.95)), STR + V((0.10, 2.75, 1.15)), u)
+    cam = K.mix(STR + V((0.06, 1.75, 0.95)), STR + V((0.04, 1.95, 1.10)), u)
     tg = K.mix(STR + V((0.05, 7.0, 2.35)), STR + V((0.05, 7.0, 1.75)), ss(t, LASTG + 0.7, LASTG + 1.2))
-    return dict(s, you=you, camel=camel, gifts=g, cam=(cam, tg, 27, 7.0, STR + V((0, 6.8, 1.6))), mouse=dict(on="you", yaw=-14, arms=(-2.5, -2.5)), light=DAWN, lamps=dict(st=260, char=34, fill=70, back=220), sty=7.5)
+    return dict(s, you=you, camel=camel, gifts=g, cam=(cam, tg, 28, 7.0, STR + V((0, 6.8, 1.6))), mouse=dict(on="you", yaw=-14, arms=(-2.5, -2.5)), light=DAWN, lamps=dict(st=260, char=34, fill=70, back=220), sty=7.5)
 
 
 PEEK = 1.02
@@ -332,7 +332,7 @@ def animate(r, who, cam, only=None):
                     hip = V(P["root"]) + V((0, 0, p.c["hip"] - P.get("crouch", 0)))
                     T = a / FPS + t
                     run = 1.0 if i == 5 else 0.25
-                    st = P.get("crouch", 0) > 0.25  # sitting: the robe stays over the knees
+                    st = P.get("crouch", 0) > 0.15  # sitting: the robe stays over the knees
                     at(p.robe, f, hip, (0.35 * ln + 0.06 * run * math.sin(T * 9) - (0.62 if st else 0), 0.3 * rl + 0.05 * run * math.sin(T * 7 + 1), yw))
                     B.put(p.robe, "scale", f, (1, 1, 0.72 if st else 1))
                     nk = V(p.headpos) + K.Matrix.Rotation(yw, 3, "Z") @ V((0, 0.02 - 0.10 * math.sin(ln), -0.245))
